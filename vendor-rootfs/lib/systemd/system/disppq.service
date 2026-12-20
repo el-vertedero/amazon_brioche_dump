@@ -1,0 +1,18 @@
+[Unit]
+Description=DISPPQ
+DefaultDependencies=no
+After=mdpd.service
+
+[Service]
+DynamicUser=yes
+Group=graphic
+SupplementaryGroups=tty system display video
+SmackProcessLabel=System
+ExecStart=/vendor/usr/bin/pqservice
+Restart=always
+RuntimeDirectory=mdpd
+RuntimeDirectoryMode=0770
+UMask=0057
+
+[Install]
+WantedBy=multi-user.target

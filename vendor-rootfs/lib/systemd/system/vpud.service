@@ -1,0 +1,20 @@
+[Unit]
+Description=VPU Daemon
+DefaultDependencies=no
+BindsTo=dev-vcu.device
+After=dev-vcu.device
+Before=sysinit.target
+
+[Service]
+Group=graphic
+SupplementaryGroups=media video tee
+CapabilityBoundingSet=CAP_SYS_NICE
+AmbientCapabilities=CAP_SYS_NICE
+ExecStart=/vendor/usr/bin/vpud -f
+Restart=always
+StandardOutput=tty
+StandardError=tty
+DynamicUser=yes
+
+[Install]
+WantedBy=sysinit.target

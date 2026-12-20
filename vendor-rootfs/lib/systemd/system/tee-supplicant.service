@@ -1,0 +1,20 @@
+[Unit]
+Description=TEE Supplicant
+[Service]
+User=system
+Group=system
+# Takes system supplementary group in order to have rw access
+# to /dev/mmcblk* nodes
+SupplementaryGroups=tee disk
+# Explicitly run as System smack label
+SmackProcessLabel=System
+# Requires ioctl and raw access to /dev/mmcblk* nodes
+CapabilityBoundingSet=CAP_SYS_RAWIO CAP_SYS_RESOURCE
+AmbientCapabilities=CAP_SYS_RAWIO CAP_SYS_RESOURCE
+EnvironmentFile=-/etc/default/tee-supplicant
+ExecStartPre=/bin/sleep 1
+ExecStart=/vendor/usr/sbin/tee-supplicant $OPTARGS
+Restart=on-failure
+RestartSec=500ms
+[Install]
+WantedBy=basic.target

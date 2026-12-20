@@ -1,0 +1,15 @@
+[Unit]
+Description=nvram_daemon
+
+[Service]
+ExecStart=/vendor/sbin/nvram_daemon
+Type=simple
+User=nvram
+StandardOutput=tty
+StandardError=tty
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_BROADCAST CAP_NET_RAW CAP_CHOWN
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_BROADCAST CAP_NET_RAW CAP_CHOWN
+
+[Install]
+Alias=nvramdaemon
+WantedBy=multi-user.target

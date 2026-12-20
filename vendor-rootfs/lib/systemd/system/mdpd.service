@@ -1,0 +1,23 @@
+[Unit]
+Description=MDP Daemon
+DefaultDependencies=no
+#After=systemd-udevd.service
+BindsTo=dev-vcu1.device
+After=dev-vcu1.device
+Before=sysinit.target
+
+[Service]
+DynamicUser=yes
+Group=graphic
+SupplementaryGroups=media video tee
+CapabilityBoundingSet=CAP_SYS_NICE
+AmbientCapabilities=CAP_SYS_NICE
+ExecStart=/vendor/usr/bin/mdpd -f
+Restart=always
+StandardOutput=tty
+StandardError=tty
+RuntimeDirectory=mdpd
+RuntimeDirectoryMode=0770
+
+[Install]
+WantedBy=sysinit.target
