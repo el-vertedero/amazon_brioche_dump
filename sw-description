@@ -1,0 +1,181 @@
+software =
+{
+    version = "0.1.0";
+    brioche =
+    {
+        hardware-compatibility =
+        [
+            "1.0"
+        ];
+        embedded-script = "\nfunction get_device_image_version_timestamp()\n    local f=io.open('/etc/os-release', r)\n    local s=f:read('*all')\n    f:close()\n    _, _ , version = string.find(s, 'VERSION_NUMBER=\\\"(%d+)\\\"')\n    _, _ , timestamp = string.find(s, 'BUILD_TIMESTAMP=\\\"(%d+)\\\"')\n    return tonumber(version),tonumber(timestamp)\nend\n\nfunction do_version_check(image)\n    device_version, device_timestamp=get_device_image_version_timestamp()\n    image_version=tonumber('7102000025220')\n    image_timestamp=tonumber('1796355701')\n    if image_version > device_version and image_timestamp >= device_timestamp then\n        print('version check done')\n        return true, image\n    else\n        print('version check failed')\n        print(image_version, image_timestamp, device_version, device_timestamp)\n        return false, image\n    end\nend\n";
+        stable =
+        {
+            copyA =
+            {
+                scripts =
+                (
+                    {
+                        filename = "version_check.sh";
+                        type = "preinstall";
+                        hook = "do_version_check";
+                        sha256 = "5d2383d4b6aa154780afc8bd39767c2588ce5b6e7d6434559f970c0c3fd5eccd";
+                    },
+                    {
+                        filename = "verify.sh";
+                        type = "preinstall";
+                        data = "95b3d656b52c6fe4a63be718c94b81f37cf3143ad6ea21adbbd59367f164f300 4096 1150472192 /dev/block/platform/system_a";
+                        sha256 = "f01c674ee8d2308b1e946c4d52793bcd6546520121798bb141eb721f5355cfd5";
+                    },
+                    {
+                        filename = "verify.sh";
+                        type = "preinstall";
+                        data = "12cff77bf0eddd35142f022c9a73f81882ad1bbf3febd390f5953cdbdda66213 4096 20566016 /dev/block/platform/vendor_a";
+                        sha256 = "f01c674ee8d2308b1e946c4d52793bcd6546520121798bb141eb721f5355cfd5";
+                    }
+                );
+                images =
+                (
+                    {
+                        filename = "u-boot-mtk.bin";
+                        device = "/dev/block/platform/uboot_a";
+                        type = "raw";
+                        sha256 = "f28a19a23e81588eccf4fe58adf515c7d6338d34df190eedf5cf9beaf8c8d261";
+                    },
+                    {
+                        filename = "boot.img";
+                        device = "/dev/block/platform/boot_a";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "18f2a0748cccee19ff41c786e9ebcc61a08c4e1c76cf3a918323a286fd0a5764";
+                    },
+                    {
+                        filename = "rootfs-brioche.squashfs-lz4.verity.gz";
+                        device = "/dev/block/platform/system_a";
+                        type = "raw";
+                        compressed = "zlib";
+                        installed-directly = True;
+                        sha256 = "3cc07c315a8767056ce4345c2aa079412a1a37ca01086e17ad0e12b057db09fc";
+                    },
+                    {
+                        filename = "spmfw.img";
+                        device = "/dev/block/platform/spmfw_a";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "c98f79a053b842a729a5bece5a09eca5d42d7ec007440b0931b9a57cf1b2d788";
+                    },
+                    {
+                        filename = "sspm-fit.img";
+                        device = "/dev/block/platform/sspm_a";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "b4cc8815ce141f9cadc7226966129d05f3e009b90961906a457d8a30525ffaf9";
+                    },
+                    {
+                        filename = "tee.img";
+                        device = "/dev/block/platform/tee_a";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "4198c80ed2dbbaf417b10d46739ab719c9a6fa7418d6d28b164ec0b3fcd58862";
+                    },
+                    {
+                        filename = "amzn-vendor-image-brioche.squashfs-lz4.verity.gz";
+                        device = "/dev/block/platform/vendor_a";
+                        type = "raw";
+                        compressed = "zlib";
+                        installed-directly = True;
+                        sha256 = "9c77b796c76a2d865f4aef4287d145763c5105807d184d31f9af74266882ddbd";
+                    },
+                    {
+                        filename = "bl2.img";
+                        device = "/dev/mmcblk0boot0";
+                        type = "raw";
+                        sha256 = "676fdf23bb15e0dbd62b6cee059e6d02c342a61d646942e401bda42fd2b9a907";
+                    }
+                );
+            };
+            copyB =
+            {
+                scripts =
+                (
+                    {
+                        filename = "version_check.sh";
+                        type = "preinstall";
+                        hook = "do_version_check";
+                        sha256 = "5d2383d4b6aa154780afc8bd39767c2588ce5b6e7d6434559f970c0c3fd5eccd";
+                    },
+                    {
+                        filename = "verify.sh";
+                        type = "preinstall";
+                        data = "95b3d656b52c6fe4a63be718c94b81f37cf3143ad6ea21adbbd59367f164f300 4096 1150472192 /dev/block/platform/system_b";
+                        sha256 = "f01c674ee8d2308b1e946c4d52793bcd6546520121798bb141eb721f5355cfd5";
+                    },
+                    {
+                        filename = "verify.sh";
+                        type = "preinstall";
+                        data = "12cff77bf0eddd35142f022c9a73f81882ad1bbf3febd390f5953cdbdda66213 4096 20566016 /dev/block/platform/vendor_b";
+                        sha256 = "f01c674ee8d2308b1e946c4d52793bcd6546520121798bb141eb721f5355cfd5";
+                    }
+                );
+                images =
+                (
+                    {
+                        filename = "u-boot-mtk.bin";
+                        device = "/dev/block/platform/uboot_b";
+                        type = "raw";
+                        sha256 = "f28a19a23e81588eccf4fe58adf515c7d6338d34df190eedf5cf9beaf8c8d261";
+                    },
+                    {
+                        filename = "boot.img";
+                        device = "/dev/block/platform/boot_b";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "18f2a0748cccee19ff41c786e9ebcc61a08c4e1c76cf3a918323a286fd0a5764";
+                    },
+                    {
+                        filename = "rootfs-brioche.squashfs-lz4.verity.gz";
+                        device = "/dev/block/platform/system_b";
+                        type = "raw";
+                        compressed = "zlib";
+                        installed-directly = True;
+                        sha256 = "3cc07c315a8767056ce4345c2aa079412a1a37ca01086e17ad0e12b057db09fc";
+                    },
+                    {
+                        filename = "spmfw.img";
+                        device = "/dev/block/platform/spmfw_b";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "c98f79a053b842a729a5bece5a09eca5d42d7ec007440b0931b9a57cf1b2d788";
+                    },
+                    {
+                        filename = "sspm-fit.img";
+                        device = "/dev/block/platform/sspm_b";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "b4cc8815ce141f9cadc7226966129d05f3e009b90961906a457d8a30525ffaf9";
+                    },
+                    {
+                        filename = "tee.img";
+                        device = "/dev/block/platform/tee_b";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "4198c80ed2dbbaf417b10d46739ab719c9a6fa7418d6d28b164ec0b3fcd58862";
+                    },
+                    {
+                        filename = "amzn-vendor-image-brioche.squashfs-lz4.verity.gz";
+                        device = "/dev/block/platform/vendor_b";
+                        type = "raw";
+                        compressed = "zlib";
+                        installed-directly = True;
+                        sha256 = "9c77b796c76a2d865f4aef4287d145763c5105807d184d31f9af74266882ddbd";
+                    },
+                    {
+                        filename = "bl2.img";
+                        device = "/dev/mmcblk0boot0";
+                        type = "raw";
+                        sha256 = "676fdf23bb15e0dbd62b6cee059e6d02c342a61d646942e401bda42fd2b9a907";
+                    }
+                );
+            };
+        };
+    };
+};

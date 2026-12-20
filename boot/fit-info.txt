@@ -1,0 +1,149 @@
+FIT description: U-Boot fitImage for Yocto Basic Baseline/5.4/brioche
+Created:         Fri Dec  4 04:02:52 2026
+ Image 0 (kernel-1)
+  Description:  Linux kernel
+  Created:      Fri Dec  4 04:02:52 2026
+  Type:         Kernel Image
+  Compression:  uncompressed
+  Data Size:    13136672 Bytes = 12828.78 KiB = 12.53 MiB
+  Architecture: ARM
+  OS:           Linux
+  Load Address: 0x40008000
+  Entry Point:  0x40008000
+  Hash algo:    sha256
+  Hash value:   af252c9a50ae1f81cbcac228d36803ee3814509165039e07f9497834322474fb
+ Image 1 (ramdisk-1)
+  Description:  Ramdisk Image
+  Created:      Fri Dec  4 04:02:52 2026
+  Type:         RAMDisk Image
+  Compression:  uncompressed
+  Data Size:    11931708 Bytes = 11652.06 KiB = 11.38 MiB
+  Architecture: ARM
+  OS:           Linux
+  Load Address: 0x56000000
+  Entry Point:  0x56000000
+  Hash algo:    sha256
+  Hash value:   f87ec426c0e9eb9810e3c39595d0659f397b46a86cf161ffec78678b3136d5e0
+ Image 2 (fdt-1)
+  Description:  Flattened Device Tree blob for Brioche Proto
+  Created:      Fri Dec  4 04:02:52 2026
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    162078 Bytes = 158.28 KiB = 0.15 MiB
+  Architecture: ARM
+  Load Address: 0x54000000
+  Hash algo:    sha256
+  Hash value:   81f2b2b938b5eee5b09a4c4db89b22398f92f5bbe212d3736d14972804d99fbd
+ Image 3 (fdt-2)
+  Description:  Flattened Device Tree blob for Brioche hvt
+  Created:      Fri Dec  4 04:02:52 2026
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    162070 Bytes = 158.27 KiB = 0.15 MiB
+  Architecture: ARM
+  Load Address: 0x54000000
+  Hash algo:    sha256
+  Hash value:   beb15004111b3b09fb2048fca40680fb335fbcf6e0a845b496b8e507e38d63cd
+ Image 4 (fdt-3)
+  Description:  Flattened Device Tree blob for Brioche evt
+  Created:      Fri Dec  4 04:02:52 2026
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    162070 Bytes = 158.27 KiB = 0.15 MiB
+  Architecture: ARM
+  Load Address: 0x54000000
+  Hash algo:    sha256
+  Hash value:   020eefedb7b00ecd83afd317d64c7b024058e252db63b903da6aa760557ce24d
+ Image 5 (fdt-4)
+  Description:  Flattened Device Tree blob for Brioche dvt
+  Created:      Fri Dec  4 04:02:52 2026
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    162070 Bytes = 158.27 KiB = 0.15 MiB
+  Architecture: ARM
+  Load Address: 0x54000000
+  Hash algo:    sha256
+  Hash value:   142ed7815792d837233022ca2d1a02be5af62d9cc07d89a3aae9dd01470574d9
+ Image 6 (fdt-5)
+  Description:  Flattened Device Tree blob for Brioche pvt/lora-prq
+  Created:      Fri Dec  4 04:02:52 2026
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    161095 Bytes = 157.32 KiB = 0.15 MiB
+  Architecture: ARM
+  Load Address: 0x54000000
+  Hash algo:    sha256
+  Hash value:   b6fd67c455a5be815465baea6582036bd275406c6605bedddad652c1f5723070
+ Default Configuration: 'conf-1'
+ Configuration 0 (conf-1)
+  Description:  Booting Linux kernel with FDT blob on Brioche mt8169 Default
+  Kernel:       kernel-1
+  Init Ramdisk: ramdisk-1
+  FDT:          fdt-1
+  Sign algo:    sha256,rsa2048:fireos-production
+  Sign padding: pss
+  Sign value:   2cd05f3dd756af963cd5fd6ff1e0e31c4dd74f48b2c5a047d9242490775507e0efef16be697f5047e86689a93b13f2cfc03cf641dd0e4c206468f66eda940e4224c30b1af30e4d70f36af52be3a714c2c83350d373dbdd2a78be732dbc79fb57bda7167263f8101f53e23735dbf681beb26f0df33cfc35e8dfe637f047b2441ffe375c220afa606252f45dc3a5e4c2ffc92817d326408c6783e1d8372b37477d1d649c8f916447099a224080a74a32f6281dc4ae049e7798f927cbb65cc701cb054cb979951a0921c831e64e68fe3e27f7fe0c83cd983c81ed389824e3d54c39aa5df65cd5af43dc6f3ff6c951d9e2b493adbdfdc050bc459f07a487b354d5f0
+  Timestamp:    Fri Dec  4 04:02:52 2026
+ Configuration 1 (brioche-mt8169)
+  Description:  Booting Linux kernel with FDT blob on Brioche mt8169 Default
+  Kernel:       kernel-1
+  Init Ramdisk: ramdisk-1
+  FDT:          fdt-1
+  Sign algo:    sha256,rsa2048:fireos-production
+  Sign padding: pss
+  Sign value:   1e73e75ec97d830ec9acbf0368a16a382f6831125d7ac1b70a340c70f4dfe545d6c657f8569e615ef36e39ccc2f01e273270f482a0bf4d230351ee8a1e4d5a4331e95e5649d30774038553ce08f2bd2314648e24d626c5b3389136c046c14dcaec0b57ffc5fb0fb885c48e9ce1466ab3409c58409c65247c5351f78f2ec5900e68e2f2b731904cc34aa08b0364b21247693e995dc233dc15ff2e4983ebb13fd1c0867167a6d0f16867e3e0554e3486e522b7665624ad3c8a2035d6210ffdc941f56a9792f973d1c44369988747a75cf5d8e50a4d27fbbb137e43f8cbf34a5f93cbc1b98647695512073c4ce84295857a8aa9ddc1a00303955ed9e7fca24602b6
+  Timestamp:    Fri Dec  4 04:02:52 2026
+ Configuration 2 (brioche-proto)
+  Description:  Booting Linux kernel with FDT blob on Brioche Proto
+  Kernel:       kernel-1
+  Init Ramdisk: ramdisk-1
+  FDT:          fdt-1
+  Sign algo:    sha256,rsa2048:fireos-production
+  Sign padding: pss
+  Sign value:   653422c52e0a8270494e3a94905b2676ad83bea9c361f602be053cb7882d5217348adfd100f7d7199979415e9f794c860f717c30627f4d7def5e665660fcf0023320d04425139f258fc7645acc08219ccff56ab44d03aa564a359529870c84ad78813ee5da34b5bc1ce407096cafbca6dbd098a8caf6b7b788edbc300928a9155fa74734b0e693553b105429d0344c795fdda9448637cb1eaa5ded761feee31d199af0985afb6b3af4adad13e5a6aad4af56c38ee586f4fed2f54ce056b6a0a19857c9eefc5a5ab31c98785b1ce782fdf0ed4dd50845752bc62314869b80a41c9cc04944b1b9c22d8ef291f51386dd252d725c0119747f49fcf3394e46885ff6
+  Timestamp:    Fri Dec  4 04:02:52 2026
+ Configuration 3 (brioche-hvt)
+  Description:  Booting Linux kernel with FDT blob on Brioche hvt
+  Kernel:       kernel-1
+  Init Ramdisk: ramdisk-1
+  FDT:          fdt-2
+  Sign algo:    sha256,rsa2048:fireos-production
+  Sign padding: pss
+  Sign value:   58554b1f1bb97d464c52a45c2d6698420b972eb963c39a1a8b8e91e95ab81260c34b01dc66953e1e6d86eb6ff3f7b713aeffa21ee280740b2c7a376b6d3941cb83390b1e56ff808a74e60ebb6db092644bd0bc60e7d6592de659d006b352d39a56ef3734a4c1db27e2adbc0fa46e6a1e1c35b6d55f45334138e1e8f0ea3f4e18967ba1a067cbf8001640a1f3099f5cb02cfa21d574eeb8820a2295b81443d4ee22d5b016efc2231cf01cea8378714f83edcc71474809f751a8ad93c4b05df00b3ede26fc23e1caa9b752a5b25a9ca273f53d4cb92449e04718bd907b0fc58bec7190038da7b71c38b1cd009fb37061423f6b310205d72c26b5e97d429d255f2e
+  Timestamp:    Fri Dec  4 04:02:52 2026
+ Configuration 4 (brioche-evt)
+  Description:  Booting Linux kernel with FDT blob on Brioche evt
+  Kernel:       kernel-1
+  Init Ramdisk: ramdisk-1
+  FDT:          fdt-3
+  Sign algo:    sha256,rsa2048:fireos-production
+  Sign padding: pss
+  Sign value:   a2513d144355d907513f71a52b1a723e81bb47fb68d7d7de7bf0a98bf1c873134b3e898c811c4502579f26c607e12eb02773ce368da987f1f76d453148b59296fef4570237a2e9799e1f47d7a1b9c186fb3e99c7024936eb97fe15f050b58c3912e4bfa0dd5191ce6f98ec2906ae132f50ec6ad45266ed25776c7b6a0574efa985f70a4b42685925112a8db7676f3e1ff8ddfced9ca4190b206f4742a32143707360da667d1224f516d59545f43bc7bf501350e7394fe7efbed024f6275315095d8fe59079e6e029c43299e6ac93ff514bb1696a6d79c38db6aa86d837b9439c39b797f2b07572e33a2b3fa674bb5481179f498dcfb54c3678ba203500a4c6dd
+  Timestamp:    Fri Dec  4 04:02:52 2026
+ Configuration 5 (brioche-dvt)
+  Description:  Booting Linux kernel with FDT blob on Brioche dvt
+  Kernel:       kernel-1
+  Init Ramdisk: ramdisk-1
+  FDT:          fdt-4
+  Sign algo:    sha256,rsa2048:fireos-production
+  Sign padding: pss
+  Sign value:   2bc2b6dd1a6d30a9d66bd3cfa5a6baf0db753ca14e3ab56305dc5ffb8b3bc716529482a4b64861d1f17d0ddaa66244a251434cdafac5618500ceaf66173492545d2da691aa4b43c664a402440467445a9efe20b09ca1abee66036a645a444d372a2c0ab9b901bd92b193d65f969fbed89fa98e2ba2362b8f5a626d88aa6ac2a6ed43e6f06ee025301ef5d9202b17d91aae745c7d13aca3a02d0e542d95ba3e00c1b1d6cc4a2145ae023007f537fb73e96606354d47cdab808b840e257855cba53c8d5a692f160abc9e266c424dc78ef6d9ce91d1674c74c3118f001d538b4f456ea74f4999faa3fb1457de8c94d8f96e9b24250e8537756a5863a88c012f15fd
+  Timestamp:    Fri Dec  4 04:02:52 2026
+ Configuration 6 (brioche-pvt)
+  Description:  Booting Linux kernel with FDT blob on Brioche pvt
+  Kernel:       kernel-1
+  Init Ramdisk: ramdisk-1
+  FDT:          fdt-5
+  Sign algo:    sha256,rsa2048:fireos-production
+  Sign padding: pss
+  Sign value:   8de2b1e6e3692a6fac87091b2803f9fb0ba8deba35cebf3e62dbf4af905c88a90ba91564f097d09eab211969333167123f6c50e07e1d4b3d41d43809cf31111758e4a5659161ac73e1b5c5c85684f4182bffa5730ee3336727caee6c29feaf868df830f471cb58b931c6e884dd59ad1c10b4f1492c4e77ecce5e848601db75c56715780ad5522620f2bd20a53aafd26121907bcfebb0d7ae95f13ba83f7fefc91c190ad0944ea16e99944ed89947ebd79e3f4e5b7bbfa6d393dafe906d86d748bbc47a850d7157c3e0a077797d734c2ab0e4261d7f10ba1a89b8d61a534d92abf7e4fa71e1e1532ba7e53ee013cf9baf02903ef3a53bc54fdd84530b7bd83d5c
+  Timestamp:    Fri Dec  4 04:02:52 2026
+ Configuration 7 (brioche-lora-prq)
+  Description:  Booting Linux kernel with FDT blob on Brioche lora-prq
+  Kernel:       kernel-1
+  Init Ramdisk: ramdisk-1
+  FDT:          fdt-5
+  Sign algo:    sha256,rsa2048:fireos-production
+  Sign padding: pss
+  Sign value:   1322fb62923ceb4943c7db9cfa92d1f25bf57f8f6a3c7880578cff42691b3b3f1c3852d151da4f9ec5ab40a3507a4031241c3b666d0e9dae59f654284b663f66d945cdaa99bfc0ca8fc53c822cab99d382996870fa9c12fa638e77ef7da0cc8223ea859e946115f51b77cf24dc230668b8c41b8e29e44060bfdc26534c8a4e630283b5f0326b8e38eec0487399dbb0e867a69102436143517fc5b40e26e667bce7332c76f0a8c1fe4d6ccf2aaa752e50b584e650d6cec2145e5ba9dbc73184e0149844ca02d32d4197e4433797d3bdf2ad9458ccb2fdd53f2f1f2611009eda71ec23e76b0f87030250d759ee1cdd9c992dc10f2748e6dc628496f847ce91fdbe
+  Timestamp:    Fri Dec  4 04:02:52 2026

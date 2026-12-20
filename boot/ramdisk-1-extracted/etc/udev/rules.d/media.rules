@@ -1,0 +1,7 @@
+# Platform specific udev rules
+
+# hw nodes used for Video
+ACTION=="add", KERNEL=="video*", OWNER="media", GROUP="media", MODE="0660"
+
+# override the mdp node (video3) for graphics use
+ACTION=="add", KERNEL=="video3", OWNER="graphic", GROUP="graphic", MODE="0660"

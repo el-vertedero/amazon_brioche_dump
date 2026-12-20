@@ -1,0 +1,4 @@
+system-rootfs/usr/lib/libkepler_slatium.so
+system-rootfs/usr/share/ivonatts/lang_ja_jp.dat
+fs_config_dirs
+fs_config_files

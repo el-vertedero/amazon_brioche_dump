@@ -1,0 +1,2 @@
+system-rootfs/usr/share/ivonatts/lang_ja_jp.dat.zst
+system-rootfs/usr/lib/libkepler_slatium.so.zst

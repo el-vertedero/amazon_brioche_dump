@@ -1,0 +1,22 @@
+# backlight UDEV rules
+
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/bin/chgrp system /sys/class/backlight/lcd_backlight/max_brightness"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/bin/chgrp system /sys/class/backlight/lcd_backlight/brightness"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/bin/chgrp system /sys/class/backlight/lcd_backlight/bl_power"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/bin/chgrp system /sys/class/backlight/lcd_backlight/actual_brightness"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/bin/chgrp system /sys/class/backlight/lcd_backlight/scale"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/bin/chgrp system /sys/class/backlight/lcd_backlight/type"
+
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/bin/chmod g+r /sys/class/backlight/lcd_backlight/max_brightness"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/bin/chmod g+rw /sys/class/backlight/lcd_backlight/brightness"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/bin/chmod g+rw /sys/class/backlight/lcd_backlight/bl_power"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/bin/chmod g+r /sys/class/backlight/lcd_backlight/actual_brightness"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/bin/chmod g+r /sys/class/backlight/lcd_backlight/scale"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/bin/chmod g+r /sys/class/backlight/lcd_backlight/type"
+
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/usr/bin/chsmack -a 'System' /sys/class/backlight/lcd_backlight/max_brightness"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/usr/bin/chsmack -a 'System' /sys/class/backlight/lcd_backlight/brightness"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/usr/bin/chsmack -a 'System' /sys/class/backlight/lcd_backlight/bl_power"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/usr/bin/chsmack -a 'System' /sys/class/backlight/lcd_backlight/actual_brightness"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/usr/bin/chsmack -a 'System' /sys/class/backlight/lcd_backlight/scale"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="lcd_backlight", RUN+="/usr/bin/chsmack -a 'System' /sys/class/backlight/lcd_backlight/type"
