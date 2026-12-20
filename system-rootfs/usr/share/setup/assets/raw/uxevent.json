@@ -1,0 +1,149 @@
+{
+  "events": [
+    {
+      "name": "factory_setup_mode_on",
+      "earcon": [
+        "device_state_bootup.mp3"
+      ]
+    },
+    {
+      "name": "factory_ready_for_setup",
+      "earcon": [
+        "oobe_device_hello_ready.mp3"
+      ]
+    },
+    {
+      "name": "wifi_disconnect_setup_mode_on",
+      "earcon": [
+        "device_state_bootup.mp3",
+        "state_setup_mode_on_wifi_disconnect.mp3"
+      ]
+    },
+    {
+      "name": "button_press_setup_mode_on",
+      "earcon": [
+        "device_state_bootup.mp3",
+        "oobe_device_hello_ready.mp3"
+      ]
+    },
+    {
+      "name": "ugs_connected",
+      "earcon": [
+        "device_state_wifi_searching_loop.mp3"
+      ]
+    },
+    {
+      "name": "zts_connected",
+      "earcon": [
+        "system_prompt_ffs_started.mp3"
+      ]
+    },
+    {
+      "name": "soft_ap_connected",
+      "earcon": [
+        "ui_error_generic_1.mp3",
+        "system_prompt_oobe_connected_to_device_ap.mp3"
+      ]
+    },
+    {
+      "name": "wifi_searching",
+      "earcon": [
+        "device_state_wifi_searching_loop.mp3"
+      ]
+    },
+    {
+      "name": "wifi_connected",
+      "earcon": [
+        "device_state_wifi_connected.mp3"
+      ]
+    },
+    {
+      "name": "factory_setup_success",
+      "earcon": [
+        "device_state_setup_success.mp3",
+        "system_prompt_your_doppler_is_ready.mp3"
+      ]
+    },
+    {
+      "name": "device_is_ready",
+      "earcon": [
+        "system_prompt_your_doppler_is_ready.mp3"
+      ]
+    },
+    {
+      "name": "setup_failed",
+      "earcon": [
+        "state_setup_mode_off.mp3",
+        "system_prompt_oobe_setup_mode_off.mp3"
+      ]
+    },
+    {
+      "name": "day0_ota_download_start",
+      "earcon": [
+        "oobe_device_ota_start.mp3"
+      ]
+    },
+    {
+      "name": "day0_ota_download_restart",
+      "earcon": [
+        "system_prompt_ota_day0_restart.mp3"
+      ]
+    },
+    {
+      "name": "day0_ota_reboot_finished",
+      "earcon": [
+        "system_prompt_ota_day0_reboot.mp3"
+      ]
+    },
+    {
+      "name": "timeout_error",
+      "earcon": [
+        "ui_error_generic_1.mp3",
+        "oobe_device_error_inactivity.mp3"
+      ]
+    },
+    {
+      "name": "network_error",
+      "earcon": [
+        "ui_error_generic_1.mp3",
+        "oobe_device_error_generic.mp3"
+      ]
+    },
+    {
+      "name": "hotspot_turn_on",
+      "earcon": [
+        "system_prompt_hotspot_connection_reminder.mp3"
+      ]
+    },
+    {
+      "name": "hotspot_connecting",
+      "earcon": [
+        "system_prompt_hotspot_connection_buffering.mp3"
+      ]
+    },
+    {
+      "name": "hotspot_connected",
+      "earcon": [
+        "system_prompt_hotspot_connected.mp3"
+      ]
+    },
+    {
+      "name": "hotspot_not_found",
+      "earcon": [
+        "system_prompt_hotspot_timed_out.mp3"
+      ]
+    },
+    {
+      "name": "hotspot_connection_failure",
+      "earcon": [
+        "system_prompt_hotspot_connection_error.mp3"
+      ]
+    },
+    {
+      "name": "hotspot_bad_password",
+      "earcon": [
+        "system_prompt_hotspot_password_error.mp3"
+      ]
+    }
+  ]
+}

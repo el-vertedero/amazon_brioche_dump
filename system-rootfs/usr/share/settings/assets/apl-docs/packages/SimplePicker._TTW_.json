@@ -1,0 +1,295 @@
+{
+  "type": "APL",
+  "version": "2023.2",
+  "description": "Simple vertical picker that allows to pick value from two e.g. AM/PM",
+  "import": [
+    {
+      "name": "settings-resources",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-resources.json"
+    },
+    {
+      "name": "alarm-styles",
+      "version": "1.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/packages/alarm-styles._TTW_.json"
+    }
+  ],
+  "graphics": {
+    "Selector": {
+      "type": "AVG",
+      "version": "1.1",
+      "height": "${itemSpacing * 3}",
+      "width": "@itemPickerGraphicsWidth",
+      "resources": [
+        {
+          "easing": {
+            "ValueOpacity": "line(-11, 0.5) line(-1, 0.5) line(0,1.0) line(1,0.5) line(11,0.5) end(12,1)"
+          }
+        },
+        {
+          "numbers": {
+            "itemPickerGraphicsWidth": 160
+          }
+        },
+        {
+          "when": "${viewport.width < 600}",
+          "numbers": {
+            "itemPickerGraphicsWidth": 110
+          }
+        },
+        {
+          "when": "${viewport.width > 1200}",
+          "numbers": {
+            "itemPickerGraphicsWidth": 220
+          }
+        }
+      ],
+      "styles": {
+        "TextStyle": {
+          "values": [
+            {
+              "fill": "${@currentTheme == 'light' ? @colorTextReversed : @colorText}",
+              "fontSize": "@addAlarmScrollTextFontSize",
+              "fontWeight": "normal",
+              "textAnchor": "end",
+              "x": 100
+            }
+          ]
+        }
+      },
+      "parameters": [
+        {
+          "name": "curItem",
+          "description": "The current value index.  Should be between 0 and 1",
+          "default": 0
+        },
+        {
+          "name": "yOffset",
+          "description": "Vertical position offset to nicely center text",
+          "default": "@simplePickerItemVerticalOffset"
+        },
+        {
+          "name": "displayItems",
+          "description": "These are items to be displayed"
+        },
+        {
+          "name": "itemSpacing",
+          "description": "Space between entries in the selector",
+          "default": 50
+        }
+      ],
+      "items": [
+        {
+          "type": "path",
+          "stroke": "@itemPickerMiddleBoxColor",
+          "strokeWidth": "@itemPickerMiddleBoxWidth",
+          "pathData": "M0,${(height-itemSpacing)/2} l${width},0 M0,${(height+itemSpacing)/2} l${width},0"
+        },
+        {
+          "type": "group",
+          "translateY": "${-curItem*itemSpacing}",
+          "items": [
+            {
+              "type": "text",
+              "style": "TextStyle",
+              "text": "${displayItems[0]}",
+              "fillOpacity": "${@ValueOpacity(curItem)}",
+              "y": "${yOffset+itemSpacing}"
+            },
+            {
+              "type": "text",
+              "style": "TextStyle",
+              "text": "${displayItems[1]}",
+              "fillOpacity": "${@ValueOpacity(curItem-1)}",
+              "y": "${yOffset+2*itemSpacing}"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "SimplePicker": {
+      "description": "A vertical selector that selects a value",
+      "parameters": [
+        "onChanged",
+        "displayItems",
+        "curItem",
+        "itemSpacing"
+      ],
+      "item": {
+        "type": "VectorGraphic",
+        "source": "Selector",
+        "bind": [
+          {
+            "name": "Item",
+            "description": "This value can be read to see the current 'stable' output of the value picker",
+            "value": 0
+          },
+          {
+            "name": "ScrollPosition",
+            "description": "This is the current scrolled position of the AVG graphic",
+            "value": "${curItem * itemSpacing}"
+          },
+          {
+            "name": "TargetPosition",
+            "value": 0
+          },
+          {
+            "name": "DragStart",
+            "value": 0
+          },
+          {
+            "name": "DragStartTime",
+            "value": 0
+          },
+          {
+            "name": "DragVelocity",
+            "value": 0
+          },
+          {
+            "name": "InFling",
+            "value": false
+          }
+        ],
+        "curItem": "${(ScrollPosition) / itemSpacing}",
+        "itemSpacing": "${itemSpacing}",
+        "displayItems": "${displayItems}",
+        "onDown": [
+          {
+            "type": "SetValue",
+            "property": "DragStart",
+            "value": "${event.component.y}"
+          },
+          {
+            "type": "SetValue",
+            "property": "DragStartTime",
+            "value": "${elapsedTime}"
+          },
+          {
+            "type": "SetValue",
+            "property": "DragVelocity",
+            "value": 0
+          },
+          {
+            "type": "SetValue",
+            "property": "InFling",
+            "value": false
+          }
+        ],
+        "onMove": {
+          "type": "SimplePickerDrag"
+        },
+        "onUp": [
+          {
+            "type": "SimplePickerDrag"
+          },
+          {
+            "type": "SetValue",
+            "property": "InFling",
+            "value": true
+          }
+        ],
+        "onCancel": [
+          {
+            "type": "SimplePickerDrag"
+          },
+          {
+            "type": "SetValue",
+            "property": "InFling",
+            "value": true
+          }
+        ],
+        "handleTick": [
+          {
+            "when": "${InFling}",
+            "description": "Flinging and slowing down",
+            "minimumDelay": 1,
+            "commands": [
+              {
+                "type": "SimplePickerDoFling"
+              },
+              {
+                "type": "SimplePickerEndFling",
+                "when": "${(Math.abs(DragVelocity) < 0.1 && Math.abs(TargetPosition - ScrollPosition) < 1) || ((DragVelocity > 0 && ScrollPosition >= itemSpacing || DragVelocity < 0 && ScrollPosition <= 0)}"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "commands": {
+    "SimplePickerDrag": {
+      "description": "Handle mouse/touch dragging.  Update the drag velocity and the current scroll position.  Call this in onMove and onUp",
+      "commands": [
+        {
+          "type": "SetValue",
+          "property": "DragVelocity",
+          "value": "${0.5 * DragVelocity + 0.5 * (DragStart - event.component.y) / (elapsedTime - DragStartTime + 1)}"
+        },
+        {
+          "type": "SetValue",
+          "property": "DragStartTime",
+          "value": "${elapsedTime}"
+        },
+        {
+          "type": "SetValue",
+          "property": "ScrollPosition",
+          "value": "${Math.clamp(0, ScrollPosition + DragStart - event.component.y, itemSpacing)}"
+        },
+        {
+          "type": "SetValue",
+          "property": "DragStart",
+          "value": "${event.component.y}"
+        }
+      ]
+    },
+    "SimplePickerDoFling": {
+      "description": "Call this while the fling is in progress",
+      "commands": [
+        {
+          "type": "SetValue",
+          "property": "TargetPosition",
+          "value": "${Math.round(ScrollPosition / itemSpacing) * itemSpacing}"
+        },
+        {
+          "type": "SetValue",
+          "property": "ScrollPosition",
+          "value": "${Math.clamp(0, ScrollPosition + DragVelocity * (elapsedTime - DragStartTime) + 0.1 * (TargetPosition - ScrollPosition), itemSpacing)}"
+        },
+        {
+          "type": "SetValue",
+          "property": "DragVelocity",
+          "value": "${DragVelocity * 0.95}"
+        },
+        {
+          "type": "SetValue",
+          "property": "DragStartTime",
+          "value": "${elapsedTime}"
+        }
+      ]
+    },
+    "SimplePickerEndFling": {
+      "description": "Call this when the fling is over",
+      "commands": [
+        {
+          "type": "SetValue",
+          "property": "ScrollPosition",
+          "value": "${Math.clamp(0, TargetPosition, itemSpacing)}"
+        },
+        {
+          "type": "SetValue",
+          "property": "InFling",
+          "value": false
+        },
+        {
+          "type": "SetValue",
+          "property": "Item",
+          "value": "${Math.round(TargetPosition / itemSpacing)}"
+        },
+        "${onChanged}"
+      ]
+    }
+  }
+}

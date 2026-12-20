@@ -1,0 +1,239 @@
+{
+    "description": "Brioche ATS Configuration V4",
+    "revision": 1,
+    "run_interval_seconds": 15,
+    "inputs": [
+        {
+            "name": "MusicPlayerState",
+            "type": "INPUT_AUDIO_PLAYBACK_STATUS",
+            "args": {
+                "card": 0,
+                "pcm": 1,
+                "sub": 0
+            }
+        },
+        {
+            "name": "loudness",
+            "type": "INPUT_AUDIO_MAIN_VOLUME"
+        },
+        {
+            "name": "actual_brightness_raw",
+            "description": "display actual brightness",
+            "type": "INPUT_FILE",
+            "args": {
+                "path": "/sys/devices/platform/11019000.i2c9/i2c-9/9-0036/backlight/lcd_backlight/actual_brightness"
+            },
+            "scaler": {
+                "type": "z",
+                "params": {
+                    "mean": 0,
+                    "stddev": 2047
+                }
+            }
+        },	
+        {
+            "name": "ecs_state",
+            "description": "ECS state (for AWAKE 1 and for the rest of the states use 0)",
+            "type": "INPUT_AIPCPROPERTY",
+            "args": {
+                "service_name": "com.amazon.ecs",
+                "property": "ecsState",
+                "pattern_map": {
+                    "AWAKE": 1,
+                    "ASLEEP": 0,
+                    "SLEEPY": 0,
+                    "WAKING": 0,
+                    "DISTANCE": 0,
+                    "NONE": 0
+                },
+                "initial_value": 0,
+                "default_value": 0
+            }
+        },
+        {
+            "name": "actual_brightness",
+            "description": "actual_brightness_raw multiplied by ecs_state",
+            "type": "INPUT_MULTIPLY",
+            "args": {
+                "input_1": "actual_brightness_raw",
+                "input_2": "ecs_state"
+            },
+            "scaler": {
+                "type": "z",
+                "params": {
+                    "mean": 0,
+                    "stddev": 2047
+                }
+            }
+        },		
+        {
+            "name": "th_iob",
+            "description": "IOB ATS sensor",
+            "type": "INPUT_FILE",
+            "args": {
+                "path": "/dev/atsd_inputs/thermal-zones/therm4_s/temp"
+            },
+            "scaler": {
+                "type": "z",
+                "params": {
+                    "mean": 0,
+                    "stddev": 50000
+                }
+            }
+        },
+        {
+            "name": "th_btn",
+            "description": "btn ATS sensor",
+            "type": "INPUT_FILE",
+            "args": {
+                "path": "/dev/atsd_inputs/thermal-zones/therm3_s/temp"
+            },
+            "scaler": {
+                "type": "z",
+                "params": {
+                    "mean": 0,
+                    "stddev": 50000 
+                }
+            }
+        },
+        {
+            "name": "th_display",
+            "description": "display ATS sensor",
+            "type": "INPUT_FILE",
+            "args": {
+                "path": "/dev/atsd_inputs/thermal-zones/therm0_s/temp"
+            },
+            "scaler": {
+                "type": "z",
+                "params": {
+                    "mean": 0,
+                    "stddev": 50000
+                }
+            }
+        },
+        {
+            "name": "th_soc",
+            "description": "soc ATS sensor",
+            "type": "INPUT_FILE",
+            "args": {
+                "path": "/dev/atsd_inputs/thermal-zones/therm1_s/temp"
+            },
+            "scaler": {
+                "type": "z",
+                "params": {
+                    "mean": 0,
+                    "stddev": 50000
+                }
+            }
+        },
+        {
+            "name": "th_amp",
+            "description": "amp ATS sensor",
+            "type": "INPUT_FILE",
+            "args": {
+                "path": "/dev/atsd_inputs/thermal-zones/therm2_s/temp"
+            },
+            "scaler": {
+                "type": "z",
+                "params": {
+                    "mean": 0,
+                    "stddev": 50000
+                }
+            }
+        },
+        {
+            "name": "th_edge",
+            "description": "mlb edge ATS sensor",
+            "type": "INPUT_FILE",
+            "args": {
+                "path": "/dev/atsd_inputs/thermal-zones/therm5_s/temp"
+            },
+            "scaler": {
+                "type": "z",
+                "params": {
+                    "mean": 0,
+                    "stddev": 50000
+                }
+            }
+        },
+        {
+            "name": "SystemCurrent_PMIC",
+            "description": "PMIC_Current",
+            "type": "INPUT_FILE",
+            "args": {
+                "path": "/sys/devices/platform/1000d000.pwrap/1000d000.pwrap:mt6357/mt6357-gauge/power_supply/battery/current_avg"
+            },
+            "scaler": {
+                "type": "z",
+                "params": {
+                    "mean": 0,
+                    "stddev": 200000
+                }
+            }
+        },
+        {
+            "name": "audio_power_raw",
+            "description": "Amplifier power consumption during playback",
+            "type": "INPUT_PLAYBACK_POWER_INFO",
+            "args": {
+                "index": 0,
+                "max": 0
+            },
+            "scaler": {
+                "type": "z",
+                "params": {
+                    "mean": 0,
+                    "stddev": 1
+                }
+            }
+        },	
+        {
+            "name": "audio_power",
+            "description": "audio_power_raw multiplied by MusicPlayerState",
+            "type": "INPUT_MULTIPLY",
+            "args": {
+                "input_1": "audio_power_raw",
+                "input_2": "MusicPlayerState"
+            },
+            "scaler": {
+                "type": "z",
+                "params": {
+                    "mean": 0,
+                    "stddev": 0.5
+                }
+            }
+        },		
+        {
+            "name": "audio",
+            "description": "'loudness' multiply 'MusicPlayerState'",
+            "type": "INPUT_MULTIPLY",
+            "args": {
+                "input_1": "loudness",
+                "input_2": "MusicPlayerState"
+            },
+            "scaler": {
+                "type": "z",
+                "params": {
+                    "mean": 0,
+                    "stddev": 90
+                }
+            }
+        }
+    ],
+    "timeline_inputs": [
+        "th_display",
+        "th_soc",
+        "th_amp",
+		"th_btn",
+		"th_iob",
+		"th_edge",
+		"actual_brightness",
+		"SystemCurrent_PMIC",
+		"audio_power",
+        "MusicPlayerState"
+    ],
+    "immutable_inputs": [],
+    "history_size": 112,
+    "output_scale": 50,
+    "calibration_time_s": 600
+}

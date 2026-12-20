@@ -1,0 +1,9 @@
+[Path]
+PathExists=/run/devmode/automation-toolkit/automation-toolkit.enable
+# Legacy /tmp/ fallback retained during Pact migration; drop once all callers
+# move to the /run/ path.
+PathExists=/tmp/automation-toolkit.enable
+Unit=automation-toolkit.service
+
+[Install]
+WantedBy=multi-user.target

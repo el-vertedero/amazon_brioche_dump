@@ -1,0 +1,13 @@
+{
+    "cardsSchemas": [
+        {
+            "name": "SpotlightCardsBusinessSchema",
+            "isEnabled": true,
+            "schemaId": "msru/2/03330473",
+            "groupId": "q9nvlqia",
+            "acceptsCardsAdHocMetadata": true,
+            "allowsCIDCollection": true,
+            "allowsDSNCollection": true
+        }
+    ]
+}

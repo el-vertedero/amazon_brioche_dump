@@ -1,0 +1,44 @@
+{
+  "type": "APL",
+  "version": "2024.3",
+  "description": "This package is currently used by timer and weather, by importing only this APL doc. There's no usage in our library for the four overlays. Removed the import section to avoid the known import overriding issue",
+  "resources" : [
+    {
+      "description": "Definition of grouping types for hub overlay",
+      "strings": {
+        "hubOverlayPortraitMedium" : "hub-overlay-portrait-medium",
+        "hubOverlayPortraitLarge" : "hub-overlay-portrait-large",
+        "hubOverlayPortraitXLarge" : "hub-overlay-portrait-xlarge",
+        "hubOverlayLandscapeMedium" : "hub-overlay-landscape-medium"
+      }
+    },
+    {
+      "description": "Condition for hub-overlay-portrait-medium viewport profile",
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationPortrait && viewport.width >= 320 && viewport.width < 426 && viewport.height >= 600 && viewport.height < 960 && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubOverlayPortraitMedium"
+      }
+    },
+    {
+      "description": "Condition for hub-overlay-portrait-large viewport profile",
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationPortrait && viewport.width >= 426 && viewport.width < 640 && viewport.height >= 600 && viewport.height < 1280 && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubOverlayPortraitLarge"
+      }
+    },
+    {
+      "description": "Condition for hub-overlay-portrait-xlarge viewport profile",
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationPortrait && viewport.width >= 640 && viewport.width < 854 && viewport.height >= 960 && viewport.height < 1280 && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubOverlayPortraitXLarge"
+      }
+    },
+    {
+      "description": "Condition for hub-overlay-landscape-medium viewport profile",
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && viewport.width >= 960 && viewport.width < 1280 && viewport.height >= 640 && viewport.height < 854 && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubOverlayLandscapeMedium"
+      }
+    }
+  ]
+}

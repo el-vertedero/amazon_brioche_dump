@@ -1,0 +1,13 @@
+kernel/drivers/cpufreq/mediatek-cpufreq-hw.ko:
+mediatek/wifi/wlan_mt7902_sdio.ko: mediatek/wifi/wlan_mt7902_sdio_prealloc.ko extra/net/mac80211/mac80211.ko extra/net/wireless/cfg80211.ko mediatek/wifi/wlan_mt7902_sdio_reset.ko extra/compat/compat.ko
+mediatek/wifi/wlan_mt7902_sdio_reset.ko: extra/compat/compat.ko
+extra/amzn_privacy.ko:
+extra/thermal_module.ko:
+extra/perfinfo.ko:
+extra/adf_sound_card.ko:
+mediatek/wifi/wlan_mt7902_sdio_prealloc.ko: extra/compat/compat.ko
+extra/net/wireless/cfg80211.ko: extra/compat/compat.ko
+extra/amzn_cpld.ko:
+extra/perf_cpu_info.ko:
+extra/net/mac80211/mac80211.ko: extra/net/wireless/cfg80211.ko extra/compat/compat.ko
+extra/compat/compat.ko:

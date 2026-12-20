@@ -1,0 +1,2237 @@
+{
+    "version": "1.0",
+    "libraries": {
+        "com.amazon.kepler.app_storage_management_lib_1@IAppStorageManagementLib_0": {
+            "entries": [
+                {
+                    "publicName": "AppStorageManagement",
+                    "libraryName": "libkeplerscript-app-storage-management-lib-1.so.1",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "AppStorageManagement"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.arcus_1@IArcus_1": {
+            "entries": [
+                {
+                    "publicName": "AmazonArcusLib",
+                    "libraryName": "libkeplerscript-arcus-lib-1.so",
+                    "linkDynamic": true,
+                    "provider": "system",
+                    "components": [],
+                    "turbomodules": [
+                        "AmazonArcusTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.arcus_1@IArcus_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonArcusLib",
+                    "libraryName": "libkeplerscript-arcus-lib-1.so",
+                    "linkDynamic": true,
+                    "provider": "system",
+                    "components": [],
+                    "turbomodules": [
+                        "AmazonArcusTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_amazon_device_messaging_1@IKeplerAmazonDeviceMessaging_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonDeviceMessagingLib",
+                    "libraryName": "libkeplerscript-amazon-device-messaging-lib-1.so",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "AmazonDeviceMessagingTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.asset_resolver_lib_1@IAssetResolverLib_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonAssetResolverLib",
+                    "libraryName": "libkeplerscript-asset-resolver-lib-1.so.1",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "AssetResolver"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_camera_system_1@IKeplerCameraSystem_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonCameraSystemTurboModule",
+                    "libraryName": "libkeplerscript-camera-system-lib.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "AmazonCameraSystemTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_compatibility_1@IKeplerCompatibility_0": {
+            "entries": [
+                {
+                    "publicName": "KeplerCompatibility",
+                    "libraryName": "libKeplerCompatibility-1.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerCompatibility"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_compatibility_1@IKeplerCompatibility_1": {
+            "entries": [
+                {
+                    "publicName": "KeplerCompatibility",
+                    "libraryName": "libKeplerCompatibility-1.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerCompatibility"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.keplercrypto_2@IKeplercrypto_0": {
+            "entries": [
+                {
+                    "publicName": "KeplerCrypto",
+                    "libraryName": "libKeplerCrypto.so",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "KeplerCryptoTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.keplercrypto_2@IKeplercrypto_1": {
+            "entries": [
+                {
+                    "publicName": "KeplerCrypto",
+                    "libraryName": "libKeplerCrypto.so",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "KeplerCryptoTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.device_config_lib_1@IDeviceConfigLib_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonDeviceConfigLib",
+                    "libraryName": "libkeplerscript-device-config-lib-1.so.1",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "DeviceConfig"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_device_messaging_internal_0@IKeplerDeviceMessagingInternal_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonDeviceMessagingInternalLib",
+                    "libraryName": "libkeplerscript-device-messaging-internal-lib-1.so",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "DeviceMessagingInternalTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_file_system_0@IKeplerFileSystem_0": {
+            "entries": [
+                {
+                    "publicName": "KeplerFileSystemTM",
+                    "libraryName": "libKeplerFileSystemTM.so.1",
+                    "linkDynamic": true,
+                    "provider": "custom",
+                    "components": [],
+                    "turbomodules": [
+                        "AmazonKeplerFileSystem"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_graphics_2@IKeplerGraphics_1": {
+            "entries": [
+                {
+                    "publicName": "amazonkeplergraphicslib",
+                    "libraryName": "libkeplerscript-graphics-lib-2.so",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "AmazonGraphicsTurboModule"
+                    ],
+                    "components": []
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_identifiers_0@IKeplerIdentifiers_0": {
+            "entries": [
+                {
+                    "publicName": "KeplerIdentifiersTM",
+                    "libraryName": "libKeplerIdentifiersTM.so.1",
+                    "linkDynamic": true,
+                    "provider": "custom",
+                    "components": [],
+                    "turbomodules": [
+                        "AmazonKeplerIdentifiers"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.keplermediadescriptor_1@IKeplermediadescriptor_1": {
+            "entries": [
+                {
+                    "publicName": "keplermediadescriptor",
+                    "libraryName": "libKeplerMediaDescriptor.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerMediaDescriptorTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.keplerscript_netmgr_lib_2@INetmgrTurbomodule_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonNetMgrLib",
+                    "libraryName": "libkeplerscript-netmgr-lib-2.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "AmazonNetMgrTurboModule",
+                        "WifiInterfaceTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.notification_manager_lib_1@INotificationManagerLib_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonNotificationManagerLib",
+                    "libraryName": "libkeplerscript-notification-manager-lib-1.so.1",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "NotificationManager"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_player_client_2@IKeplerPlayerClient_0": {
+            "entries": [
+                {
+                    "publicName": "KeplerPlayerClientTurboModule",
+                    "libraryName": "libkeplerscript-playerclient-lib-1.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerPlayerClientTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_player_client_2@IKeplerPlayerClient_1": {
+            "entries": [
+                {
+                    "publicName": "KeplerPlayerClientTurboModule",
+                    "libraryName": "libkeplerscript-playerclient-lib-1.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerPlayerClientTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_player_client_2@IKeplerPlayerClient_2": {
+            "entries": [
+                {
+                    "publicName": "KeplerPlayerClientTurboModule",
+                    "libraryName": "libkeplerscript-playerclient-lib-1.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerPlayerClientTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_player_client_2@IKeplerPlayerClient_3": {
+            "entries": [
+                {
+                    "publicName": "KeplerPlayerClientTurboModule",
+                    "libraryName": "libkeplerscript-playerclient-lib-1.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerPlayerClientTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_player_server_2@IKeplerPlayerServer_0": {
+            "entries": [
+                {
+                    "publicName": "KeplerPlayerServerTurboModule",
+                    "libraryName": "libkeplerscript-playerserver-lib-1.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerPlayerServerTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_player_server_2@IKeplerPlayerServer_1": {
+            "entries": [
+                {
+                    "publicName": "KeplerPlayerServerTurboModule",
+                    "libraryName": "libkeplerscript-playerserver-lib-1.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerPlayerServerTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_player_server_2@IKeplerPlayerServer_2": {
+            "entries": [
+                {
+                    "publicName": "KeplerPlayerServerTurboModule",
+                    "libraryName": "libkeplerscript-playerserver-lib-1.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerPlayerServerTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_player_server_2@IKeplerPlayerServer_3": {
+            "entries": [
+                {
+                    "publicName": "KeplerPlayerServerTurboModule",
+                    "libraryName": "libkeplerscript-playerserver-lib-1.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerPlayerServerTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_media_account_login_1@IKeplerMediaAccountLogin_1": {
+            "entries": [
+                {
+                    "publicName": "KeplerMediaAccountLogin",
+                    "libraryName": "libkeplerscript-kepler-media-account-login-lib-1.so.1",
+                    "linkDynamic": true,
+                    "provider": "system",
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerMediaAccountLogin"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.audio_lib_2@IAudioLib_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonKeplerAudioLib",
+                    "libraryName": "libkeplerscript-audio-lib.so",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "AudioFocusClientTurboModule",
+                        "AudioManagerClientTurboModule",
+                        "AudioPlaybackStreamTurboModule",
+                        "AudioRecordStreamTurboModule"
+                    ],
+                    "components": []
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_media_content_launcher_2@IKeplerMediaContentLauncher_0": {
+            "entries": [
+                {
+                    "publicName": "KeplerMediaContentLauncher",
+                    "libraryName": "libkeplerscript-kepler-media-content-launcher-lib-1.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerMediaContentLauncher"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.usermanager_lib_1@IUsermanagerLib_0": {
+            "entries": [
+                {
+                    "publicName": "umsTM",
+                    "libraryName": "libumsTM.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "umsTM"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_system_info_1@IKeplerSystemInfo_0": {
+            "entries": [
+                {
+                    "publicName": "keplersysteminfo",
+                    "libraryName": "libKeplerSystemInfoTM.so.1",
+                    "linkDynamic": true,
+                    "provider": "custom",
+                    "components": [],
+                    "turbomodules": [
+                        "SystemInfo"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.native_ui_components_2@INativeUiComponents_5": {
+            "entries": [
+                {
+                    "publicName": "AmazonNativeUIComponents",
+                    "uiComponentName": "/com.amazon.keplerscript.carousel.v1",
+                    "linkDynamic": true,
+                    "turbomodules": [],
+                    "components": [
+                        "KeplerScrollable",
+                        "KeplerScrollableItemFrame"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.native_ui_components_2@INativeUiComponents_6": {
+            "entries": [
+                {
+                    "publicName": "AmazonNativeUIComponents",
+                    "uiComponentName": "/com.amazon.keplerscript.carousel.v1",
+                    "linkDynamic": true,
+                    "turbomodules": [],
+                    "components": [
+                        "KeplerScrollable",
+                        "KeplerScrollableItemFrame"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.native_ui_components_2@INativeUiComponents_7": {
+            "entries": [
+                {
+                    "publicName": "AmazonNativeUIComponents",
+                    "uiComponentName": "/com.amazon.keplerscript.carousel.v1",
+                    "linkDynamic": true,
+                    "turbomodules": [],
+                    "components": [
+                        "KeplerScrollable",
+                        "KeplerScrollableItemFrame"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.native_ui_components_2@INativeUiComponents_8": {
+            "entries": [
+                {
+                    "publicName": "AmazonNativeUIComponents",
+                    "uiComponentName": "/com.amazon.keplerscript.carousel.v1",
+                    "linkDynamic": true,
+                    "turbomodules": [],
+                    "components": [
+                        "KeplerScrollable",
+                        "KeplerScrollableItemFrame"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.native_ui_components_2@INativeUiComponents_9": {
+            "entries": [
+                {
+                    "publicName": "AmazonNativeUIComponents",
+                    "uiComponentName": "/com.amazon.keplerscript.carousel.v1",
+                    "linkDynamic": true,
+                    "turbomodules": [],
+                    "components": [
+                        "KeplerScrollable",
+                        "KeplerScrollableItemFrame"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.native_ui_components_2@INativeUiComponents_10": {
+            "entries": [
+                {
+                    "publicName": "AmazonNativeUIComponents",
+                    "uiComponentName": "/com.amazon.keplerscript.carousel.v1",
+                    "linkDynamic": true,
+                    "turbomodules": [],
+                    "components": [
+                        "KeplerScrollable",
+                        "KeplerScrollableItemFrame"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.native_ui_components_2@INativeUiComponents_11": {
+            "entries": [
+                {
+                    "publicName": "AmazonNativeUIComponents",
+                    "uiComponentName": "/com.amazon.keplerscript.carousel.v1",
+                    "linkDynamic": true,
+                    "turbomodules": [],
+                    "components": [
+                        "KeplerScrollable",
+                        "KeplerScrollableItemFrame"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.native_ui_components_2@INativeUiComponents_13": {
+            "entries": [
+                {
+                    "publicName": "AmazonNativeUIComponents",
+                    "uiComponentName": "/com.amazon.keplerscript.carousel.v1",
+                    "linkDynamic": true,
+                    "turbomodules": [],
+                    "components": [
+                        "KeplerScrollable",
+                        "KeplerScrollableItemFrame"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.message_router_lib_0@IMessageRouterLib_0": {
+            "entries": [
+                {
+                    "publicName": "MessageRouterTM",
+                    "libraryName": "libkeplerscript-message-router-lib-1.so.1",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "MessageRouterTM"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.kepler_metrics_1@IKeplerMetrics_3": {
+            "entries": [
+                {
+                    "publicName": "AmazonMetricsLib",
+                    "libraryName": "libkeplerscript-metrics-lib-1.so",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "AmazonMetricsTurboModule"
+                    ],
+                    "components": []
+                }
+            ]
+        },
+        "com.amazon.kepler.w3cmedia_2@IW3cmedia_1": {
+            "entries": [
+                {
+                    "publicName": "AmazonW3CMediaFCCLibStable",
+                    "uiComponentName": "/com.amazon.w3cmedia.comp",
+                    "linkDynamic": true,
+                    "components": [
+                        "KeplerShareableSurfaceViewStable",
+                        "KeplerCaptionsViewStable",
+                        "KeplerVideoSurfaceViewStable"
+                    ],
+                    "provider": ""
+                },
+                {
+                    "publicName": "AmazonW3CMediaLib",
+                    "libraryName": "libkeplerscript-w3cmedia-lib-1.so.1",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "KeplerW3CMediaTurboModule"
+                    ],
+                    "provider": "system"
+                }
+            ]
+        },
+        "com.amazon.kepler.w3cmedia_2@IW3cmedia_2": {
+            "entries": [
+                {
+                    "publicName": "AmazonW3CMediaFCCLibStable",
+                    "uiComponentName": "/com.amazon.w3cmedia.comp",
+                    "linkDynamic": true,
+                    "components": [
+                        "KeplerShareableSurfaceViewStable",
+                        "KeplerCaptionsViewStable",
+                        "KeplerVideoSurfaceViewStable"
+                    ],
+                    "provider": ""
+                },
+                {
+                    "publicName": "AmazonW3CMediaLib",
+                    "libraryName": "libkeplerscript-w3cmedia-lib-1.so.1",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "KeplerW3CMediaTurboModule"
+                    ],
+                    "provider": "system"
+                }
+            ]
+        },
+        "com.amazon.kepler.w3cmedia_2@IW3cmedia_3": {
+            "entries": [
+                {
+                    "publicName": "AmazonW3CMediaFCCLibStable",
+                    "uiComponentName": "/com.amazon.w3cmedia.comp",
+                    "linkDynamic": true,
+                    "components": [
+                        "KeplerShareableSurfaceViewStable",
+                        "KeplerCaptionsViewStable",
+                        "KeplerVideoSurfaceViewStable"
+                    ],
+                    "provider": ""
+                },
+                {
+                    "publicName": "AmazonW3CMediaLib",
+                    "libraryName": "libkeplerscript-w3cmedia-lib-1.so.1",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "KeplerW3CMediaTurboModule"
+                    ],
+                    "provider": "system"
+                }
+            ]
+        },
+        "com.amazon.kepler.sarasds_client_kepler_turbomodule_0@ISarasdsClientKeplerTurbomodule_0": {
+            "entries": [
+                {
+                    "publicName": "SarasDataStoreClientKeplerTurboModule",
+                    "libraryName": "libSarasDataStoreClientKeplerTurboModule.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "SarasDataStoreClientKeplerTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.storage_stats_lib_1@IStorageStatsLib_0": {
+            "entries": [
+                {
+                    "publicName": "StorageStats",
+                    "libraryName": "libkeplerscript-storage-stats-lib-1.so.1",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "StorageStats"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.event_manager_lib_1@IEventManagerLib_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonEventManagerLib",
+                    "libraryName": "libkeplerscript-event-manager-lib-1.so.1",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "EventManager"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.i18n_preferences_lib_1@II18nPreferencesLib_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonI18nPreferencesLib",
+                    "libraryName": "libkeplerscript-i18n-preferences-lib-1.so.1",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "I18nPreferences"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.package_installer_lib_1@IPackageInstallerLib_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonPackageInstallerLib",
+                    "libraryName": "libkeplerscript-package-installer-lib-1.so.1",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "PackageInstaller"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.package_manager_lib_1@IPackageManagerLib_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonPackageManagerLib",
+                    "libraryName": "libkeplerscript-package-manager-lib-1.so.1",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "PackageManager"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.resource_manager_lib_1@IResourceManagerLib_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonResourceManagerLib",
+                    "libraryName": "libkeplerscript-resource-manager-lib-1.so.1",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "ResourceManager"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.security_manager_lib_1@ISecurityManagerLib_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonSecurityManagerLib",
+                    "libraryName": "libkeplerscript-security-manager-lib-1.so.1",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "SecurityManager"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.i18n_lib_2@II18nLib_0": {
+            "entries": [
+                {
+                    "publicName": "keplerscript-kepleri18n-tm",
+                    "libraryName": "libkeplerscript-kepleri18n-tm.so",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "KeplerI18n"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.epg_2@IEpg_7": {
+            "entries": [
+                {
+                    "publicName": "kepler-timeline-grid",
+                    "libraryName": "libkepler-timeline-grid-2.so.2",
+                    "linkDynamic": true,
+                    "components": [
+                        "KeplerEPG"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.epg_2@IEpg_8": {
+            "entries": [
+                {
+                    "publicName": "kepler-timeline-grid",
+                    "libraryName": "libkepler-timeline-grid-2.so.2",
+                    "linkDynamic": true,
+                    "components": [
+                        "KeplerEPG"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.async_storage__async_storage_2@IAsyncStorage__AsyncStorage_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonAsyncStorageLib",
+                    "provider": "system",
+                    "libraryName": "libkeplerscript-async-storage-lib-2.so.2",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "RNCAsyncStorage"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.async_storage__async_storage_2@IAsyncStorage__AsyncStorage_1": {
+            "entries": [
+                {
+                    "publicName": "AmazonAsyncStorageLib",
+                    "provider": "system",
+                    "libraryName": "libkeplerscript-async-storage-lib-2.so.2",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "RNCAsyncStorage"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.camera_lib_2@IKeplerScriptCamera_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonCameraTurboModule",
+                    "libraryName": "libkeplerscript-camera-lib-2.so.2",
+                    "turbomodules": [
+                        "CameraTurboModule"
+                    ],
+                    "provider": ""
+                },
+                {
+                    "publicName": "AmazonCameraView",
+                    "uiComponentName": "/com.amazon.kepler.ui.react.camerapreview",
+                    "components": [
+                        "NativeCamera"
+                    ],
+                    "provider": ""
+                }
+            ]
+        },
+        "com.amazon.kepler.cookies__cookies_1@ICookies__Cookies_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonCookiesLib",
+                    "provider": "system",
+                    "libraryName": "libreact-native-cookies-1.so.1",
+                    "turbomodules": [
+                        "AmazonCookiesModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.cookies__cookies_1@ICookies__Cookies_1": {
+            "entries": [
+                {
+                    "publicName": "AmazonCookiesLib",
+                    "provider": "system",
+                    "libraryName": "libreact-native-cookies-1.so.1",
+                    "turbomodules": [
+                        "AmazonCookiesModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.device_info_2@IDeviceInfo_0": {
+            "entries": [
+                {
+                    "publicName": "DeviceInfoLib",
+                    "provider": "system",
+                    "libraryName": "libkeplerscript-deviceinfo-lib-10.so.10",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "DeviceInfoModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.device_info_2@IDeviceInfo_1": {
+            "entries": [
+                {
+                    "publicName": "DeviceInfoLib",
+                    "provider": "system",
+                    "libraryName": "libkeplerscript-deviceinfo-lib-10.so.10",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "DeviceInfoModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_application_2@IExpoApplication_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoApplicationLib",
+                    "provider": "system",
+                    "libraryName": "libexpo-application-2.so.2",
+                    "turbomodules": [
+                        "ExpoApplication"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_constants_2@IExpoConstants_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoConstantsLib",
+                    "provider": "system",
+                    "libraryName": "libexpo-constants-2.so.2",
+                    "turbomodules": [
+                        "ExpoConstants"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_crypto_2@IExpoCrypto_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoCryptoLib",
+                    "provider": "system",
+                    "libraryName": "libexpo-crypto-2.so.2",
+                    "turbomodules": [
+                        "ExpoCrypto"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_device_2@IExpoDevice_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoDeviceLib",
+                    "provider": "system",
+                    "libraryName": "libexpo-device-2.so.2",
+                    "turbomodules": [
+                        "ExpoDevice"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_file_system_2@IExpoFileSystem_0": {
+            "entries": [
+                {
+                    "publicName": "ExponentFileSystemLib",
+                    "provider": "system",
+                    "libraryName": "libexpo-file-system-2.so.2",
+                    "turbomodules": [
+                        "ExponentFileSystem"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_font_2@IExpoFont_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoFontLib",
+                    "provider": "system",
+                    "libraryName": "libexpo-font-2.so.2",
+                    "turbomodules": [
+                        "ExpoFontLoader"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_gl_2@IExpoGl_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoGLTurboModule",
+                    "libraryName": "libexpo-gl-2.so.2",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "ExpoGL"
+                    ],
+                    "components": [],
+                    "provider": "system"
+                },
+                {
+                    "publicName": "ExpoGLView",
+                    "uiComponentName": "/com.amazon.kepler.uitoolkit.react.expogl",
+                    "linkDynamic": true,
+                    "components": [
+                        "ExpoGLView"
+                    ],
+                    "turbomodules": [],
+                    "provider": "system"
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_image_2@IExpoImage_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoImageTM",
+                    "libraryName": "libexpo-image-2.so.2",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "ExpoImage"
+                    ],
+                    "components": [],
+                    "provider": "system"
+                },
+                {
+                    "publicName": "ExpoImageView",
+                    "uiComponentName": "/com.amazon.kepler.uitoolkit.react.expoimage",
+                    "linkDynamic": true,
+                    "components": [
+                        "ExpoImageComponent"
+                    ],
+                    "turbomodules": [],
+                    "provider": "system"
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_image_manipulator_2@IExpoImageManipulator_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoImageManipulatorLib",
+                    "provider": "system",
+                    "libraryName": "libexpo-image-manipulator-2.so.2",
+                    "turbomodules": [
+                        "ExpoImageManipulator"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_linear_gradient_2@IExpoLinearGradient_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoLinearGradientLib",
+                    "provider": "system",
+                    "libraryName": "libexpo-linear-gradient-2.so.2",
+                    "components": [
+                        "ExpoLinearGradient"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_localization_2@IExpoLocalization_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoLocalizationLib",
+                    "provider": "system",
+                    "libraryName": "libexpo-localization-2.so.2",
+                    "turbomodules": [
+                        "ExpoLocalization"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_network_2@IExpoNetwork_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoNetworkLib",
+                    "provider": "system",
+                    "libraryName": "libexpo-network-2.so.2",
+                    "turbomodules": [
+                        "ExpoNetwork"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_splash_screen_2@IExpoSplashScreen_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoSplashScreenLib",
+                    "provider": "system",
+                    "libraryName": "libexpo-splash-screen-2.so.2",
+                    "turbomodules": [
+                        "ExpoSplashScreen"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_sqlite_2@IExpoSQLite_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoSQLiteLib",
+                    "provider": "system",
+                    "libraryName": "libexpo-sqlite-2.so.2",
+                    "turbomodules": [
+                        "ExpoSQLite"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.expo_system_ui_2@IExpoSystemUI_0": {
+            "entries": [
+                {
+                    "publicName": "ExpoSystemUILib",
+                    "provider": "system",
+                    "libraryName": "libexpo-system-ui-2.so.2",
+                    "turbomodules": [
+                        "ExpoSystemUI"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.shopify__flash_list_2@IShopify__FlashList_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonFlashListLib",
+                    "provider": "",
+                    "uiComponentName": "/com.amazon.kepler.uitoolkit.react.flashlist_2",
+                    "components": [
+                        "AmazonFlashListAutoLayoutView",
+                        "AmazonFlashListCellContainer"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.gesture_handler_2@IGestureHandler_0": {
+            "entries": [
+                {
+                    "publicName": "RNGestureHandlerComponents",
+                    "uiComponentName": "/com.amazon.kepler.gesture.handler.stable_2",
+                    "components": [
+                        "RNGestureHandlerButton",
+                        "RNGestureHandlerRootView"
+                    ],
+                    "provider": ""
+                },
+                {
+                    "publicName": "RNGestureHandlerTM",
+                    "libraryName": "libreact-native-gesture-handler-2.so.2",
+                    "turbomodules": [
+                        "RNGestureHandlerModule"
+                    ],
+                    "provider": ""
+                }
+            ]
+        },
+        "com.amazon.kepler.gesture_handler_4@IGestureHandler_0": {
+            "entries": [
+                {
+                    "publicName": "RNGestureHandlerComponents",
+                    "uiComponentName": "/com.amazon.kepler.gesture.handler.stable_4",
+                    "components": [
+                        "RNGestureHandlerButton",
+                        "RNGestureHandlerRootView"
+                    ],
+                    "provider": ""
+                },
+                {
+                    "publicName": "RNGestureHandlerTM",
+                    "libraryName": "libreact-native-gesture-handler-4.so.4",
+                    "turbomodules": [
+                        "RNGestureHandlerModule"
+                    ],
+                    "provider": ""
+                }
+            ]
+        },
+        "com.amazon.kepler.linear_gradient_2@ILinearGradient_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonLinearGradientLib",
+                    "provider": "",
+                    "uiComponentName": "/com.amazon.kepler.uitoolkit.react.lineargradient_2",
+                    "components": [
+                        "NativeLinearGradient"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.localize_2@ILocalize_0": {
+            "entries": [
+                {
+                    "publicName": "LocalizeLib",
+                    "provider": "",
+                    "libraryName": "libkeplerscript-localize-lib-3.so.3",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "RNLocalize"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.localize_2@ILocalize_1": {
+            "entries": [
+                {
+                    "publicName": "LocalizeLib",
+                    "provider": "",
+                    "libraryName": "libkeplerscript-localize-lib-3.so.3",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "RNLocalize"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.lottie_react_native_2@ILottieReactNative": {
+            "entries": [
+                {
+                    "publicName": "AmazonLottieLib",
+                    "provider": "",
+                    "uiComponentName": "/com.amazon.kepler.ui.react.lottie_6",
+                    "components": [
+                        "LottieAnimationView"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.lottie_2@ILottie0": {
+            "entries": [
+                {
+                    "publicName": "AmazonLottieLib",
+                    "provider": "",
+                    "uiComponentName": "/com.amazon.kepler.ui.react.lottie_6",
+                    "components": [
+                        "LottieAnimationView"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.lottie_2@ILottie_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonLottieLib",
+                    "provider": "",
+                    "uiComponentName": "/com.amazon.kepler.ui.react.lottie_6",
+                    "components": [
+                        "LottieAnimationView"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.lottie_3@ILottie_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonLottieLib",
+                    "provider": "",
+                    "uiComponentName": "/com.amazon.kepler.ui.react.lottie_7",
+                    "components": [
+                        "LottieAnimationView"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.masked_view__masked_view_2@IMaskedView__MaskedView_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonMaskedViewLib",
+                    "provider": "",
+                    "uiComponentName": "/com.amazon.kepler.uitoolkit.react.maskedview_2",
+                    "components": [
+                        "RNCMaskedView"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.shopify__performance_navigation_3@IShopify__PerformanceNavigation_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonReactNativePerformanceStableLib",
+                    "provider": "",
+                    "uiComponentName": "/com.amazon.kepler.uitoolkit.react.reactnativeperformance_4",
+                    "linkDynamic": true,
+                    "components": [
+                        "AmazonPerformanceMarker"
+                    ]
+                },
+                {
+                    "publicName": "AmazonReactNativePerformanceModuleStableTM",
+                    "libraryName": "libshopify__react-native-performance.so.1.0",
+                    "turbomodules": [
+                        "AmazonReactNativePerformanceModule"
+                    ],
+                    "linkDynamic": true,
+                    "provider": ""
+                }
+            ]
+        },
+        "com.amazon.kepler.shopify__performance_lists_profiler_1@IShopify__PerformanceListsProfiler_1": {
+            "entries": [
+                {
+                    "publicName": "AmazonReactNativePerformanceListsProfilerStableLib",
+                    "provider": "",
+                    "uiComponentName": "/com.amazon.kepler.uitoolkit.react.reactnativeperformancelistsprofiler_4",
+                    "linkDynamic": true,
+                    "components": [
+                        "AmazonFlatListPerformanceView",
+                        "AmazonFlashListPerformanceView"
+                    ]
+                },
+                {
+                    "publicName": "AmazonReactNativePerformanceListsProfilerStableTM",
+                    "libraryName": "libshopify__react-native-performance-lists-profiler.so.1.0",
+                    "turbomodules": [
+                        "AmazonReactNativePerformanceListsProfilerModule"
+                    ],
+                    "linkDynamic": true,
+                    "provider": ""
+                }
+            ]
+        },
+        "com.amazon.kepler.reanimated_2@IReanimated_0": {
+            "entries": [
+                {
+                    "publicName": "RNReanimated",
+                    "provider": "system",
+                    "linkDynamic": true,
+                    "libraryName": "libreact-native-reanimated-2.so.2.0",
+                    "turbomodules": [
+                        "RNReanimatedModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.reanimated_4@IReanimated_0": {
+            "entries": [
+                {
+                    "publicName": "RNReanimated",
+                    "libraryName": "libreact-native-reanimated-4.so.4.0",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "RNReanimatedModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.worklets_1@IWorklets_0": {
+            "entries": [
+                {
+                    "publicName": "Worklets",
+                    "libraryName": "libreact-native-worklets-4.so.4.0",
+                    "turbomodules": [
+                        "WorkletsModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.rive_9@IRive_4": {
+            "entries": [
+                {
+                    "publicName": "AmazonRiveLib",
+                    "uiComponentName": "/com.amazon.kepler.uitoolkit.react.rive_9",
+                    "linkDynamic": true,
+                    "provider": "system",
+                    "components": [
+                        "RiveReactNativeView"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.svg_2@ISVG_0": {
+            "entries": [
+                {
+                    "publicName": "RNSVG",
+                    "provider": "",
+                    "uiComponentName": "/com.amazon.kepler.uitoolkit.react.svg_13",
+                    "turbomodules": [
+                        "RNSVGSvgViewModule",
+                        "RNSVGRenderableModule"
+                    ],
+                    "components": [
+                        "RNSVGSvgView",
+                        "RNSVGGroup",
+                        "RNSVGCircle",
+                        "RNSVGRect",
+                        "RNSVGPath",
+                        "RNSVGText",
+                        "RNSVGImage",
+                        "RNSVGLine",
+                        "RNSVGEllipse",
+                        "RNSVGTextPath",
+                        "RNSVGTSpan",
+                        "RNSVGClipPath",
+                        "RNSVGLinearGradient",
+                        "RNSVGRadialGradient",
+                        "RNSVGPattern",
+                        "RNSVGMask",
+                        "RNSVGUse",
+                        "RNSVGSymbol",
+                        "RNSVGDefs",
+                        "RNSVGMarker",
+                        "RNSVGForeignObject"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.svg_3@ISVG_0": {
+            "entries": [
+                {
+                    "publicName": "RNSVG",
+                    "libraryName": "libreact-native-svg-stable-3.so.3.0",
+                    "turbomodules": [
+                        "RNSVGSvgViewModule",
+                        "RNSVGRenderableModule"
+                    ],
+                    "components": [
+                        "RNSVGSvgView",
+                        "RNSVGGroup",
+                        "RNSVGCircle",
+                        "RNSVGRect",
+                        "RNSVGPath",
+                        "RNSVGText",
+                        "RNSVGImage",
+                        "RNSVGLine",
+                        "RNSVGEllipse",
+                        "RNSVGTextPath",
+                        "RNSVGTSpan",
+                        "RNSVGClipPath",
+                        "RNSVGLinearGradient",
+                        "RNSVGRadialGradient",
+                        "RNSVGPattern",
+                        "RNSVGMask",
+                        "RNSVGUse",
+                        "RNSVGSymbol",
+                        "RNSVGDefs",
+                        "RNSVGMarker",
+                        "RNSVGForeignObject"
+                    ]
+                },
+                {
+                    "publicName": "RNSVGStable",
+                    "provider": "",
+                    "uiComponentName": "/com.amazon.kepler.uitoolkit.react.svg",
+                    "turbomodules": [
+                        "RNSVGSvgViewModule",
+                        "RNSVGRenderableModule"
+                    ],
+                    "components": [
+                        "RNSVGSvgView",
+                        "RNSVGGroup",
+                        "RNSVGCircle",
+                        "RNSVGRect",
+                        "RNSVGPath",
+                        "RNSVGText",
+                        "RNSVGImage",
+                        "RNSVGLine",
+                        "RNSVGEllipse",
+                        "RNSVGTextPath",
+                        "RNSVGTSpan",
+                        "RNSVGClipPath",
+                        "RNSVGLinearGradient",
+                        "RNSVGRadialGradient",
+                        "RNSVGPattern",
+                        "RNSVGMask",
+                        "RNSVGUse",
+                        "RNSVGSymbol",
+                        "RNSVGDefs",
+                        "RNSVGMarker",
+                        "RNSVGForeignObject"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.screens_2@IScreens_0": {
+            "entries": [
+                {
+                    "publicName": "RNScreensLib",
+                    "provider": "system",
+                    "turbomodules": [],
+                    "components": [
+                        "RNSScreen",
+                        "RNSScreenStack",
+                        "RNSScreenStackHeaderConfig",
+                        "RNSScreenContainer"
+                    ],
+                    "uiComponentName": "/com.amazon.kepler.uitoolkit.react.screens_2"
+                }
+            ]
+        },
+        "com.amazon.kepler.screens_3@IScreens_0": {
+            "entries": [
+                {
+                    "publicName": "RNScreensLib",
+                    "provider": "",
+                    "uiComponentName": "/com.amazon.kepler.uitoolkit.react.screens_4",
+                    "linkDynamic": true,
+                    "turbomodules": [],
+                    "components": [
+                        "RNSScreen",
+                        "RNSScreenStack",
+                        "RNSScreenStackHeaderConfig",
+                        "RNSScreenContainer",
+                        "RNSScreenContentWrapper"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.vector_icons_2@IVectorIcons_0": {
+            "entries": [
+                {
+                    "publicName": "AmazonVectorIconLib",
+                    "provider": "system",
+                    "linkDynamic": true,
+                    "libraryName": "libkeplerscript-vectoricons-lib-9.so.9",
+                    "turbomodules": [
+                        "RNVectorIcons"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.vector_icons_2@IVectorIcons_1": {
+            "entries": [
+                {
+                    "publicName": "AmazonVectorIconLib",
+                    "provider": "system",
+                    "linkDynamic": true,
+                    "libraryName": "libkeplerscript-vectoricons-lib-9.so.9",
+                    "turbomodules": [
+                        "RNVectorIcons"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.webview_3@IWebview_3": {
+            "entries": [
+                {
+                    "publicName": "AmazonWebViewLib",
+                    "uiComponentName": "/com.amazon.kepler.webview",
+                    "provider": "",
+                    "linkDynamic": true,
+                    "components": [
+                        "AmazonWebViewComponent"
+                    ],
+                    "turbomodules": []
+                },
+                {
+                    "publicName": "WebViewTurboModules",
+                    "libraryName": "libkeplerscript-webview-lib-2.so",
+                    "provider": "",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "AmazonWebViewTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.webview_4@IWebview_4": {
+            "entries": [
+                {
+                    "publicName": "AmazonWebViewLib",
+                    "uiComponentName": "/com.amazon.kepler.webview",
+                    "provider": "",
+                    "linkDynamic": true,
+                    "components": [
+                        "AmazonWebViewComponent"
+                    ],
+                    "turbomodules": []
+                },
+                {
+                    "publicName": "WebViewTurboModules",
+                    "libraryName": "libkeplerscript-webview-lib-2.so",
+                    "provider": "",
+                    "linkDynamic": true,
+                    "components": [],
+                    "turbomodules": [
+                        "AmazonWebViewTurboModule"
+                    ]
+                }
+            ]
+        },
+        "com.amazon.kepler.ui_remote_component_2@IUiRemoteComponent_1": {
+            "entries": [
+                {
+                    "publicName": "AmazonUIRemoteComponentLib",
+                    "provider": "system",
+                    "linkDynamic": true,
+                    "turbomodules": [
+                        "AmazonSubApplicationManager"
+                    ]
+                }
+            ]
+        }
+    },
+    "stats": {
+        "total_packages_found": 93,
+        "processed": 89,
+        "skipped": 5,
+        "validation_warnings": 6,
+        "libraries_by_source": {
+            "yocto_only": 0,
+            "vic_only": 103,
+            "vic_overrode_yocto": 0
+        }
+    },
+    "validation_warnings": [
+        {
+            "package": "amzn-clock-face-home-launcher-0.0.1",
+            "entry": "herareact",
+            "violations": [
+                "Must have either libraryName or uiComponentName",
+                "Must have at least one turbomodule or component"
+            ]
+        },
+        {
+            "package": "amzn-clock-face-home-launcher-0.0.1",
+            "entry": "smartcomponentsautolink",
+            "violations": [
+                "Must have either libraryName or uiComponentName",
+                "Must have at least one turbomodule or component"
+            ]
+        },
+        {
+            "package": "amzn-kepler-file-system-0.0.9",
+            "entry": "KeplerFileSystemTM",
+            "violations": [
+                "Invalid provider 'custom'"
+            ]
+        },
+        {
+            "package": "amzn-kepler-identifiers-0.2.7",
+            "entry": "KeplerIdentifiersTM",
+            "violations": [
+                "Invalid provider 'custom'"
+            ]
+        },
+        {
+            "package": "amzn-kepler-system-info-1.0.5",
+            "entry": "keplersysteminfo",
+            "violations": [
+                "Invalid provider 'custom'"
+            ]
+        },
+        {
+            "package": "amzn-ui-remote-component-2.1.2",
+            "entry": "AmazonUIRemoteComponentLib",
+            "violations": [
+                "Must have either libraryName or uiComponentName"
+            ]
+        }
+    ],
+    "processed_packages": [
+        {
+            "name": "AppStorageManagement-Turbo@1.0_kcli/app-storage-management-lib",
+            "moduleIds": [
+                "com.amazon.kepler.app_storage_management_lib_1@IAppStorageManagementLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "ArcusTM@1.0_kcli/keplerscript-arcus",
+            "moduleIds": [
+                "com.amazon.kepler.arcus_1@IArcus_1",
+                "com.amazon.kepler.arcus_1@IArcus_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "ClockFaceHome@1.0.clockfacehome/clock-face-home-launcher",
+            "moduleIds": [],
+            "autolink_entries_count": 4
+        },
+        {
+            "name": "CommsKeplerApp@2.0/CommsServiceGui",
+            "moduleIds": [],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "KeplerAmazonDeviceMessagingTurboModule@1.0_kcli/kepler-amazon-device-messaging",
+            "moduleIds": [
+                "com.amazon.kepler.kepler_amazon_device_messaging_1@IKeplerAmazonDeviceMessaging_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerAssetResolverTM@1.0/asset-resolver-lib",
+            "moduleIds": [
+                "com.amazon.kepler.asset_resolver_lib_1@IAssetResolverLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerCameraSystemTurboModule@1.0/kepler-camera-system",
+            "moduleIds": [
+                "com.amazon.kepler.kepler_camera_system_1@IKeplerCameraSystem_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerCompatibility@1.x_vodka/kepler-compatibility",
+            "moduleIds": [
+                "com.amazon.kepler.kepler_compatibility_1@IKeplerCompatibility_0",
+                "com.amazon.kepler.kepler_compatibility_1@IKeplerCompatibility_1"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerCryptoTM@2.0/keplercrypto",
+            "moduleIds": [
+                "com.amazon.kepler.keplercrypto_2@IKeplercrypto_0",
+                "com.amazon.kepler.keplercrypto_2@IKeplercrypto_1"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerDeviceConfigTM@1.0/device-config-lib",
+            "moduleIds": [
+                "com.amazon.kepler.device_config_lib_1@IDeviceConfigLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerDeviceMessagingInternalTurboModule@1.0_kcli/kepler-device-messaging-internal",
+            "moduleIds": [
+                "com.amazon.kepler.kepler_device_messaging_internal_0@IKeplerDeviceMessagingInternal_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerFileSystemTM@1.0_kcli/kepler-file-system",
+            "moduleIds": [
+                "com.amazon.kepler.kepler_file_system_0@IKeplerFileSystem_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerGraphicsTurbo@2.x_kcli/kepler-graphics",
+            "moduleIds": [
+                "com.amazon.kepler.kepler_graphics_2@IKeplerGraphics_1"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerIdentifiersTM@1.0_kcli/kepler-identifiers",
+            "moduleIds": [
+                "com.amazon.kepler.kepler_identifiers_0@IKeplerIdentifiers_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerIntentsInvocationClientTM@1.0/vega-intents-invocation-client",
+            "moduleIds": [],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerMediaControlsTM@1.0_kcli/kepler-media-controls",
+            "moduleIds": [],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "KeplerMediaDescriptorTM@1.0_kcli/keplermediadescriptor",
+            "moduleIds": [
+                "com.amazon.kepler.keplermediadescriptor_1@IKeplermediadescriptor_1"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerNetworkManagerTM@1.0/keplerscript-netmgr-lib",
+            "moduleIds": [
+                "com.amazon.kepler.keplerscript_netmgr_lib_2@INetmgrTurbomodule_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerNotificationManagerTM@1.0/notification-manager-lib",
+            "moduleIds": [
+                "com.amazon.kepler.notification_manager_lib_1@INotificationManagerLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerPlayerClientTurboModule@1.0/kepler-player-client",
+            "moduleIds": [
+                "com.amazon.kepler.kepler_player_client_2@IKeplerPlayerClient_0",
+                "com.amazon.kepler.kepler_player_client_2@IKeplerPlayerClient_1",
+                "com.amazon.kepler.kepler_player_client_2@IKeplerPlayerClient_2",
+                "com.amazon.kepler.kepler_player_client_2@IKeplerPlayerClient_3"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerPlayerServerTurboModule@1.0/kepler-player-server",
+            "moduleIds": [
+                "com.amazon.kepler.kepler_player_server_2@IKeplerPlayerServer_0",
+                "com.amazon.kepler.kepler_player_server_2@IKeplerPlayerServer_1",
+                "com.amazon.kepler.kepler_player_server_2@IKeplerPlayerServer_2",
+                "com.amazon.kepler.kepler_player_server_2@IKeplerPlayerServer_3"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerScript-AccountLogin@1.0_kcli/kepler-media-account-login",
+            "moduleIds": [
+                "com.amazon.kepler.kepler_media_account_login_1@IKeplerMediaAccountLogin_1"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerScript-Audio@2.0_kcli/keplerscript-audio-lib",
+            "moduleIds": [
+                "com.amazon.kepler.audio_lib_2@IAudioLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerScript-ContentLauncher@1.0_kcli/kepler-media-content-launcher",
+            "moduleIds": [
+                "com.amazon.kepler.kepler_media_content_launcher_2@IKeplerMediaContentLauncher_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerScript-UserManager@1.0_kcli/keplerscript-usermanager-lib",
+            "moduleIds": [
+                "com.amazon.kepler.usermanager_lib_1@IUsermanagerLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerSystemInfoTM@1.0/kepler-system-info",
+            "moduleIds": [
+                "com.amazon.kepler.kepler_system_info_1@IKeplerSystemInfo_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerTargetNavigatorClientTM@1.0/vega-target-navigator-client",
+            "moduleIds": [],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerTargetNavigatorProviderTM@1.0/vega-target-navigator-provider",
+            "moduleIds": [],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "KeplerUIComponents-Carousel@1.0/keplerscript-native-ui-components",
+            "moduleIds": [
+                "com.amazon.kepler.native_ui_components_2@INativeUiComponents_5",
+                "com.amazon.kepler.native_ui_components_2@INativeUiComponents_6",
+                "com.amazon.kepler.native_ui_components_2@INativeUiComponents_7",
+                "com.amazon.kepler.native_ui_components_2@INativeUiComponents_8",
+                "com.amazon.kepler.native_ui_components_2@INativeUiComponents_9",
+                "com.amazon.kepler.native_ui_components_2@INativeUiComponents_10",
+                "com.amazon.kepler.native_ui_components_2@INativeUiComponents_11",
+                "com.amazon.kepler.native_ui_components_2@INativeUiComponents_13"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "MessageRouter-Turbo@1.0/message-router-lib",
+            "moduleIds": [
+                "com.amazon.kepler.message_router_lib_0@IMessageRouterLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "MetricsTM@3.0/kepler-metrics",
+            "moduleIds": [
+                "com.amazon.kepler.kepler_metrics_1@IKeplerMetrics_3"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "ReactNativeAmznW3CMedia@1.0/react-native-w3cmedia",
+            "moduleIds": [
+                "com.amazon.kepler.w3cmedia_2@IW3cmedia_1",
+                "com.amazon.kepler.w3cmedia_2@IW3cmedia_2",
+                "com.amazon.kepler.w3cmedia_2@IW3cmedia_3"
+            ],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "SarasDataStoreClientKeplerTurboModule@1.0/sarasds-client-kepler-turbomodule",
+            "moduleIds": [
+                "com.amazon.kepler.sarasds_client_kepler_turbomodule_0@ISarasdsClientKeplerTurbomodule_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "StorageStats-Turbo@1.0_kcli/storage-stats-lib",
+            "moduleIds": [
+                "com.amazon.kepler.storage_stats_lib_1@IStorageStatsLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaAppFramework-Turbo@1.0/security-manager-lib",
+            "moduleIds": [
+                "com.amazon.kepler.security_manager_lib_1@ISecurityManagerLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaAppFramework-Turbo@1.0/i18n-preferences-lib",
+            "moduleIds": [
+                "com.amazon.kepler.i18n_preferences_lib_1@II18nPreferencesLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaAppFramework-Turbo@1.0/package-installer-lib",
+            "moduleIds": [
+                "com.amazon.kepler.package_installer_lib_1@IPackageInstallerLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaAppFramework-Turbo@1.0/event-manager-lib",
+            "moduleIds": [
+                "com.amazon.kepler.event_manager_lib_1@IEventManagerLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaAppFramework-Turbo@1.0/resource-manager-lib",
+            "moduleIds": [
+                "com.amazon.kepler.resource_manager_lib_1@IResourceManagerLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaAppFramework-Turbo@1.0/package-manager-lib",
+            "moduleIds": [
+                "com.amazon.kepler.package_manager_lib_1@IPackageManagerLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaCommsCallingClientApp@2.0/CommsCallingClientApp",
+            "moduleIds": [],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "VegaI18nLibrary-Turbo@2.x/keplerscript-kepleri18n-lib",
+            "moduleIds": [
+                "com.amazon.kepler.i18n_lib_2@II18nLib_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaOTATurboModules@1.0_kcli/OTATurboModule",
+            "moduleIds": [],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaTimelineGrid@2.0_system/keplerscript-epg",
+            "moduleIds": [
+                "com.amazon.kepler.epg_2@IEpg_7",
+                "com.amazon.kepler.epg_2@IEpg_8"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-AppDemos@2.x_vodka/vtma2onlyautolink",
+            "moduleIds": [],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-AppDemos@2.x_vodka/kitchensinkautolink",
+            "moduleIds": [],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-AsyncStorage-1@vodka/react-native-async-storage__async-storage",
+            "moduleIds": [
+                "com.amazon.kepler.async_storage__async_storage_2@IAsyncStorage__AsyncStorage_0",
+                "com.amazon.kepler.async_storage__async_storage_2@IAsyncStorage__AsyncStorage_1"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Camera@2.x/keplerscript-camera-lib",
+            "moduleIds": [
+                "com.amazon.kepler.camera_lib_2@IKeplerScriptCamera_0"
+            ],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "VegaUIReact-Cookies-6@vodka/react-native-cookies__cookies",
+            "moduleIds": [
+                "com.amazon.kepler.cookies__cookies_1@ICookies__Cookies_0",
+                "com.amazon.kepler.cookies__cookies_1@ICookies__Cookies_1"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-DeviceInfo-10@vodka/react-native-device-info",
+            "moduleIds": [
+                "com.amazon.kepler.device_info_2@IDeviceInfo_0",
+                "com.amazon.kepler.device_info_2@IDeviceInfo_1"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-sqlite",
+            "moduleIds": [
+                "com.amazon.kepler.expo_sqlite_2@IExpoSQLite_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-crypto",
+            "moduleIds": [
+                "com.amazon.kepler.expo_crypto_2@IExpoCrypto_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-image",
+            "moduleIds": [
+                "com.amazon.kepler.expo_image_2@IExpoImage_0"
+            ],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-splash-screen",
+            "moduleIds": [
+                "com.amazon.kepler.expo_splash_screen_2@IExpoSplashScreen_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-localization",
+            "moduleIds": [
+                "com.amazon.kepler.expo_localization_2@IExpoLocalization_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-image-manipulator",
+            "moduleIds": [
+                "com.amazon.kepler.expo_image_manipulator_2@IExpoImageManipulator_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-system-ui",
+            "moduleIds": [
+                "com.amazon.kepler.expo_system_ui_2@IExpoSystemUI_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-gl",
+            "moduleIds": [
+                "com.amazon.kepler.expo_gl_2@IExpoGl_0"
+            ],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-constants",
+            "moduleIds": [
+                "com.amazon.kepler.expo_constants_2@IExpoConstants_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-network",
+            "moduleIds": [
+                "com.amazon.kepler.expo_network_2@IExpoNetwork_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-font",
+            "moduleIds": [
+                "com.amazon.kepler.expo_font_2@IExpoFont_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-linear-gradient",
+            "moduleIds": [
+                "com.amazon.kepler.expo_linear_gradient_2@IExpoLinearGradient_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-application",
+            "moduleIds": [
+                "com.amazon.kepler.expo_application_2@IExpoApplication_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-file-system",
+            "moduleIds": [
+                "com.amazon.kepler.expo_file_system_2@IExpoFileSystem_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Expo-1@vodka/expo-device",
+            "moduleIds": [
+                "com.amazon.kepler.expo_device_2@IExpoDevice_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-FastImage-8@vodka/react-native-fast-image",
+            "moduleIds": [],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "VegaUIReact-FlashList-1@vodka/shopify__flash-list",
+            "moduleIds": [
+                "com.amazon.kepler.shopify__flash_list_2@IShopify__FlashList_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-GestureHandler-2@vodka/react-native-gesture-handler",
+            "moduleIds": [
+                "com.amazon.kepler.gesture_handler_2@IGestureHandler_0"
+            ],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "VegaUIReact-GestureHandler-4@vodka/react-native-gesture-handler",
+            "moduleIds": [
+                "com.amazon.kepler.gesture_handler_4@IGestureHandler_0"
+            ],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "VegaUIReact-LinearGradient-2@vodka/react-linear-gradient",
+            "moduleIds": [
+                "com.amazon.kepler.linear_gradient_2@ILinearGradient_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Localize-3@vodka/react-native-localize",
+            "moduleIds": [
+                "com.amazon.kepler.localize_2@ILocalize_0",
+                "com.amazon.kepler.localize_2@ILocalize_1"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Lottie-6@vodka/lottie-react-native",
+            "moduleIds": [
+                "com.amazon.kepler.lottie_react_native_2@ILottieReactNative",
+                "com.amazon.kepler.lottie_2@ILottie0",
+                "com.amazon.kepler.lottie_2@ILottie_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Lottie-7@vodka/lottie-react-native",
+            "moduleIds": [
+                "com.amazon.kepler.lottie_3@ILottie_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-MAP@0.72.x_kcli/MapTM",
+            "moduleIds": [],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-MaskedView-0@vodka/react-native-masked-view__masked-view",
+            "moduleIds": [
+                "com.amazon.kepler.masked_view__masked_view_2@IMaskedView__MaskedView_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-ReactNativePerformance-4@vodka/shopify__react-native-performance-lists-profiler",
+            "moduleIds": [
+                "com.amazon.kepler.shopify__performance_lists_profiler_1@IShopify__PerformanceListsProfiler_1"
+            ],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "VegaUIReact-ReactNativePerformance-4@vodka/shopify__react-native-performance",
+            "moduleIds": [
+                "com.amazon.kepler.shopify__performance_navigation_3@IShopify__PerformanceNavigation_0"
+            ],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "VegaUIReact-Reanimated-3@vodka/react-native-reanimated",
+            "moduleIds": [
+                "com.amazon.kepler.reanimated_2@IReanimated_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Reanimated-5@vodka/react-native-worklets",
+            "moduleIds": [
+                "com.amazon.kepler.worklets_1@IWorklets_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Reanimated-5@vodka/react-native-reanimated",
+            "moduleIds": [
+                "com.amazon.kepler.reanimated_4@IReanimated_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Rive-9@vodka/rive-react-native",
+            "moduleIds": [
+                "com.amazon.kepler.rive_9@IRive_4"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-SVG-13@vodka/react-native-svg",
+            "moduleIds": [
+                "com.amazon.kepler.svg_2@ISVG_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-SVG-14@vodka/react-native-svg",
+            "moduleIds": [
+                "com.amazon.kepler.svg_3@ISVG_0"
+            ],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "VegaUIReact-Screens-3@vodka/react-native-screens",
+            "moduleIds": [
+                "com.amazon.kepler.screens_2@IScreens_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-Screens-4@vodka/react-native-screens",
+            "moduleIds": [
+                "com.amazon.kepler.screens_3@IScreens_0"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-VectorIcon-9@vodka/react-native-vector-icons",
+            "moduleIds": [
+                "com.amazon.kepler.vector_icons_2@IVectorIcons_0",
+                "com.amazon.kepler.vector_icons_2@IVectorIcons_1"
+            ],
+            "autolink_entries_count": 1
+        },
+        {
+            "name": "VegaUIReact-WebView-3@vodka/webview",
+            "moduleIds": [
+                "com.amazon.kepler.webview_3@IWebview_3"
+            ],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "VegaUIReact-WebView-4@vodka/webview",
+            "moduleIds": [
+                "com.amazon.kepler.webview_4@IWebview_4"
+            ],
+            "autolink_entries_count": 2
+        },
+        {
+            "name": "VegaUIRemoteComponent@1.0/ui-remote-component",
+            "moduleIds": [
+                "com.amazon.kepler.ui_remote_component_2@IUiRemoteComponent_1"
+            ],
+            "autolink_entries_count": 1
+        }
+    ],
+    "skipped_packages": [
+        {
+            "name": "VegaMMBaseGroupVICMetadata@1.0",
+            "reason": "no_module_ids_in_toml",
+            "message": "TOML file exists but contains no [[module]] entries with 'id' field"
+        },
+        {
+            "name": "amzn-react-native-kepler-2.2.0+rn0.72.0",
+            "reason": "no_autolink_data",
+            "message": "react-native.config.js exists but contains no kepler.autolink metadata"
+        },
+        {
+            "name": "amzn-react-native-kepler-4.0.0+rn0.83.0",
+            "reason": "no_autolink_data",
+            "message": "react-native.config.js exists but contains no kepler.autolink metadata"
+        },
+        {
+            "name": "amzn-react-native-safe-area-context-8.0.9000000001+5.2.0",
+            "reason": "no_autolink_data",
+            "message": "react-native.config.js exists but contains no kepler.autolink metadata"
+        },
+        {
+            "name": "amzn-react-native-safe-area-context-2.0.9000000001+3.2.0",
+            "reason": "no_autolink_data",
+            "message": "react-native.config.js exists but contains no kepler.autolink metadata"
+        }
+    ],
+    "vic_overrides": []
+}

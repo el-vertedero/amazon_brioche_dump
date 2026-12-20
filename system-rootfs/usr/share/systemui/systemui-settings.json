@@ -1,0 +1,250 @@
+{
+    "locale": {
+        "provider": {
+            "type": "aipc",
+            "defaultValue": "en-US",
+            "name": "locale",
+            "eventName": "localeChanged",
+            "UUID": "com.amazon.puffin"
+        }
+    },
+    "DoNotDisturb": {
+        "provider": {
+            "type": "aipc",
+            "defaultValue": 0,
+            "name": "DoNotDisturb",
+            "eventName": "doNotDisturbSettingChanged",
+            "UUID": "com.amazon.puffin"
+        }
+    },
+    "EqualizerBandLevelSetting": {
+        "provider": {
+            "type": "aipc",
+            "name": "EqualizerBandLevelSetting",
+            "defaultValue":"",
+            "eventName": "EqualizerBandLevelChanged",
+            "UUID": "com.amazon.puffin"
+        }
+    },
+    "BASS": {
+        "provider": {
+            "type": "equalizerSettings",
+            "name": "BASS",
+            "defaultValue": 0
+        }
+    },
+    "MIDRANGE": {
+        "provider": {
+            "type": "equalizerSettings",
+            "name": "MIDRANGE",
+            "defaultValue": 0
+        }
+    },
+    "TREBLE": {
+        "provider": {
+            "type": "equalizerSettings",
+            "name": "TREBLE",
+            "defaultValue": 0
+        }
+    },
+    "cameraShutter": {
+        "provider": {
+            "type": "inputManager",
+            "defaultValue": "",
+            "name": "cameraShutter"
+        }
+    },
+    "mediaVolume": {
+        "provider": {
+            "type": "audioSettings",
+            "key": "mediaVolume",
+            "defaultValue": -1
+        }
+    },
+    "ttsVolume": {
+        "provider": {
+            "type": "audioSettings",
+            "key": "ttsVolume",
+            "defaultValue": 50
+        }
+    },
+    "speakerMute": {
+        "provider": {
+            "type": "audioSettings",
+            "key": "speakerMute",
+            "defaultValue": false
+        }
+    },
+    "Alexa.AccountManager.deviceOpMode" : {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "DEFAULT",
+            "group": "settings",
+            "key": "AlexaAccountManagerdeviceOpMode",
+            "shouldCache": "true"
+        }
+    },
+    "Alexa.ScreenController.screenControllerPolicy" : {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": {"disallowed":[],"readOnly":[],"readAndWrite":[],"default":"readAndWrite"},
+            "group": "settings",
+            "key": "ScreenControllerPolicy",
+            "shouldCache": "true"
+        }
+    },
+    "isFirstTimeCameraClosedShutterShown" : {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "false",
+            "group": "settings",
+            "key": "isFirstTimeCameraClosedShutterShown"
+        }
+    },
+    "demoMode" : {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "false",
+            "group": "retail-demo",
+            "key": "persist-demo-mode-enabled"
+        }
+    },
+    "ConnectionStatus": {
+        "provider": {
+            "type": "aipc",
+            "defaultValue": "CONNECTED",
+            "name": "ConnectionStatus",
+            "eventName": "ConnectionStatusChanged",
+            "UUID": "com.amazon.puffin"
+        }
+    },
+    "systemTimezone":{
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "America/Los_Angeles",
+            "group": "configuration",
+            "key": "time-zone"
+        }
+    },
+    "AlexaChildDirectedlockMode" : {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "",
+            "group": "settings",
+            "key": "AlexaChildDirectedlockMode"
+        }
+    },
+    "PFM": {
+        "provider": {
+            "type": "deviceAccountInfoSettings",
+            "name": "PFM"
+        }
+    },
+    "deviceName": {
+        "provider": {
+            "type": "deviceAccountInfoSettings",
+            "defaultValue": "",
+            "name": "deviceName",
+            "shouldCache": "true"
+        }
+    },
+    "deviceTypeId" : {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "",
+            "group": "device-info",
+            "key": "device-type-id",
+            "shouldCache": "true"
+        }
+    },
+    "deviceSerial" : {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "",
+            "group": "device-info",
+            "key": "device-serial",
+            "shouldCache": "true"
+        }
+    },
+    "virtualCamera" : {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "ENABLED",
+            "group": "camera",
+            "key": "operational-state",
+            "shouldCache": "false"
+        }
+    },
+    "alexaUpsell": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "amzn1.ask.skill.2dc62f97-a100-4035-bcef-e4f200476ec3_live",
+            "namespace": "banyan-sub-generic-1",
+            "key": "isEnabled"
+        }
+    },
+    "alarmsLocalListPage": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "DEVICEAPP_com.amazon.alarms",
+            "namespace": "OfflinePages",
+            "key": "OfflinePageRequest"
+        }
+    },
+    "Wpa3AuthNetworks": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.network",
+            "key": "Wpa3AuthNetworks"
+        }
+    },
+    "Wpa2AuthNetworks": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.network",
+            "key": "Wpa2AuthNetworks"
+        }
+    },
+    "WpaAuthNetworks": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.network",
+            "key": "WpaAuthNetworks"
+        }
+    },
+    "WepAuthNetworks": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.network",
+            "key": "WepAuthNetworks"
+        }
+    },
+    "OpenAuthNetworks": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.network",
+            "key": "OpenAuthNetworks"
+        }
+    },
+    "RAEntitlementStatus": {
+        "provider": {
+          "type": "aipc",
+          "defaultValue": "NOT_ENTITLED",
+          "key": "persist.ra.banyan.benefits",
+          "eventName": "persist.ra.banyan.benefitsChanged",
+          "UUID": "com.amazon.puffin"
+        }
+    }
+}

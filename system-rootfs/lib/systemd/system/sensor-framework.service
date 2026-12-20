@@ -1,0 +1,80 @@
+[Unit]
+Description=Launch sensor framework service
+Conflicts=shutdown.target
+Wants=service-registrar.service
+PartOf=service-registrar.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/als_server
+Restart=always
+
+#Non root user
+DynamicUser=yes
+
+# Giving system usergroup access to /dev/ along with read-write permission
+ExecStartPre=+/bin/chown -R root:system /dev/input/
+ExecStartPre=+/bin/chmod -R g+rw /dev/input/
+
+# Adding service to aipc and system supplementary groups
+SupplementaryGroups=aipc system
+
+#Add Smack process label
+SmackProcessLabel=System
+
+# Make AIPC visible
+ReadWritePaths=/var/lib/data/ace/aipc/
+
+# AIPC over Binder
+DeviceAllow=/dev/binder rw
+BindPaths=-/dev/binder
+ReadWritePaths=-/dev/binder
+
+#Fortifying the service
+# PrivateNetwork=true           # Exposed due to VTrace
+PrivateDevices=true
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectKernelLogs=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+# PIR data is obtained from iio
+DeviceAllow=/dev/iio\:device0 rw
+BindPaths=-/dev/iio\:device0
+ReadWritePaths=-/dev/iio\:device0
+
+DeviceAllow=/dev/iio\:device1 rw
+BindPaths=-/dev/iio\:device1
+ReadWritePaths=-/dev/iio\:device1
+
+DeviceAllow=/dev/iio\:device2 rw
+BindPaths=-/dev/iio\:device2
+ReadWritePaths=-/dev/iio\:device2
+
+DeviceAllow=/dev/iio\:device3 rw
+BindPaths=-/dev/iio\:device3
+ReadWritePaths=-/dev/iio\:device3
+
+DeviceAllow=/dev/iio\:device4 rw
+BindPaths=-/dev/iio\:device4
+ReadWritePaths=-/dev/iio\:device4
+
+DeviceAllow=/dev/iio\:device5 rw
+BindPaths=-/dev/iio\:device5
+ReadWritePaths=-/dev/iio\:device5
+
+DeviceAllow=/dev/iio\:device6 rw
+BindPaths=-/dev/iio\:device6
+ReadWritePaths=-/dev/iio\:device6
+
+DeviceAllow=/dev/iio\:device7 rw
+BindPaths=-/dev/iio\:device7
+ReadWritePaths=-/dev/iio\:device7
+
+[Install]
+WantedBy=multi-user.target
+Alias=vega-rhea-als.service

@@ -1,0 +1,1277 @@
+{
+  "type": "APL",
+  "version": "1.7",
+  "resources": [
+    {
+      "numbers": {
+        "viewportDensityXLow": 0,
+        "viewportDensityLow": 1,
+        "viewportDensityNormal": 2,
+        "viewportDensityHigh": 3,
+        "viewportDensityXHigh": 4,
+        "viewportDensityXXHigh": 5
+      }
+    },
+    {
+      "numbers": {
+        "viewportDensity": "@viewportDensityNormal"
+      }
+    },
+    {
+      "when": "${viewport.dpi >= 0 && viewport.dpi < 140}",
+      "numbers": {
+        "viewportDensity": "@viewportDensityXLow"
+      }
+    },
+    {
+      "when": "${viewport.dpi >= 140 && viewport.dpi < 200}",
+      "numbers": {
+        "viewportDensity": "@viewportDensityLow"
+      }
+    },
+    {
+      "when": "${viewport.dpi >= 200 && viewport.dpi < 280}",
+      "numbers": {
+        "viewportDensity": "@viewportDensityNormal"
+      }
+    },
+    {
+      "when": "${viewport.dpi >= 280 && viewport.dpi < 400}",
+      "numbers": {
+        "viewportDensity": "@viewportDensityHigh"
+      }
+    },
+    {
+      "when": "${viewport.dpi >= 400 && viewport.dpi < 560}",
+      "numbers": {
+        "viewportDensity": "@viewportDensityXHigh"
+      }
+    },
+    {
+      "when": "${viewport.dpi >= 560 && viewport.dpi < 720}",
+      "numbers": {
+        "viewportDensity": "@viewportDensityXXHigh"
+      }
+    },
+    {
+      "strings": {
+        "viewportOrientationEqual": "equal",
+        "viewportOrientationLandscape": "landscape",
+        "viewportOrientationPortrait": "portrait"
+      }
+    },
+    {
+      "strings": {
+        "viewportOrientation": "@viewportOrientationLandscape"
+      }
+    },
+    {
+      "when": "${viewport.width == viewport.height}",
+      "strings": {
+        "viewportOrientation": "@viewportOrientationEqual"
+      }
+    },
+    {
+      "when": "${viewport.width > viewport.height}",
+      "strings": {
+        "viewportOrientation": "@viewportOrientationLandscape"
+      }
+    },
+    {
+      "when": "${viewport.width < viewport.height}",
+      "strings": {
+        "viewportOrientation": "@viewportOrientationPortrait"
+      }
+    },
+    {
+      "strings": {
+        "viewportShapeRectangle": "rectangle",
+        "viewportShapeSquare": "square",
+        "viewportShapeRound": "round"
+      }
+    },
+    {
+      "strings": {
+        "viewportShape": "@viewportShapeRectangle"
+      }
+    },
+    {
+      "when": "${viewport.width != viewport.height}",
+      "strings": {
+        "viewportShape": "@viewportShapeRectangle"
+      }
+    },
+    {
+      "when": "${viewport.width == viewport.height}",
+      "strings": {
+        "viewportShape": "@viewportShapeSquare"
+      }
+    },
+    {
+      "when": "${viewport.shape == 'round'}",
+      "strings": {
+        "viewportShape": "@viewportShapeRound"
+      }
+    },
+    {
+      "numbers": {
+        "viewportSizeXSmall": 0,
+        "viewportSizeSmall": 1,
+        "viewportSizeMedium": 2,
+        "viewportSizeLarge": 3,
+        "viewportSizeXLarge": 4
+      }
+    },
+    {
+      "numbers": {
+        "viewportWidth": "@viewportSizeMedium",
+        "viewportHeight": "@viewportSizeMedium"
+      }
+    },
+    {
+      "when": "${viewport.width >= 0 && viewport.width < 600}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeXSmall"
+      }
+    },
+    {
+      "when": "${viewport.width >= 600 && viewport.width < 960}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeSmall"
+      }
+    },
+    {
+      "when": "${viewport.width >= 960 && viewport.width < 1280}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeMedium"
+      }
+    },
+    {
+      "when": "${viewport.width >= 1280 && viewport.width < 1920}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeLarge"
+      }
+    },
+    {
+      "when": "${viewport.width >= 1920}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeXLarge"
+      }
+    },
+    {
+      "when": "${viewport.height >= 0 && viewport.height < 600}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeXSmall"
+      }
+    },
+    {
+      "when": "${viewport.height >= 600 && viewport.height < 960}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeSmall"
+      }
+    },
+    {
+      "when": "${viewport.height >= 960 && viewport.height < 1280}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeMedium"
+      }
+    },
+    {
+      "when": "${viewport.height >= 1280 && viewport.height < 1920}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeLarge"
+      }
+    },
+    {
+      "when": "${viewport.height >= 1920}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeXLarge"
+      }
+    },
+    {
+      "numbers": {
+        "viewportSizeXSmall": 0,
+        "viewportSizeSmall": 1,
+        "viewportSizeMedium": 2,
+        "viewportSizeLarge": 3,
+        "viewportSizeXLarge": 4
+      }
+    },
+    {
+      "numbers": {
+        "viewportWidth": "@viewportSizeMedium",
+        "viewportHeight": "@viewportSizeMedium"
+      }
+    },
+    {
+      "when": "${viewport.width >= 0 && viewport.width < 600}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeXSmall"
+      }
+    },
+    {
+      "when": "${viewport.width >= 600 && viewport.width < 960}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeSmall"
+      }
+    },
+    {
+      "when": "${viewport.width >= 960 && viewport.width < 1280}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeMedium"
+      }
+    },
+    {
+      "when": "${viewport.width >= 1280 && viewport.width < 1920}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeLarge"
+      }
+    },
+    {
+      "when": "${viewport.width >= 1920}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeXLarge"
+      }
+    },
+    {
+      "when": "${viewport.height >= 0 && viewport.height < 600}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeXSmall"
+      }
+    },
+    {
+      "when": "${viewport.height >= 600 && viewport.height < 960}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeSmall"
+      }
+    },
+    {
+      "when": "${viewport.height >= 960 && viewport.height < 1280}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeMedium"
+      }
+    },
+    {
+      "when": "${viewport.height >= 1280 && viewport.height < 1920}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeLarge"
+      }
+    },
+    {
+      "when": "${viewport.height >= 1920 && viewport.height <= 2560}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeXLarge"
+      }
+    },
+    {
+      "numbers": {
+        "viewportClassXSmallXSmall": 0,
+        "viewportClassSmallSmall": 1,
+        "viewportClassSmallMedium": 2,
+        "viewportClassMediumXSmall": 3,
+        "viewportClassMediumSmall": 4,
+        "viewportClassMediumMedium": 5,
+        "viewportClassMediumLarge": 6,
+        "viewportClassMediumXLarge": 7,
+        "viewportClassLargeSmall": 8,
+        "viewportClassLargeMedium": 9,
+        "viewportClassLargeLarge": 10,
+        "viewportClassLargeXLarge": 11,
+        "viewportClassXLargeMedium": 12,
+        "viewportClassXLargeLarge": 13,
+        "viewportClassXLargeXLarge": 14
+      }
+    },
+    {
+      "numbers": {
+        "viewportSizeClass": "@viewportClassMediumMedium"
+      }
+    },
+    {
+      "when": "${@viewportWidth <= @viewportSizeXSmall && @viewportHeight <= @viewportSizeXSmall}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassXSmallXSmall"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeSmall && @viewportHeight == @viewportSizeSmall}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassSmallSmall"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeSmall && @viewportHeight == @viewportSizeMedium}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassSmallMedium"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeMedium && @viewportHeight == @viewportSizeXSmall}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassMediumXSmall"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeMedium && @viewportHeight == @viewportSizeSmall}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassMediumSmall"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeMedium && @viewportHeight == @viewportSizeMedium}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassMediumMedium"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeLarge && @viewportHeight == @viewportSizeSmall}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassLargeSmall"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeMedium && @viewportHeight == @viewportSizeLarge}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassMediumLarge"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeMedium && @viewportHeight == @viewportSizeXLarge}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassMediumXLarge"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeLarge && @viewportHeight == @viewportSizeMedium}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassLargeMedium"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeLarge && @viewportHeight == @viewportSizeLarge}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassLargeLarge"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeLarge && @viewportHeight == @viewportSizeXLarge}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassLargeXLarge"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeXLarge && @viewportHeight == @viewportSizeLarge}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassXLargeLarge"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeXLarge && @viewportHeight == @viewportSizeXLarge}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassXLargeXLarge"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeXLarge && @viewportHeight == @viewportSizeMedium}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassXLargeMedium"
+      }
+    },
+    {
+      "dimensions": {
+        "tvFullscreenWidth": "960dp",
+        "tvFullscreenHeight": "540dp",
+        "tvOverlayPortraitWidth": "300dp",
+        "tvOverlayPortraitHeight": "540dp",
+        "tvOverlayLandscapeWidth": "960dp",
+        "tvOverlayLandscapeHeight": "200dp"
+      }
+    },
+    {
+      "dimensions": {
+        "hubWidgetXSmallMinWidth": "134dp",
+        "hubWidgetXSmallMinHeight": "66dp",
+        "hubWidgetXSmallMaxWidth": "425dp",
+        "hubWidgetXSmallMaxHeight": "221dp",
+        "hubWidgetMediumMinWidth": "134dp",
+        "hubWidgetMediumMinHeight": "222dp",
+        "hubWidgetMediumMaxWidth": "425dp",
+        "hubWidgetMediumMaxHeight": "711dp",
+        "hubWidgetXLargeMinWidth": "426dp",
+        "hubWidgetXLargeMinHeight": "222dp",
+        "hubWidgetXLargeMaxWidth": "1323dp",
+        "hubWidgetXLargeMaxHeight": "711dp",
+        "widgetXxsSize": "80dp",
+        "widgetMinSize": "66dp",
+        "widgetMaxHeight": "711dp",
+        "widgetMaxWidth": "1323dp"
+      }
+    },
+    {
+      "dimensions": {
+        "mobileBreakpointXSmall": "320dp",
+        "mobileBreakpointSmall": "600dp",
+        "mobileBreakpointMedium": "960dp",
+        "mobileBreakpointLarge": "1280dp",
+        "mobileBreakpointXLarge": "1920dp"
+      }
+    },
+    {
+      "dimensions": {
+        "autoBreakpointXXSmall": "400",
+        "autoBreakpointXSmall": "480",
+        "autoBreakpointSmall": "560",
+        "autoBreakpointMedium": "600",
+        "autoBreakpointLarge": "960",
+        "autoBreakpointXLarge": "1280"
+      }
+    },
+    {
+      "strings": {
+        "hubRoundSmall": "hub-round-small",
+        "hubLandscapeXSmall": "hub-landscape-xsmall",
+        "hubLandscapeSmall": "hub-landscape-small",
+        "hubLandscapeMedium": "hub-landscape-medium",
+        "hubLandscapeLarge": "hub-landscape-large",
+        "hubLandscapeXLarge": "hub-landscape-xlarge",
+        "hubPortraitMedium": "hub-portrait-medium",
+        "hubWidgetXSmall": "hub-widget-xsmall",
+        "hubWidgetMedium": "hub-widget-medium",
+        "hubWidgetXLarge": "hub-widget-xlarge",
+        "hubWidgetResizable": "hub-widget-resizable",
+        "mobileXSmall": "mobile-xsmall",
+        "mobileSmall": "mobile-small",
+        "mobileMedium": "mobile-medium",
+        "mobileLarge": "mobile-large",
+        "tvLandscapeXLarge": "tv-landscape-xlarge",
+        "tvPortraitOverlay": "tv-portrait-overlay",
+        "tvLandscapeOverlay": "tv-landscape-overlay",
+        "autoXSmall": "auto-xsmall",
+        "autoSmall": "auto-small",
+        "autoMedium": "auto-medium"
+      }
+    },
+    {
+      "strings": {
+        "hubMode": "hub",
+        "mobileMode": "mobile",
+        "tvMode": "tv",
+        "autoMode": "auto"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRound && @viewportOrientation == @viewportOrientationEqual && @viewportSizeClass == @viewportClassXSmallXSmall && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubRoundSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && @viewportSizeClass == @viewportClassXSmallXSmall && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubLandscapeXSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && @viewportSizeClass == @viewportClassMediumXSmall && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubLandscapeSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && @viewportSizeClass >= @viewportClassMediumSmall && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubLandscapeMedium"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && @viewportSizeClass >= @viewportClassLargeSmall && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubLandscapeLarge"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && @viewportSizeClass >= @viewportClassXLargeMedium && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubLandscapeXLarge"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationPortrait && @viewportSizeClass >= @viewportClassMediumXLarge && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubPortraitMedium"
+      }
+    },
+    {
+      "when": "${(viewport.autoWidth == true || viewport.autoHeight == true) && viewport.width >= @widgetMinSize &&viewport.width <= @widgetMaxWidth && viewport.height >= @widgetMinSize && viewport.height <= @widgetMaxHeight}",
+      "strings": {
+        "viewportProfile": "@hubWidgetResizable"
+      }
+    },
+    {
+      "when": "${(!viewport.autoWidth && !viewport.autoHeight) && @viewportShape == @viewportShapeRectangle && viewport.width >= @hubWidgetXSmallMinWidth && viewport.width <= @hubWidgetXSmallMaxWidth && viewport.height >= @widgetMinSize && viewport.height <= @hubWidgetXSmallMaxHeight && (viewport.mode == @hubMode || viewport.mode == @tvMode)}",
+      "strings": {
+        "viewportProfile": "@hubWidgetXSmall"
+      }
+    },
+    {
+      "when": "${(!viewport.autoWidth && !viewport.autoHeight) && @viewportOrientation == @viewportOrientationPortrait && @viewportShape == @viewportShapeRectangle && viewport.width >= @hubWidgetMediumMinWidth && viewport.width <= @hubWidgetMediumMaxWidth && viewport.height >= @hubWidgetMediumMinHeight && viewport.height <= @widgetMaxHeight && (viewport.mode == @hubMode || viewport.mode == @tvMode)}",
+      "strings": {
+        "viewportProfile": "@hubWidgetMedium"
+      }
+    },
+    {
+      "when": "${(!viewport.autoWidth && !viewport.autoHeight) && @viewportShape == @viewportShapeRectangle && environment.widget.panel == 'favorite' && viewport.width >= @hubWidgetXLargeMinWidth && viewport.width <= @widgetMaxWidth && viewport.height >= @hubWidgetXLargeMinHeight && viewport.height <= @widgetMaxHeight && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubWidgetXLarge"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @mobileBreakpointXSmall && viewport.width < @mobileBreakpointSmall && viewport.height >= @mobileBreakpointXSmall && viewport.height <= @mobileBreakpointXLarge && viewport.mode == @mobileMode}",
+      "strings": {
+        "viewportProfile": "@mobileXSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @mobileBreakpointSmall && viewport.width < @mobileBreakpointMedium && viewport.height >= @mobileBreakpointXSmall && viewport.height <= @mobileBreakpointXLarge && viewport.mode == @mobileMode}",
+      "strings": {
+        "viewportProfile": "@mobileSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @mobileBreakpointMedium && viewport.width < @mobileBreakpointLarge && viewport.height >= @mobileBreakpointXSmall && viewport.height <= @mobileBreakpointXLarge && viewport.mode == @mobileMode}",
+      "strings": {
+        "viewportProfile": "@mobileMedium"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @mobileBreakpointLarge && viewport.width <= @mobileBreakpointXLarge && viewport.height >= @mobileBreakpointXSmall && viewport.height <= @mobileBreakpointXLarge && viewport.mode == @mobileMode}",
+      "strings": {
+        "viewportProfile": "@mobileLarge"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && viewport.width == @tvFullscreenWidth && viewport.height == @tvFullscreenHeight && viewport.mode == @tvMode}",
+      "strings": {
+        "viewportProfile": "@tvLandscapeXLarge"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && viewport.width == @tvOverlayLandscapeWidth && viewport.height == @tvOverlayLandscapeHeight && viewport.mode == @tvMode}",
+      "strings": {
+        "viewportProfile": "@tvLandscapeOverlay"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationPortrait && viewport.width == @tvOverlayPortraitWidth && viewport.height == @tvOverlayPortraitHeight && viewport.mode == @tvMode}",
+      "strings": {
+        "viewportProfile": "@tvPortraitOverlay"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @autoBreakpointXXSmall && viewport.width < @autoBreakpointMedium && viewport.height >= @autoBreakpointXSmall && viewport.height < @autoBreakpointXLarge && viewport.mode == @autoMode}",
+      "strings": {
+        "viewportProfile": "@autoXSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @autoBreakpointMedium && viewport.width < @autoBreakpointLarge && viewport.height >= @autoBreakpointXSmall && viewport.height < @autoBreakpointXLarge && viewport.mode == @autoMode}",
+      "strings": {
+        "viewportProfile": "@autoSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @autoBreakpointLarge && viewport.width < @autoBreakpointXLarge && viewport.height >= @autoBreakpointXSmall && viewport.height < @autoBreakpointXLarge && viewport.mode == @autoMode}",
+      "strings": {
+        "viewportProfile": "@autoMedium"
+      }
+    },
+    {
+      "strings": {
+        "hubRound": "hub-round",
+        "hubLandscape": "hub-landscape",
+        "tvLandscape": "tv-landscape",
+        "tvPortrait": "tv-portrait"
+      }
+    },
+    {
+      "strings": {
+        "viewportProfileCategory": "@hubLandscape"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubRoundSmall}",
+      "strings": {
+        "viewportProfileCategory": "@hubRound"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubLandscapeXSmall || @viewportProfile == @hubLandscapeSmall || @viewportProfile == @hubLandscapeMedium || @viewportProfile == @hubLandscapeLarge}",
+      "strings": {
+        "viewportProfileCategory": "@hubLandscape"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @tvLandscapeOverlay || @viewportProfile == @tvLandscapeXLarge}",
+      "strings": {
+        "viewportProfileCategory": "@tvLandscape"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @tvPortraitOverlay}",
+      "strings": {
+        "viewportProfileCategory": "@tvPortrait"
+      }
+    },
+    {
+      "strings": {
+        "hub": "hub",
+        "mobile": "mobile",
+        "tv": "tv",
+        "auto": "auto",
+        "widget": "widget"
+      }
+    },
+    {
+      "when": "${@viewportProfileCategory == @hubRound || @viewportProfileCategory == @hubLandscape}",
+      "strings": {
+        "viewportProfileGroup": "@hub"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @mobileXSmall || @viewportProfile == @mobileSmall || @viewportProfile == @mobileMedium || @viewportProfile == @mobileLarge}",
+      "strings": {
+        "viewportProfileGroup": "@mobile"
+      }
+    },
+    {
+      "when": "${@viewportProfileCategory == @tvPortrait || @viewportProfileCategory == @tvLandscape}",
+      "strings": {
+        "viewportProfileGroup": "@tv"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @autoXSmall || @viewportProfile == @autoSmall || @viewportProfile == @autoMedium}",
+      "strings": {
+        "viewportProfileGroup": "@auto"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubWidgetResizable || @viewportProfile == @hubWidgetXSmall || @viewportProfile == @hubWidgetMedium || @viewportProfile == @hubWidgetXLarge}",
+      "strings": {
+        "viewportProfileGroup": "@widget"
+      }
+    },
+    {
+      "strings": {
+        "themeModeDark": "dark",
+        "themeModeLight": "light",
+        "themeColorBlack": "black",
+        "themeColorGray": "gray",
+        "themeColorGray1": "gray1",
+        "themeColorGray2": "gray2"
+      }
+    },
+    {
+      "strings": {
+        "themeName": "${String.toLowerCase(viewport.theme)}",
+        "themeMode": "${String.slice(@themeName, 0, 5) == @themeModeLight ? @themeModeLight : @themeModeDark}",
+        "themeColor": "${@themeMode == @themeModeLight ? String.slice(@themeName, 6) : String.slice(@themeName, 5)}"
+      }
+    },
+    {
+      "colors": {
+        "colorWhite": "#FFFFFF",
+        "colorGray100": "#FAFAFA",
+        "colorGray200": "#EBEDED",
+        "colorGray300": "#D6DBDB",
+        "colorGray400": "#ABB8B8",
+        "colorGray500": "#879496",
+        "colorGray600": "#6B7878",
+        "colorGray700": "#383D3D",
+        "colorGray800": "#1E2222",
+        "colorBlack": "#000000",
+        "colorWhiteTVSafe": "#F0F0F0",
+        "colorBlackTVSafe": "#0F0F0F",
+        "colorRed800": "#65151E",
+        "colorSalmon800": "#652E2C",
+        "colorOrange800": "#652718",
+        "colorYellow800": "#986300",
+        "colorGreen800": "#34581B",
+        "colorTeal800": "#0A655E",
+        "colorBlue800": "#232F3E",
+        "colorPurple800": "#3E3F68"
+      }
+    },
+    {
+      "colors": {
+        "colorText": "@colorGray100",
+        "colorTextReversed": "@colorGray800",
+        "colorTextSecondary": "@colorWhite",
+        "colorTextSecondaryReversed": "@colorGray800",
+        "colorTextDisabled": "@colorGray100",
+        "colorTextDisabledReversed": "@colorGray800",
+        "colorBackground": "@colorBlue800",
+        "colorBackgroundReversed": "@colorGray200",
+        "colorAccent": "#00C9FF",
+        "colorComponent": "@colorGray100",
+        "colorComponentReversed": "@colorGray800",
+        "colorBackgroundOverlay": "@colorBlack",
+        "colorListItemBackground": "@colorBlack",
+        "colorListItemBackgroundReversed": "@colorWhite"
+      }
+    },
+    {
+      "when": "${@viewportProfileGroup == @tv}",
+      "colors": {
+        "colorText": "#DADADA",
+        "colorTextDisabled": "#DADADA",
+        "colorComponent": "#DADADA",
+        "colorTextSecondary": "@colorWhiteTVSafe",
+        "colorBackgroundOverlay": "@colorBlackTVSafe"
+      }
+    },
+    {
+      "when": "${@viewportProfileGroup == @auto && @themeMode == @themeModeDark && @themeColor == @themeColorBlack}",
+      "colors": {
+        "colorBackground": "@colorBlack",
+        "colorListItemBackground": "@colorWhite"
+      }
+    },
+    {
+      "when": "${@viewportProfileGroup == @auto && @themeMode == @themeModeDark && @themeColor == @themeColorGray}",
+      "colors": {
+        "colorBackground": "#505050",
+        "colorListItemBackground": "@colorWhite"
+      }
+    },
+    {
+      "when": "${@viewportProfileGroup == @auto && @themeMode == @themeModeLight && @themeColor == @themeColorGray1}",
+      "colors": {
+        "colorBackgroundReversed": "#F7F7F7",
+        "colorListItemBackgroundReversed": "@colorBlack"
+      }
+    },
+    {
+      "when": "${@viewportProfileGroup == @auto && @themeMode == @themeModeLight && @themeColor == @themeColorGray2}",
+      "colors": {
+        "colorBackgroundReversed": "#D3D3D3",
+        "colorListItemBackgroundReversed": "@colorBlack"
+      }
+    },
+    {
+      "colors": {
+        "themeColorBackground": "@colorBackground",
+        "themeColorListItemBackground": "@colorListItemBackground",
+        "themeColorComponent": "@colorComponent",
+        "themeColorText": "@colorText",
+        "themeColorTextSecondary": "@colorTextSecondary"
+      }
+    },
+    {
+      "when": "${@themeMode == @themeModeLight}",
+      "colors": {
+        "themeColorBackground": "@colorBackgroundReversed",
+        "themeColorListItemBackground": "@colorListItemBackgroundReversed",
+        "themeColorComponent": "@colorComponentReversed",
+        "themeColorText": "@colorTextReversed",
+        "themeColorTextSecondary": "@colorTextSecondaryReversed"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubLandscapeXSmall}",
+      "colors": {
+        "colorText": "@colorWhite",
+        "colorTextReversed": "#010B13",
+        "colorTextSecondary": "rgba(${@colorWhite}, 70%)",
+        "colorTextSecondaryReversed": "rgba(#010B13, 70%)",
+        "colorTextDisabled": "rgba(${@colorWhite}, 30%)",
+        "colorTextDisabledReversed": "rgba(#010B13, 30%)",
+        "colorBackground": "@colorBlack",
+        "colorBackgroundReversed": "@colorWhite",
+        "colorAccent": "#007DA8",
+        "colorComponent": "@colorWhite",
+        "colorComponentReversed": "#010B13",
+        "colorStateDoNotDisturb": "#8356DC",
+        "colorStateSuccess": "#00CC62",
+        "colorStateError": "#FA473C",
+        "colorStateWarning": "#FB9C03"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubLandscapeXSmall && @colorPrimary && @colorSecondary}",
+      "colors": {
+        "colorThemePrimary": "@colorPrimary",
+        "colorThemeSecondary": "@colorSecondary"
+      }
+    },
+    {
+      "numbers": {
+        "opacityDisabled": 0.3,
+        "opacityBackgroundOverlay": 0.6,
+        "opacityNonResponse": 0.5,
+        "opacitySecondary": 0.8,
+        "opacityListItemBackground": 0.2
+      }
+    },
+    {
+      "strings": {
+        "fontFamilyRomanSans": "Amazon Ember Display",
+        "fontFamilyRomanSerif": "Bookerly",
+        "fontFamilyCompact": "Noto Sans CJK"
+      }
+    },
+    {
+      "strings": {
+        "fontWeightLight": "300",
+        "fontWeightRegular": "400",
+        "fontWeightMedium": "500",
+        "fontWeightBold": "700",
+        "fontWeightHeavy": "900"
+      }
+    },
+    {
+      "when": "${environment.lang == 'ar-SA' || environment.lang == 'ar'}",
+      "strings": {
+        "fontWeightLight": "400"
+      }
+    },
+    {
+      "dimensions": {
+        "fontSize5XLarge": 148,
+        "fontSize4XLarge": 112,
+        "fontSize3XLarge": 92,
+        "fontSize2XLarge": 64,
+        "fontSizeXLarge": 48,
+        "fontSizeLarge": 40,
+        "fontSizeMedium": 32,
+        "fontSizeSmall": 28,
+        "fontSizeXSmall": 24,
+        "fontSize2XSmall": 20
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubRoundSmall || @viewportProfile == @hubLandscapeSmall || @viewportProfile == @hubLandscapeXSmall || @viewportProfile == @hubLandscapeMedium || viewport.mode == @autoMode}",
+      "dimensions": {
+        "fontSize5XLarge": 106,
+        "fontSize4XLarge": 80,
+        "fontSize3XLarge": 66,
+        "fontSize2XLarge": 53
+      }
+    },
+    {
+      "when": "${@viewportProfileGroup == @tv || @viewportProfileGroup == @mobile || @viewportProfile == @hubWidgetXSmall || (@viewportProfile == @hubWidgetMedium && @viewportDensity == @viewportDensityHigh)}",
+      "dimensions": {
+        "fontSize5XLarge": 96,
+        "fontSize4XLarge": 64,
+        "fontSize3XLarge": 48,
+        "fontSize2XLarge": 32,
+        "fontSizeXLarge": 24,
+        "fontSizeLarge": 20,
+        "fontSizeMedium": 16,
+        "fontSizeSmall": 14,
+        "fontSizeXSmall": 12,
+        "fontSize2XSmall": 10
+      }
+    },
+    {
+      "numbers": {
+        "lineHeightNormal": 1.2,
+        "lineHeightExpanded": 1.6,
+        "lineHeightCondensed": 0.9,
+        "lineHeightXXLarge": 1.375,
+        "lineHeightTextStyleDisplay1": 1.162,
+        "lineHeightTextStyleDisplay2": 1.117,
+        "lineHeightTextStyleDisplay3": 1.173,
+        "lineHeightTextStyleDisplay4": 1.297,
+        "lineHeight5XLarge": 1.162,
+        "lineHeight4XLarge": 1.117,
+        "lineHeight3XLarge": 1.173,
+        "lineHeight2XLarge": 1.297,
+        "lineHeightXLarge": 1.25,
+        "lineHeightLarge": 1.3,
+        "lineHeightMedium": 1.375,
+        "lineHeightSmall": 1.285,
+        "lineHeightXSmall": 1.333,
+        "lineHeight2XSmall": 1.2,
+        "lineHeightTextStyleKaraoke": 1.297
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubRoundSmall || @viewportProfile == @hubLandscapeSmall}",
+      "numbers": {
+        "lineHeightTextStyleDisplay1": 1.132,
+        "lineHeightTextStyleDisplay2": 1.15,
+        "lineHeightTextStyleDisplay3": 1.151,
+        "lineHeightTextStyleDisplay4": 1.207,
+        "lineHeight5XLarge": 1.132,
+        "lineHeight4XLarge": 1.15,
+        "lineHeight3XLarge": 1.151,
+        "lineHeight2XLarge": 1.207,
+        "lineHeightTextStyleKaraoke": 1.207
+      }
+    },
+    {
+      "when": "${@viewportProfileGroup == @tv}",
+      "numbers": {
+        "lineHeightTextStyleDisplay1": 1.1667,
+        "lineHeightTextStyleDisplay2": 1.125,
+        "lineHeightTextStyleDisplay3": 1.166,
+        "lineHeightTextStyleDisplay4": "@lineHeightNormal",
+        "lineHeight5XLarge": 1.1667,
+        "lineHeight4XLarge": 1.125,
+        "lineHeight3XLarge": 1.166,
+        "lineHeightTextStyleKaraoke": 1.375
+      }
+    },
+    {
+      "numbers": {
+        "letterSpacingNormal": 0,
+        "letterSpacingExpanded": 2,
+        "letterSpacingCondensed": 0.8
+      }
+    },
+    {
+      "dimensions": {
+        "marginHorizontal": 64,
+        "spacing3XSmall": 8,
+        "spacing2XSmall": 12,
+        "spacingXSmall": 16,
+        "spacingSmall": 24,
+        "spacingMedium": 32,
+        "spacingLarge": 48,
+        "spacingXLarge": 56,
+        "spacing2XLarge": 64,
+        "spacing3XLarge": 72
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubLandscapeXSmall}",
+      "dimensions": {
+        "marginHorizontal": 4
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubLandscapeLarge}",
+      "dimensions": {
+        "marginHorizontal": 80
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubLandscapeXLarge}",
+      "dimensions": {
+        "marginHorizontal": 96
+      }
+    },
+    {
+      "when": "${@viewportProfileGroup == @tv || @viewportProfile == @autoSmall}",
+      "dimensions": {
+        "marginHorizontal": 48
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubWidgetMedium}",
+      "dimensions": {
+        "marginHorizontal": 24
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubWidgetXSmall || (@viewportProfile == @hubWidgetMedium && @viewportDensity == @viewportDensityHigh)}",
+      "dimensions": {
+        "marginHorizontal": 12
+      }
+    },
+    {
+      "when": "${@viewportProfileGroup == @mobile}",
+      "dimensions": {
+        "marginHorizontal": 24
+      }
+    },
+    {
+      "when": "${@viewportProfileGroup == @mobile || @viewportProfileGroup == @tv || @viewportProfile == @hubWidgetXSmall || (@viewportProfile == @hubWidgetMedium && @viewportDensity == @viewportDensityHigh)}",
+      "dimensions": {
+        "spacing3XSmall": 4,
+        "spacing2XSmall": 6,
+        "spacingXSmall": 8,
+        "spacingSmall": 12,
+        "spacingMedium": 16,
+        "spacingLarge": 24,
+        "spacingXLarge": 28,
+        "spacing2XLarge": 32,
+        "spacing3XLarge": 36
+      }
+    },
+    {
+      "when": "${@viewportProfile == @autoXSmall}",
+      "dimensions": {
+        "marginHorizontal": 32
+      }
+    },
+    {
+      "when": "${@viewportProfile == @autoMedium}",
+      "dimensions": {
+        "marginHorizontal": 64
+      }
+    },
+    {
+      "dimensions": {
+        "shapeRoundedRect": "4dp",
+        "shapeCircle": "100vw"
+      }
+    },
+    {
+      "when": "${@viewportProfileGroup == @tv || @viewportProfile == @hubWidgetXSmall || (@viewportProfile == @hubWidgetMedium && @viewportDensity == @viewportDensityHigh)}",
+      "dimensions": {
+        "shapeRoundedRect": "2dp"
+      }
+    }
+  ],
+  "import": [],
+  "styles": {
+    "shadowMedium": {
+      "values": [
+        {
+          "shadowColor": "#00000020",
+          "shadowHorizontalOffset": 0,
+          "shadowRadius": 32,
+          "shadowVerticalOffset": 16
+        },
+        {
+          "when": "${@viewportProfileGroup == @tv || @viewportProfileGroup == @mobile || @viewportProfile == @hubWidgetXSmall || (@viewportProfile == @hubWidgetMedium && @viewportDensity == @viewportDensityHigh)}",
+          "shadowRadius": 16,
+          "shadowVerticalOffset": 8
+        }
+      ]
+    },
+    "shadowSmall": {
+      "values": [
+        {
+          "shadowColor": "#00000020",
+          "shadowHorizontalOffset": 0,
+          "shadowRadius": 20,
+          "shadowVerticalOffset": 10
+        },
+        {
+          "when": "${@viewportProfileGroup == @tv || @viewportProfileGroup == @mobile || @viewportProfile == @hubWidgetXSmall || (@viewportProfile == @hubWidgetMedium && @viewportDensity == @viewportDensityHigh)}",
+          "shadowRadius": 10,
+          "shadowVerticalOffset": 5
+        }
+      ]
+    },
+    "textStyleDisplayBase": {
+      "values": {
+        "color": "@colorText",
+        "fontFamily": "@fontFamilyRomanSans",
+        "fontStyle": "normal",
+        "lineHeight": "@lineHeightNormal",
+        "fontWeight": "@fontWeightRegular",
+        "letterSpacing": "@letterSpacingNormal",
+        "opacity": 1
+      }
+    },
+    "textStyleHintBase": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontFamily": "@fontFamilyRomanSerif",
+          "fontStyle": "italic"
+        }
+      ]
+    },
+    "textStyleDisplay1": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontSize": "@fontSize5XLarge"
+        }
+      ]
+    },
+    "textStyleDisplay2": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontSize": "@fontSize4XLarge"
+        }
+      ]
+    },
+    "textStyleDisplay3": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontSize": "@fontSize3XLarge"
+        }
+      ]
+    },
+    "textStyleDisplay4": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontSize": "@fontSize2XLarge"
+        }
+      ]
+    },
+    "textStyleDisplay5": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontSize": "@fontSizeXLarge"
+        }
+      ]
+    },
+    "textStyleDisplay6": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontSize": "@fontSizeLarge"
+        }
+      ]
+    },
+    "textStyleKaraoke": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontSize": "@fontSize2XLarge"
+        },
+        {
+          "when": "${@viewportProfileGroup == @tv}",
+          "fontSize": "@fontSizeMedium"
+        }
+      ]
+    },
+    "textStyleBody": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontSize": "@fontSizeMedium"
+        }
+      ]
+    },
+    "textStyleCallout": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontSize": "@fontSizeSmall"
+        }
+      ]
+    },
+    "textStyleTitle": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontSize": "@fontSizeSmall"
+        }
+      ]
+    },
+    "textStyleMetadata": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontSize": "@fontSizeXSmall"
+        }
+      ]
+    },
+    "textStyleCaption": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontSize": "@fontSize2XSmall"
+        }
+      ]
+    },
+    "textStyleHint": {
+      "extend": "textStyleHintBase",
+      "values": [
+        {
+          "fontSize": "@fontSizeMedium"
+        }
+      ]
+    },
+    "textStyleActionHint": {
+      "extend": "textStyleHintBase",
+      "values": [
+        {
+          "fontSize": "@fontSizeSmall"
+        }
+      ]
+    },
+    "textStyleDisplay1Alt": {
+      "extend": "textStyleDisplay1",
+      "values": [
+        {
+          "fontWeight": "@fontWeightLight",
+          "lineHeight": "@lineHeightTextStyleDisplay1"
+        }
+      ]
+    },
+    "textStyleDisplay2Alt": {
+      "extend": "textStyleDisplay2",
+      "values": [
+        {
+          "fontWeight": "@fontWeightLight",
+          "lineHeight": "@lineHeightTextStyleDisplay2"
+        }
+      ]
+    },
+    "textStyleDisplay3Alt": {
+      "extend": "textStyleDisplay3",
+      "values": [
+        {
+          "fontWeight": "@fontWeightBold",
+          "lineHeight": "@lineHeightTextStyleDisplay3"
+        }
+      ]
+    },
+    "textStyleDisplay4Alt": {
+      "extend": "textStyleDisplay4",
+      "values": [
+        {
+          "fontWeight": "@fontWeightBold",
+          "lineHeight": "@lineHeightTextStyleDisplay4"
+        }
+      ]
+    },
+    "textStyleDisplay5Alt": {
+      "extend": "textStyleDisplay5",
+      "values": [
+        {
+          "fontWeight": "@fontWeightBold"
+        }
+      ]
+    },
+    "textStyleDisplay6Alt": {
+      "extend": "textStyleDisplay6",
+      "values": [
+        {
+          "fontWeight": "@fontWeightBold",
+          "lineHeight": "@lineHeightLarge"
+        }
+      ]
+    },
+    "textStyleBodyAlt": {
+      "extend": "textStyleBody",
+      "values": [
+        {
+          "fontWeight": "@fontWeightBold",
+          "lineHeight": "@lineHeightXXLarge"
+        }
+      ]
+    },
+    "textStyleCalloutAlt": {
+      "extend": "textStyleCallout",
+      "values": [
+        {
+          "fontWeight": "@fontWeightLight",
+          "lineHeight": "@lineHeightMedium"
+        }
+      ]
+    },
+    "textStyleMetadataAlt": {
+      "extend": "textStyleMetadata",
+      "values": [
+        {
+          "fontWeight": "@fontWeightRegular",
+          "lineHeight": "@lineHeightLarge"
+        }
+      ]
+    }
+  }
+}

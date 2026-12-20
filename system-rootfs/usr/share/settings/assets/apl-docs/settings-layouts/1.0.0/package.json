@@ -1,0 +1,3900 @@
+{
+  "type": "APL",
+  "version": "2023.2",
+  "export": {
+    "layouts": [
+      {
+        "name": "SettingsSlider",
+        "description": "Settings specific slider to bind with live data from Settings extension."
+      },
+      {
+        "name": "SettingsSubHeading",
+        "description": "Sub-Heading within list of settings"
+      },
+      {
+        "name": "SettingsTextListItem",
+        "description": "Settings specific text list item"
+      },
+      {
+        "name": "SettingsAlexaTextListItem",
+        "description": "Settings specific text list item 2"
+      },
+      {
+        "name": "AuthenticatedSettingsToggle",
+        "description": "Setting Toggle that needs authentication"
+      },
+      {
+        "name": "SettingsToggle",
+        "description": "Setting Toggle with primary and secondary text "
+      },
+      {
+        "name": "SettingsRadioList",
+        "description": "Group of alexa Radios along with text list"
+      },
+      {
+        "name": "SettingsRadioListItem",
+        "description": "Individual alexa Radios along with text"
+      },
+      {
+        "name": "SettingsRadioButton",
+        "description": "local themed radio button (vendored AlexaRadioButton); colors follow settings-resources/color-theme and can be overridden per call site"
+      },
+      {
+        "name": "SettingsEditText",
+        "description": "EditText with Settings theme based color"
+      },
+      {
+        "name": "SettingsTextListButton",
+        "description": "An Item on settings screen which has a button on the side"
+      },
+      {
+        "name": "SettingsText",
+        "description": "Alexa Text with Settings theme based color"
+      },
+      {
+        "name": "SettingsProgressDots",
+        "description": "Alexa Progress Dots with Settings theme"
+      },
+      {
+        "name": "SettingsHeader",
+        "description": "Alexa Header with Settings theme"
+      },
+      {
+        "name": "SettingsDivider",
+        "description": "Alexa Divider with Settings theme"
+      },
+      {
+        "name": "SettingsButton",
+        "description": "Alexa Button with Settings theme"
+      },
+      {
+        "name": "SettingsCheckbox",
+        "description": "Alexa Checkbox with Settings theme"
+      }
+    ]
+  },
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "source": "file:///usr/share/setup/assets/packages/alexa-layouts.json",
+      "version": "1.4.0"
+    },
+    {
+      "name": "SettingsPage",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-layouts/1.0.0/SettingsPage.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "checkbox-layouts",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/packages/checkBox-switch-layouts.json"
+    },
+    {
+      "name": "settings-resources",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-resources.json"
+    }
+  ],
+  "styles": {
+    "onPressStyle": {
+      "values": [
+        {
+          "backgroundColor": "@pillBackgroundColor"
+        },
+        {
+          "when": "${state.pressed}",
+          "backgroundColor": "@pillPressedColor"
+        }
+      ]
+    },
+    "SettingsRadioButtonAVGStyle": {
+      "description": "Local replica of alexa-layouts' AlexaRadioButtonAVGStyle for the SettingsRadioButtonAVG graphic: maps state.checked to the AVG's isChecked parameter and fades when disabled.",
+      "values": [
+        {
+          "opacity": 1,
+          "isChecked": false
+        },
+        {
+          "when": "${state.disabled}",
+          "opacity": "@opacityDisabled"
+        },
+        {
+          "when": "${state.checked}",
+          "isChecked": true
+        }
+      ]
+    }
+  },
+  "resources": [
+    {
+      "description": "Timing for the vendored SettingsProgressDots animation, copied from alexa-layouts' progress-dot values (prefixed to avoid clashing with the imported alexa-layouts resources).",
+      "numbers": {
+        "settingsDotAnimationDuration": 320,
+        "settingsDotAnimationPause": 700,
+        "settingsDotAnimationDelay": 120,
+        "settingsDotAnimationFrequency": "${2 * @settingsDotAnimationDuration + @settingsDotAnimationPause + 2 * @settingsDotAnimationDelay}"
+      }
+    },
+    {
+      "description": "Public resource definitions for Settings layouts - defaults",
+      "dimensions": {
+        "subHeadingTopMargin": "20dp",
+        "subHeadingBottomMargin": "20dp",
+        "subHeadingLineHeight": "118.75%",
+        "listItemTextWithSwitchWidth": "95%",
+        "listItemAlexaDividerWidth": "90%",
+        "sliderDividerPaddingTop": "10dp",
+        "sliderTitlePaddingTop": "10dp",
+        "sliderTitlePaddingBottom": "5dp"
+      }
+    },
+    {
+      "description": "Public resource definitions for Settings layouts - @hubLandscapeXSmall",
+      "when": "${(@viewportProfile == @hubLandscapeXSmall || @viewportProfile == @hubRoundSmall)}",
+      "dimensions": {
+        "listItemTextWithSwitchWidth": "64%"
+      }
+    }
+  ],
+  "graphics": {
+    "SettingsProgressDotAVG": {
+      "type": "AVG",
+      "version": "1.0",
+      "height": 12,
+      "width": 12,
+      "description": "local copy of alexa-layouts' alexaProgressDot AVG. Vendored because the Setup app's alexa-layouts copy has no dotColor plumbing on its progress dots, leaving them stuck on the theme default (white) and unable to follow the device color theme.",
+      "parameters": [
+        {
+          "name": "dotColor",
+          "type": "color",
+          "default": "white"
+        }
+      ],
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M12,6 C12,9.3 9.3,12 6,12 C2.7,12 0,9.3 0,6 C0,2.7 2.7,0 6,0 C9.3,0 12,2.7 12,6 Z",
+          "fill": "${dotColor}"
+        }
+      ]
+    },
+    "SettingsRadioButtonAVG": {
+      "type": "AVG",
+      "version": "1.1",
+      "width": 48,
+      "height": 48,
+      "description": "local copy of alexa-layouts' AlexaRadioButtonAVG. Owned by settings assets so the radio visuals deploy with SettingsLib and can be recolored via settings-resources/color-theme instead of depending on the Setup app's alexa-layouts palette.",
+      "parameters": [
+        "fillColorOff",
+        "fillColorOn",
+        "selectorColor",
+        "highlightColorOff",
+        "highlightColorOn",
+        "isFocus",
+        "isChecked"
+      ],
+      "items": [
+        {
+          "type": "group",
+          "items": [
+            {
+              "type": "path",
+              "fillOpacity": "${isFocus ? 0.2 : 0}",
+              "fill": "${isChecked ? highlightColorOn : highlightColorOff}",
+              "pathData": "M48,24c0,13.255-10.745,24-24,24S0,37.255,0,24S10.745,0,24,0S48,10.745,48,24z"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "items": [
+            {
+              "type": "path",
+              "fill": "${fillColorOff}",
+              "fillOpacity": "${isChecked ? 0 : 1}",
+              "pathData": "M24,12c-6.627,0-12,5.373-12,12s5.373,12,12,12s12-5.373,12-12S30.627,12,24,12z M24,34\n\t\tc-5.523,0-10-4.477-10-10s4.477-10,10-10s10,4.477,10,10S29.523,34,24,34z"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "opacity": "${isChecked ? 1 : 0}",
+          "items": [
+            {
+              "type": "path",
+              "fill": "${fillColorOn}",
+              "pathData": "M36,24c0,6.627-5.373,12-12,12s-12-5.373-12-12s5.373-12,12-12S36,17.373,36,24z"
+            },
+            {
+              "type": "path",
+              "fill": "${selectorColor}",
+              "description": "Selected dot: radius 4 on the radius-12 disc (one third of the diameter), per the Echo Time spec radio (24px disc, 4px-radius dot). Was radius 6 (half the disc).",
+              "pathData": "M28,24c0,2.209-1.791,4-4,4s-4-1.791-4-4s1.791-4,4-4S28,21.791,28,24z"
+            }
+          ]
+        }
+      ]
+    },
+    "AlexaSliderBrightnessHigh": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor"
+      ],
+      "items": [
+        {
+          "type": "path",
+          "fill": "${fillColor}",
+          "pathData": "M12,7c-0.552,0-1-0.448-1-1V2c0-0.552,0.448-1,1-1s1,0.448,1,1v4C13,6.552,12.552,7,12,7z M13,22v-4 c0-0.553-0.448-1-1-1s-1,0.447-1,1v4c0,0.553,0.448,1,1,1S13,22.553,13,22z M23,12c0-0.552-0.447-1-1-1h-4c-0.553,0-1,0.448-1,1 s0.447,1,1,1h4C22.553,13,23,12.552,23,12z M7,12c0-0.552-0.448-1-1-1H2c-0.552,0-1,0.448-1,1s0.448,1,1,1h4 C6.552,13,7,12.552,7,12z M16.949,8.464l2.829-2.829c0.391-0.39,0.391-1.023,0-1.414s-1.023-0.391-1.414,0L15.535,7.05 c-0.391,0.39-0.391,1.023,0,1.414c0.195,0.195,0.451,0.293,0.707,0.293S16.754,8.66,16.949,8.464z M5.636,19.778l2.829-2.829 c0.391-0.391,0.391-1.023,0-1.414s-1.023-0.391-1.414,0l-2.829,2.829c-0.391,0.391-0.391,1.023,0,1.414 c0.195,0.195,0.451,0.293,0.707,0.293S5.44,19.974,5.636,19.778z M19.778,19.778c0.391-0.391,0.391-1.023,0-1.414l-2.829-2.829 c-0.391-0.391-1.023-0.391-1.414,0s-0.391,1.023,0,1.414l2.829,2.829c0.195,0.195,0.451,0.293,0.707,0.293 S19.583,19.974,19.778,19.778z M8.464,8.464c0.391-0.391,0.391-1.023,0-1.414L5.636,4.222c-0.391-0.391-1.023-0.391-1.414,0 s-0.391,1.023,0,1.414L7.05,8.464C7.246,8.66,7.501,8.757,7.757,8.757S8.269,8.66,8.464,8.464z"
+        }
+      ]
+    },
+    "AlexaSliderBrightnessHighAlter": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 36,
+      "height": 36,
+      "parameters": [
+        "fillColor"
+      ],
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M16.5 9C16.5 9.83 17.17 10.5 18 10.5 18.83 10.5 19.5 9.83 19.5 9V3C19.5 2.17 18.83 1.5 18 1.5 17.17 1.5 16.5 2.17 16.5 3v6z m3 18v6C19.5 33.83 18.83 34.5 18 34.5 17.17 34.5 16.5 33.83 16.5 33v-6C16.5 26.17 17.17 25.5 18 25.5 18.83 25.5 19.5 26.17 19.5 27z m15-9c0-0.83-0.67-1.5-1.5-1.5h-6C26.17 16.5 25.5 17.17 25.5 18 25.5 18.83 26.17 19.5 27 19.5h6c0.83 0 1.5-0.67 1.5-1.5zM9 16.5C9.83 16.5 10.5 17.17 10.5 18 10.5 18.83 9.83 19.5 9 19.5H3C2.17 19.5 1.5 18.83 1.5 18 1.5 17.17 2.17 16.5 3 16.5h6z m16.42-3.8l4.25-4.25C30.07 8.08 30.24 7.51 30.1 6.98 29.97 6.45 29.55 6.03 29.02 5.9 28.49 5.76 27.92 5.93 27.55 6.33l-4.25 4.25C22.9 10.95 22.73 11.52 22.87 12.05 23 12.58 23.42 13 23.95 13.13 24.48 13.27 25.05 13.1 25.42 12.7zM12.7 25.42l-4.25 4.25C7.86 30.25 6.92 30.25 6.33 29.67 5.75 29.08 5.75 28.14 6.33 27.55l4.25-4.25C10.95 22.9 11.52 22.73 12.05 22.87 12.58 23 13 23.42 13.13 23.95 13.27 24.48 13.1 25.05 12.7 25.42z m16.97 4.25C30.25 29.08 30.25 28.14 29.67 27.55l-4.25-4.25C25.05 22.9 24.48 22.73 23.95 22.87 23.42 23 23 23.42 22.87 23.95 22.73 24.48 22.9 25.05 23.3 25.42l4.25 4.25C28.14 30.25 29.08 30.25 29.67 29.67zM12.7 10.57C13.29 11.16 13.29 12.11 12.7 12.7 12.11 13.29 11.16 13.29 10.57 12.7L6.33 8.46C5.95 8.08 5.8 7.53 5.94 7.01 6.08 6.49 6.48 6.08 7 5.94 7.52 5.8 8.07 5.95 8.45 6.33l4.25 4.25z",
+          "fill": "${fillColor}",
+          "fillOpacity": 0.5
+        },
+        {
+          "type": "path",
+          "pathData": "M18 12C14.69 12 12 14.69 12 18 12 21.31 14.69 24 18 24 21.31 24 24 21.31 24 18 24 14.69 21.31 12 18 12z",
+          "fill": "${fillColor}"
+        }
+      ]
+    },
+    "AlexaSliderBrightnessLow": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor"
+      ],
+      "items": [
+        {
+          "type": "path",
+          "fill": "${fillColor}",
+          "pathData": "M13,6c0,0.552-0.448,1-1,1s-1-0.448-1-1s0.448-1,1-1S13,5.448,13,6z M12,19c0.552,0,1-0.448,1-1 s-0.448-1-1-1s-1,0.448-1,1S11.448,19,12,19z M16.95,7.05c-0.391-0.391-1.024-0.391-1.414,0s-0.391,1.024,0,1.414 s1.024,0.391,1.414,0S17.34,7.441,16.95,7.05z M7.05,16.95c0.391,0.391,1.024,0.391,1.414,0s0.391-1.024,0-1.414 s-1.024-0.391-1.414,0S6.66,16.559,7.05,16.95z M19,12c0-0.552-0.448-1-1-1s-1,0.448-1,1s0.448,1,1,1S19,12.552,19,12z M5,12 c0,0.552,0.448,1,1,1s1-0.448,1-1s-0.448-1-1-1S5,11.448,5,12z M16.95,16.95c0.391-0.391,0.391-1.024,0-1.414s-1.024-0.391-1.414,0 s-0.391,1.024,0,1.414S16.559,17.34,16.95,16.95z M7.05,7.05c-0.391,0.391-0.391,1.024,0,1.414s1.024,0.391,1.414,0 s0.391-1.024,0-1.414S7.441,6.66,7.05,7.05z"
+        }
+      ]
+    },
+    "AlexaSliderBrightnessLowAlter": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 36,
+      "height": 36,
+      "parameters": [
+        "fillColor"
+      ],
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M18 10.5C18.83 10.5 19.5 9.83 19.5 9 19.5 8.17 18.83 7.5 18 7.5 17.17 7.5 16.5 8.17 16.5 9 16.5 9.83 17.17 10.5 18 10.5zM19.5 27C19.5 27.83 18.83 28.5 18 28.5 17.17 28.5 16.5 27.83 16.5 27 16.5 26.17 17.17 25.5 18 25.5 18.83 25.5 19.5 26.17 19.5 27z m5.93-16.42C25.06 10.18 24.5 10.01 23.96 10.14 23.43 10.28 23.01 10.69 22.88 11.22 22.74 11.75 22.9 12.31 23.3 12.69 23.89 13.24 24.81 13.23 25.38 12.66 25.96 12.09 25.98 11.17 25.43 10.58zM12.7 25.43C12.11 26.02 11.16 26.02 10.57 25.43 9.99 24.85 9.98 23.9 10.57 23.31 11.16 22.72 12.11 22.72 12.7 23.3 13.28 23.89 13.29 24.84 12.7 25.43zM28.5 18C28.5 17.17 27.83 16.5 27 16.5 26.17 16.5 25.5 17.17 25.5 18 25.5 18.83 26.17 19.5 27 19.5 27.83 19.5 28.5 18.83 28.5 18zM9 19.5C8.17 19.5 7.5 18.83 7.5 18 7.5 17.17 8.17 16.5 9 16.5 9.83 16.5 10.5 17.17 10.5 18 10.5 18.83 9.83 19.5 9 19.5z m16.43 5.93C25.83 25.06 26 24.49 25.86 23.96 25.73 23.43 25.31 23.01 24.78 22.88 24.25 22.74 23.68 22.91 23.31 23.31 22.76 23.9 22.78 24.82 23.35 25.39 23.92 25.96 24.84 25.98 25.43 25.43zM10.57 12.7C10.17 12.33 10 11.76 10.14 11.23 10.27 10.7 10.69 10.28 11.22 10.15 11.75 10.01 12.32 10.18 12.69 10.58 13.24 11.17 13.22 12.09 12.65 12.66 12.08 13.23 11.16 13.25 10.57 12.7z",
+          "fill": "${fillColor}",
+          "fillOpacity": 0.5
+        },
+        {
+          "type": "path",
+          "pathData": "M18 12C14.69 12 12 14.69 12 18 12 21.31 14.69 24 18 24 21.31 24 24 21.31 24 18 24 14.69 21.31 12 18 12z",
+          "fill": "${fillColor}"
+        }
+      ]
+    },
+    "AlexaSliderPlus": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor"
+      ],
+      "items": [
+        {
+          "type": "path",
+          "fill": "${fillColor}",
+          "pathData": "M21,11h-8V3c0-0.552-0.448-1-1-1s-1,0.448-1,1v8H3c-0.552,0-1,0.448-1,1s0.448,1,1,1h8v8c0,0.553,0.448,1,1,1s1-0.447,1-1 v-8h8c0.552,0,1-0.448,1-1S21.552,11,21,11z"
+        }
+      ]
+    },
+    "AlexaSliderMinus": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor"
+      ],
+      "items": [
+        {
+          "type": "path",
+          "fill": "${fillColor}",
+          "pathData": "M21,13H3c-0.552,0-1-0.448-1-1s0.448-1,1-1h18c0.552,0,1,0.448,1,1S21.552,13,21,13z"
+        }
+      ]
+    },
+    "AlexaSliderMute": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor",
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of the icon. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+          "type": "string",
+          "default": "${environment.layoutDirection ? environment.layoutDirection : 'LTR'}"
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "scaleX": "${ (layoutDirection == 'RTL') ? -1 : 1 }",
+          "translateX": "${ (layoutDirection == 'RTL') ? 24 : 0 }",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M21.36 12l1.36-1.36C22.9 10.46 23 10.22 23 9.96 23 9.7 22.9 9.46 22.72 9.28 22.54 9.1 22.3 9 22.04 9 21.78 9 21.54 9.1 21.36 9.28L20 10.64l-1.36-1.36C18.46 9.1 18.22 9 17.96 9 17.7 9 17.46 9.1 17.28 9.28 17.1 9.46 17 9.7 17 9.96 17 10.22 17.1 10.46 17.28 10.64L18.64 12l-1.36 1.36C17.1 13.54 17 13.78 17 14.04 17 14.3 17.1 14.54 17.28 14.72c0.37 0.37 0.99 0.37 1.36 0L20 13.36l1.36 1.36c0.37 0.37 0.99 0.37 1.36 0C22.9 14.54 23 14.3 23 14.04 23 13.78 22.9 13.54 22.72 13.36L21.36 12z",
+              "fill": "${fillColor}",
+              "fillOpacity": 0.5
+            },
+            {
+              "type": "path",
+              "pathData": "M14.45 2.1C14.11 1.93 13.7 1.97 13.4 2.2L7 7H3C1.9 7 1 7.9 1 9v6c0 1.1 0.9 2 2 2h4l6.4 4.8C13.7 22.03 14.11 22.06 14.45 21.89 14.79 21.73 15 21.38 15 21V3C15 2.62 14.79 2.27 14.45 2.1z",
+              "fill": "${fillColor}"
+            }
+          ]
+        }
+      ]
+    },
+    "AlexaSliderVolumeLow": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor",
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of the icon. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+          "type": "string",
+          "default": "${environment.layoutDirection ? environment.layoutDirection : 'LTR'}"
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "scaleX": "${ (layoutDirection == 'RTL') ? -1 : 1 }",
+          "translateX": "${ (layoutDirection == 'RTL') ? 24 : 0 }",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M16.6 8.15C16.14 8.45 16 9.07 16.3 9.53 17.25 11.04 17.24 12.96 16.29 14.47 16.1 14.77 16.09 15.16 16.26 15.47 16.42 15.79 16.75 15.99 17.11 16 17.46 16.01 17.8 15.83 17.99 15.53 19.35 13.37 19.35 10.63 17.99 8.47 17.85 8.24 17.63 8.08 17.37 8.02 17.11 7.96 16.84 8.01 16.61 8.15z",
+              "fill": "${fillColor}",
+              "fillOpacity": 0.5
+            },
+            {
+              "type": "path",
+              "pathData": "M14.6 4.08C14.34 3.94 14.02 3.97 13.8 4.16L9 8H7C5.9 8 5 8.9 5 10v4c0 1.1 0.9 2 2 2h2l4.8 3.84C14.03 20.02 14.34 20.05 14.6 19.91 14.85 19.76 15.01 19.49 15 19.2V4.8C15.01 4.51 14.85 4.24 14.6 4.09z",
+              "fill": "${fillColor}"
+            }
+          ]
+        }
+      ]
+    },
+    "AlexaSliderVolumeMedium": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor",
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of the icon. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+          "type": "string",
+          "default": "${environment.layoutDirection ? environment.layoutDirection : 'LTR'}"
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "scaleX": "${ (layoutDirection == 'RTL') ? -1 : 1 }",
+          "translateX": "${ (layoutDirection == 'RTL') ? 24 : 0 }",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M21 12C21 14.03 20.33 16.01 19.08 17.61 18.87 17.92 18.51 18.08 18.14 18.04 17.77 18 17.45 17.76 17.32 17.41 17.19 17.06 17.25 16.67 17.5 16.39 19.52 13.81 19.52 10.19 17.5 7.61 17.25 7.33 17.19 6.94 17.32 6.59 17.45 6.24 17.77 6 18.14 5.96 18.51 5.92 18.87 6.08 19.08 6.39 20.33 7.99 21 9.97 21 12z m-6.4-3.85C14.14 8.45 14 9.07 14.3 9.53 15.25 11.04 15.24 12.96 14.29 14.47 14.1 14.77 14.09 15.16 14.26 15.47 14.42 15.79 14.75 15.99 15.11 16 15.46 16.01 15.8 15.83 15.99 15.53 17.35 13.37 17.35 10.63 15.99 8.47 15.85 8.24 15.63 8.08 15.37 8.02 15.11 7.96 14.84 8.01 14.61 8.15z",
+              "fill": "${fillColor}",
+              "fillOpacity": 0.5
+            },
+            {
+              "type": "path",
+              "pathData": "M12.6 4.08C12.34 3.94 12.02 3.97 11.8 4.16L7 8H5C3.9 8 3 8.9 3 10v4c0 1.1 0.9 2 2 2h2l4.8 3.84C12.03 20.02 12.34 20.05 12.6 19.91 12.85 19.76 13.01 19.49 13 19.2V4.8C13.01 4.51 12.85 4.24 12.6 4.09z",
+              "fill": "${fillColor}"
+            }
+          ]
+        }
+      ]
+    },
+    "AlexaSliderVolumeHigh": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor",
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of the icon. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+          "type": "string",
+          "default": "${environment.layoutDirection ? environment.layoutDirection : 'LTR'}"
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "scaleX": "${ (layoutDirection == 'RTL') ? -1 : 1 }",
+          "translateX": "${ (layoutDirection == 'RTL') ? 24 : 0 }",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M19 12C19 14.03 18.33 16.01 17.08 17.61 16.87 17.92 16.51 18.08 16.14 18.04 15.77 18 15.45 17.76 15.32 17.41 15.19 17.06 15.25 16.67 15.5 16.39 17.52 13.81 17.52 10.19 15.5 7.61 15.25 7.33 15.19 6.94 15.32 6.59 15.45 6.24 15.77 6 16.14 5.96 16.51 5.92 16.87 6.08 17.08 6.39 18.33 7.99 19 9.97 19 12z m1.12-7.65C19.76 3.93 19.13 3.88 18.71 4.24 18.29 4.6 18.24 5.23 18.6 5.65 20.15 7.4 21.01 9.66 21.02 12c0 2.3-0.84 4.5-2.42 6.35C18.24 18.77 18.29 19.4 18.71 19.76 19.13 20.12 19.76 20.07 20.12 19.65c1.9-2.22 2.9-4.86 2.9-7.65 0-2.8-1-5.44-2.9-7.65z m-7.51 3.8C12.38 8.29 12.22 8.51 12.16 8.77 12.1 9.03 12.15 9.3 12.29 9.53 13.24 11.04 13.24 12.96 12.29 14.47 12.1 14.77 12.09 15.16 12.26 15.47 12.42 15.79 12.75 15.99 13.11 16 13.46 16.01 13.8 15.83 13.99 15.53 15.35 13.37 15.35 10.63 13.99 8.47 13.85 8.24 13.63 8.08 13.37 8.02 13.11 7.96 12.84 8.01 12.61 8.15z",
+              "fill": "${fillColor}",
+              "fillOpacity": 0.5
+            },
+            {
+              "type": "path",
+              "pathData": "M10.6 4.08C10.34 3.94 10.02 3.97 9.8 4.16L5 8H3C1.9 8 1 8.9 1 10v4c0 1.1 0.9 2 2 2h2l4.8 3.84C10.03 20.02 10.34 20.05 10.6 19.91 10.85 19.76 11.01 19.49 11 19.2V4.8C11.01 4.51 10.85 4.24 10.6 4.09z",
+              "fill": "${fillColor}"
+            }
+          ]
+        }
+      ]
+    },
+    "AlexaSliderVolumeOffSmall": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor",
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of the icon. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+          "type": "string",
+          "default": "${environment.layoutDirection ? environment.layoutDirection : 'LTR'}"
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "scaleX": "${ (layoutDirection == 'RTL') ? -1 : 1 }",
+          "translateX": "${ (layoutDirection == 'RTL') ? 24 : 0 }",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M16.6 4.08C16.34 3.94 16.02 3.97 15.8 4.16L11 8H9C7.9 8 7 8.9 7 10v4c0 1.1 0.9 2 2 2h2l4.8 3.84C16.03 20.02 16.34 20.05 16.6 19.91 16.85 19.76 17.01 19.49 17 19.2V4.8C17.01 4.51 16.85 4.24 16.6 4.09z",
+              "fill": "${fillColor}"
+            }
+          ]
+        }
+      ]
+    },
+    "shapeCircle": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 52,
+      "height": 52,
+      "parameters": [
+        "fillColor"
+      ],
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M26 0C11.64 0 0 11.64 0 26 0 40.36 11.64 52 26 52 40.36 52 52 40.36 52 26 52 11.64 40.36 0 26 0z",
+          "fill": "${fillColor}"
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "SettingsRadioButton": {
+      "description": "local copy of alexa-layouts' AlexaRadioButton, backed by the vendored SettingsRadioButtonAVG/SettingsRadioButtonAVGStyle. Colors are parameterised with settings-resources/color-theme defaults matching circular-list's radio visuals: radioButtonColor (selected ring + fill) defaults to @accentActiveColor, inactiveColor (unselected ring + focus halo) to @radioBorderColor, selectorColor (inner dot when selected) to @textSecondaryColor. Override any of them per call site as needed.",
+      "parameters": [
+        {
+          "name": "theme",
+          "type": "string",
+          "default": "dark"
+        },
+        {
+          "name": "primaryAction",
+          "type": "any"
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "default": "radio"
+        },
+        {
+          "name": "radioButtonHeight",
+          "type": "dimension",
+          "default": "@radioButtonDefaultHeight"
+        },
+        {
+          "name": "radioButtonWidth",
+          "type": "dimension",
+          "default": "@radioButtonDefaultWidth"
+        },
+        {
+          "name": "radioButtonColor",
+          "type": "color",
+          "description": "Selected-state ring and fill color. Defaults to the themed accent.",
+          "default": "@accentActiveColor"
+        },
+        {
+          "name": "inactiveColor",
+          "type": "color",
+          "description": "Unselected-state ring color (also the focus halo). Defaults to @radioBorderColor to match circular-list's radio visuals.",
+          "default": "@radioBorderColor"
+        },
+        {
+          "name": "selectorColor",
+          "type": "color",
+          "description": "Inner dot color when selected. Defaults to @textSecondaryColor to match circular-list's radio dot.",
+          "default": "@textSecondaryColor"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "entities",
+          "type": "any"
+        }
+      ],
+      "item": {
+        "type": "VectorGraphic",
+        "role": "radio",
+        "width": "${radioButtonWidth}",
+        "height": "${radioButtonHeight}",
+        "scale": "best-fit",
+        "align": "center",
+        "disabled": "${disabled}",
+        "accessibilityLabel": "${accessibilityLabel}",
+        "entities": "${entities}",
+        "source": "SettingsRadioButtonAVG",
+        "style": "SettingsRadioButtonAVGStyle",
+        "bind": [
+          {
+            "name": "isFocus",
+            "value": false
+          }
+        ],
+        "isFocus": "${isFocus}",
+        "fillColorOff": "${inactiveColor}",
+        "fillColorOn": "${radioButtonColor}",
+        "highlightColorOff": "${inactiveColor}",
+        "highlightColorOn": "${radioButtonColor}",
+        "selectorColor": "${selectorColor}",
+        "onPress": [
+          {
+            "type": "SetValue",
+            "property": "checked",
+            "value": "${!event.source.checked}"
+          },
+          "${primaryAction}"
+        ],
+        "onFocus": {
+          "type": "SetValue",
+          "property": "isFocus",
+          "value": true
+        },
+        "onBlur": {
+          "type": "SetValue",
+          "property": "isFocus",
+          "value": false
+        },
+        "onDown": {
+          "type": "SetValue",
+          "property": "isFocus",
+          "value": true
+        },
+        "onUp": {
+          "type": "SetValue",
+          "property": "isFocus",
+          "value": false
+        }
+      }
+    },
+    "SettingsText": {
+      "item": {
+        "type": "Text",
+        "color": "@defaultTextColor"
+      }
+    },
+    "SettingsProgressDot": {
+      "description": "local copy of alexa-layouts' AlexaProgressDot with dotColor plumbing, backed by SettingsProgressDotAVG. Internal building block of SettingsProgressDots.",
+      "parameters": [
+        "id",
+        "dotSize",
+        "dotColor",
+        "theme"
+      ],
+      "items": [
+        {
+          "type": "VectorGraphic",
+          "source": "SettingsProgressDotAVG",
+          "id": "${id}",
+          "scale": "best-fit",
+          "align": "center",
+          "width": "${dotSize * 1.5}",
+          "height": "${dotSize}",
+          "paddingEnd": "${dotSize/2}",
+          "paddingStart": "0",
+          "paddingRight": "${dotSize/2}",
+          "dotColor": "${dotColor ? dotColor : (theme == 'light' ? @colorComponentReversed : @colorComponent)}"
+        }
+      ]
+    },
+    "SettingsProgressDots": {
+      "description": "local copy of alexa-layouts' AlexaProgressDots (same three-dot load-in/load-out animation) with dotColor support, defaulting to @headerIconColor so the busy indicator follows the device color theme. Vendored because the Setup app's alexa-layouts copy has no dotColor plumbing.",
+      "parameters": [
+        {
+          "name": "theme",
+          "description": "Colors will be switched depending on the specified theme (light/dark) when dotColor is unset. Defaults to @currentTheme.",
+          "type": "string",
+          "default": "@currentTheme"
+        },
+        {
+          "name": "dotSize",
+          "description": "Size of the progress dot. Defaults to @dotSize.",
+          "type": "dimension",
+          "default": "@dotSize"
+        },
+        {
+          "name": "dotColor",
+          "description": "Color of the progress dots. Defaults to the color theme's @headerIconColor.",
+          "type": "color",
+          "default": "@headerIconColor"
+        },
+        {
+          "name": "componentId",
+          "description": "componentId. Required when there are multiple progress dots. Defaults to SettingsProgressDots.",
+          "type": "string",
+          "default": "SettingsProgressDots"
+        },
+        {
+          "name": "accessibilityLabel",
+          "description": "Voice over will read this string when the user selects this component.",
+          "type": "string"
+        },
+        {
+          "name": "entities",
+          "description": "Array of entity data bind to this layout",
+          "type": "any"
+        }
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "direction": "row",
+          "onMount": {
+            "type": "settingsProgressDotLoadingLoop",
+            "componentId": "${componentId}"
+          },
+          "handleTick": [
+            {
+              "minimumDelay": "@settingsDotAnimationFrequency",
+              "commands": [
+                {
+                  "type": "settingsProgressDotLoadingLoop",
+                  "componentId": "${componentId}"
+                }
+              ]
+            }
+          ],
+          "width": "${dotSize*4}",
+          "accessibilityLabel": "${accessibilityLabel}",
+          "entities": "${entities}",
+          "items": [
+            {
+              "type": "SettingsProgressDot",
+              "id": "${componentId}-dot1",
+              "dotSize": "${dotSize}",
+              "dotColor": "${dotColor}",
+              "theme": "${theme}"
+            },
+            {
+              "type": "SettingsProgressDot",
+              "id": "${componentId}-dot2",
+              "dotSize": "${dotSize}",
+              "dotColor": "${dotColor}",
+              "theme": "${theme}"
+            },
+            {
+              "type": "SettingsProgressDot",
+              "id": "${componentId}-dot3",
+              "dotSize": "${dotSize}",
+              "dotColor": "${dotColor}",
+              "theme": "${theme}"
+            }
+          ]
+        }
+      ]
+    },
+    "SettingsHeader": {
+      "item": {
+        "type": "AlexaHeader",
+        "theme": "@currentTheme"
+      }
+    },
+    "SettingsDivider": {
+      "item": {
+        "type": "Container",
+        "height": "0dp",
+        "width": "0dp"
+      }
+    },
+    "SettingsButton": {
+      "item": {
+        "type": "AlexaButton",
+        "theme": "@currentTheme"
+      }
+    },
+    "SettingsCheckbox": {
+      "item": {
+        "type": "AlexaCheckbox",
+        "theme": "@currentTheme"
+      }
+    },
+    "SettingsEditText": {
+      "item": {
+        "type": "EditText",
+        "color": "@defaultTextColor",
+        "hintColor": "${@currentTheme == 'light' ? @textColorSubdued : @defaultHintTextColor}"
+      }
+    },
+    "AlexaTextListItem": {
+      "parameters": [
+        {
+          "name": "theme",
+          "description": "Colors will be switched depending on the specified theme (light/dark). Default to dark theme",
+          "type": "string",
+          "default": "@currentTheme"
+        },
+        {
+          "name": "hideOrdinal",
+          "description": "Toggle to hide ordinal in list item. Defaults to false.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "hideDivider",
+          "description": "Toggle to hide the divider that appears at the bottom of each item to help separate it from the content below. Default to false",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "hideHorizontalMargin",
+          "description": "Toggle to hide the default left and right padding of the text list item. Except for TV Overlay Landscape.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "primaryText",
+          "description": "Primary text for each list item so that users can understand and select an item.",
+          "type": "string"
+        },
+        {
+          "name": "secondaryText",
+          "description": "Secondary text for each list item so that users can understand, the Metadata for an item.",
+          "type": "string"
+        },
+        {
+          "name": "tertiaryText",
+          "description": "Tertiary text for each list item so that users can understand.",
+          "type": "string"
+        },
+        {
+          "name": "secondaryTextPosition",
+          "description": "The position of Secondary text, can be top or bottom.",
+          "type": "string",
+          "default": "bottom"
+        },
+        {
+          "name": "secondaryTextMaxLinesAtTop",
+          "description": "Maxium number of lines the secondary text can take. Takes effect only for non-hubWidgetMedium and when the secondary text postion is 'top'. Defaults to 1",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "tertiaryTextPosition",
+          "description": "The position of Tertiary text, can be end or bottom.",
+          "type": "string",
+          "default": "end"
+        },
+        {
+          "name": "ratingNumber",
+          "description": "The rating for rendering stars. Only works when ratingSlotMode is multiple.",
+          "type": "number",
+          "default": -1
+        },
+        {
+          "name": "ratingText",
+          "description": "The text shown besides the rating",
+          "type": "string"
+        },
+        {
+          "name": "ratingSlotMode",
+          "description": "The mode for single-asset or multiple-asset",
+          "type": "string",
+          "default": "multiple"
+        },
+        {
+          "name": "ratingGraphicType",
+          "description": "The type for the rating graphic, options are AVG or image. If user selected image, they need to supply resource in the graphic parameters. Default to AVG if no valued provided",
+          "type": "string",
+          "default": "AVG"
+        },
+        {
+          "name": "singleRatingGraphicWidth",
+          "description": "The width for single rating graphic.",
+          "type": "dimension"
+        },
+        {
+          "name": "singleRatingGraphic",
+          "description": "The resource for rating graphic.",
+          "type": "any"
+        },
+        {
+          "name": "fullRatingGraphic",
+          "description": "The resource for full rating AVG. Default to full AVG icon if no value provided",
+          "type": "any",
+          "default": "full"
+        },
+        {
+          "name": "halfRatingGraphic",
+          "description": "The resource for half rating AVG. Default to half AVG icon if no value provided",
+          "type": "any"
+        },
+        {
+          "name": "emptyRatingGraphic",
+          "description": "The resource for empty rating AVG. Default to empty AVG icon if no value provided",
+          "type": "any",
+          "default": "empty"
+        },
+        {
+          "name": "imageThumbnailSource",
+          "description": "URI for the image",
+          "type": "string"
+        },
+        {
+          "name": "infoIcon",
+          "description": "If present, info icon is shown on the right end of the each list item"
+        },
+        {
+          "name": "primaryActionInfoIcon",
+          "description": "primary action for the info icon which is executed on pressing it"
+        },
+        {
+          "name": "imageScale",
+          "description": "Scale setting for the image. Options are none, fill, best-fit, best-fill, best-fit-down. Default to best-fit",
+          "type": "string",
+          "default": "best-fit"
+        },
+        {
+          "name": "imageAlignment",
+          "description": "Alignment setting for the image. Options are bottom, bottom-left, bottom-right, center, left, right, top, top-left, top-right. Default to center",
+          "type": "string",
+          "default": "center"
+        },
+        {
+          "name": "imageBlurredBackground",
+          "description": "Set a blurred version of the image to appear behind the image to create a visually consistent container size",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "imageRoundedCorner",
+          "description": "Whether to use rounded corners for the image. Only used for Hub Widget Medium and always set to true.",
+          "type": "boolean"
+        },
+        {
+          "name": "primaryAction",
+          "description": "The action that is triggered when the item is selected.",
+          "type": "any"
+        },
+        {
+          "name": "touchForward",
+          "description": "Toggle to switch between touch forward and voice forward. Defaults to false, voice forward",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "entities",
+          "description": "Array of entity data bind to this layout",
+          "type": "any"
+        },
+        {
+          "name": "gestures",
+          "description": "Array of gesture handlers",
+          "type": "any"
+        },
+        {
+          "name": "bind",
+          "description": "Array of bindings",
+          "type": "any"
+        },
+        {
+          "name": "imageThumbnailShadow",
+          "description": "Boolean to turn the drop shadow on or off on the image",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "textAlignmentCenter",
+          "description": "Boolean to set the text to be center aligned for Hub Round only when hideOrdinal is true",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of AlexaTextListItem. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+          "type": "string",
+          "default": "${environment.layoutDirection}"
+        },
+        {
+          "name": "disabled",
+          "description": "Enable / disable text list item",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "tertiaryTextAction",
+          "description": "Action to be performed on press of Tertiary text.",
+          "type": "any"
+        },
+        {
+          "name": "tertiaryTextColor",
+          "description": "The color of Tertiary text.",
+          "type": "string",
+          "default": "@defaultTextColor"
+        },
+        {
+          "name": "clickable",
+          "description": "Enable / disable touch wrapper",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "items": [
+        {
+          "when": "${@viewportProfile != @hubWidgetMedium}",
+          "type": "TouchWrapper",
+          "disabled": "${!clickable || disabled}",
+          "opacity": "${disabled && @viewportProfile != @hubLandscapeXSmall && @viewportProfile != @hubRoundSmall ? 0.5 : 1}",
+          "entities": "${entities}",
+          "onPress": "${primaryAction}",
+          "items": [
+            {
+              "type": "Frame",
+              "style": "${@viewportProfile == @tvLandscapeOverlay ? (theme == 'light' ? 'touchableTextListItemLight' : 'touchableTextListItemDark') : 'onPressStyle'}",
+              "inheritParentState": true,
+              "layoutDirection": "${layoutDirection}",
+              "bind": [
+                {
+                  "name": "containerPaddingStart",
+                  "value": "${hideHorizontalMargin ? ((@viewportProfile != @tvLandscapeOverlay) ? 0 : '@listItemMarginLeft') : @listItemMarginLeft}"
+                },
+                {
+                  "name": "containerPaddingEnd",
+                  "value": "${hideHorizontalMargin ? ((@viewportProfile != @tvLandscapeOverlay) ? 0 : '@listItemMarginRight') : @listItemMarginRight}"
+                }
+              ],
+              "items": [
+                {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "@listItemMaxHeight",
+                  "paddingStart": "${containerPaddingStart}",
+                  "paddingEnd": "${containerPaddingEnd}",
+                  "paddingLeft": "${containerPaddingStart}",
+                  "paddingRight": "${containerPaddingEnd}",
+                  "inheritParentState": true,
+                  "bind": [
+                    {
+                      "name": "aplVersion",
+                      "value": "${environment.aplVersion}",
+                      "type": "number"
+                    },
+                    {
+                      "name": "alignItemsPosition",
+                      "value": "${@viewportProfileCategory == @hubRound && textAlignmentCenter && hideOrdinal ? 'center': (aplVersion >= 1.7 ? 'start' : (layoutDirection != 'RTL' ? 'left' : 'right'))}"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "justifyContent": "start",
+                      "paddingTop": "${touchForward ? '@listItemPaddingTopTouchForward' : '@listItemPaddingTopVoiceForward'}",
+                      "paddingBottom": "${touchForward ? '@listItemPaddingBottomTouchForward' : '@listItemPaddingBottomVoiceForward'}",
+                      "bind": [
+                        {
+                          "name": "listTextPaddingTop",
+                          "type": "dimension",
+                          "value": "${(touchForward ? @listItemOrdinalContainerHeightTouchForward : @listItemOrdinalContainerHeightVoiceForward) >= @ordinalDiameter ? '0' : (@ordinalDiameter - (touchForward ? @listItemOrdinalContainerHeightTouchForward : @listItemOrdinalContainerHeightVoiceForward))/2}"
+                        }
+                      ],
+                      "inheritParentState": true,
+                      "items": [
+                        {
+                          "when": "${!hideOrdinal}",
+                          "type": "Container",
+                          "justifyContent": "${(imageThumbnailSource && @viewportProfile != @tvLandscapeOverlay) ? 'center' : 'start'}",
+                          "paddingTop": "${secondaryText && secondaryTextPosition == 'top' && (!imageThumbnailSource || @viewportProfile == @tvLandscapeOverlay) ? @listItemSecondaryTextContainerHeight : 0}",
+                          "inheritParentState": true,
+                          "item": {
+                            "type": "Container",
+                            "bind": [
+                              {
+                                "name": "OrdinalContainerPaddingEnd",
+                                "value": "${(imageThumbnailSource && @viewportProfile != @tvLandscapeOverlay) ? @listItemThumbnailLeftPadding : @listItemOrdinalRightPadding}"
+                              }
+                            ],
+                            "paddingEnd": "${OrdinalContainerPaddingEnd}",
+                            "paddingStart": "0",
+                            "paddingRight": "${OrdinalContainerPaddingEnd}",
+                            "alignItems": "center",
+                            "direction": "row",
+                            "height": "${(touchForward ? @listItemOrdinalContainerHeightTouchForward : @listItemOrdinalContainerHeightVoiceForward) > @ordinalDiameter ? (touchForward ? @listItemOrdinalContainerHeightTouchForward : @listItemOrdinalContainerHeightVoiceForward) : @ordinalDiameter}",
+                            "inheritParentState": true,
+                            "item": {
+                              "type": "AlexaOrdinal",
+                              "ordinalText": "${ordinal}",
+                              "theme": "${theme}",
+                              "inheritParentState": true
+                            }
+                          }
+                        },
+                        {
+                          "type": "Container",
+                          "display": "${imageThumbnailSource && @viewportProfile != @tvLandscapeOverlay ? 'normal' : 'none'}",
+                          "justifyContent": "center",
+                          "inheritParentState": true,
+                          "item": {
+                            "type": "Container",
+                            "paddingEnd": "@listItemThumbnailRightPadding",
+                            "paddingStart": "0",
+                            "paddingRight": "@listItemThumbnailRightPadding",
+                            "justifyContent": "center",
+                            "direction": "row",
+                            "height": "@listItemImageThumbnailHeight",
+                            "inheritParentState": true,
+                            "item": {
+                              "type": "AlexaImage",
+                              "theme": "${theme}",
+                              "imageSource": "${imageThumbnailSource}",
+                              "imageHeight": "@listItemImageThumbnailHeight",
+                              "imageWidth": "@listItemImageThumbnailWidth",
+                              "imageScale": "${imageScale}",
+                              "imageAlignment": "${imageAlignment}",
+                              "imageBlurredBackground": "${imageBlurredBackground}",
+                              "inheritParentState": true,
+                              "imageShadow": "${imageThumbnailShadow}"
+                            }
+                          }
+                        },
+                        {
+                          "type": "Container",
+                          "grow": 1,
+                          "shrink": 1,
+                          "justifyContent": "${(imageThumbnailSource && @viewportProfile != @tvLandscapeOverlay) ? 'center' : 'start'}",
+                          "alignItems": "${alignItemsPosition}",
+                          "width": "@listItemTextMaxWidth",
+                          "paddingTop": "${(@viewportProfile == @hubLandscapeXSmall || @viewportProfile == @hubRoundSmall) ? '0dp' : listTextPaddingTop}",
+                          "inheritParentState": true,
+                          "items": [
+                            {
+                              "type": "SettingsText",
+                              "display": "${secondaryText && secondaryTextPosition == 'top' ? 'normal' : 'none'}",
+                              "inheritParentState": true,
+                              "text": "${secondaryText}",
+                              "textAlign": "${alignItemsPosition}",
+                              "style": "${(@viewportProfile == @hubLandscapeXSmall || @viewportProfile == @hubRoundSmall) ? (touchForward ? @listItemSecondaryTextFontStyleTouchForward : @listItemSecondaryTextFontStyleVoiceForward) : @listItemSecondaryTextFontStyle}",
+                              "opacity": "@opacitySecondary",
+                              "maxLines": "${secondaryTextMaxLinesAtTop}",
+                              "maxWidth": "@listItemTextMaxWidth",
+                              "paddingBottom": "@listItemIntraTextSpacing"
+                            },
+                            {
+                              "type": "SettingsText",
+                              "style": "${touchForward ? '@listItemFontStyleTouchForward' : '@listItemFontStyleVoiceForward'}",
+                              "inheritParentState": true,
+                              "opacity": "${(@viewportProfile == @hubLandscapeXSmall || @viewportProfile == @hubRoundSmall) && disabled ? 0.3 : 1}",
+                              "textAlign": "${alignItemsPosition}",
+                              "maxLines": "${secondaryText && (tertiaryText || (ratingNumber > 0)) && (@viewportProfile == @tvLandscapeOverlay) ? 2 : (secondaryText && (@viewportProfile == @tvLandscapeOverlay) ? 3 : 5)}",
+                              "text": "${primaryText}",
+                              "maxWidth": "@listItemTextMaxWidth"
+                            },
+                            {
+                              "type": "SettingsText",
+                              "display": "${secondaryText && secondaryTextPosition == 'bottom' ? 'normal' : 'none'}",
+                              "inheritParentState": true,
+                              "text": "${secondaryText}",
+                              "textAlign": "${alignItemsPosition}",
+                              "style": "${(@viewportProfile == @hubLandscapeXSmall || @viewportProfile == @hubRoundSmall) ? (touchForward ? @listItemSecondaryTextFontStyleTouchForward : @listItemSecondaryTextFontStyleVoiceForward) : @listItemSecondaryTextFontStyle}",
+                              "opacity": "@opacitySecondary",
+                              "maxLines": 2,
+                              "maxWidth": "@listItemTextMaxWidth",
+                              "paddingTop": "@listItemIntraTextSpacing"
+                            },
+                            {
+                              "type": "TouchWrapper",
+                              "items": [
+                                {
+                                  "type": "SettingsText",
+                                  "display": "${tertiaryText && (tertiaryTextPosition == 'bottom' || @viewportProfile == @tvLandscapeOverlay || @viewportProfileCategory == @hubRound) ? 'normal' : 'none'}",
+                                  "inheritParentState": true,
+                                  "text": "${tertiaryText}",
+                                  "textAlign": "${alignItemsPosition}",
+                                  "style": "${(@viewportProfile == @hubLandscapeXSmall || @viewportProfile == @hubRoundSmall) ? (touchForward ? @listItemSecondaryTextFontStyleTouchForward : @listItemSecondaryTextFontStyleVoiceForward) : @listItemSecondaryTextFontStyle}",
+                                  "maxLines": 1,
+                                  "opacity": "${@viewportProfileGroup == @mobile ? @opacitySecondary : 1}",
+                                  "maxWidth": "@listItemTextMaxWidth",
+                                  "color": "${(tertiaryTextColor != '@colorText') ? tertiaryTextColor : ((theme == 'light') ? '@colorTextReversed' : '@colorText')}"
+                                }
+                              ],
+                              "onPress": "${tertiaryTextAction}"
+                            },
+                            {
+                              "type": "AlexaRating",
+                              "display": "${ratingNumber >= 0 ? 'normal' : 'none'}",
+                              "inheritParentState": true,
+                              "ratingNumber": "${ratingNumber}",
+                              "ratingText": "${ratingText}",
+                              "ratingSlotMode": "${ratingSlotMode}",
+                              "ratingGraphicType": "${ratingGraphicType}",
+                              "singleRatingGraphicWidth": "${singleRatingGraphicWidth}",
+                              "singleRatingGraphic": "${singleRatingGraphic}",
+                              "fullRatingGraphic": "${fullRatingGraphic}",
+                              "halfRatingGraphic": "${halfRatingGraphic}",
+                              "emptyRatingGraphic": "${emptyRatingGraphic}",
+                              "theme": "${theme}",
+                              "opacity": "@opacitySecondary",
+                              "layoutDirection": "${layoutDirection}"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Container",
+                          "display": "${tertiaryText && (tertiaryTextPosition == 'end' || tertiaryTextPosition == 'right') && @viewportProfile != @tvLandscapeOverlay && @viewportProfileCategory != @hubRound ? 'normal' : 'none'}",
+                          "justifyContent": "${(imageThumbnailSource && @viewportProfile != @tvLandscapeOverlay) ? 'center' : 'start'}",
+                          "grow": 1,
+                          "maxWidth": "@listItemTertiaryTextMaxWidth",
+                          "paddingTop": "${secondaryTextPosition == 'top' && secondaryText != '' ? @listItemSecondaryTextContainerHeight : 0}",
+                          "paddingStart": "@listItemTertiaryTextLeftPadding",
+                          "paddingLeft": "@listItemTertiaryTextLeftPadding",
+                          "inheritParentState": true,
+                          "items": [
+                            {
+                              "type": "TouchWrapper",
+                              "items": [
+                                {
+                                  "type": "SettingsText",
+                                  "style": "${touchForward ? '@listItemTertiaryFontStyleTouchForward' : '@listItemTertiaryFontStyleVoiceForward'}",
+                                  "inheritParentState": true,
+                                  "height": "${touchForward ? @listItemOrdinalContainerHeightTouchForward : @listItemOrdinalContainerHeightVoiceForward}",
+                                  "textAlignVertical": "center",
+                                  "textAlign": "${aplVersion >= 1.7 ? (@viewportProfileGroup == @mobile ? 'start' : 'end') : (@viewportProfileGroup == @mobile ? (layoutDirection != 'RTL' ? 'left' : 'right') : (layoutDirection != 'RTL' ? 'right' : 'left'))}",
+                                  "color": "${(tertiaryTextColor != '@colorText') ? tertiaryTextColor : ((theme == 'light') ? '@colorTextReversed' : '@colorText')}",
+                                  "maxLines": 1,
+                                  "opacity": "${@viewportProfileGroup == @mobile ? @opacitySecondary : 1}",
+                                  "text": "${tertiaryText}"
+                                }
+                              ],
+                              "onPress": "${tertiaryTextAction}"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Container",
+                          "display": "${infoIcon && @viewportProfile != @tvLandscapeOverlay ? 'normal' : 'none'}",
+                          "justifyContent": "center",
+                          "inheritParentState": true,
+                          "item": {
+                            "type": "Container",
+                            "paddingEnd": "@listItemThumbnailRightPadding",
+                            "paddingStart": "0",
+                            "paddingRight": "@listItemThumbnailRightPadding",
+                            "justifyContent": "center",
+                            "direction": "row",
+                            "height": 60,
+                            "inheritParentState": true,
+                            "item": {
+                              "type": "AlexaIconButton",
+                              "theme": "${theme}",
+                              "buttonSize": "60dp",
+                              "primaryAction": "${primaryActionInfoIcon}",
+                              "vectorSource": "M12,1C5.925,1,1,5.925,1,12s4.925,11,11,11s11-4.925,11-11S18.075,1,12,1z M14,17c0,1.105-0.895,2-2,2s-2-0.895-2-2v-5 c0-1.105,0.895-2,2-2s2,0.895,2,2V17z M12,8c-1.105,0-2-0.895-2-2c0-1.105,0.895-2,2-2s2,0.895,2,2C14,7.105,13.105,8,12,8z"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "display": "${(!hideDivider && @viewportProfile != @tvLandscapeOverlay) ? 'normal' : 'none'}",
+                      "type": "SettingsDivider",
+                      "theme": "${theme}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "gestures": "${gestures}",
+          "bind": "${bind}"
+        },
+        {
+          "when": "${@viewportProfile == @hubWidgetMedium}",
+          "type": "TouchWrapper",
+          "entities": "${entities}",
+          "disabled": "${!clickable || disabled}",
+          "opacity": "${disabled ? 0.5 : 1}",
+          "onPress": "${primaryAction}",
+          "items": [
+            {
+              "type": "Container",
+              "width": "100%",
+              "inheritParentState": true,
+              "items": [
+                {
+                  "type": "Container",
+                  "direction": "row",
+                  "justifyContent": "start",
+                  "paddingTop": "@spacingXSmall",
+                  "paddingBottom": "@spacingXSmall",
+                  "paddingStart": "@marginHorizontal",
+                  "paddingEnd": "@marginHorizontal",
+                  "paddingLeft": "@marginHorizontal",
+                  "paddingRight": "@marginHorizontal",
+                  "inheritParentState": true,
+                  "bind": [
+                    {
+                      "name": "primaryTextMaxLines",
+                      "value": "${imageThumbnailSource && secondaryText ? 1 : 2}"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "type": "Container",
+                      "display": "${imageThumbnailSource ? 'normal' : 'none'}",
+                      "justifyContent": "center",
+                      "inheritParentState": true,
+                      "item": {
+                        "type": "Container",
+                        "paddingEnd": "@spacingXSmall",
+                        "paddingStart": "0",
+                        "paddingRight": "@spacingXSmall",
+                        "justifyContent": "center",
+                        "direction": "row",
+                        "height": "@listItemImageThumbnailSize",
+                        "inheritParentState": true,
+                        "item": {
+                          "type": "AlexaImage",
+                          "theme": "${theme}",
+                          "imageSource": "${imageThumbnailSource}",
+                          "imageHeight": "@listItemImageThumbnailSize",
+                          "imageWidth": "@listItemImageThumbnailSize",
+                          "imageScale": "${imageScale}",
+                          "imageAlignment": "${imageAlignment}",
+                          "imageBlurredBackground": "${imageBlurredBackground}",
+                          "inheritParentState": true,
+                          "imageRoundedCorner": true,
+                          "imageShadow": "${imageThumbnailShadow}"
+                        }
+                      }
+                    },
+                    {
+                      "type": "Container",
+                      "grow": 1,
+                      "shrink": 1,
+                      "justifyContent": "${imageThumbnailSource ? 'center' : 'start'}",
+                      "alignItems": "start",
+                      "width": "100%",
+                      "inheritParentState": true,
+                      "items": [
+                        {
+                          "type": "SettingsText",
+                          "style": "${imageThumbnailSource ? @listItemPrimaryTextStyleWithImage : @listItemPrimaryTextStyleDefault}",
+                          "inheritParentState": true,
+                          "textAlign": "start",
+                          "maxLines": "${primaryTextMaxLines}",
+                          "text": "${primaryText}"
+                        },
+                        {
+                          "type": "SettingsText",
+                          "display": "${secondaryText ? 'normal' : 'none'}",
+                          "inheritParentState": true,
+                          "text": "${secondaryText}",
+                          "textAlign": "start",
+                          "style": "textStyleCaption",
+                          "opacity": "@opacitySecondary",
+                          "maxLines": 1
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "display": "${!hideDivider ? 'normal' : 'none'}",
+                  "type": "SettingsDivider",
+                  "theme": "${theme}"
+                }
+              ]
+            }
+          ],
+          "gestures": "${gestures}",
+          "bind": "${bind}"
+        }
+      ]
+    },
+    "SettingsAlexaTextListItem": {
+      "parameters": [
+        "primaryText",
+        "secondaryText",
+        "primaryAction",
+        "display",
+        "disabled",
+        {
+          "name": "hideSecondaryText",
+          "type": "boolean",
+          "default": "@hideSecondaryText"
+        },
+        {
+          "name": "retrievingText",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "showRetrievingText",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "isRetrieving",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "emphasizeSecondary",
+          "description": "Forwarded to SettingsTextListItem. When true, the secondary line is emphasized and the primary label de-emphasized. Has no effect while isRetrieving suppresses the secondary text, since the swap is gated on a secondary line actually being rendered.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "primaryFontFamily",
+          "description": "Font family for the primary text, forwarded to SettingsTextListItem. Defaults to Alexa Sans Text so existing consumers are unchanged.",
+          "type": "string",
+          "default": "Alexa Sans Text, sans-serif"
+        },
+        {
+          "name": "paddingEnd",
+          "description": "End padding of the row pill, forwarded to SettingsTextListItem's paddingEnd. Defaults to 24dp so existing consumers are unchanged.",
+          "type": "dimension",
+          "default": "24dp"
+        },
+        {
+          "name": "paddingStart",
+          "description": "Start padding of the row pill, forwarded to SettingsTextListItem's paddingStart. Defaults to 24dp so existing consumers are unchanged.",
+          "type": "dimension",
+          "default": "24dp"
+        },
+        {
+          "name": "secondaryFontFamily",
+          "description": "Font family for the secondary text, forwarded to SettingsTextListItem. Defaults to Alexa Sans Text so existing consumers are unchanged.",
+          "type": "string",
+          "default": "Alexa Sans Text, sans-serif"
+        }
+      ],
+      "item": {
+        "type": "SettingsTextListItem",
+        "primaryFontFamily": "${primaryFontFamily}",
+            "paddingStart": "${paddingStart}",
+            "paddingEnd": "${paddingEnd}",
+        "secondaryFontFamily": "${secondaryFontFamily}",
+        "primaryText": "${primaryText}",
+        "secondaryText": "${isRetrieving ? (showRetrievingText ? retrievingText : '') : (hideSecondaryText ? '' : secondaryText)}",
+        "display": "${display}",
+        "primaryAction": "${primaryAction}",
+        "disabled": "${isRetrieving || disabled}",
+        "emphasizeSecondary": "${emphasizeSecondary}"
+      }
+    },
+    "SettingsTextListItem": {
+      "description": "circular variant of SettingsTextListItem. Renders as a capsule pill that grows as it passes through the visible center of the parent Sequence.",
+      "parameters": [
+        {
+          "name": "primaryText",
+          "description": "Primary text for each list item so that users can understand and select an item.",
+          "type": "string"
+        },
+        {
+          "name": "secondaryText",
+          "description": "Secondary text for each list item so that users can understand, the Metadata for an item.",
+          "type": "string"
+        },
+        {
+          "name": "primaryAction",
+          "description": "The action that is triggered when the item is selected.",
+          "type": "any"
+        },
+        {
+          "name": "display",
+          "description": "Controls visibility of the item. Defaults to normal.",
+          "default": "normal"
+        },
+        {
+          "name": "disabled",
+          "description": "Enable / disable list item",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "hideOrdinal",
+          "description": "Toggle to hide ordinal in list item. Defaults to true.",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "touchForward",
+          "description": "Toggle to switch between touch forward and voice forward. Defaults to false, voice forward.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "textAlignmentCenter",
+          "description": "Boolean to set the text to be center aligned.",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "hideDivider",
+          "description": "Toggle to hide the divider. Defaults to true.",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "withSwitch",
+          "description": "When true, renders an AlexaSwitch on the right side of the pill.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "checked",
+          "description": "The checked state of the switch when withSwitch is true.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "thumbColor",
+          "description": "Color of the switch thumb (inner circle) when withSwitch is true. Defaults to #C6D4FB when checked and #FFFFFF when unchecked.",
+          "type": "color",
+          "default": "${checked ? @switchThumbCheckedColor : @switchThumbUncheckedColor}"
+        },
+        {
+          "name": "id",
+          "description": "Unique identifier for the list item, used to derive child component IDs.",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "infoIcon",
+          "description": "When truthy, shows a tappable info (i) button on the right of the pill. Used by connected Bluetooth devices.",
+          "type": "any"
+        },
+        {
+          "name": "primaryActionInfoIcon",
+          "description": "Command(s) executed when the info button is pressed.",
+          "type": "any"
+        },
+        {
+          "name": "emphasizeSecondary",
+          "description": "When true and a secondary line is being rendered, the secondary text is emphasized (@primaryTextColor instead of @textSecondaryColor) and the primary label is de-emphasized (16dp at 0.6 opacity instead of 24dp). Mirrors SettingsRadioListItem.emphasizeSecondary and the CircularList pill's swap, e.g. the Night Mode start/end rows where the time matters more than the label. Gated on the same condition as the secondary line's own 'when', so a switch row or an item with no secondary text keeps the primary label at full size.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "primaryFontFamily",
+          "description": "Font family for the primary text. Defaults to the previous hardcoded Alexa Sans Text so existing consumers are unchanged.",
+          "type": "string",
+          "default": "Alexa Sans Text, sans-serif"
+        },
+        {
+          "name": "paddingEnd",
+          "description": "End padding of the pill Frame (gap from the content - for switch rows, from the switch - to the pill's right edge). Defaults to the previous hardcoded 24dp so existing consumers are unchanged; SettingsToggleScreen passes 30dp.",
+          "type": "dimension",
+          "default": "24dp"
+        },
+        {
+          "name": "paddingStart",
+          "description": "Start padding of the pill Frame (gap from the pill's left edge to the content). Defaults to the previous hardcoded 24dp so existing consumers are unchanged; SettingsToggleScreen passes 30dp.",
+          "type": "dimension",
+          "default": "24dp"
+        },
+        {
+          "name": "secondaryFontFamily",
+          "description": "Font family for the secondary text. Defaults to the previous hardcoded Alexa Sans Text so existing consumers are unchanged.",
+          "type": "string",
+          "default": "Alexa Sans Text, sans-serif"
+        }
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "width": "100%",
+          "alignItems": "center",
+          "paddingBottom": "${settingsPageRowGap != null ? settingsPageRowGap : 8}dp",
+          "display": "${display}",
+          "bind": [
+            {
+              "name": "dist",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "ItemScale",
+              "type": "number",
+              "value": 1
+            },
+            {
+              "name": "ItemOpacity",
+              "type": "number",
+              "value": "${disabled ? 0.4 : (dist <= 0.5 ? 1.0 : (dist <= 1.5 ? 1.0 - (dist - 0.5) * 0.3 : (dist <= 2.5 ? 0.7 - (dist - 1.5) * 0.4 : (dist <= 3.5 ? 0.3 - (dist - 2.5) * 0.3 : 0))))}"
+            }
+          ],
+          "handleVisibilityChange": [
+            {
+              "commands": [
+                {
+                  "type": "SetValue",
+                  "property": "dist",
+                  "value": "${(1 - event.visibleRegionPercentage) * 3.5}"
+                },
+                {
+                  "type": "SetValue",
+                  "property": "ItemScale",
+                  "value": "${dist <= 0.5 ? 1.0 : (dist <= 1.5 ? 1.0 - (dist - 0.5) * 0.1 : (dist <= 2.5 ? 0.9 - (dist - 1.5) * 0.15 : (dist <= 3.5 ? 0.75 - (dist - 2.5) * 0.1 : 0.65)))}"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "type": "TouchWrapper",
+              "width": "330dp",
+              "disabled": "${disabled}",
+              "onPress": "${primaryAction}",
+              "item": {
+                "type": "Frame",
+                "width": "100%",
+                "minHeight": "82.5dp",
+                "borderRadius": "57.5dp",
+                "opacity": "${ItemOpacity}",
+                "inheritParentState": true,
+                "style": "onPressStyle",
+                "paddingStart": "${paddingStart}",
+                "paddingEnd": "${paddingEnd}",
+                "paddingTop": "16dp",
+                "paddingBottom": "16dp",
+                "transform": [
+                  {
+                    "scale": "${ItemScale}"
+                  }
+                ],
+                "item": {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "100%",
+                  "direction": "${withSwitch || infoIcon ? 'row' : 'column'}",
+                  "alignItems": "center",
+                  "justifyContent": "${withSwitch || infoIcon ? 'start' : 'center'}",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "grow": "${withSwitch || infoIcon ? 1 : 0}",
+                      "shrink": 1,
+                      "width": "${withSwitch || infoIcon ? 'auto' : '100%'}",
+                      "alignItems": "${withSwitch || infoIcon ? 'start' : 'center'}",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "width": "100%",
+                          "textAlign": "${withSwitch || infoIcon ? 'start' : 'center'}",
+                          "text": "${primaryText}",
+                          "fontFamily": "${primaryFontFamily}",
+                          "fontSize": "${emphasizeSecondary && secondaryText && !withSwitch ? @pillSecondaryFontSize : @pillPrimaryFontSize}dp",
+                          "color": "${emphasizeSecondary && secondaryText && !withSwitch ? @pillSecondaryTextColor : @pillPrimaryTextColor}",
+                          "maxLines": 3
+                        },
+                        {
+                          "when": "${secondaryText && !withSwitch}",
+                          "type": "Text",
+                          "width": "100%",
+                          "textAlign": "${infoIcon ? 'start' : 'center'}",
+                          "text": "${secondaryText}",
+                          "fontFamily": "${secondaryFontFamily}",
+                          "fontSize": "${emphasizeSecondary ? @pillPrimaryFontSize : @pillSecondaryFontSize}dp",
+                          "color": "${emphasizeSecondary ? @pillPrimaryTextColor : @pillSecondaryTextColor}",
+                          "maxLines": 2,
+                          "paddingTop": "2dp"
+                        }
+                      ]
+                    },
+                    {
+                      "when": "${withSwitch}",
+                      "type": "CustomAlexaSwitch",
+                      "id": "${id}_switch",
+                      "checked": "${checked}",
+                      "disabled": "${disabled}",
+                      "switchWidth": "50dp",
+                      "switchHeight": "30dp",
+                      "activeColor": "@accentActiveColor",
+                      "thumbColor": "${thumbColor}",
+                      "primaryAction": "${primaryAction}"
+                    },
+                    {
+                      "when": "${infoIcon}",
+                      "type": "AlexaIconButton",
+                      "theme": "@currentTheme",
+                      "buttonSize": "60dp",
+                      "primaryAction": "${primaryActionInfoIcon}",
+                      "vectorSource": "M12,1C5.925,1,1,5.925,1,12s4.925,11,11,11s11-4.925,11-11S18.075,1,12,1z M14,17c0,1.105-0.895,2-2,2s-2-0.895-2-2v-5 c0-1.105,0.895-2,2-2s2,0.895,2,2V17z M12,8c-1.105,0-2-0.895-2-2c0-1.105,0.895-2,2-2s2,0.895,2,2C14,7.105,13.105,8,12,8z"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "SettingsSubHeading": {
+      "description": "Sub-Heading within list of settings",
+      "parameters": [
+        {
+          "name": "title",
+          "description": "Title shown above the slider.",
+          "type": "string"
+        },
+        {
+          "name": "titlePaddingBottom",
+          "type": "dimension",
+          "default": "@subHeadingBottomMargin"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "default": "${title}"
+        }
+      ],
+      "item": {
+        "type": "SettingsText",
+        "id": "${id}",
+        "text": "${title}",
+        "fontSize": "@fontSizeMedium",
+        "lineHeight": "@subHeadingLineHeight",
+        "paddingBottom": "${titlePaddingBottom}",
+        "paddingTop": "${@subHeadingTopMargin + @layoutMarginBottom}",
+        "paddingStart": "@listItemMarginLeft",
+        "paddingEnd": "@listItemMarginRight"
+      }
+    },
+    "SettingsSlider": {
+      "description": "Pill-style slider with fill bar. Supports horizontal and vertical orientation.",
+      "parameters": [
+        {
+          "name": "setting",
+          "description": "Name of the setting to bind slider to",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "description": "Unique id to assign to slider",
+          "type": "string"
+        },
+        {
+          "name": "totalSliderValue",
+          "description": "The total value of AlexaSlider",
+          "type": "number",
+          "default": 100
+        },
+        {
+          "name": "useProgressOverride",
+          "description": "Boolean to indicate if slider progress value should be set from progressOverride",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "progressOverride",
+          "description": "Value representing the override for slider progress",
+          "type": "number"
+        },
+        {
+          "name": "updateSettingsOnMove",
+          "description": "Updates the setting as user moves their finger on the slider. WARNING: UX will look laggy for settings that has high set latency",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "orientation",
+          "description": "Slider orientation: 'horizontal' (default, left to right) or 'vertical' (bottom to top).",
+          "type": "string",
+          "default": "horizontal"
+        },
+        {
+          "name": "iconLeftGraphicSource",
+          "description": "The URL or direct reference to a vector graphic to the left icon. Default is AlexaSliderVolumeOff.",
+          "type": "string"
+        },
+        {
+          "name": "iconLeftOffGraphicSource",
+          "description": "Optional vector graphic shown in place of iconLeftGraphicSource while the slider value is 0 (Figma Slider-Chunky 'Level=0% (off)'), e.g. ic_slider_volume_off for a volume slider. Empty (default) keeps iconLeftGraphicSource at every value; the icon still switches to @colorIcon at 0 so it stays visible without a fill behind it.",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "title",
+          "description": "Title shown above the slider.",
+          "type": "string"
+        },
+        {
+          "name": "setSettings",
+          "description": "Array of names of the settings to set when slider is changed",
+          "type": "string[]",
+          "default": []
+        },
+        {
+          "name": "accessibilityLabel",
+          "description": "Custom accessibility label for screen readers. If not provided, uses title or setting name.",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "id": "${id}",
+          "description": "Root carries the slider's state binds and the id, so a host that owns the touch (e.g. CircularList's gesture overlay) can drive the slider through extDown / extX with SetValue instead of relying on this component's own TouchWrapper.",
+          "width": "100%",
+          "alignItems": "center",
+          "bind": [
+            {
+              "name": "isVertical",
+              "value": "${orientation == 'vertical'}",
+              "type": "boolean"
+            },
+            {
+              "name": "isRTL",
+              "value": "${environment.layoutDirection == 'RTL'}",
+              "type": "boolean",
+              "description": "True in RTL locales. Mirrors the horizontal slider: touch x is flipped, the fill anchors to the right edge and grows leftward, the fill's rounded/partial corner caps swap sides, and the min icon moves to the start edge. Vertical orientation is unaffected."
+            },
+            {
+              "name": "liveValue",
+              "value": "${useProgressOverride ? progressOverride : Settings[setting]}",
+              "type": "number",
+              "description": "Live data from C++ Settings extension."
+            },
+            {
+              "name": "trackLong",
+              "value": "${isVertical ? 310 : 340}",
+              "type": "number",
+              "description": "Long axis of the pill (width if horizontal, height if vertical)"
+            },
+            {
+              "name": "trackShort",
+              "value": 130,
+              "type": "number",
+              "description": "Short axis of the pill"
+            },
+            {
+              "name": "fillInset",
+              "value": 12,
+              "type": "number"
+            },
+            {
+              "name": "fillUsableLong",
+              "value": "${trackLong - fillInset * 2}",
+              "type": "number"
+            },
+            {
+              "name": "isFingerDown",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "name": "dragValue",
+              "value": "${useProgressOverride ? progressOverride : Settings[setting]}",
+              "type": "number",
+              "description": "Raw finger position during drag. Seeded with the live value on first inflation; overwritten on every onDown/onMove."
+            },
+            {
+              "name": "sliderProgress",
+              "value": -1,
+              "type": "number",
+              "description": "Last value committed by user. -1 means 'not yet set' (use live data)."
+            },
+            {
+              "name": "sliderLastTimeChanged",
+              "value": -10000,
+              "type": "number"
+            },
+            {
+              "name": "liveDataDelay",
+              "value": 1000,
+              "type": "number",
+              "description": "How long to ignore live data echoes after a user-initiated change."
+            },
+            {
+              "name": "SliderDragDebounceMillis",
+              "value": 200,
+              "type": "number"
+            },
+            {
+              "name": "liveDataWaitTimeElapsed",
+              "value": "${(sliderLastTimeChanged + liveDataDelay) < elapsedTime}",
+              "type": "boolean",
+              "description": "True once the live-data quiet window after a user change has elapsed."
+            },
+            {
+              "name": "sliderProgressEqualsLiveValue",
+              "value": "${Math.round(sliderProgress) == Math.round(liveValue)}",
+              "type": "boolean",
+              "description": "True when live data has caught up to the user's last committed value."
+            },
+            {
+              "name": "showSliderValue",
+              "value": "${liveDataWaitTimeElapsed ? sliderProgressEqualsLiveValue : true}",
+              "type": "boolean",
+              "description": "True when the visual should track the user's committed value rather than raw live data."
+            },
+            {
+              "name": "displayProgress",
+              "value": "${showSliderValue ? sliderProgress : liveValue}",
+              "type": "number"
+            },
+            {
+              "name": "displayValue",
+              "value": "${isFingerDown ? dragValue : (sliderProgress < 0 ? liveValue : displayProgress)}",
+              "type": "number"
+            },
+            {
+              "name": "atZero",
+              "value": "${displayValue <= 0}",
+              "type": "boolean",
+              "description": "The slider shows 0 (Figma Slider-Chunky 'Level=0% (off)'). When the page supplies iconLeftOffGraphicSource the left icon swaps to that glyph (e.g. the muted speaker). Its colour is handled by iconUnderFill."
+            },
+            {
+              "name": "iconUnderFill",
+              "value": "${displayValue > 0 && fillInset + fillUsableLong * displayValue / totalSliderValue >= (isVertical ? 60 : 85)}",
+              "type": "boolean",
+              "description": "The accent fill fully covers the left icon. The fill grows from the start edge (bottom when vertical) over fillInset .. fillInset + fillUsableLong * value / total; the icon spans 55-85dp from the start edge (30-60dp from the bottom when vertical). While covered the icon is drawn in the track colour so it reads as a cut-out in the fill, as in the Figma Slider-Chunky; when any part of it is not covered it is drawn in @colorIcon, since a track-coloured icon over the track would be invisible. Same in RTL: start and the fill origin both flip."
+            },
+            {
+              "name": "extDown",
+              "type": "boolean",
+              "value": false,
+              "description": "External drive, part 1: a host that owns the touch sets this true when its gesture is classified as a slider drag (or a tap on the track) and false on release. true mirrors onDown (finger down); false mirrors onUp (commit dragValue to the setting) and re-arms extX. Horizontal orientation only.",
+              "onChange": [
+                {
+                  "type": "SetValue",
+                  "property": "isFingerDown",
+                  "value": "${event.current}"
+                },
+                {
+                  "when": "${!event.current}",
+                  "type": "Settings:Set",
+                  "name": "${setting}",
+                  "value": "${Math.round(dragValue)}"
+                },
+                {
+                  "when": "${!event.current}",
+                  "type": "SetValue",
+                  "property": "sliderProgress",
+                  "value": "${Math.round(dragValue)}"
+                },
+                {
+                  "when": "${!event.current}",
+                  "type": "SetValue",
+                  "property": "sliderLastTimeChanged",
+                  "value": "${elapsedTime}"
+                },
+                {
+                  "when": "${!event.current}",
+                  "type": "SetValue",
+                  "property": "extX",
+                  "value": -1
+                }
+              ]
+            },
+            {
+              "name": "extX",
+              "type": "number",
+              "value": -1,
+              "description": "External drive, part 2: finger x in dp relative to the track's start edge (0 = left edge of the trackLong-wide TouchWrapper; the host converts from its own coordinates). Each change mirrors onMove: recompute dragValue and, when updateSettingsOnMove, push the debounced Settings:Set. -1 = no external finger; reset by extDown -> false so an identical x on the next gesture still registers as a change.",
+              "onChange": [
+                {
+                  "when": "${event.current >= 0}",
+                  "type": "SetValue",
+                  "property": "dragValue",
+                  "value": "${Math.max(0, Math.min(totalSliderValue, (((isRTL ? trackLong - event.current : event.current) - fillInset) / fillUsableLong) * totalSliderValue))}"
+                },
+                {
+                  "when": "${event.current >= 0 && updateSettingsOnMove && (elapsedTime - sliderLastTimeChanged) > SliderDragDebounceMillis}",
+                  "type": "Settings:Set",
+                  "name": "${setting}",
+                  "value": "${Math.round(dragValue)}"
+                },
+                {
+                  "when": "${event.current >= 0 && updateSettingsOnMove && (elapsedTime - sliderLastTimeChanged) > SliderDragDebounceMillis}",
+                  "type": "SetValue",
+                  "property": "sliderProgress",
+                  "value": "${Math.round(dragValue)}"
+                },
+                {
+                  "when": "${event.current >= 0 && updateSettingsOnMove && (elapsedTime - sliderLastTimeChanged) > SliderDragDebounceMillis}",
+                  "type": "SetValue",
+                  "property": "sliderLastTimeChanged",
+                  "value": "${elapsedTime}"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "type": "TouchWrapper",
+              "id": "${id}_touch",
+              "width": "${isVertical ? trackShort : trackLong}dp",
+              "height": "${isVertical ? trackLong : trackShort}dp",
+              "accessibilityLabel": "${accessibilityLabel ? accessibilityLabel : (title ? title : setting)}, ${Math.round(displayValue)} out of ${totalSliderValue}",
+              "role": "adjustable",
+              "onDown": [
+                {
+                  "type": "SetValue",
+                  "property": "isFingerDown",
+                  "value": true
+                },
+                {
+                  "type": "SetValue",
+                  "property": "dragValue",
+                  "value": "${isVertical ? Math.max(0, Math.min(totalSliderValue, ((trackLong - event.component.y - fillInset) / fillUsableLong) * totalSliderValue)) : Math.max(0, Math.min(totalSliderValue, (((isRTL ? trackLong - event.component.x : event.component.x) - fillInset) / fillUsableLong) * totalSliderValue))}"
+                }
+              ],
+              "onMove": [
+                {
+                  "type": "SetValue",
+                  "property": "dragValue",
+                  "value": "${isVertical ? Math.max(0, Math.min(totalSliderValue, ((trackLong - event.component.y - fillInset) / fillUsableLong) * totalSliderValue)) : Math.max(0, Math.min(totalSliderValue, (((isRTL ? trackLong - event.component.x : event.component.x) - fillInset) / fillUsableLong) * totalSliderValue))}"
+                },
+                {
+                  "when": "${updateSettingsOnMove && (elapsedTime - sliderLastTimeChanged) > SliderDragDebounceMillis}",
+                  "type": "Settings:Set",
+                  "name": "${setting}",
+                  "value": "${Math.round(dragValue)}"
+                },
+                {
+                  "when": "${updateSettingsOnMove && (elapsedTime - sliderLastTimeChanged) > SliderDragDebounceMillis}",
+                  "type": "SetValue",
+                  "property": "sliderProgress",
+                  "value": "${Math.round(dragValue)}"
+                },
+                {
+                  "when": "${updateSettingsOnMove && (elapsedTime - sliderLastTimeChanged) > SliderDragDebounceMillis}",
+                  "type": "SetValue",
+                  "property": "sliderLastTimeChanged",
+                  "value": "${elapsedTime}"
+                }
+              ],
+              "onUp": [
+                {
+                  "type": "SetValue",
+                  "property": "dragValue",
+                  "value": "${isVertical ? Math.max(0, Math.min(totalSliderValue, ((trackLong - event.component.y - fillInset) / fillUsableLong) * totalSliderValue)) : Math.max(0, Math.min(totalSliderValue, (((isRTL ? trackLong - event.component.x : event.component.x) - fillInset) / fillUsableLong) * totalSliderValue))}"
+                },
+                {
+                  "type": "Settings:Set",
+                  "name": "${setting}",
+                  "value": "${Math.round(dragValue)}"
+                },
+                {
+                  "type": "SetValue",
+                  "property": "sliderProgress",
+                  "value": "${Math.round(dragValue)}"
+                },
+                {
+                  "type": "SetValue",
+                  "property": "sliderLastTimeChanged",
+                  "value": "${elapsedTime}"
+                },
+                {
+                  "type": "SetValue",
+                  "property": "isFingerDown",
+                  "value": false
+                }
+              ],
+              "item": {
+                "type": "Frame",
+                "id": "${id}_pill",
+                "width": "${isVertical ? trackShort : trackLong}dp",
+                "height": "${isVertical ? trackLong : trackShort}dp",
+                "borderRadius": "${trackShort / 2}dp",
+                "backgroundColor": "@sliderBgColor",
+                "item": {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "100%",
+                  "items": [
+                    {
+                      "when": "${!isVertical}",
+                      "type": "Frame",
+                      "position": "absolute",
+                      "top": "${fillInset}dp",
+                      "left": "${fillInset}dp",
+                      "width": "${fillUsableLong}dp",
+                      "height": "${trackShort - fillInset * 2}dp",
+                      "borderRadius": "${(trackShort - fillInset * 2) / 2}dp",
+                      "item": {
+                        "type": "Frame",
+                        "width": "100%",
+                        "height": "100%",
+                        "borderRadius": "${(trackShort - fillInset * 2) / 2}dp",
+                        "item": {
+                          "type": "Frame",
+                          "width": "100%",
+                          "height": "100%",
+                          "backgroundColor": "@sliderFillColor",
+                          "borderTopLeftRadius": "${isRTL ? (displayValue == totalSliderValue ? 0 : 32) : (trackShort - fillInset * 2) / 2}dp",
+                          "borderBottomLeftRadius": "${isRTL ? (displayValue == totalSliderValue ? 0 : 32) : (trackShort - fillInset * 2) / 2}dp",
+                          "borderTopRightRadius": "${isRTL ? (trackShort - fillInset * 2) / 2 : (displayValue == totalSliderValue ? 0 : 32)}dp",
+                          "borderBottomRightRadius": "${isRTL ? (trackShort - fillInset * 2) / 2 : (displayValue == totalSliderValue ? 0 : 32)}dp",
+                          "transform": [
+                            {
+                              "translateX": "${(isRTL ? 1 : -1) * (displayValue > 0 ? (100 - ((displayValue / totalSliderValue) * 100)) : 100)}%"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "when": "${isVertical}",
+                      "type": "Frame",
+                      "position": "absolute",
+                      "left": "${fillInset}dp",
+                      "bottom": "${fillInset}dp",
+                      "width": "${trackShort - fillInset * 2}dp",
+                      "height": "${fillUsableLong}dp",
+                      "borderRadius": "${(trackShort - fillInset * 2) / 2}dp",
+                      "item": {
+                        "type": "Frame",
+                        "width": "100%",
+                        "height": "100%",
+                        "borderRadius": "${(trackShort - fillInset * 2) / 2}dp",
+                        "item": {
+                          "type": "Frame",
+                          "width": "100%",
+                          "height": "100%",
+                          "backgroundColor": "@sliderFillColor",
+                          "borderTopLeftRadius": "${(trackShort - fillInset * 2) / 2}dp",
+                          "borderTopRightRadius": "${(trackShort - fillInset * 2) / 2}dp",
+                          "borderBottomLeftRadius": "${displayValue == totalSliderValue ? 0 : 32}dp",
+                          "borderBottomRightRadius": "${displayValue == totalSliderValue ? 0 : 32}dp",
+                          "transform": [
+                            {
+                              "translateY": "${displayValue > 0 ? (100 - ((displayValue / totalSliderValue) * 100)) : 100}%"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "when": "${iconLeftGraphicSource && !isVertical}",
+                      "type": "VectorGraphic",
+                      "source": "${atZero && iconLeftOffGraphicSource ? iconLeftOffGraphicSource : iconLeftGraphicSource}",
+                      "position": "absolute",
+                      "start": "55dp",
+                      "top": "50dp",
+                      "width": "30dp",
+                      "height": "30dp",
+                      "scale": "best-fit",
+                      "layoutDirection": "${environment.layoutDirection}",
+                      "fillColor": "${iconUnderFill ? @sliderIconColor : @colorIcon}",
+                      "description": "Left icon. Track colour (@sliderIconColor) while the accent fill covers it, so it reads as a cut-out as in the Figma Slider-Chunky; @colorIcon as soon as any part of it is outside the fill (see iconUnderFill). At 0 it also switches to the off glyph when one is supplied (Figma 'Level=0% (off)')."
+                    },
+                    {
+                      "when": "${iconLeftGraphicSource && isVertical}",
+                      "type": "VectorGraphic",
+                      "source": "${atZero && iconLeftOffGraphicSource ? iconLeftOffGraphicSource : iconLeftGraphicSource}",
+                      "position": "absolute",
+                      "left": "50dp",
+                      "bottom": "30dp",
+                      "width": "30dp",
+                      "height": "30dp",
+                      "scale": "best-fit",
+                      "layoutDirection": "${environment.layoutDirection}",
+                      "fillColor": "${iconUnderFill ? @sliderIconColor : @colorIcon}"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+      }
+    ]
+  },
+    "AuthenticatedSettingsToggle": {
+      "description": "Settings specific toggle that first needs authentication. Also binds with live data.",
+      "parameters": [
+        {
+          "name": "primaryText",
+          "description": "Primary Text for Toggle",
+          "type": "string"
+        },
+        {
+          "name": "secondaryText",
+          "description": "Secondary Text for Toggle",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "description": "Unique id to assign to slider",
+          "type": "string"
+        },
+        {
+          "name": "setting",
+          "description": "Name of the setting to bind slider to",
+          "type": "string"
+        },
+        {
+          "name": "settingData",
+          "description": "Settings which will have data for binding",
+          "default": "${Settings}"
+        },
+        {
+          "name": "disabled",
+          "description": "If this is true, user cannot interact with the AlexaSwitch. Also it will be with faded opacity",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "SetData",
+          "description": "Data to use to send back to Settings backend",
+          "default": {
+            "checked": true,
+            "unchecked": false
+          }
+        },
+        {
+          "name": "theme",
+          "default": "@currentTheme"
+        },
+        {
+          "name": "primaryFontFamily",
+          "description": "Font family for the toggle label, forwarded to SettingsTextListItem. Defaults to Alexa Sans Text so existing consumers are unchanged.",
+          "type": "string",
+          "default": "Alexa Sans Text, sans-serif"
+        },
+        {
+          "name": "paddingEnd",
+          "description": "End padding of the row, forwarded to SettingsTextListItem. Defaults to 24dp.",
+          "type": "dimension",
+          "default": "24dp"
+        },
+        {
+          "name": "paddingStart",
+          "description": "Start padding of the row, forwarded to SettingsTextListItem. Defaults to 24dp.",
+          "type": "dimension",
+          "default": "24dp"
+        }
+      ],
+      "items": {
+        "type": "Container",
+        "alignItems": "center",
+        "direction": "row",
+        "bind": [
+          {
+            "name": "checkedVal",
+            "value": "${settingData[setting] == SetData.checked}"
+          }
+        ],
+        "items": [
+          {
+            "type": "SettingsTextListItem",
+            "theme": "${theme}",
+            "id": "${id}_settingsTextListItem",
+            "primaryFontFamily": "${primaryFontFamily}",
+            "paddingStart": "${paddingStart}",
+            "paddingEnd": "${paddingEnd}",
+            "primaryText": "${primaryText}",
+            "secondaryText": "${secondaryText}",
+            "checked": "${checkedVal}",
+            "touchForward": true,
+            "hideOrdinal": true,
+            "disabled": "${disabled}"
+          },
+          {
+            "type": "AlexaSwitch",
+            "theme": "${theme}",
+            "id": "${id}",
+            "checked": "${checkedVal}",
+            "position": "absolute",
+            "end": "@marginHorizontal",
+            "disabled": "${disabled}",
+            "layoutDirection": "${layoutDirection}",
+            "alignSelf": "center",
+            "primaryAction": [
+              {
+                "type": "SetValue",
+                "property": "currentSetting",
+                "value": "${setting}"
+              },
+              {
+                "type": "SetValue",
+                "property": "currentValue",
+                "value": "${!event.source.value}"
+              },
+              {
+                "type": "SetValue",
+                "property": "currentComponent",
+                "value": "${id}"
+              },
+              {
+                "type": "ReAuthExtension:CheckAccountAuthentication",
+                "authType": "tiv"
+              }
+            ]
+          },
+          {
+            "type": "SettingsDivider",
+            "theme": "${theme}"
+          }
+        ]
+      }
+    },
+    "SettingsToggle": {
+      "description": "Settings specific toggle to bind with live data from Settings extension",
+      "parameters": [
+        {
+          "name": "primaryText",
+          "description": "Primary Text for Toggle",
+          "type": "string"
+        },
+        {
+          "name": "secondaryText",
+          "description": "Secondary Text for Toggle",
+          "type": "string"
+        },
+        {
+          "name": "tertiaryText",
+          "description": "Tertiary text for each list item so that users can understand.",
+          "type": "string"
+        },
+        {
+          "name": "postTertiaryText",
+          "description": "Text post Tertiary text.",
+          "type": "string"
+        },
+        {
+          "name": "tertiaryURLLink",
+          "description": "Tertiary Link for launching.",
+          "type": "string"
+        },
+        {
+          "name": "tertiaryURLClickCommand",
+          "description": "Command to execute when tertiary link is clicked."
+        },
+        {
+          "name": "secondaryTextPosition",
+          "description": "The position of Secondary text, can be top or bottom.",
+          "type": "string",
+          "default": "bottom"
+        },
+        {
+          "name": "tertiaryTextPosition",
+          "description": "The position of Tertiary text, can be end or bottom.",
+          "type": "string",
+          "default": "bottom"
+        },
+        {
+          "name": "id",
+          "description": "Unique id to assign to slider",
+          "type": "string"
+        },
+        {
+          "name": "setting",
+          "description": "Name of the setting to bind slider to",
+          "type": "string"
+        },
+        {
+          "name": "settingData",
+          "description": "Settings which will have data for binding",
+          "default": "${Settings}"
+        },
+        {
+          "name": "disabled",
+          "description": "If this is true, user cannot interact with the AlexaSwitch. Also it will be with faded opacity",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "hideDivider",
+          "description": "Hide Divider after toggle",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "postSetAction",
+          "description": "The action that is triggered after the toggle is updated.",
+          "type": "any"
+        },
+        {
+          "name": "SetData",
+          "description": "Data to use to send back to Settings backend",
+          "default": {
+            "checked": true,
+            "unchecked": false
+          }
+        },
+        {
+          "name": "bindSetting",
+          "description": "Bind data to a setting value or value specified in bindvalue",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bindValue",
+          "description": "Bind to this value instead of setting value"
+        },
+        {
+          "name": "uncheckIfDisabled",
+          "description": "Show toggle as unchecked when disabled",
+          "default": false
+        },
+        {
+          "name": "primaryAction",
+          "type": "any",
+          "default": {
+            "type": "Sequential",
+            "commands": [
+              {
+                "when": "${bindSetting}",
+                "type": "Settings:Set",
+                "description": "changing the value of the setting in backend using settings extension",
+                "name": "${setting}",
+                "value": "${settingData[setting] == SetData.checked ? SetData.unchecked : SetData.checked}"
+              },
+              {
+                "when": "${bindSetting}",
+                "type": "SetValue",
+                "componentId": "${id}",
+                "property": "checked",
+                "value": "${settingData[setting] == SetData.checked ? false : true}"
+              },
+              "${postSetAction}"
+            ]
+          }
+        },
+        {
+          "name": "primaryFontFamily",
+          "description": "Font family for the toggle label, forwarded to SettingsTextListItem. Defaults to Alexa Sans Text so existing consumers are unchanged. (Switch rows never render a secondary line, so there is no secondary counterpart.)",
+          "type": "string",
+          "default": "Alexa Sans Text, sans-serif"
+        },
+        {
+          "name": "paddingEnd",
+          "description": "End padding of the row, forwarded to SettingsTextListItem's paddingEnd. Defaults to 24dp so existing consumers are unchanged.",
+          "type": "dimension",
+          "default": "24dp"
+        },
+        {
+          "name": "paddingStart",
+          "description": "Start padding of the row, forwarded to SettingsTextListItem's paddingStart. Defaults to 24dp so existing consumers are unchanged.",
+          "type": "dimension",
+          "default": "24dp"
+        },
+        {
+          "name": "thumbColor",
+          "description": "Optional override for the switch thumb (inner circle) color. When empty, uses #C6D4FB when checked and #FFFFFF when unchecked.",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "theme",
+          "default": "@currentTheme"
+        }
+      ],
+      "items": {
+        "type": "Container",
+        "alignItems": "center",
+        "direction": "row",
+        "bind": [
+          {
+            "name": "checkedVal",
+            "value": "${!bindSetting ? bindValue : settingData[setting] == SetData.checked}"
+          },
+          {
+            "name": "checked",
+            "value": "${uncheckIfDisabled ? (!disabled && checkedVal) : checkedVal}"
+          }
+        ],
+        "items": [
+          {
+            "type": "SettingsTextListItem",
+            "theme": "${theme}",
+            "id": "${id}_settingsTextListItem",
+            "primaryFontFamily": "${primaryFontFamily}",
+            "paddingStart": "${paddingStart}",
+            "paddingEnd": "${paddingEnd}",
+            "withSwitch": true,
+            "role": "switch",
+            "primaryText": "${primaryText}",
+            "secondaryText": "${secondaryText}",
+            "secondaryTextPosition": "${secondaryTextPosition}",
+            "checked": "${checked}",
+            "thumbColor": "${thumbColor != '' ? thumbColor : (checked ? @switchThumbCheckedColor : @switchThumbUncheckedColor)}",
+            "touchForward": true,
+            "hideOrdinal": true,
+            "tertiaryText": "${tertiaryText}",
+            "postTertiaryText": "${postTertiaryText}",
+            "tertiaryTextPosition": "${tertiaryTextPosition}",
+            "tertiaryURLLink": "${tertiaryURLLink}",
+            "tertiaryTextClickAction": "${tertiaryURLClickCommand}",
+            "disabled": "${disabled}",
+            "primaryAction": "${primaryAction}",
+            "hideDivider": "${hideDivider}"
+          }
+        ]
+      }
+    },
+    "SettingsRadioListItem": {
+      "description": "Circular pill variant of SettingsRadioListItem with radio button indicator and scale animation.",
+      "parameters": [
+        {
+          "name": "primaryText",
+          "description": "Primary text for the list item.",
+          "type": "string"
+        },
+        {
+          "name": "secondaryText",
+          "description": "Optional secondary text rendered below the primary text.",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "emphasizeSecondary",
+          "description": "When true and secondaryText is present, the secondary line is emphasized (24dp) and the primary label is de-emphasized (16dp, 0.6 opacity).",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "primaryAction",
+          "description": "The action triggered when the item is selected.",
+          "type": "any"
+        },
+        {
+          "name": "bodyAction",
+          "description": "Optional command(s) run when the item BODY (not the radio button) is tapped. When set, the body no longer selects the radio; the radio button itself still selects. Defaults to null (body selects like the radio).",
+          "type": "any"
+        },
+        {
+          "name": "radioButtonId",
+          "description": "ID for the radio button.",
+          "type": "string"
+        },
+        {
+          "name": "radioButtonList",
+          "description": "Show radio button.",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "selected",
+          "description": "Whether this item is currently selected.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "display",
+          "description": "Controls visibility.",
+          "default": "normal"
+        },
+        {
+          "name": "disabled",
+          "description": "Disable the item.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "radioButtonAction",
+          "description": "Action triggered for radio button state.",
+          "type": "any",
+          "default": {
+            "type": "ManageRadioButtonGroupState",
+            "sourceId": "${radioButtonId}"
+          }
+        },
+        {
+          "name": "onMount",
+          "description": "Commands to run on mount.",
+          "type": "any"
+        },
+        {
+          "name": "radioPrimaryFontFamily",
+          "description": "Font family for the radio row's primary text. Defaults to the previous hardcoded Alexa Sans Text so existing consumers are unchanged. Set list-wide via SettingsRadioList.radioPrimaryFontFamily.",
+          "type": "string",
+          "default": "Alexa Sans Text, sans-serif"
+        },
+        {
+          "name": "radioSecondaryFontFamily",
+          "description": "Font family for the radio row's secondary text. Defaults to the previous hardcoded Alexa Sans Text so existing consumers are unchanged. Set list-wide via SettingsRadioList.radioSecondaryFontFamily.",
+          "type": "string",
+          "default": "Alexa Sans Text, sans-serif"
+        },
+        {
+          "name": "radioTextAlign",
+          "description": "Horizontal alignment of the primary and secondary text within the pill (start/center/end). Defaults to start so existing radio screens are unchanged. Use center for non-radio navigation lists that should match the CircularList pill's centered text (e.g. the flat Night Mode list). Set list-wide via SettingsRadioList.radioTextAlign.",
+          "type": "string",
+          "default": "start"
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "default": "@currentTheme"
+        }
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "width": "100%",
+          "alignItems": "center",
+          "paddingBottom": "${settingsPageRowGap != null ? settingsPageRowGap : 8}dp",
+          "display": "${display}",
+          "bind": [
+            {
+              "name": "dist",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "ItemScale",
+              "type": "number",
+              "value": 1
+            },
+            {
+              "name": "ItemOpacity",
+              "type": "number",
+              "value": "${disabled ? 0.4 : (dist <= 0.5 ? 1.0 : (dist <= 1.5 ? 1.0 - (dist - 0.5) * 0.3 : (dist <= 2.5 ? 0.7 - (dist - 1.5) * 0.4 : (dist <= 3.5 ? 0.3 - (dist - 2.5) * 0.3 : 0))))}"
+            }
+          ],
+          "handleVisibilityChange": [
+            {
+              "commands": [
+                {
+                  "type": "SetValue",
+                  "property": "dist",
+                  "value": "${(1 - event.visibleRegionPercentage) * 3.5}"
+                },
+                {
+                  "type": "SetValue",
+                  "property": "ItemScale",
+                  "value": "${dist <= 0.5 ? 1.0 : (dist <= 1.5 ? 1.0 - (dist - 0.5) * 0.1 : (dist <= 2.5 ? 0.9 - (dist - 1.5) * 0.15 : (dist <= 3.5 ? 0.75 - (dist - 2.5) * 0.1 : 0.65)))}"
+                }
+              ]
+            }
+          ],
+          "onMount": "${onMount}",
+          "items": [
+            {
+              "type": "TouchWrapper",
+              "id": "itemId-${ordinal}",
+              "width": "330dp",
+              "disabled": "${disabled}",
+              "onPress": {
+                "type": "Sequential",
+                "commands": [
+                  {
+                    "when": "${bodyAction == null && radioButtonList}",
+                    "type": "Sequential",
+                    "commands": [
+                      "${radioButtonAction}"
+                    ]
+                  },
+                  {
+                    "when": "${bodyAction == null}",
+                    "type": "Sequential",
+                    "commands": [
+                      "${primaryAction}"
+                    ]
+                  },
+                  {
+                    "when": "${bodyAction != null && radioButtonList && !selected}",
+                    "type": "Sequential",
+                    "description": "Radio row with a bodyAction that is not yet selected: a body tap selects it (like a normal radio tap) instead of running the bodyAction. The bodyAction only becomes reachable once the row is selected.",
+                    "commands": [
+                      "${radioButtonAction}",
+                      "${primaryAction}"
+                    ]
+                  },
+                  {
+                    "when": "${bodyAction != null && radioButtonList && selected}",
+                    "type": "Sequential",
+                    "description": "Radio row with a bodyAction that is already selected: a body tap runs the bodyAction (e.g. navigate to the Schedule screen).",
+                    "commands": "${bodyAction}"
+                  },
+                  {
+                    "when": "${bodyAction != null && !radioButtonList}",
+                    "type": "Sequential",
+                    "commands": "${bodyAction}"
+                  }
+                ]
+              },
+              "item": {
+                "type": "Frame",
+                "width": "100%",
+                "minHeight": "82dp",
+                "borderRadius": "41dp",
+                "opacity": "${ItemOpacity}",
+                "inheritParentState": true,
+                "style": "onPressStyle",
+                "paddingStart": "37.5dp",
+                "paddingEnd": "${radioButtonList ? '15dp' : '37.5dp'}",
+                "description": "Insets per the Echo Time spec List Item (Figma 384px x 1.25): text starts 30px (37.5dp) from the pill edge. Radio rows: the 60dp radio graphic carries a 15dp transparent halo on each side, so 15dp here puts the 30dp disc's right edge 24px (30dp) from the pill edge. Navigation rows (radioButtonList false) have no trailing control, so the end inset mirrors the start inset to keep centred text centred in the pill.",
+                "transform": [
+                  {
+                    "scale": "${ItemScale}"
+                  }
+                ],
+                "item": {
+                  "type": "Container",
+                  "width": "100%",
+                  "direction": "row",
+                  "alignItems": "center",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "grow": 1,
+                      "shrink": 1,
+                      "alignItems": "${radioTextAlign}",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "${primaryText}",
+                          "fontFamily": "${radioPrimaryFontFamily}",
+                          "fontSize": "${emphasizeSecondary && secondaryText != '' ? @pillSecondaryFontSize : @pillPrimaryFontSize}dp",
+                          "color": "${emphasizeSecondary && secondaryText != '' ? @pillSecondaryTextColor : @pillPrimaryTextColor}",
+                          "maxLines": 2,
+                          "textAlign": "${radioTextAlign}",
+                          "textAlignVertical": "center"
+                        },
+                        {
+                          "when": "${secondaryText != ''}",
+                          "type": "Text",
+                          "text": "${secondaryText}",
+                          "fontFamily": "${radioSecondaryFontFamily}",
+                          "fontSize": "@pillPrimaryFontSize",
+                          "color": "${emphasizeSecondary ? @pillPrimaryTextColor : @pillSecondaryTextColor}",
+                          "maxLines": 1,
+                          "textAlign": "${radioTextAlign}"
+                        }
+                      ]
+                    },
+                    {
+                      "when": "${radioButtonList}",
+                      "type": "SettingsRadioButton",
+                      "theme": "${theme}",
+                      "id": "${radioButtonId}",
+                      "disabled": "${disabled}",
+                      "radioButtonWidth": "60dp",
+                      "radioButtonHeight": "60dp",
+                      "checked": "${selected}",
+                      "primaryAction": "${radioButtonEvent}"
+                    }
+                  ],
+                  "minHeight": "82dp"
+                },
+                "bind": [
+                  {
+                    "when": "${radioButtonList}",
+                    "name": "radioButtonEvent",
+                    "value": {
+                      "type": "Sequential",
+                      "commands": [
+                        "${radioButtonAction}",
+                        "${primaryAction}"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "SettingsRadioList": {
+      "parameters": [
+        {
+          "name": "theme",
+          "description": "Colors will be switched depending on the specified theme (light/dark). Default to dark theme",
+          "type": "string",
+          "default": "@currentTheme"
+        },
+        {
+          "name": "headerTitle",
+          "description": "Primary text to render in header.",
+          "type": "string"
+        },
+        {
+          "name": "headerSubtitle",
+          "description": "Secondary text to render in header.",
+          "type": "string"
+        },
+        {
+          "name": "headerAttributionText",
+          "description": "Attribution text to render in header.  Only shown when no headerAttributionImage is provided, and when headerAttributionPrimacy is true, or on a device that shows Title/Subtitle and Attribution.",
+          "type": "string"
+        },
+        {
+          "name": "headerAttributionImage",
+          "description": "URL for attribution image source. Only shown when headerAttributionPrimacy is true, or on a device that shows Title/Subtitle and Attribution.",
+          "type": "string"
+        },
+        {
+          "name": "headerAttributionPrimacy",
+          "description": "On devices that can only display one element due to screen size, Attribution is prioritized. Setting False displays Title/Subtitle.  Defaults to true.",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "showScrollBar",
+          "description": "Show the scroll bar on the radio list. Defaults to true. Set false for short lists that don't scroll.",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "headerBackButton",
+          "description": "Toggle to display back button in header.  Defaults to false.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "headerBackButtonCommand",
+          "description": "Command that is issued when back button is pressed.",
+          "type": "any",
+          "default": {
+            "type": "SendEvent",
+            "arguments": [
+              {
+                "event": "goBack"
+              }
+            ]
+          }
+        },
+        {
+          "name": "headerDivider",
+          "description": "When true, display a divider below the header to help separate it from content.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "headerBackgroundColor",
+          "description": "Optional color value to use as background color for Header. Defaults to transparent.",
+          "type": "color",
+          "default": "transparent"
+        },
+        {
+          "name": "enableBackground",
+          "description": "Flag to enable background configuration.",
+          "default": false
+        },
+        {
+          "name": "backgroundColor",
+          "description": "Color value to use as background color for layout.",
+          "type": "color",
+          "default": "@backgroundColor"
+        },
+        {
+          "name": "backgroundImageSource",
+          "description": "URL for background image source.",
+          "type": "string"
+        },
+        {
+          "name": "backgroundVideoSource",
+          "description": "URL for background video source.",
+          "type": "any"
+        },
+        {
+          "name": "backgroundScale",
+          "description": "Image/video scale to apply to background image/video. Defaults to best-fill.",
+          "type": "string",
+          "default": "best-fill"
+        },
+        {
+          "name": "backgroundAlign",
+          "description": "Image/video alignment to apply to background image/video. Defaults to center.",
+          "type": "string",
+          "align": "center"
+        },
+        {
+          "name": "backgroundBlur",
+          "description": "Toggle to apply background blur. Defaults to false.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "backgroundColorOverlay",
+          "description": "Toggle to apply overlay scrim to background image/video. Defaults to false.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "backgroundOverlayGradient",
+          "description": "Toggle to apply gradient to background image/video. Defaults to false.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "backgroundVideoAutoPlay",
+          "description": "Toggle to autoplay background video(s). Defaults to false.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "backgroundVideoAudioTrack",
+          "description": "Audio track to play on. Defaults to foreground. EM can select foreground | background | none.",
+          "type": "string",
+          "default": "foreground"
+        },
+        {
+          "name": "hideDivider",
+          "description": "Toggle to hide the divider that appears at the bottom of each item to help separate it from the content below. Default to false",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "primaryAction",
+          "description": "The action that is triggered when the item is selected.",
+          "type": "any"
+        },
+        {
+          "name": "touchForward",
+          "description": "Toggle to switch between touch forward and voice forward. Defaults to false, voice forward",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "secondaryTextPosition",
+          "description": "The position of Secondary text, can be top or bottom.",
+          "type": "string",
+          "default": "bottom"
+        },
+        {
+          "name": "secondaryTextStyle",
+          "description": "The Style of Secondary text.",
+          "type": "string",
+          "default": "textStyleBody"
+        },
+        {
+          "name": "tertiaryTextPosition",
+          "description": "Tertiary text for each list item so that users can understand,",
+          "type": "string",
+          "default": "right"
+        },
+        {
+          "name": "hideHorizontalMargin",
+          "description": "Toggle to hide the default left and right padding of the text list item. Except for TV Overlay Landscape.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "listItems",
+          "description": "Array of list item datasources to present in list.  See documentation on list item datasources for required data signature. Values are read once at inflation; for rows whose text must track live state pass explicit components through items instead.",
+          "type": "any"
+        },
+        {
+          "name": "rowItems",
+          "description": "Optional explicit row components (normally SettingsRadioListItem), used instead of listItems. Each component is authored in the document, so its properties can be live expressions over Settings and document binds (declare those in bind) - the way to build a list whose rows each show a different live value. When set, listItems and the per-row data mapping (primaryTextName, secondaryTextName, radioIdKey, dynamicSecondaryText, radioTextAlign ...) are not used; set the equivalent properties on each row. Deliberately NOT named items: the rows are inflated inside the inner SettingsPage, whose own items parameter would shadow that name and make the list container inflate itself recursively (UI thread hang / ANR).",
+          "type": "any"
+        },
+        {
+          "name": "bind",
+          "description": "Optional bind array forwarded to the inner SettingsPage, for reactive values referenced by rowItems (e.g. a row's secondaryText). Same role as SettingsPage.bind. Defaults to an empty array so lists without binds forward a valid (empty) list.",
+          "type": "any",
+          "default": []
+        },
+        {
+          "name": "entities",
+          "description": "Array of entity data bind to this layout",
+          "type": "any"
+        },
+        {
+          "name": "listDescriptionText",
+          "description": "brief about the list rendered",
+          "type": "string"
+        },
+        {
+          "name": "listDescriptionStyle",
+          "description": "List description style",
+          "type": "string",
+          "default": "textStyleBody"
+        },
+        {
+          "name": "listDescription",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "radioButtonList",
+          "description": "Show the items as a radio button",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "selectedRadioButtonId",
+          "description": "Property to hold newly selected radio button ID to handle radio button event",
+          "type": "string",
+          "default": "radioId1"
+        },
+        {
+          "name": "primaryTextName",
+          "description": "Property to hold field name of primary Text",
+          "type": "string",
+          "default": "primaryText"
+        },
+        {
+          "name": "secondaryTextName",
+          "description": "Property to hold field name of secondary Text",
+          "type": "string",
+          "default": "secondaryText"
+        },
+        {
+          "name": "dynamicSecondaryText",
+          "description": "A doc-context (reactive) secondary string used by items whose data sets useDynamicSecondary:true. Lets a row show a value derived from live Settings without eval() inside this layout (Settings/doc binds aren't visible here). Evaluated by the caller in the document.",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "selectedValue",
+          "description": "selectedValue",
+          "type": "any"
+        },
+        {
+          "name": "selectedValueKey",
+          "description": "selectedValue Key",
+          "type": "string",
+          "default": "primaryText"
+        },
+        {
+          "name": "radioIdKey",
+          "type": "string"
+        },
+        {
+          "name": "evaluatePrimaryText",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "componentId",
+          "type": "string"
+        },
+        {
+          "name": "charSpacing",
+          "description": "Character spacing in degrees for the curved header title. Reduce for longer titles.",
+          "type": "number",
+          "default": 4
+        },
+        {
+          "name": "curvedHeaderHeight",
+          "description": "Height in dp of the curved header area.",
+          "type": "number",
+          "default": 100
+        },
+        {
+          "name": "emphasizeSecondary",
+          "description": "When true, radio items with secondary text emphasize the secondary line (24dp) and de-emphasize the primary label (16dp).",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "listDescriptionAlign",
+          "description": "Text alignment for the list description (left/center/right). Defaults to center.",
+          "type": "string",
+          "default": "center"
+        },
+        {
+          "name": "listDescriptionWidth",
+          "description": "Width of the list description text block. Defaults to 255dp.",
+          "type": "dimension",
+          "default": "255dp"
+        },
+        {
+          "name": "listDescriptionPaddingBottom",
+          "description": "Gap between the list description and the first list item. Defaults to 14dp.",
+          "type": "dimension",
+          "default": "14dp"
+        },
+        {
+          "name": "listDescriptionFontFamily",
+          "description": "Font family for the list description text. Defaults to the standard secondary-text face.",
+          "type": "string",
+          "default": "Alexa Sans Text, sans-serif"
+        },
+        {
+          "name": "radioPrimaryFontFamily",
+          "description": "Font family for the radio rows' primary text, forwarded to each SettingsRadioListItem. Defaults to the previous hardcoded Alexa Sans Text so existing consumers are unchanged.",
+          "type": "string",
+          "default": "Alexa Sans Text, sans-serif"
+        },
+        {
+          "name": "radioSecondaryFontFamily",
+          "description": "Font family for the radio rows' secondary text, forwarded to each SettingsRadioListItem. Defaults to the previous hardcoded Alexa Sans Text so existing consumers are unchanged.",
+          "type": "string",
+          "default": "Alexa Sans Text, sans-serif"
+        },
+        {
+          "name": "radioTextAlign",
+          "description": "Horizontal alignment of each row's primary and secondary text (start/center/end), forwarded to SettingsRadioListItem.radioTextAlign. Defaults to start so existing radio screens are unchanged; set center for non-radio navigation lists that should match the CircularList pill's centered text.",
+          "type": "string",
+          "default": "start"
+        },
+        {
+          "name": "listDescriptionFontSize",
+          "description": "Font size for the list description text. Defaults to 18dp.",
+          "type": "dimension",
+          "default": "18dp"
+        },
+        {
+          "name": "listDescriptionFontWeight",
+          "description": "Font weight for the list description text. Defaults to normal.",
+          "type": "any",
+          "default": "normal"
+        },
+        {
+          "name": "listDescriptionColor",
+          "description": "Color for the list description text. Defaults to @textSecondaryColor.",
+          "type": "color",
+          "default": "@textSecondaryColor"
+        },
+        {
+          "name": "listDescriptionLineHeight",
+          "description": "Line height for the list description text. Defaults to 150%.",
+          "type": "string",
+          "default": "150%"
+        },
+        {
+          "name": "listDescriptionOpacity",
+          "description": "Opacity for the list description text. Defaults to 1 (fully opaque).",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "listDescriptionAlignItems",
+          "description": "Horizontal anchoring of the description text block within its container (center/start/end). Defaults to center.",
+          "type": "string",
+          "default": "center"
+        },
+        {
+          "name": "listDescriptionPaddingStart",
+          "description": "Start (left) padding applied to the description text. Defaults to 0dp. Use with listDescriptionAlignItems=start to left-anchor the text.",
+          "type": "dimension",
+          "default": "0dp"
+        },
+        {
+          "name": "listDescriptionPageStyle",
+          "description": "When true, renders the list description with the standard page-description spec (Amazon Ember Display 20dp/400, 120% line height, @defaultTextColor at 70% opacity, left-anchored 36dp start, 348dp wide) matching a SettingsPage SettingsText+footerTextStyle description. Individual listDescription* overrides are ignored when this is true. Defaults to false (uses the individual params).",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "items": [
+        {
+          "type": "SettingsPage",
+          "width": "100%",
+          "height": "100%",
+          "id": "${componentId}_RadioList",
+          "entities": "${entities}",
+          "showScrollBar": "${showScrollBar}",
+          "enableBackground": "${enableBackground}",
+          "backgroundColor": "${backgroundColor}",
+          "backgroundImageSource": "${backgroundImageSource}",
+          "backgroundScale": "${backgroundScale}",
+          "backgroundAlign": "${backgroundAlign}",
+          "backgroundBlur": "${backgroundBlur}",
+          "backgroundColorOverlay": "${backgroundColorOverlay}",
+          "backgroundOverlayGradient": "${backgroundOverlayGradient}",
+          "backgroundVideoAutoPlay": "${backgroundVideoAutoPlay}",
+          "backgroundVideoAudioTrack": "${backgroundVideoAudioTrack}",
+          "backgroundVideoSource": "${backgroundVideoSource}",
+          "theme": "${theme}",
+          "headerTitle": "${headerTitle}",
+          "headerSubtitle": "${headerSubtitle}",
+          "headerAttributionText": "${headerAttributionText}",
+          "headerAttributionImage": "${headerAttributionImage}",
+          "headerAttributionPrimacy": "${headerAttributionPrimacy}",
+          "headerDivider": "${headerDivider}",
+          "headerBackButton": "${headerBackButton}",
+          "headerBackButtonCommand": "${headerBackButtonCommand}",
+          "headerBackgroundColor": "${headerBackgroundColor}",
+          "isRadioList": true,
+          "bind": "${bind}",
+          "totalNumberOfItems": "${rowItems != null ? rowItems.length : listItems.length}",
+          "charSpacing": "${charSpacing}",
+          "curvedHeaderHeight": "${curvedHeaderHeight}",
+          "settingsPageRowGap": 5,
+          "showNoIconSpacer": false,
+          "onScroll": [
+            {
+              "when": "${headerDivider}",
+              "type": "SetValue",
+              "componentId": "headerdivider",
+              "property": "opacity",
+              "value": "${event.source.position == 0 ? 0 : 1}"
+            }
+          ],
+          "items": [
+            {
+              "when": "${listDescription}",
+              "type": "Container",
+              "width": "100%",
+              "alignItems": "${listDescriptionPageStyle ? 'start' : listDescriptionAlignItems}",
+              "paddingBottom": "45dp",
+              "items": [
+                {
+                  "type": "Text",
+                  "width": "${listDescriptionPageStyle ? '330dp' : listDescriptionWidth}",
+                  "paddingStart": "${listDescriptionPageStyle ? '32.5dp' : listDescriptionPaddingStart}",
+                  "text": "${listDescriptionText}",
+                  "fontFamily": "${listDescriptionFontFamily}",
+                  "fontSize": "17.5dp",
+                  "fontWeight": "${listDescriptionPageStyle ? 400 : listDescriptionFontWeight}",
+                  "color": "@pillSecondaryTextColor",
+                  "textAlign": "${listDescriptionPageStyle ? 'left' : listDescriptionAlign}",
+                  "lineHeight": "${listDescriptionPageStyle ? '120%' : listDescriptionLineHeight}"
+                }
+              ]
+            },
+            {
+              "when": "${!listDescription}",
+              "type": "Container",
+              "id": "AlexaItemList_Separator",
+              "height": "@dividerHeight",
+              "width": "100%",
+              "display": "invisible"
+            },
+            {
+              "when": "${rowItems != null}",
+              "description": "Explicit-rows mode: rows authored in the document (see the rowItems parameter). numbered so each SettingsRadioListItem gets the ordinal it uses for its TouchWrapper id.",
+              "type": "Container",
+              "scrollDirection": "@textListScrollDirection",
+              "width": "100%",
+              "paddingLeft": "@textListPaddingLeft",
+              "paddingRight": "@textListGutter",
+              "numbered": true,
+              "grow": 1,
+              "showNoIconSpacer": false,
+              "items": "${rowItems}"
+            },
+            {
+              "when": "${rowItems == null}",
+              "type": "Container",
+              "scrollDirection": "@textListScrollDirection",
+              "data": "${listItems}",
+              "width": "100%",
+              "paddingLeft": "@textListPaddingLeft",
+              "paddingRight": "@textListGutter",
+              "numbered": true,
+              "grow": 1,
+              "showNoIconSpacer": false,
+              "items": [
+                {
+                  "type": "SettingsRadioListItem",
+                  "theme": "${theme}",
+                  "radioPrimaryFontFamily": "${data.radioPrimaryFontFamily != null ? data.radioPrimaryFontFamily : radioPrimaryFontFamily}",
+                  "radioSecondaryFontFamily": "${data.radioSecondaryFontFamily != null ? data.radioSecondaryFontFamily : radioSecondaryFontFamily}",
+                  "radioTextAlign": "${radioTextAlign}",
+                  "hideHorizontalMargin": "${hideHorizontalMargin}",
+                  "primaryAction": "${data.primaryAction ? data.primaryAction : primaryAction}",
+                  "bodyAction": "${data.bodyAction}",
+                  "touchForward": "${touchForward}",
+                  "entities": "${data.entities ? data.entities : entities}",
+                  "primaryText": "${evaluatePrimaryText == true ? eval(data[primaryTextName]) : data[primaryTextName]}",
+                  "secondaryText": "${data.useDynamicSecondary == true ? dynamicSecondaryText : data[secondaryTextName]}",
+                  "emphasizeSecondary": "${emphasizeSecondary}",
+                  "tertiaryText": "${data.tertiaryText}",
+                  "secondaryTextPosition": "${data.secondaryTextPosition ? data.secondaryTextPosition : secondaryTextPosition}",
+                  "secondaryTextStyle": "${data.secondaryTextStyle ? data.secondaryTextStyle : secondaryTextStyle}",
+                  "tertiaryTextPosition": "${data.tertiaryTextPosition ? data.tertiaryTextPosition : tertiaryTextPosition}",
+                  "radioButtonList": "${data.radioButtonList ? data.radioButtonList : radioButtonList}",
+                  "radioButtonId": "${radioIdKey ? data[radioIdKey] : 'radioId' + ordinal}",
+                  "selected": "${selectedValue ? (data[selectedValueKey] == selectedValue ? true : data.selected) : data.selected}",
+                  "hideDivider": "${data.hideDivider}",
+                  "onMount": [
+                    {
+                      "when": "${selectedValue && data[selectedValueKey] == selectedValue}",
+                      "type": "SetValue",
+                      "property": "selectedRadioButtonId",
+                      "value": "${radioIdKey ? data[radioIdKey] : 'radioId' + ordinal}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "SettingsTextListButton": {
+      "description": "Settings specific button list item to bind with live data from Settings extension",
+      "parameters": [
+        {
+          "name": "primaryText",
+          "description": "Primary Text for Button item",
+          "type": "string"
+        },
+        {
+          "name": "secondaryText",
+          "description": "Secondary Text for Button item",
+          "type": "string"
+        },
+        {
+          "name": "tertiaryText",
+          "description": "Tertiary text for each list item so that users can understand.",
+          "type": "string"
+        },
+        {
+          "name": "postTertiaryText",
+          "description": "Text post Tertiary text.",
+          "type": "string"
+        },
+        {
+          "name": "tertiaryURLLink",
+          "description": "Tertiary Link for launching.",
+          "type": "string"
+        },
+        {
+          "name": "tertiaryURLClickCommand",
+          "description": "Command to execute when tertiary link is clicked."
+        },
+        {
+          "name": "secondaryTextPosition",
+          "description": "The position of Secondary text, can be top or bottom.",
+          "type": "string",
+          "default": "bottom"
+        },
+        {
+          "name": "tertiaryTextPosition",
+          "description": "The position of Tertiary text, can be end or bottom.",
+          "type": "string",
+          "default": "bottom"
+        },
+        {
+          "name": "textPaddingEnd",
+          "description": "Padding at the end side of the text component",
+          "type": "string",
+          "default": "100dp"
+        },
+        {
+          "name": "id",
+          "description": "Unique id to assign to button",
+          "type": "string"
+        },
+        {
+          "name": "buttonText",
+          "description": "Text displayed inside the button",
+          "type": "string",
+          "default": "button"
+        },
+        {
+          "name": "disabled",
+          "description": "If this is true, user cannot interact with the AlexaButton. Also it will be with faded opacity",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "postSetAction",
+          "description": "The action that is triggered after the button is updated.",
+          "type": "any"
+        },
+        {
+          "name": "bindSetting",
+          "description": "Bind data to a setting value or value specified in bindvalue",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bindValue",
+          "description": "Bind to this value instead of setting value"
+        },
+        {
+          "name": "primaryAction",
+          "description": "Action to be performed on toggle value change",
+          "type": "any"
+        },
+        {
+          "name": "theme",
+          "default": "@currentTheme"
+        },
+        {
+          "name": "hideDivider",
+          "default": false
+        }
+      ],
+      "item": {
+        "type": "Container",
+        "items": [
+          {
+            "type": "Container",
+            "alignItems": "center",
+            "direction": "row",
+            "items": [
+              {
+                "type": "SettingsTextListItem",
+                "theme": "@currentTheme",
+                "id": "settingsButtonTextItem",
+                "primaryText": "${primaryText}",
+                "secondaryText": "${secondaryText}",
+                "secondaryTextPosition": "${secondaryTextPosition}",
+                "checked": "${checked}",
+                "touchForward": true,
+                "hideOrdinal": true,
+                "hideDivider": true,
+                "tertiaryText": "${tertiaryText}",
+                "postTertiaryText": "${postTertiaryText}",
+                "tertiaryTextPosition": "${tertiaryTextPosition}",
+                "tertiaryURLLink": "${tertiaryURLLink}",
+                "tertiaryTextClickAction": "${tertiaryURLClickCommand}",
+                "disabled": "${disabled}",
+                "paddingEnd": "${textPaddingEnd}",
+                "pressStyle": ""
+              },
+              {
+                "type": "SettingsButton",
+                "id": "${id}",
+                "position": "absolute",
+                "end": "@marginHorizontal",
+                "buttonText": "${buttonText}",
+                "disabled": "${disabled}",
+                "alignSelf": "center",
+                "primaryAction": "${primaryAction}"
+              }
+            ]
+          },
+          {
+            "display": "${!hideDivider ? 'normal' : 'none'}",
+            "type": "SettingsDivider",
+            "paddingStart": "@marginHorizontal",
+            "paddingEnd": "@marginHorizontal"
+          }
+        ]
+      }
+    },
+    "SettingsIconRadioButton": {
+      "parameters": [
+        {
+          "name": "theme",
+          "description": "Colors will be switched depending on the specified theme (light/dark). Default to dark theme",
+          "type": "string",
+          "default": "@currentTheme"
+        },
+        {
+          "name": "imageThumbnailSource",
+          "description": "URI/AVG for the VectorGraphic",
+          "type": "string"
+        },
+        {
+          "name": "imageScale",
+          "description": "Scale setting for the image. Options are none, fill, best-fit, best-fill. Default to best-fit",
+          "type": "string",
+          "default": "best-fit"
+        },
+        {
+          "name": "imageAlignment",
+          "description": "Alignment setting for the image. Options are bottom, bottom-left, bottom-right, center, left, right, top, top-left, top-right. Default to center",
+          "type": "string",
+          "default": "center"
+        },
+        {
+          "name": "primaryAction",
+          "description": "The action that is triggered when the item is selected.",
+          "type": "any"
+        },
+        {
+          "name": "radioButtonId",
+          "description": "Add ID for radio buttons and must be unique.",
+          "type": "string"
+        },
+        {
+          "name": "radioButtonAction",
+          "description": "The action that is triggered when the item with radio button is selected.",
+          "type": "any",
+          "default": [
+            {
+              "type": "ManageRadioButtonGroupState",
+              "sourceId": "${radioButtonId}"
+            }
+          ]
+        },
+        {
+          "name": "entities",
+          "description": "Array of entity data bind to this layout",
+          "type": "any"
+        },
+        {
+          "name": "gestures",
+          "description": "Array of gesture handlers",
+          "type": "any"
+        },
+        {
+          "name": "bind",
+          "description": "Array of bindings",
+          "type": "any"
+        },
+        {
+          "name": "imageWidth",
+          "type": "dimension",
+          "default": "auto"
+        },
+        {
+          "name": "imageHeight",
+          "type": "dimension",
+          "default": "auto"
+        },
+        {
+          "name": "imageParameters",
+          "description": "Image Parameters",
+          "type": "any"
+        },
+        {
+          "name": "radioButtonList",
+          "description": "Add a radio button to each item in the list",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "description": "The vector graphic must have checked property to reflect selected state",
+          "default": false
+        }
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "items": [
+            {
+              "type": "TouchWrapper",
+              "entities": "${entities}",
+              "onPress": {
+                "type": "Sequential",
+                "commands": [
+                  {
+                    "when": "${radioButtonList}",
+                    "type": "Sequential",
+                    "commands": [
+                      "${radioButtonAction}"
+                    ]
+                  },
+                  "${primaryAction}"
+                ]
+              },
+              "id": "${radioButtonId}",
+              "gestures": "${gestures}",
+              "bind": [
+                {
+                  "name": "checked",
+                  "type": "boolean",
+                  "description": "The vector graphic must have checked property to reflect selected state",
+                  "value": "${selected}"
+                },
+                "${bind}"
+              ],
+              "items": [
+                {
+                  "type": "VectorGraphic",
+                  "scale": "${imageScale}",
+                  "width": "${imageWidth}",
+                  "height": "${imageHeight}",
+                  "source": "${imageThumbnailSource}",
+                  "align": "${imageAlignment}",
+                  "parameters": {
+                    "checked": "${checked}",
+                    "imageParameters": "${eval(imageParameters)}"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "AlexaSwipeToAction": {
+      "_comment": "Shadow of alexa-layouts AlexaSwipeToAction. Bluetooth list items are the only consumer; doc passes direction:'none' so no swipe gesture is needed. Delegates to AlexaTextListItem (which already has pill styling and a 0.3-opacity disabled state). Auto-disables for transient connectivity states.",
+      "parameters": [
+        {
+          "name": "primaryText",
+          "type": "string"
+        },
+        {
+          "name": "secondaryText",
+          "type": "string"
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "default": "@currentTheme"
+        },
+        {
+          "name": "hideOrdinal",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "touchForward",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "infoIcon",
+          "type": "any"
+        },
+        {
+          "name": "primaryAction",
+          "type": "any"
+        },
+        {
+          "name": "primaryActionInfoIcon",
+          "type": "any"
+        },
+        {
+          "name": "onMount",
+          "type": "any"
+        }
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "onMount": "${onMount}",
+          "items": [
+            {
+              "type": "SettingsTextListItem",
+              "primaryText": "${primaryText}",
+              "secondaryText": "${secondaryText}",
+              "hideOrdinal": "${hideOrdinal}",
+              "touchForward": "${touchForward}",
+              "primaryAction": "${primaryAction}",
+              "infoIcon": "${infoIcon}",
+              "primaryActionInfoIcon": "${primaryActionInfoIcon}",
+              "disabled": "${secondaryText == 'Connecting' || secondaryText == 'Disconnecting' || secondaryText == 'Pairing' || secondaryText == 'Unpairing'}"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "commands": {
+    "settingsProgressDotLoadingLoop": {
+      "description": "Local copy of alexa-layouts' alexaProgressDotLoadingLoop, driving the vendored SettingsProgressDots. The sequencer is suffixed with componentId (same fix progress-dots-screen.json applies to the alexa-layouts original): a document can mount several instances at once (re-auth has one per ConfirmationDialog plus the loading screen), and a shared sequencer lets each instance's onMount/handleTick terminate the others mid-animation, freezing the dots after the first cycle.",
+      "parameters": [
+        "componentId"
+      ],
+      "commands": [
+        {
+          "type": "Sequential",
+          "sequencer": "settingsProgressDotsSequencer${componentId}",
+          "commands": [
+            {
+              "type": "Parallel",
+              "commands": [
+                {
+                  "type": "settingsProgressDotLoadInOut",
+                  "componentId": "${componentId}-dot1"
+                },
+                {
+                  "type": "settingsProgressDotLoadInOut",
+                  "componentId": "${componentId}-dot2",
+                  "delay": "@settingsDotAnimationDelay"
+                },
+                {
+                  "type": "settingsProgressDotLoadInOut",
+                  "componentId": "${componentId}-dot3",
+                  "delay": "${@settingsDotAnimationDelay * 2}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "settingsProgressDotLoadInOut": {
+      "parameters": [
+        "delay",
+        "componentId"
+      ],
+      "commands": [
+        {
+          "type": "Sequential",
+          "commands": [
+            {
+              "type": "settingsProgressDotLoadIn",
+              "componentId": "${componentId}",
+              "delay": "${delay || 0}",
+              "duration": "@settingsDotAnimationDuration"
+            },
+            {
+              "type": "settingsProgressDotLoadOut",
+              "componentId": "${componentId}",
+              "delay": "@settingsDotAnimationPause",
+              "duration": "@settingsDotAnimationDuration"
+            }
+          ]
+        }
+      ]
+    },
+    "settingsProgressDotLoadIn": {
+      "parameters": [
+        "duration",
+        "delay",
+        "componentId"
+      ],
+      "commands": [
+        {
+          "type": "AnimateItem",
+          "componentId": "${componentId}",
+          "duration": "${duration}",
+          "delay": "${delay || 0}",
+          "value": [
+            {
+              "property": "opacity",
+              "from": 0,
+              "to": 1
+            },
+            {
+              "property": "transform",
+              "from": [
+                {
+                  "scaleX": 0.5,
+                  "scaleY": 0.5
+                }
+              ],
+              "to": [
+                {
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "settingsProgressDotLoadOut": {
+      "parameters": [
+        "duration",
+        "delay",
+        "componentId"
+      ],
+      "commands": [
+        {
+          "type": "AnimateItem",
+          "componentId": "${componentId}",
+          "duration": "${duration}",
+          "delay": "${delay || 0}",
+          "value": [
+            {
+              "property": "opacity",
+              "from": 1,
+              "to": 0
+            },
+            {
+              "property": "transform",
+              "from": [
+                {
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              ],
+              "to": [
+                {
+                  "scaleX": 0.5,
+                  "scaleY": 0.5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ManageRadioButtonGroupState": {
+      "parameters": [
+        "sourceId"
+      ],
+      "type": "Sequential",
+      "command": [
+        {
+          "when": "${sourceId != selectedRadioButtonId}",
+          "type": "Sequential",
+          "description": "User selected a different radio button.",
+          "commands": [
+            {
+              "type": "SetValue",
+              "description": "Set the checked property for the previously selected item to false.",
+              "componentId": "${selectedRadioButtonId}",
+              "property": "checked",
+              "value": false
+            },
+            {
+              "type": "SetValue",
+              "description": "Save the ID of the new item into a bound variable called selectedRadioButtonId.",
+              "property": "selectedRadioButtonId",
+              "value": "${sourceId}"
+            }
+          ]
+        },
+        {
+          "when": "${sourceId == selectedRadioButtonId}",
+          "description": "User selected the same option. Override normal AlexaRadioButton behavior and reselect this item.",
+          "type": "Sequential",
+          "commands": [
+            {
+              "type": "SetValue",
+              "componentId": "${selectedRadioButtonId}",
+              "property": "checked",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "ChangeRadioButtonGroupState": {
+      "parameters": [
+        "radioButtonListId",
+        "fromRadioButtonId",
+        "toRadioButtonId"
+      ],
+      "commands": [
+        {
+          "type": "SetValue",
+          "componentId": "${fromRadioButtonId}",
+          "property": "checked",
+          "value": false
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${toRadioButtonId}",
+          "property": "checked",
+          "value": true
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${radioButtonListId}",
+          "property": "selectedRadioButtonId",
+          "value": "${toRadioButtonId}"
+        }
+      ]
+    },
+    "DebouncedCommands": {
+      "parameters": [
+        {
+          "name": "debounceMillis",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "commands",
+          "type": "any",
+          "default": []
+        }
+      ],
+      "commands": [
+        {
+          "type": "Sequential",
+          "when": "${elapsedTime > lockReleaseTime}",
+          "commands": [
+            {
+              "type": "SetValue",
+              "description": "lockReleaseTime bind variable must be declared and initialised to 0 in the source component that uses this command",
+              "property": "lockReleaseTime",
+              "value": "${debounceMillis+elapsedTime}"
+            },
+            "${commands}"
+          ]
+        }
+      ]
+    },
+    "ScrollToTopOfDocument": {
+      "commands": [
+        {
+          "sequencer": "GotoTopSequencer",
+          "type": "Scroll",
+          "componentId": ":root:find(type=Sequence)",
+          "targetDuration": 0,
+          "distance": -100000000
+        }
+      ]
+    },
+    "ScrollToTopOfPageScreen": {
+      "commands": [
+        {
+          "type": "Scroll",
+          "sequencer": "GotoTopSequencer",
+          "componentId": "${event.source.id}:child(${event.source.page}):find(type=Sequence)",
+          "targetDuration": 0,
+          "distance": -100000000
+        }
+      ]
+    },
+    "SliderValueUpdateCommand": {
+      "type": "Parallel",
+      "sequencer": "SliderValueUpdateSequencer",
+      "commands": [
+        {
+          "type": "Settings:Set",
+          "name": "${setting}",
+          "sequencer": "SliderValueUpdateSetSequencer",
+          "value": "${Math.round(Thumbposition)}"
+        },
+        {
+          "type": "Settings:SetMulti",
+          "keys": "${setSettings}",
+          "sequencer": "SliderValueUpdateSetSequencer",
+          "value": "${Math.round(Thumbposition)}"
+        },
+        {
+          "type": "SetValue",
+          "property": "sliderProgress",
+          "sequencer": "SliderValueUpdateUISequencer",
+          "value": "${Thumbposition}"
+        },
+        {
+          "type": "SetValue",
+          "property": "sliderLastTimeChanged",
+          "sequencer": "SliderValueUpdateUISequencer",
+          "value": "${elapsedTime}"
+        }
+      ]
+    }
+  }
+}

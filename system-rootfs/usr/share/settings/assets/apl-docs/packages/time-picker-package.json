@@ -1,0 +1,270 @@
+{
+  "type": "APL",
+  "version": "1.0.0",
+  "import": [
+    {
+      "name": "settings-layouts",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-layouts/1.0.0/package.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "add-alarm-package",
+      "version": "1.4",
+      "source": "file:///usr/share/settings/assets/apl-docs/packages/AddAlarm_Package_v3._TTW_.json"
+    },
+    {
+      "name": "settings-resources",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-resources.json"
+    }
+  ],
+  "resources": [
+    {
+      "numbers": {
+        "AMindex": 0,
+        "PMindex": 1
+      }
+    }
+  ],
+  "styles": {},
+  "layouts": {
+    "TimePickerPage": {
+      "id": "TimePickerPage",
+      "parameters": [
+        "currentSelectedTime",
+        "period",
+        "pickTimeData",
+        {
+          "name": "periodStrings",
+          "default": [
+            "AM",
+            "PM"
+          ]
+        },
+        "lang",
+        {
+          "name": "mins",
+          "default": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "44",
+            "45",
+            "46",
+            "47",
+            "48",
+            "49",
+            "50",
+            "51",
+            "52",
+            "53",
+            "54",
+            "55",
+            "56",
+            "57",
+            "58",
+            "59"
+          ]
+        },
+        {
+          "name": "hours",
+          "default": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ]
+        },
+        {
+          "name": "hours24",
+          "default": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23"
+          ]
+        },
+        "hours",
+        "hours24",
+        "headerBackButtonCommands",
+        "headerTitle"
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "bind": [
+            {
+              "name": "hour",
+              "value": "${String.slice(currentSelectedTime,0,2)}",
+              "type": "number"
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "value": "${String.slice(currentSelectedTime,3)}"
+            },
+            {
+              "name": "period",
+              "value": "${period}"
+            },
+            {
+              "name": "use24HourTimeFormat",
+              "value": "${pickTimeData.use24HourTimeFormat}"
+            },
+            {
+              "name": "hour24",
+              "value": "${use24HourTimeFormat ? hour : period == @PMindex ? (hour < 12 ? hour + 12 : hour) : (hour == 12 ? 0 : hour)}",
+              "type": "number"
+            },
+            {
+              "name": "numberPrefix",
+              "value": "${(lang == 'ar-SA') ? '&#x2800;' : ''}"
+            }
+          ],
+          "direction": "column",
+          "items": [
+            {
+              "type": "SettingsBackground"
+            },
+            {
+              "type": "SettingsHeader",
+              "headerTitle": "${headerTitle}",
+              "headerBackButton": true,
+              "headerBackButtonCommand": [
+                "${headerBackButtonCommands}"
+              ]
+            },
+            {
+              "type": "Container",
+              "id": "TimePickerContainer",
+              "paddingTop": "@pickerPaddingTop",
+              "alignSelf": "center",
+              "alignItems": "center",
+              "direction": "row",
+              "items": [
+                {
+                  "type": "ItemPicker",
+                  "displayItems": "${use24HourTimeFormat ? hours24 : hours}",
+                  "displayItemsSize": "${use24HourTimeFormat ? hours24.length : hours.length}",
+                  "numberPrefix": "${numberPrefix}",
+                  "curItem": "${use24HourTimeFormat ? hour : hour - 1}",
+                  "itemSpacing": "@addAlarmScrollItemSpacing",
+                  "visibleItemsSize": "@itemPickerVisibleItemsSize",
+                  "yOffset": "@itemPickerYOffset",
+                  "onChanged": [
+                    {
+                      "type": "SetValue",
+                      "property": "hour",
+                      "value": "${use24HourTimeFormat ? Item : Item + 1}"
+                    }
+                  ]
+                },
+                {
+                  "type": "ItemPicker",
+                  "displayItems": "${mins}",
+                  "displayItemsSize": 60,
+                  "numberPrefix": "${numberPrefix}",
+                  "curItem": "${min}",
+                  "itemSpacing": "@addAlarmScrollItemSpacing",
+                  "visibleItemsSize": "@itemPickerVisibleItemsSize",
+                  "yOffset": "@itemPickerYOffset",
+                  "onChanged": [
+                    {
+                      "type": "SetValue",
+                      "property": "min",
+                      "value": "${Item}"
+                    }
+                  ]
+                },
+                {
+                  "display": "${!use24HourTimeFormat ? 'normal' : 'none'}",
+                  "type": "SimplePicker",
+                  "displayItems": "${periodStrings}",
+                  "curItem": "${period}",
+                  "itemSpacing": "@addAlarmScrollItemSpacing",
+                  "onChanged": [
+                    {
+                      "type": "SetValue",
+                      "property": "period",
+                      "value": "${Item}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "commands": {}
+}

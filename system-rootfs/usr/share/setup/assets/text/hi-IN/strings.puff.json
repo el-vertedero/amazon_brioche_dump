@@ -1,0 +1,19 @@
+{
+    "note": "String resource of MM-OOBE",
+    "resources": {
+        "openAlexaApp": "Alexa ऐप खोलने के लिए स्कैन करें",
+        "searching": "खोजा जा रहा है...",
+        "connecting": "कनेक्ट किया जा रहा है...",
+        "connected": "कनेक्ट है",
+        "success": "हो गया",
+        "error": "सेटअप करने के दौरान गड़बड़ी हुई",
+        "AlmostDone": "लगभग हो गया",
+        "restart": "फिर से शुरू करें",
+        "networkError": "नेटवर्क की गड़बड़ी",
+        "timeout": "टाइमआउट सेटअप करें",
+        "updating": "अपडेट किया जा रहा है...",
+        "searchingWithoutDots" : "खोजा जा रहा है",
+        "connectingWithoutDots": "कनेक्ट किया जा रहा है",
+        "updatingWithoutDots":"अपडेट किया जा रहा है"
+    }
+}

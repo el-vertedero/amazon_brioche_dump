@@ -1,0 +1,19 @@
+{
+    "note": "String resource of MM-OOBE",
+    "resources": {
+        "openAlexaApp": "Scansiona per aprire l'App Alexa",
+        "searching": "Ricerca in corso...",
+        "connecting": "Connessione in corso...",
+        "connected": "Connesso",
+        "success": "Operazione riuscita",
+        "error": "Errore di configurazione",
+        "AlmostDone": "Quasi fatto",
+        "restart": "Riavvia",
+        "networkError": "Errore di rete",
+        "timeout": "Configura il timeout",
+        "updating": "Aggiornamento in corso...",
+        "searchingWithoutDots" : "Ricerca in corso",
+        "connectingWithoutDots": "Connessione in corso",
+        "updatingWithoutDots":"Aggiornamento in corso"
+    }
+}

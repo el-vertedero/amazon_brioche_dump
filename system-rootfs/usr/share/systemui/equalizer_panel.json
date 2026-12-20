@@ -1,0 +1,252 @@
+{
+  "type": "APL",
+  "version": "1.7",
+  "import": [
+    {
+      "name": "settings-layouts",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-layouts/1.0.0/package.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "systemui-styles",
+      "version": "1.0.0",
+      "source": "file:///usr/share/systemui/systemui-styles.json"
+    }
+  ],
+  "environment": {
+    "layoutDirection": "${environment.lang == 'ar-SA' ? 'RTL' : 'LTR'}"
+  },
+  "layouts": {
+    "SettingsText": {
+      "item": {
+        "type": "Text",
+        "color": "${isRAEnabled ? (@RAEquilizerPanelTheme == 'light' ? @colorGray800 : @colorGray100) : (@equilizerPanelTheme == 'light' ? @colorGray800 : @colorGray100)}"
+      }
+    }
+  },
+  "graphics": {
+    "AlexaSliderPlus": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor"
+      ],
+      "items": [
+        {
+          "type": "path",
+          "fill": "${fillColor}",
+          "pathData": "M21,11h-8V3c0-0.552-0.448-1-1-1s-1,0.448-1,1v8H3c-0.552,0-1,0.448-1,1s0.448,1,1,1h8v8c0,0.553,0.448,1,1,1s1-0.447,1-1 v-8h8c0.552,0,1-0.448,1-1S21.552,11,21,11z"
+        }
+      ]
+    },
+    "AlexaSliderMinus": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor"
+      ],
+      "items": [
+        {
+          "type": "path",
+          "fill": "${fillColor}",
+          "pathData": "M21,13H3c-0.552,0-1-0.448-1-1s0.448-1,1-1h18c0.552,0,1,0.448,1,1S21.552,13,21,13z"
+        }
+      ]
+    }
+  },
+  "extensions": [
+    {
+      "name": "Settings",
+      "uri": "aplext:settings:10"
+    },
+    {
+      "name": "MetricsRecorder",
+      "uri": "aplext:metricsRecorder:10"
+    }
+  ],
+  "settings": {
+    "Settings": {
+      "loadSettings": [
+        "BASS",
+        "MIDRANGE",
+        "TREBLE"
+      ],
+      "settingsListName": "Settings"
+    }
+  },
+  "onMount": [
+    {
+      "type": "MetricsRecorder:RecordCounterMetrics",
+      "metricName": "EQUALIZERPANEL_LAUNCH_COUNT",
+      "metricSourceName": "PANEL_COUNTER"
+    }
+],
+  "resources": [
+    {
+      "description": "Default dimension definitions for Equalizer panel",
+      "dimensions": {
+        "translucentScreenHeight": "144dp",
+        "panelHeight": "336dp",
+        "panelWidth": "100%",
+        "bassPaddingTop": "48dp",
+        "treblePaddingBottom": "48dp"
+      }
+    },
+    {
+      "description": "Dimension definitions for Equalizer panel hubLandscapeSmall",
+      "when": "${@viewportProfile == @hubLandscapeSmall}",
+      "dimensions": {
+        "translucentScreenHeight": "144dp",
+        "panelHeight": "336dp",
+        "panelWidth": "100%",
+        "bassPaddingTop": "48dp",
+        "treblePaddingBottom": "48dp"
+      }
+    },
+    {
+      "description": "Dimension definitions for Equalizer panel hubLandscapeMedium",
+      "when": "${@viewportProfile == @hubLandscapeMedium}",
+      "dimensions": {
+        "translucentScreenHeight": "264dp",
+        "panelHeight": "336dp",
+        "panelWidth": "100%",
+        "bassPaddingTop": "48dp",
+        "treblePaddingBottom": "48dp"
+      }
+    },
+    {
+      "description": "Dimension definitions for Equalizer panel hubLandscapeLarge",
+      "when": "${@viewportProfile == @hubLandscapeLarge}",
+      "dimensions": {
+        "translucentScreenHeight": "464dp",
+        "panelHeight": "336dp",
+        "panelWidth": "100%",
+        "bassPaddingTop": "48dp",
+        "treblePaddingBottom": "48dp"
+      }
+    },
+    {
+      "description": "Dimension definitions for Equalizer panel hubLandscapeXLarge",
+      "when": "${@viewportProfile == @hubLandscapeXLarge}",
+      "dimensions": {
+        "translucentScreenHeight": "888dp",
+        "panelHeight": "336dp",
+        "panelWidth": "100%",
+        "bassPaddingTop": "48dp",
+        "treblePaddingBottom": "48dp"
+      }
+    },
+    {
+      "description": "Public resource definitions for background colors and text color override for Slider headers",
+      "colors": {
+        "eqBassColor": "rgba(#00B3A5, 1)",
+        "eqMidrangeColor": "rgba(#00A8E1, 1)",
+        "eqTrebleColor": "rgba(#B18BFF, 1)"
+      }
+    }
+  ],
+  "mainTemplate": {
+    "parameters": [
+      "strings"
+    ],
+    "bind": [
+      {
+        "name": "isRAEnabled",
+        "value": "{environment.isDeviceEntitled}",
+        "type": "boolean"
+      }
+    ],
+    "items": {
+      "type": "Container",
+      "items": [
+        {
+          "wrap": "noWrap",
+          "grow": 1,
+          "type": "Container",
+          "item": {
+            "items": [],
+            "type": "TouchWrapper",
+            "height": "@translucentScreenHeight",
+            "onPress": [
+              {
+                "type": "Finish"
+              }
+            ]
+          }
+        },
+        {
+          "type": "Container",
+          "width": "@panelWidth",
+          "items": [
+            {
+              "type": "Frame",
+              "paddingTop": "@bassPaddingTop",
+              "backgroundColor": "${isRAEnabled ? @RAEquilizerBackgroundColor : @equilizerBackgroundColor}",
+              "items": {
+                "type": "SettingsSlider",
+                "theme": "${isRAEnabled ? @RAEquilizerPanelTheme : @equilizerPanelTheme}",
+                "id": "BassSlider",
+                "setting": "BASS",
+                "width": "@panelWidth",
+                "addToOffset": 6,
+                "totalSliderValue": 12,
+                "progressFillColor": "@eqBassColor",
+                "sliderSize": "medium",
+                "iconLeftGraphicSource": "AlexaSliderMinus",
+                "iconRightGraphicSource": "AlexaSliderPlus",
+                "displayHeader": true,
+                "headerPosition": "below_left",
+                "headerText": "${strings.equalizer_bass_label}"
+              }
+            },
+            {
+              "type": "Frame",
+              "backgroundColor": "${isRAEnabled ? @RAEquilizerBackgroundColor : @equilizerBackgroundColor}",
+              "items": {
+                "type": "SettingsSlider",
+                "theme": "${isRAEnabled ? @RAEquilizerPanelTheme : @equilizerPanelTheme}",
+                "id": "MidRangeSlider",
+                "setting": "MIDRANGE",
+                "width": "@panelWidth",
+                "addToOffset": 6,
+                "totalSliderValue": 12,
+                "progressFillColor": "@eqMidrangeColor",
+                "sliderSize": "medium",
+                "iconLeftGraphicSource": "AlexaSliderMinus",
+                "iconRightGraphicSource": "AlexaSliderPlus",
+                "displayHeader": true,
+                "headerText": "${strings.equalizer_midrange_label}",
+                "headerPosition": "below_left"
+              }
+            },
+            {
+              "type": "Frame",
+              "paddingBottom": "@treblePaddingBottom",
+              "backgroundColor": "${isRAEnabled ? @RAEquilizerBackgroundColor : @equilizerBackgroundColor}",
+              "items": {
+                "type": "SettingsSlider",
+                "theme": "${isRAEnabled ? @RAEquilizerPanelTheme : @equilizerPanelTheme}",
+                "id": "TrebleSlider",
+                "setting": "TREBLE",
+                "width": "@panelWidth",
+                "addToOffset": 6,
+                "totalSliderValue": 12,
+                "progressFillColor": "@eqTrebleColor",
+                "sliderSize": "medium",
+                "iconLeftGraphicSource": "AlexaSliderMinus",
+                "iconRightGraphicSource": "AlexaSliderPlus",
+                "displayHeader": true,
+                "headerText": "${strings.equalizer_treble_label}",
+                "headerPosition": "below_left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

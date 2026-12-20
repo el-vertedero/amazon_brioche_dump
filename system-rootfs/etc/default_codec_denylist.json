@@ -1,0 +1,4 @@
+{
+	"app_allowlist": ["MediaServer", "MediaTransformService"],
+    "codec_denylist": ["hevc"]
+}

@@ -1,0 +1,19 @@
+{
+    "note": "String resource of MM-OOBE",
+    "resources": {
+        "openAlexaApp": "読み取って<br>Alexaアプリを開く",
+        "searching": "検出中...",
+        "connecting": "接続中...",
+        "connected": "接続済み",
+        "success": "完了",
+        "error": "セットアップエラー",
+        "AlmostDone": "あと一息です",
+        "restart": "再起動",
+        "networkError": "ネットワークエラー",
+        "timeout": "セットアップタイムアウト",
+        "updating": "アップデート中...",
+        "searchingWithoutDots" : "検出中",
+        "connectingWithoutDots": "接続中",
+        "updatingWithoutDots":"アップデート中"
+    }
+}

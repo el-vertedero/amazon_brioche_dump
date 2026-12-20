@@ -1,0 +1,646 @@
+{
+  "type": "APL",
+  "version": "2026.1",
+  "styles": {},
+  "import": [
+    {
+      "name": "settings-resources",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-resources.json"
+    },
+    {
+      "name": "settings-styles",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-styles.json"
+    },
+    {
+      "name": "settings-background",
+      "source": "file:////usr/share/settings/assets/apl-docs/settings-layouts/1.0.0/settings-background.json",
+      "version": "1.0.0"
+    }
+  ],
+  "commands": {
+    "AnimationIn": {
+      "commands": [
+        {
+          "type": "AnimateItem",
+          "easing": "ease-out",
+          "duration": 1000,
+          "value": [
+            {
+              "property": "opacity",
+              "from": 0,
+              "to": 1
+            },
+            {
+              "property": "transform",
+              "from": [
+                {
+                  "translateY": 20
+                }
+              ],
+              "to": [
+                {
+                  "translateY": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ComputeLastVisibleItem": {
+      "command": [
+        {
+          "type": "Sequential",
+          "when": "${!lastVisibleSequenceItemSet}",
+          "repeatCount": "${itemsLength - 1}",
+          "commands": [
+            {
+              "type": "SetValue",
+              "componentId": ":source:child(${lastVisibleItemPos})",
+              "property": "currItemIsVisible",
+              "value": "${event.target.display == normal && event.target.opacity > 0}"
+            },
+            {
+              "when": "${currItemIsVisible}",
+              "type": "SetValue",
+              "property": "lastVisibleSequenceItemSet",
+              "value": true
+            },
+            {
+              "when": "${!currItemIsVisible}",
+              "type": "SetValue",
+              "property": "lastVisibleItemPos",
+              "value": "${lastVisibleItemPos - 1}"
+            }
+          ]
+        }
+      ]
+    },
+    "HideDividerForLastItem": {
+      "command": [
+        {
+          "type": "Sequential",
+          "commands": [
+            {
+              "type": "ComputeLastVisibleItem"
+            },
+            {
+              "type": "SetValue",
+              "componentId": ":source:child(${lastVisibleItemPos})",
+              "property": "hideDivider",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "graphics": {},
+  "layouts": {
+    "SettingsPage": {
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Unique Id for this component",
+          "type": "string"
+        },
+        {
+          "name": "theme",
+          "default": "@currentTheme"
+        },
+        {
+          "name": "footerTitle",
+          "description": "Primary text to render in footer.",
+          "type": "string"
+        },
+        {
+          "name": "headerTitle",
+          "description": "Primary text to render in header.",
+          "type": "string"
+        },
+        {
+          "name": "headerIcon",
+          "type": "string",
+          "description": "AlexaIcon iconName rendered at the top of the scrollable list. Pass empty/null to omit."
+        },
+        {
+          "name": "bind",
+          "description": "Array of bindings",
+          "type": "any"
+        },
+        {
+          "name": "items",
+          "description": "Array of components to render",
+          "type": "any"
+        },
+        {
+          "name": "showHeader",
+          "description": "When true, SettingsPage renders its own AVG curved header. Defaults to true; set false for pages that lead with a header icon only (no curved title).",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "headerBackButtonCommand",
+          "description": "Command that is issued when back button is pressed.",
+          "type": "any",
+          "default": [
+            {
+              "type": "Navigation:UpdateCurrentScreen",
+              "when": "${backstackIds.length > 0}",
+              "currentScreen": "${backstackIds[backstackIds.length -1]}"
+            },
+            {
+              "type": "Back:GoBack"
+            }
+          ]
+        },
+        {
+          "name": "headerAttributionText",
+          "description": "Attribution text to render in header.  Only shown when no headerAttributionImage is provided, and when headerAttributionPrimacy is true, or on a device that shows Title/Subtitle and Attribution.",
+          "type": "string"
+        },
+        {
+          "name": "headerAttributionImage",
+          "description": "URL for attribution image source. Only shown when headerAttributionPrimacy is true, or on a device that shows Title/Subtitle and Attribution.",
+          "type": "string"
+        },
+        {
+          "name": "headerAttributionPrimacy",
+          "description": "On devices that can only display one element due to screen size, Attribution is prioritized. Setting False displays Title/Subtitle.  Defaults to true.",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "headerBackButton",
+          "description": "Toggle to display back button in header. Defaults to true.",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "headerDivider",
+          "description": "When true, display a divider below the header to help separate it from content.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "headerComponentSlot",
+          "description": "Plug In extra component to header such as refresh icon, etc",
+          "type": "any"
+        },
+        {
+          "name": "playAnimationIn",
+          "description": "Boolean to denote whether to play Animation on mount",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "showScrollBar",
+          "description": "Show scroll bar on the page",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "lazyLoadSequence",
+          "description": "Make the sequence lazy load. Will only support AlexaTextListItem and Container",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "showFooter",
+          "description": "Show Footer on the page",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "totalNumberOfItems",
+          "description": "Custom No of items to use instead of referring to length",
+          "type": "number",
+          "default": -1
+        },
+        {
+          "name": "isRadioList",
+          "description": "When true, uses radio list pill height for scroll bar estimate. Defaults to false (standard pill).",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "onScroll",
+          "description": "Commands to execute on Scroll",
+          "type": "any"
+        },
+        {
+          "name": "stickyHeader",
+          "type": "boolean",
+          "default": "@stickyHeader"
+        },
+        {
+          "name": "hideDividerForLastItem",
+          "type": "boolean",
+          "default": "@hideDividerForLastItem"
+        },
+        {
+          "name": "customHeaderHeight",
+          "type": "dimension",
+          "default": "auto"
+        },
+        {
+          "name": "curvedHeaderHeight",
+          "description": "Height in dp (number) of the curved header area. Sequence top auto-adjusts to (curvedHeaderHeight).",
+          "type": "number",
+          "default": 100
+        },
+        {
+          "name": "contentBottomLimit",
+          "description": "Y in dp (number) where the scrollable content window ends on the 480dp round display; the Sequence is (contentBottomLimit - curvedHeaderHeight) tall. Content laid out below this line makes the page scrollable even though the glass continues to 480dp. Defaults to 420, the previous hardcoded value, so existing pages are unchanged. Raise slightly per page for content that is a few dp too tall but still fully visible above the round edge.",
+          "type": "number",
+          "default": 420
+        },
+        {
+          "name": "charSpacing",
+          "description": "Angular spacing (degrees) between characters on the curved header arc. Forwarded to HeaderCurvedText. Defaults to 4.",
+          "type": "number",
+          "default": 4
+        },
+        {
+          "name": "showNoIconSpacer",
+          "description": "When true and headerIcon is not provided, adds a top spacer to vertically center content. Defaults to true.",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "noIconSpacerHeight",
+          "description": "Height of the no-icon top spacer (only rendered when showNoIconSpacer is true and no headerIcon/headerComponentSlot is provided). Defaults to 78dp, the previous hardcoded value, so existing consumers are unchanged. With the default curvedHeaderHeight of 100, the first list item starts at curvedHeaderHeight + this value from the top of the screen.",
+          "type": "dimension",
+          "default": "55dp"
+        },
+        {
+          "name": "contentTopFadeHeight",
+          "description": "Height in dp (number) of a transparent-to-background gradient drawn at the top of the scroll area, so content fades out as it scrolls under the curved header instead of hard-clipping (per Figma). 0 (default) disables the overlay entirely, so existing consumers are unchanged.",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "contentTopFadeColor",
+          "description": "Color the top fade blends to. Defaults to the page background.",
+          "type": "color",
+          "default": "#000000"
+        },
+        {
+          "name": "contentBottomFadeHeight",
+          "description": "Height in dp (number) of a transparent-to-background gradient drawn at the bottom of the scroll area, hinting that more content lies below. Fades away as the list approaches its end. 0 (default) disables the overlay entirely, so existing consumers are unchanged.",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "contentBottomFadeColor",
+          "description": "Color the bottom fade blends to. Defaults to the page background.",
+          "type": "color",
+          "default": "#000000"
+        },
+        {
+          "name": "headerIconPaddingBottom",
+          "description": "Gap between the bottom of the header icon (or headerComponentSlot) and the first list item. Defaults to 24dp.",
+          "type": "dimension",
+          "default": "24dp"
+        },
+        {
+          "name": "headerIconSize",
+          "description": "Height/width of the header icon frame. Defaults to 56dp.",
+          "type": "dimension",
+          "default": "56dp"
+        },
+        {
+          "name": "headerColor",
+          "type": "color",
+          "default": "@primaryTextColor",
+          "description": "Color of the curved header text."
+        },
+        {
+          "name": "visibleItemCount",
+          "description": "Number of items currently visible (display != none). When >= 0, the gap below the header icon (or the no-icon top spacer) is computed so the visible pill block is centred on the 480dp screen centre (240dp), regardless of how many rows a *_display setting has hidden: gap = max(24, 240 - curvedHeaderHeight - headerIconSize - (N * 82.5 + (N - 1) * settingsPageRowGap) / 2), using the SettingsTextListItem pill height (82.5dp) and the settingsPageRowGap parameter (default 8dp). Pass a reactive expression (e.g. a sum over the page's display flags) so it re-centres when a flag changes. Default -1 disables and uses headerIconPaddingBottom as-is, so existing consumers are unchanged.",
+          "type": "number",
+          "default": -1
+        },
+        {
+          "name": "settingsPageRowGap",
+          "description": "Gap in dp (number) below each pill row rendered inside this page. SettingsTextListItem / SettingsRadioListItem read this from the page's data-binding context (falling back to 8 when not inside a SettingsPage), and the visibleItemCount centring formula uses it. Defaults to 8, the stock row gap, so existing pages are unchanged. Pass 5 to match CircularSettingsPage's @pillSpacing.",
+          "type": "number",
+          "default": 8
+        }
+      ],
+      "bind": "${bind}",
+      "item": {
+        "type": "Container",
+        "width": "100vw",
+        "height": "100vh",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "items": [
+          {
+            "type": "Container",
+            "width": "100%",
+            "height": "100%",
+            "clipChildren": true,
+            "bind": [
+              {
+                "name": "totalHeight",
+                "value": 0
+              },
+              {
+                "name": "headerHeight",
+                "value": 80
+              },
+              {
+                "name": "firstFullyVisibleComponent",
+                "value": 0
+              },
+              {
+                "name": "lastFullyVisibleComponent",
+                "value": ""
+              },
+              {
+                "name": "itemsLength",
+                "value": "${items.length}"
+              },
+              {
+                "name": "firstIndex",
+                "value": 0
+              },
+              {
+                "name": "lastIndex",
+                "value": "${totalNumberOfItems == -1 ? itemsLength : totalNumberOfItems}"
+              },
+              {
+                "name": "currItemIsVisible",
+                "value": false
+              },
+              {
+                "name": "lastVisibleSequenceItemSet",
+                "value": false
+              },
+              {
+                "name": "lastVisibleItemPos",
+                "value": "${itemsLength - 1}"
+              },
+              {
+                "name": "scrollProgress",
+                "value": 0,
+                "type": "number"
+              },
+              {
+                "name": "rawScrollPos",
+                "value": 0,
+                "type": "number",
+                "description": "Sequence scroll position as reported by onScroll (event.source.position, fraction of the Sequence height scrolled). Drives the contentTopFade overlay opacity ramp."
+              },
+              {
+                "name": "canScrollForward",
+                "value": "${(iconExtraHeight + itemsLength * avgItemHeight) > seqVisibleHeight}",
+                "type": "boolean",
+                "description": "Whether more content lies below the viewport. Initialized from the same estimated-content-height heuristic the page uses elsewhere (before any scroll event exists), then tracked live from onScroll's event.source.allowForward. Drives the contentBottomFade overlay."
+              },
+              {
+                "name": "avgItemHeight",
+                "value": "${isRadioList ? 90 : 77}",
+                "type": "number"
+              },
+              {
+                "name": "iconExtraHeight",
+                "value": "${headerIcon ? 88 : (showNoIconSpacer ? 78 : 0)}",
+                "type": "number"
+              },
+              {
+                "name": "footerExtraHeight",
+                "value": "${showFooter ? 32 : 0}",
+                "type": "number"
+              },
+              {
+                "name": "seqVisibleHeight",
+                "value": "${contentBottomLimit - curvedHeaderHeight}",
+                "type": "number"
+              },
+              {
+                "name": "observedMaxPos",
+                "value": "${Math.max(0.001, iconExtraHeight + lastIndex * avgItemHeight + footerExtraHeight - seqVisibleHeight) / seqVisibleHeight}",
+                "type": "number"
+              }
+            ],
+            "items": [
+              {
+                "type": "SettingsBackground"
+              },
+              {
+                "when": "${showHeader}",
+                "id": "${id}_curvedHeader",
+                "type": "CurvedText",
+                "graphicId": "curvedHeader",
+                "position": "absolute",
+                "align": "top",
+                "width": 480,
+                "height": 150,
+                "text": "${headerTitle ? headerTitle : 'Settings'}",
+                "textPath": "M 40 130 A 300 300 0 0 1 440 130",
+                "fontWeight": "normal",
+                "role": "header"
+              },
+              {
+                "type": "Sequence",
+                "id": "${id}_circularSequence",
+                "scrollDirection": "vertical",
+                "numbered": true,
+                "width": "352dp",
+                "height": "${seqVisibleHeight}dp",
+                "position": "absolute",
+                "top": "${curvedHeaderHeight}dp",
+                "left": "64dp",
+                "preserve": [
+                  "scrollOffset"
+                ],
+                "alignItems": "center",
+                "onMount": [
+                  {
+                    "type": "SetValue",
+                    "property": "lastFullyVisibleComponent",
+                    "value": "${event.source.lastFullyVisibleChild}"
+                  },
+                  {
+                    "when": "${playAnimationIn}",
+                    "type": "AnimationIn"
+                  },
+                  {
+                    "when": "${hideDividerForLastItem}",
+                    "type": "HideDividerForLastItem"
+                  }
+                ],
+                "lastItem": [
+                  {
+                    "when": "${showFooter}",
+                    "type": "Container",
+                    "height": "32dp",
+                    "width": "1dp",
+                    "description": "Bottom spacer to ensure final item is fully visible above the back button area."
+                  }
+                ],
+                "firstItem": [
+                  {
+                    "when": "${headerComponentSlot}",
+                    "type": "Container",
+                    "width": "100%",
+                    "alignItems": "center",
+                    "paddingBottom": "${headerIconPaddingBottom}",
+                    "items": [
+                      "${headerComponentSlot}"
+                    ]
+                  },
+                  {
+                    "when": "${headerIcon && !headerComponentSlot}",
+                    "type": "Container",
+                    "width": "100%",
+                    "alignItems": "center",
+                    "paddingBottom": "${visibleItemCount >= 0 ? Math.max(24, 240 - curvedHeaderHeight - headerIconSize - (visibleItemCount * 82.5 + (visibleItemCount - 1) * settingsPageRowGap) / 2) : headerIconPaddingBottom}",
+                    "item": {
+                      "type": "Frame",
+                      "height": "${headerIconSize}",
+                      "width": "${headerIconSize}",
+                      "item": {
+                        "type": "AlexaIcon",
+                        "iconName": "${headerIcon}",
+                        "iconColor": "@headerIconColor",
+                        "height": "100%",
+                        "width": "100%"
+                      }
+                    }
+                  },
+                  {
+                    "when": "${!headerIcon && !headerComponentSlot && showNoIconSpacer}",
+                    "type": "Container",
+                    "width": "100%",
+                    "height": "${visibleItemCount >= 0 ? (Math.max(0, 240 - curvedHeaderHeight - (visibleItemCount * 82.5 + (visibleItemCount - 1) * settingsPageRowGap) / 2) + 'dp') : noIconSpacerHeight}",
+                    "description": "Top spacer when no header icon is provided to push content to the visible centre. With visibleItemCount >= 0 it is computed like the header-icon variant's paddingBottom, so the visible pill block is centred on 240dp however many rows a *_display flag hides (2 rows at the 100dp header -> 55dp, the old fixed value; 1 row -> 98.75dp). Otherwise noIconSpacerHeight as-is."
+                  }
+                ],
+                "items": "${items}",
+                "onScroll": [
+                  {
+                    "type": "SetValue",
+                    "property": "firstFullyVisibleComponent",
+                    "value": "${event.source.firstFullyVisibleChild}"
+                  },
+                  {
+                    "type": "SetValue",
+                    "property": "lastFullyVisibleComponent",
+                    "value": "${event.source.lastFullyVisibleChild}"
+                  },
+                  {
+                    "when": "${!event.source.allowForward}",
+                    "type": "SetValue",
+                    "property": "observedMaxPos",
+                    "value": "${event.source.position}"
+                  },
+                  {
+                    "type": "SetValue",
+                    "property": "rawScrollPos",
+                    "value": "${Math.max(0, event.source.position)}"
+                  },
+                  {
+                    "type": "SetValue",
+                    "property": "canScrollForward",
+                    "value": "${event.source.allowForward}"
+                  },
+                  {
+                    "type": "SetValue",
+                    "property": "scrollProgress",
+                    "value": "${observedMaxPos > 0.001 ? Math.min(100, Math.max(0, (event.source.position / observedMaxPos) * 100)) : 0}"
+                  },
+                  {
+                    "type": "SetValue",
+                    "componentId": "${id}_scrollArc",
+                    "property": "fillPercent",
+                    "value": "${observedMaxPos > 0.001 ? Math.min(100, Math.max(0, (event.source.position / observedMaxPos) * 100)) : 0}"
+                  },
+                  "${onScroll}"
+                ]
+              },
+              {
+                "when": "${contentTopFadeHeight > 0}",
+                "type": "Frame",
+                "position": "absolute",
+                "top": "${curvedHeaderHeight}dp",
+                "start": "0dp",
+                "width": "100%",
+                "height": "${contentTopFadeHeight}dp",
+                "opacity": "${Math.max(0, Math.min(1, rawScrollPos * seqVisibleHeight / contentTopFadeHeight))}",
+                "background": {
+                  "type": "linear",
+                  "colorRange": [
+                    "${contentTopFadeColor}",
+                    "transparent"
+                  ],
+                  "inputRange": [
+                    0,
+                    1
+                  ],
+                  "angle": 180
+                },
+                "accessibilityHidden": "yes",
+                "description": "Top content fade (contentTopFadeHeight > 0): background-to-transparent gradient over the first contentTopFadeHeight dp below the curved header, drawn above the Sequence, so scrolling content fades out toward the header instead of hard-clipping. Non-touchable, so scroll gestures pass through to the Sequence beneath."
+              },
+              {
+                "when": "${contentBottomFadeHeight > 0}",
+                "type": "Frame",
+                "position": "absolute",
+                "top": "${curvedHeaderHeight + seqVisibleHeight - contentBottomFadeHeight}dp",
+                "start": "0dp",
+                "width": "100%",
+                "height": "${contentBottomFadeHeight}dp",
+                "opacity": "${observedMaxPos > 0.001 ? Math.max(0, Math.min(1, (observedMaxPos - rawScrollPos) * seqVisibleHeight / contentBottomFadeHeight)) : (canScrollForward ? 1 : 0)}",
+                "background": {
+                  "type": "linear",
+                  "colorRange": [
+                    "transparent",
+                    "${contentBottomFadeColor}"
+                  ],
+                  "inputRange": [
+                    0,
+                    1
+                  ],
+                  "angle": 180
+                },
+                "accessibilityHidden": "yes",
+                "description": "Bottom content fade (contentBottomFadeHeight > 0): transparent-to-background gradient over the last contentBottomFadeHeight dp of the scroll area, hinting at more content below. Full strength while content remains; once the list end distance is known (observedMaxPos learned at first bottom hit), releases continuously over the final fade-band of scroll; before that, snaps off at the end via allowForward. Non-touchable."
+              },
+              {
+                "when": "${showScrollBar}",
+                "type": "VectorGraphic",
+                "id": "${id}_scrollArc",
+                "source": "CircularScrollArc",
+                "width": "64dp",
+                "height": "160dp",
+                "position": "absolute",
+                "top": "162dp",
+                "end": "-16dp",
+                "scale": "best-fit",
+                "transform": [
+                  {
+                    "scaleX": "${environment.layoutDirection == 'RTL' ? -1 : 1}"
+                  }
+                ],
+                "fillPercent": "${scrollProgress}",
+                "trackColor": "@scrollBarTrackColor",
+                "thumbColor": "@scrollBarThumbColor"
+              },
+              {
+                "when": "${headerBackButton}",
+                "type": "SettingsBackButton",
+                "id": "${id}_backBtn",
+                "command": "${headerBackButtonCommand}"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

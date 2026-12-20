@@ -1,0 +1,345 @@
+{
+  "type": "APL",
+  "version": "1.0.0",
+  "import": [
+    {
+      "name": "settings-resources",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-resources.json"
+    },
+    {
+      "name": "settings-layouts",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-layouts/1.0.0/package.json",
+      "version": "1.0.0"
+    }
+  ],
+  "styles": {
+    "AlexaRadioButtonAVGStyle": {
+      "values": [
+        {
+          "opacity": 1,
+          "isChecked": false
+        },
+        {
+          "when": "${state.checked}",
+          "isChecked": true
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "RadioButtonRow": {
+      "description": "Display AlexaRadioButton next to a line of text describing the option.",
+      "parameters": [
+        "primaryText",
+        "secondaryText",
+        "tertiaryTextHyperlink",
+        "radioButtonId",
+        "checked",
+        "disabled",
+        "primaryAction",
+        "tertiaryTextClickAction",
+        {
+          "name": "isRadioListDisabled",
+          "description": "If this is true, user cannot interact with the radio button row (text and audio button). Also it will be with faded opacity"
+        },
+        {
+          "name": "radioButtonAction",
+          "description": "The action that is triggered when the item with radio button is selected.",
+          "type": "any",
+          "default": {
+            "type": "ManageRadioButtonGroupState",
+            "sourceId": "${radioButtonId}"
+          }
+        },
+        {
+          "name": "touchForward",
+          "description": "Toggle to switch between touch forward and voice forward. Defaults to false, voice forward",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "hideDivider",
+          "description": "boolean param to hide divider",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "items": {
+        "type": "TouchWrapper",
+        "disabled": "${isRadioListDisabled}",
+        "opacity": "${isRadioListDisabled ? 0.5 : 1}",
+        "onPress": [
+          {
+            "type": "Sequential",
+            "commands": [
+              {
+                "type": "Sequential",
+                "commands": [
+                  "${radioButtonAction}"
+                ]
+              },
+              "${primaryAction}"
+            ]
+          }
+        ],
+        "item": {
+          "type": "Container",
+          "direction": "column",
+          "items": [
+            {
+              "type": "SettingsBackground"
+            },
+            {
+              "type": "Container",
+              "bind": [
+                {
+                  "name": "radioButtonEvent",
+                  "value": {
+                    "type": "Sequential",
+                    "commands": [
+                      "${radioButtonAction}",
+                      "${primaryAction}"
+                    ]
+                  }
+                }
+              ],
+              "paddingTop": "17dp",
+              "paddingBottom": "16dp",
+              "alignItems": "center",
+              "direction": "row",
+              "items": [
+                {
+                  "type": "Container",
+                  "grow": 1,
+                  "shrink": 1,
+                  "justifyContent": "${(imageThumbnailSource && @viewportProfile != @tvLandscapeOverlay) ? 'center' : 'start'}",
+                  "width": "@listItemTextMaxWidth",
+                  "paddingTop": "${(touchForward ? @listItemOrdinalContainerHeightTouchForward : @listItemOrdinalContainerHeightVoiceForward) >= @ordinalDiameter ? '0' : (@ordinalDiameter - (touchForward ? @listItemOrdinalContainerHeightTouchForward : @listItemOrdinalContainerHeightVoiceForward))/2}",
+                  "inheritParentState": true,
+                  "items": [
+                    {
+                      "type": "SettingsText",
+                      "fontSize": "@fontSizeLarge",
+                      "fontWeight": "@fontWeightLight",
+                      "inheritParentState": true,
+                      "textAlign": "start",
+                      "maxLines": "${secondaryText && (tertiaryText || (ratingNumber > 0)) && (@viewportProfile == @tvLandscapeOverlay) ? 2 : (secondaryText && (@viewportProfile == @tvLandscapeOverlay) ? 3 : 4)}",
+                      "text": "${primaryText}",
+                      "maxWidth": "@listItemTextMaxWidth"
+                    },
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "items": [
+                        {
+                          "type": "SettingsText",
+                          "inheritParentState": true,
+                          "text": "${secondaryText}",
+                          "textAlign": "start",
+                          "style": "${@viewportProfile == @hubLandscapeXSmall ? (touchForward ? @listItemSecondaryTextFontStyleTouchForward : @listItemSecondaryTextFontStyleVoiceForward) : @listItemSecondaryTextFontStyle}",
+                          "maxLines": 2,
+                          "maxWidth": "@listItemTextMaxWidth"
+                        },
+                        {
+                          "when": "${tertiaryTextHyperlink}",
+                          "type": "TouchWrapper",
+                          "items": [
+                            {
+                              "type": "SettingsText",
+                              "text": "${tertiaryTextHyperlink}",
+                              "style": "${@viewportProfile == @hubLandscapeXSmall ? (touchForward ? @listItemSecondaryTextFontStyleTouchForward : @listItemSecondaryTextFontStyleVoiceForward) : @listItemSecondaryTextFontStyle}",
+                              "color": "@hyperlinkTextColor",
+                              "maxLines": 1,
+                              "paddingStart": "10dp"
+                            }
+                          ],
+                          "onPress": [
+                            {
+                              "when": "${!isRadioListDisabled}",
+                              "type": "Sequential",
+                              "commands": [
+                                "${tertiaryTextClickAction}"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "AlexaRadioButton",
+                  "theme": "@currentTheme",
+                  "grow": 1,
+                  "align": "end",
+                  "id": "${radioButtonId}",
+                  "disabled": "${isRadioListDisabled}",
+                  "checked": "${checked}",
+                  "primaryAction": "${radioButtonEvent}"
+                }
+              ]
+            },
+            {
+              "type": "SettingsDivider",
+              "when": "${!hideDivider}"
+            }
+          ]
+        }
+      }
+    },
+    "RadioButtonGroup": {
+      "parameters": [
+        "optionItems",
+        "headerBackButtonCommand",
+        "defaultSelectedOption",
+        "headerTitle",
+        "dynamicSecondaryText",
+        "primaryAction",
+        {
+          "name": "isRadioListDisabled",
+          "description": "If this is true, user cannot interact with any of the radio buttons and associated text with it. Also it will be with faded opacity"
+        },
+        "noHeader",
+        {
+          "name": "primaryTextKey",
+          "description": "Property to hold field name of primary Text",
+          "type": "string",
+          "default": "primaryText"
+        },
+        {
+          "name": "secondaryTextKey",
+          "description": "Property to hold field name of secondary Text",
+          "type": "string",
+          "default": "secondaryText"
+        },
+        {
+          "name": "radioButtonIdKey",
+          "description": "Property to hold field name of RadioButtonId",
+          "type": "string",
+          "default": "radioButtonId"
+        },
+        {
+          "name": "useDynamicSecondaryText",
+          "description": "Property to check if Dynamic Secondary Text is to be used",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "radioGroupSequenceId",
+          "description": "Id of the sequence in the Radio Group",
+          "type": "string",
+          "default": "myRadioButtonGroup"
+        },
+        {
+          "name": "preserve",
+          "description": "properties to save when reinflating the radio group sequence",
+          "default": []
+        },
+        {
+          "name": "hideDividerForLastItem",
+          "description": "Boolean set to true, divider will be hidden for last item",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "item": {
+        "type": "Container",
+        "width": "100%",
+        "height": "100%",
+        "items": [
+          {
+            "type": "SettingsBackground"
+          },
+          {
+            "when": "${!noHeader}",
+            "type": "SettingsHeader",
+            "headerTitle": "${headerTitle}",
+            "headerBackButton": "true",
+            "headerBackButtonCommand": "${headerBackButtonCommand}"
+          },
+          {
+            "type": "Container",
+            "width": "100vw",
+            "height": "100%",
+            "paddingLeft": "@marginHorizontal",
+            "paddingRight": "@marginHorizontal",
+            "bind": [
+              {
+                "name": "selectedRadioButtonId",
+                "value": "${defaultSelectedOption}"
+              }
+            ],
+            "items": [
+              {
+                "type": "Sequence",
+                "preserve": "${preserve}",
+                "numbered": true,
+                "id": "${radioGroupSequenceId}",
+                "data": "${optionItems}",
+                "height": "100%",
+                "shrink": 1,
+                "item": {
+                  "type": "RadioButtonRow",
+                  "role": "radiobutton",
+                  "isRadioListDisabled": "${isRadioListDisabled}",
+                  "radioButtonId": "${data[radioButtonIdKey]}",
+                  "primaryText": "${data[primaryTextKey]}",
+                  "secondaryText": "${data.useDynamicSecondaryText || useDynamicSecondaryText ? dynamicSecondaryText : data[secondaryTextKey]}",
+                  "checked": "${data[radioButtonIdKey] == selectedRadioButtonId}",
+                  "disabled": "${data.disabled}",
+                  "primaryAction": "${data.primaryAction ? data.primaryAction : primaryAction}",
+                  "tertiaryTextHyperlink": "${data.tertiaryTextHyperlink}",
+                  "tertiaryTextClickAction": "${data.tertiaryTextClickAction}",
+                  "hideDivider": "${data.hideDivider ? true : (hideDividerForLastItem ? (ordinal == optionItems.length) : false)}"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "commands": {
+    "ManageRadioButtonGroupState": {
+      "parameters": [
+        "sourceId"
+      ],
+      "command": [
+        {
+          "when": "${sourceId != selectedRadioButtonId}",
+          "type": "Sequential",
+          "description": "User selected a different radio button.",
+          "commands": [
+            {
+              "type": "SetValue",
+              "description": "Set the checked property for the previously selected item to false.",
+              "componentId": "${selectedRadioButtonId}",
+              "property": "checked",
+              "value": false
+            },
+            {
+              "type": "SetValue",
+              "description": "Save the ID of the new item into a bound variable called selectedRadioButtonId.",
+              "property": "selectedRadioButtonId",
+              "value": "${sourceId}"
+            }
+          ]
+        },
+        {
+          "when": "${sourceId == selectedRadioButtonId}",
+          "description": "User selected the same option. Override normal AlexaRadioButton behavior and reselect this item.",
+          "type": "Sequential",
+          "commands": [
+            {
+              "type": "SetValue",
+              "componentId": "${selectedRadioButtonId}",
+              "property": "checked",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

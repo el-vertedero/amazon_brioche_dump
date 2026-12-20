@@ -1,0 +1,2461 @@
+{
+    "type": "APL",
+    "version": "1.9",
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "source": "file:///usr/share/setup/assets/packages/alexa-layouts.json",
+            "version": "1.4.0"
+        },
+        {
+          "name": "alexa-icon",
+          "source": "file:///usr/share/setup/assets/packages/alexa-icon.json",
+          "version": "1.0.0"
+        },
+        {
+          "name": "oobe-styles",
+          "source": "file:///usr/share/setup/assets/packages/oobe-styles.json",
+          "version": "1.0.0"
+        }
+    ],
+    "styles": {
+      "onPressStyle": {
+        "description": "provides visual feedback on touch of list items",
+        "values": [
+          {
+            "when": "${state.pressed}",
+            "backgroundColor": "#69696951"
+          }
+        ]
+      },
+      "editText": {
+        "description": "Used for Edit text",
+        "extend": "textStyleDisplayBase",
+        "values": [
+          {
+            "fontSize": "40dp",
+            "fontStyle": "normal",
+            "fontWeight": "400",
+            "hintStyle": "normal",
+            "textAlign": "start",
+            "hintWeight": "400",
+            "fontFamily": "Amazon Ember Display",
+            "color": "@defaultTextColor",
+            "hintColor": "@defaultTextColor"
+          }
+        ]
+      },
+      "editHintText": {
+        "description": "Used for Edit text hint",
+        "extend": "textStyleDisplayBase",
+        "values": [
+          {
+            "fontWeight": "400",
+            "fontSize": "24dp",
+            "textAlign": "start",
+            "opacity": 0.8,
+            "fontStyle": "normal",
+            "fontFamily": "Amazon Ember Display",
+            "color": "@defaultTextColor"
+          }
+        ]
+      },
+      "dialogPrimaryText": {
+        "description": "Used for dialog primary text",
+        "extend": "textStyleDisplayBase",
+        "values": [
+          {
+            "fontSize": "48dp",
+            "fontWeight": "400",
+            "textAlign": "start",
+            "fontFamily": "Amazon Ember Display",
+            "fontStyle": "normal",
+            "color": "@defaultTextColor"
+          }
+        ]
+      },
+      "dialogSecondaryText": {
+        "description": "Used for dialog secondary text",
+        "extend": "textStyleDisplayBase",
+        "values": [
+          {
+            "fontSize": "32dp",
+            "fontWeight": "400",
+            "textAlign": "start",
+            "fontFamily": "Amazon Ember Display",
+            "fontStyle": "normal",
+            "color": "@defaultTextColor"
+          }
+        ]
+      },
+      "headingText": {
+        "description": "Used for dialog primary text",
+        "extend": "textStyleDisplayBase",
+        "values": [
+          {
+            "fontSize": "48dp",
+            "fontWeight": "400",
+            "textAlign": "start",
+            "fontFamily": "Amazon Ember Display",
+            "fontStyle": "normal",
+            "color": "@defaultTextColor"
+          }
+        ]
+      },
+      "descriptionText": {
+        "description": "Used for dialog secondary text",
+        "extend": "textStyleDisplayBase",
+        "values": [
+          {
+            "fontSize": "32dp",
+            "fontWeight": "400",
+            "textAlign": "start",
+            "fontFamily": "Amazon Ember Display",
+            "fontStyle": "normal",
+            "color": "@defaultTextColor"
+          }
+        ]
+      },
+      "listPrimaryText": {
+        "description": "Used for List Primary text item",
+        "extend": "textStyleDisplayBase",
+        "values": [
+          {
+            "fontSize": "40dp",
+            "fontFamily": "Amazon Ember Display",
+            "fontStyle": "normal",
+            "fontWeight": "400",
+            "color": "@defaultTextColor"
+          }
+        ]
+      },
+      "listSecondaryText": {
+        "description": "Used for List Secondary text item",
+        "extend": "textStyleDisplayBase",
+        "values": [
+          {
+            "fontSize": "28dp",
+            "fontFamily": "Amazon Ember Display",
+            "fontStyle": "normal",
+            "fontWeight": "400",
+            "opacity": "0.8",
+            "color": "@defaultTextColor"
+          }
+        ]
+      },
+      "listDescriptionText": {
+        "description": "Used for List description text",
+        "extend": "textStyleDisplayBase",
+        "values": [
+          {
+            "fontSize": "28dp",
+            "fontFamily": "Amazon Ember Display",
+            "fontStyle": "normal",
+            "fontWeight": "400",
+            "color": "@defaultTextColor"
+          }
+        ]
+      },
+      "listSubHeaderText": {
+        "description": "Used for List subheader text",
+        "extend": "textStyleDisplayBase",
+        "values": [
+          {
+            "fontSize": "24dp",
+            "fontFamily": "Amazon Ember Display",
+            "fontStyle": "normal",
+            "fontWeight": "700",
+            "color": "@defaultTextColor"
+          }
+        ]
+      },
+        "alexaTouchForwardContainedDarkThemeButton": {
+            "values": [
+            {
+                "backgroundColor": "white",
+                "color": "black",
+                "fontSize": "25dp",
+                "alignItems": "center"
+            },
+            {
+                "when": "${state.pressed}",
+                "backgroundColor": "rgba(${@colorComponent}, .8)"
+            }
+            ]
+        },
+        "editTextPW": {
+            "values": [
+                {
+                    "fontSize": "40dp",
+                    "fontWeight": "100",
+                    "borderWidth": "1",
+                    "color": "@defaultTextColor"
+                }
+            ]
+        },
+      "linkText": {
+        "description": "Used for List Secondary text item",
+        "extend": "textStyleDisplayBase",
+        "values": [
+          {
+            "fontSize": "28dp",
+            "fontFamily": "Amazon Ember Display",
+            "fontStyle": "normal",
+            "fontWeight": "400",
+            "color": "@defaultTextLinkColor"
+          }
+        ]
+      }
+    },
+    "layouts": {
+      "SetupBackground": {
+        "parameters": [
+          {
+            "name": "backgroundColor",
+            "description": "Color value to use as background color",
+            "type": "color",
+            "default": "@defaultSetupBackgroundColor"
+          },
+          {
+            "name": "backgroundSVGSource",
+            "description": "SVG source to use as background",
+            "type": "string",
+            "default": "defaultSetupBackgroundSVG"
+          },
+          {
+            "name": "theme",
+            "description": "background will be switched depending on the specified theme (light/dark). Default to dark theme",
+            "type": "string",
+            "default": "@defaultSetupTheme"
+          }
+        ],
+        "items": [
+          {
+            "when": "${theme == 'dark'}",
+            "type": "AlexaBackground",
+            "backgroundColor": "${backgroundColor}"
+          },
+          {
+            "when": "${theme == 'light'}",
+            "type": "VectorGraphic",
+            "source": "${backgroundSVGSource}",
+            "width": "100%",
+            "height": "100%",
+            "scale": "fill",
+            "position": "absolute"
+          }
+        ]
+      },
+      "SetupHeader": {
+        "parameters": [
+          {
+            "name": "theme",
+            "description": "Colors will be switched depending on the specified theme (light/dark). Default to dark theme",
+            "type": "string",
+            "default": "@defaultSetupTheme"
+          },
+          {
+            "name": "headerTitle",
+            "description": "Primary text to render in header.",
+            "type": "string"
+          },
+          {
+            "name": "headerSubtitle",
+            "description": "Secondary text to render in header.",
+            "type": "string"
+          },
+          {
+            "name": "headerBackButton",
+            "description": "Toggle to display back button in header.  Defaults to false.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "headerBackButtonAccessibilityLabel",
+            "description": "An accessibility label to describe the back button to customers who use a screen reader.",
+            "type": "string"
+          },
+          {
+            "name": "headerBackButtonCommand",
+            "description": "Command that is issued when back button is pressed.",
+            "type": "any"
+          },
+          {
+            "name": "headerBackgroundColor",
+            "description": "Optional color value to use as background color for Header. Defaults to transparent.",
+            "type": "color",
+            "default": "transparent"
+          },
+          {
+            "name": "headerAttributionIconButton",
+            "description": "Toggle to display refresh button in header. Defaults to false",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "headerAttributionIconButtonSource",
+            "description": "Vector source for the header attribution icon button",
+            "type": "string"
+          },
+          {
+            "name": "headerAttributionIconButtonAccessibilityLabel",
+            "description": "An accessibility label to describe the refresh button to customers who use a screen reader.",
+            "type": "string"
+          },
+          {
+            "name": "headerAttributionIconButtonCommand",
+            "description": "Command that is issued when refresh button is clicked.",
+            "type": "any"
+          },
+          {
+            "name": "layoutDirection",
+            "description": "The layoutDirection of AlexaHeader. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+            "type": "string",
+            "default": "${environment.layoutDirection}"
+          }
+        ],
+        "items": [
+          {
+            "type": "Container",
+            "justifyContent": "start",
+            "alignItems": "center",
+            "direction": "row",
+            "accessibilityLabel": "${headerTitle} ${headerSubtitle}",
+            "items": [
+              {
+                "when": "${headerBackButton}",
+                "type": "Container",
+                "paddingTop": "@headerButtonTopPadding",
+                "paddingStart": "@headerButtonLeftPadding",
+                "item": {
+                  "type": "AlexaIconButton",
+                  "buttonSize": "@headerButtonSize",
+                  "buttonStyle": "image",
+                  "theme": "${theme}",
+                  "vectorSource": "${layoutDirection == 'RTL' ? @rtlBackVectorSource : @backVectorSource}",
+                  "accessibilityLabel": "${headerBackButtonAccessibilityLabel}",
+                  "primaryAction": "${headerBackButtonCommand}"
+                }
+              },
+              {
+                "type": "AlexaHeaderDetails",
+                "layoutDirection": "${layoutDirection}",
+                "headerTitle": "${headerTitle}",
+                "headerSubtitle": "${headerSubtitle}",
+                "theme": "${theme}",
+                "paddingTop": "@headerVerticalPaddingTop",
+                "paddingBottom": "@headerVerticalPaddingBottom",
+                "start": "${headerBackButton ? -7 : @headerHorizontalMarginStart}",
+                "end": "${!headerAttributionText && !headerAttributionImage ? (headerBackButton ? -7 : @headerHorizontalMarginEnd) : '@headerHorizontalPadding'}"
+              },
+              {
+                  "when": "${headerAttributionIconButton}",
+                  "type": "Container",
+                  "paddingTop": "@headerButtonTopPadding",
+                  "paddingEnd": "@headerHorizontalMarginEnd",
+                  "item": {
+                    "type": "AlexaIconButton",
+                    "buttonSize": "@headerButtonSize",
+                    "buttonStyle": "image",
+                    "theme": "${theme}",
+                    "vectorSource": "${headerAttributionIconButtonSource}",
+                    "accessibilityLabel": "${headerAttributionIconButtonAccessibilityLabel}",
+                    "primaryAction": "${headerAttributionIconButtonCommand}"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "SetupEditText": {
+        "parameters": [
+          {
+            "name": "theme",
+            "description": "Colors will be switched depending on the specified theme (light/dark). Default to dark theme",
+            "type": "string",
+            "default": "@defaultSetupTheme"
+          },
+          {
+            "name": "hint",
+            "description": "Hint text that shown in the edit text field",
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "text",
+            "description": "Text that shown in the edit text field",
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "nextFocusId",
+            "description": "Hint text that shown in the edit text field",
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "editTextStyle",
+            "type": "string",
+            "default": "editText"
+          },
+          {
+            "name": "editHintTextStyle",
+            "type": "string",
+            "default": "editHintText"
+          },
+          {
+            "name": "keyboardType",
+            "type": "string",
+            "default": "normal"
+          },
+          {
+            "name": "keyboardBehaviorOnFocus",
+            "type": "string",
+            "default": "systemDefault"
+          },
+          {
+            "name": "submitKeyType",
+            "type": "string",
+            "default": "done"
+          },
+          {
+            "name": "secureInput",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "focus",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "onPress",
+            "type": "any",
+            "description": "Command to execute when the disabled text field is pressed"
+          },
+          {
+            "name": "onFocus",
+            "type": "any",
+            "description": "Command to execute when the edit text receives focus."
+          },
+          {
+            "name": "onBlur",
+            "type": "any",
+            "description": "Command to execute when the edit text loses focus."
+          },
+          {
+            "name": "onTextChange",
+            "type": "any",
+            "description": "Command to execute when there is a text change in edit text"
+          },
+          {
+            "name": "onSubmit",
+            "type": "any",
+            "description": "Command to execute when the text is submited"
+          },
+          {
+            "name": "touchTone",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "showHintSubText",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "touchToneNameOnSubmit",
+            "type": "string",
+            "default": "nav_forward"
+          },
+          {
+            "name": "dividerPaddingTop",
+            "type": "string",
+            "default": "26dp"
+          },
+          {
+            "name": "entities",
+            "type": "any"
+          }
+        ],
+        "items": [
+          {
+            "type": "Container",
+            "entities": "${entities}",
+            "bind": [
+              {
+                "name": "elementFocus",
+                "value": "${focus}"
+              },
+              {
+                "name": "elementEmpty",
+                "value": "${String.length(text) == 0}"
+              }
+            ],
+            "items": [
+              {
+                "when": "${hint && showHintSubText}",
+                "type": "Text",
+                "style": "${editHintTextStyle}",
+                "text": "${elementEmpty? '' : hint}",
+                "textAlign": "start"
+              },
+              {
+                "when": "${!disabled}",
+                "type":"Container",
+                "items":[
+                  {
+                    "type": "EditText",
+                    "hint": "${hint}",
+                    "style": "${editTextStyle}",
+                    "-keyboardBehaviorOnFocus": "${keyboardBehaviorOnFocus}",
+                    "pressed": true,
+                    "id": "${id}",
+                    "secureInput": "${secureInput}",
+                    "submitKeyType": "${submitKeyType}",
+                    "keyboardType": "${keyboardType}",
+                    "opacity": "${elementEmpty ? '0.3' : '1.0'}",
+                    "text": "${text}",
+                    "onPress": [
+                      "${onPress}"
+                    ],
+                    "onTextChange": [
+                      {
+                        "type": "SetValue",
+                        "property": "elementEmpty",
+                        "value": "${String.length(event.source.value) == 0}"
+                      },
+                      "${onTextChange}"
+                    ],
+                    "onFocus": [
+                      {
+                        "type": "SetValue",
+                        "property": "elementFocus",
+                        "value": "true"
+                      },
+                      "${onFocus}"
+                    ],
+                    "onBlur": [
+                      {
+                        "type": "SetValue",
+                        "property": "elementFocus",
+                        "value": false
+                      },
+                      "${onBlur}"
+                    ],
+                    "onSubmit": [
+                      {
+                        "type": "SetValue",
+                        "property": "elementFocus",
+                        "value": false
+                      },
+                      {
+                        "when": "${nextFocusId}",
+                        "type": "ClearFocus",
+                        "componentId": "${nextFocusId}"
+                      },
+                      {
+                        "when": "${nextFocusId}",
+                        "type": "SetFocus",
+                        "componentId": "${nextFocusId}"
+                      },
+                      {
+                        "when": "${touchTone}",
+                        "type": "SendEvent",
+                        "arguments": [
+                          {
+                            "event": "playAudio",
+                            "data": {
+                              "eventName": "${touchToneNameOnSubmit}",
+                              "playImmediately": true
+                            }
+                          }
+                        ]
+                      },
+                      "${onSubmit}"
+                    ]
+                  }
+                ]
+              },
+              {
+                "when": "${disabled}",
+                "type":"TouchWrapper",
+                "items":[
+                  {
+                    "type": "Text",
+                    "id": "${id}",
+                    "style": "${editTextStyle}",
+                    "opacity": "${elementEmpty ? '0.3' : '1.0'}",
+                    "text": "${text ? text : hint}",
+                    "onFocus": [
+                      {
+                        "type": "SetValue",
+                        "property": "elementFocus",
+                        "value": "true"
+                      },
+                      "${onFocus}"
+                    ],
+                    "onBlur": [
+                      {
+                        "type": "SetValue",
+                        "property": "elementFocus",
+                        "value": false
+                      },
+                      "${onBlur}"
+                    ]
+                  }
+                ],
+                "onPress": [
+                  "${onPress}"
+                ]
+              },
+              {
+                "type": "Container",
+                "paddingTop": "${dividerPaddingTop}",
+                "items": [
+                  {
+                    "type": "Frame",
+                    "height": "1dp",
+                    "opacity": "${elementFocus ? '0.8' : '0.2'}",
+                    "backgroundColor": "${elementFocus ? @defaultDividerColorOnFocus : @defaultDividerColorOnBlur}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "SetupDialog": {
+        "parameters": [
+          {
+            "name": "theme",
+            "description": "Colors will be switched depending on the specified theme (light/dark). Default to dark theme",
+            "type": "string",
+            "default": "@defaultSetupTheme"
+          },
+          {
+            "name": "headerTitle",
+            "description": "Primary text to render in header.",
+            "type": "string"
+          },
+          {
+            "name": "headerSubtitle",
+            "description": "Secondary text to render in header.",
+            "type": "string"
+          },
+          {
+            "name": "headerAttributionText",
+            "description": "Attribution text to render in header.  Only shown when no headerAttributionImage is provided, and when headerAttributionPrimacy is true, or on a device that shows Title/Subtitle and Attribution.",
+            "type": "string"
+          },
+          {
+            "name": "headerAttributionImage",
+            "description": "URL for attribution image source. Only shown when headerAttributionPrimacy is true, or on a device that shows Title/Subtitle and Attribution.",
+            "type": "string"
+          },
+          {
+            "name": "headerAttributionPrimacy",
+            "description": "On devices that can only display one element due to screen size, Attribution is prioritized. Setting False displays Title/Subtitle.  Defaults to true.",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "headerBackButton",
+            "description": "Toggle to display back button in header.  Defaults to false.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "headerBackButtonCommand",
+            "description": "Command that is issued when back button is pressed.",
+            "type": "any",
+            "default": {
+              "type": "SendEvent",
+              "arguments": [
+                {
+                  "event": "goBack"
+                },
+                {
+                  "event": "playAudio",
+                  "data": {
+                    "eventName": "nav_backward",
+                    "playImmediately": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "headerDivider",
+            "description": "When true, display a divider below the header to help separate it from content.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "headerBackgroundColor",
+            "description": "Optional color value to use as background color for Header. Defaults to transparent.",
+            "type": "color",
+            "default": "transparent"
+          },
+          {
+            "name": "alexaHeader",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "touchForward",
+            "description": "Toggle to switch between touch forward and voice forward. Defaults to false, voice forward",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "primaryText",
+            "description": "The Primary text shown in the dialog.",
+            "type": "string"
+          },
+          {
+            "name": "secondaryText",
+            "description": "The Secondary text shown in the dialog",
+            "type": "string"
+          },
+          {
+            "name": "primaryTextStyle",
+            "description": "The Style of Primary text.",
+            "type": "string",
+            "default": "SetupDialogPrimaryTextStyle"
+          },
+          {
+            "name": "secondaryTextStyle",
+            "description": "The Style of Secondary text.",
+            "type": "string",
+            "default": "dialogSecondaryText"
+          },
+          {
+            "name": "hideHorizontalMargin",
+            "description": "Toggle to hide the default left and right padding of the text list item. Except for TV Overlay Landscape.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "entities",
+            "description": "Array of entity data bind to this layout",
+            "type": "any"
+          },
+          {
+            "name": "footer",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "layoutDirection",
+            "description": "The layoutDirection of AlexaTextList. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+            "type": "string",
+            "default": "${environment.layoutDirection}"
+          },
+          {
+            "name": "lang",
+            "description": "The lang property of AlexaTextList. Set the lang property to a BCP-47 string (e.g., en-US). By default, it uses environment lang.",
+            "type": "string",
+            "default": "${environment.lang}"
+          },
+          {
+            "name": "positiveButtonText",
+            "description": "Text that need to be shown on the footer positive button",
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "positiveButtonEventName",
+            "description": "Event name that need to be send when the footer positive button pressed",
+            "type": "string",
+            "default": "continue"
+          },
+          {
+            "name": "positiveButtonCommand",
+            "description": "Command that need to be executed when the footer positive button pressed",
+            "type": "any"
+          },
+          {
+            "name": "positiveButtonTouchToneName",
+            "description": "Touch tone name that need to be played when the footer positive button pressed",
+            "type": "string",
+            "default": "nav_forward"
+          },
+          {
+            "name": "negativeButtonText",
+            "description": "Text that need to be shown on the footer negative button",
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "negativeButtonEventName",
+            "description": "Event name that need to be send when the footer negative button pressed",
+            "type": "string",
+            "default": "skip"
+          },
+          {
+            "name": "negativeButtonCommand",
+            "description": "Command that need to be executed when the footer negative button pressed",
+            "type": "any"
+          },
+          {
+            "name": "negativeButtonTouchToneName",
+            "description": "Touch tone name that need to be played when the footer negative button pressed",
+            "type": "string",
+            "default": "nav_forward"
+          },
+          {
+            "name": "onScroll",
+            "description": "Command that will be executed on scroll",
+            "type": "any"
+          },
+          {
+            "name": "scrollPosition",
+            "description": "Scroll the list to the given position on mount",
+            "type": "any"
+          },
+          {
+            "name": "containerPaddingTop",
+            "description": "Scroll the list to the given position on mount",
+            "type": "string",
+            "default": "@defaultSetupDialogPaddingTop"
+          },
+          {
+            "name": "dontAnimate",
+            "description": "Boolean set to true, then won't animate the content on mount",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "useScrollView",
+            "description": "Boolean to set whether the main content container should be scroll view container or not",
+            "type": "boolean",
+            "default": true
+          }
+        ],
+        "items": [
+          {
+            "type": "Container",
+            "width": "100%",
+            "height": "100%",
+            "layoutDirection": "${layoutDirection}",
+            "bind": [
+              {
+                "name": "footerEnabled",
+                "value": "${footer}"
+              }
+            ],
+            "items": [
+              {
+                "type": "SetupBackground"
+              },
+              {
+                "type": "Container",
+                "height": "100%",
+                "width": "100%",
+                "onMount": [
+                  {
+                    "when": "${!dontAnimate}",
+                    "type": "AnimateItem",
+                    "easing": "ease-in-out",
+                    "duration": 400,
+                    "value": [
+                      {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                      }
+                    ]
+                  }
+                ],
+                "items": [
+                  {
+                    "when": "${@viewportProfileCategory != @hubRound}",
+                    "type": "Container",
+                    "width": "100%",
+                    "height": "${footerEnabled ? @defaultScrollViewHeight : '100%'}",
+                    "items": [
+                      {
+                        "when": "${alexaHeader}",
+                        "type": "AlexaHeader",
+                        "id": "AlexaItemList_Header",
+                        "theme": "${theme}",
+                        "headerTitle": "${headerTitle}",
+                        "headerSubtitle": "${headerSubtitle}",
+                        "headerAttributionText": "${headerAttributionText}",
+                        "headerAttributionImage": "${headerAttributionImage}",
+                        "headerAttributionPrimacy": "${headerAttributionPrimacy}",
+                        "headerDivider": "${headerDivider}",
+                        "headerBackButton": "${headerBackButton}",
+                        "headerBackButtonCommand": "${headerBackButtonCommand}",
+                        "headerBackgroundColor": "${headerBackgroundColor}",
+                        "layoutDirection": "${layoutDirection}"
+                      },
+                      {
+                        "when": "${useScrollView}",
+                        "type": "ScrollView",
+                        "width": "100%",
+                        "height": "100%",
+                        "items": [
+                          {
+                            "type": "Container",
+                            "width": "100%",
+                            "justifyContent": "center",
+                            "paddingTop": "${containerPaddingTop}",
+                            "paddingBottom": "@marginHorizontal",
+                            "paddingStart": "@marginHorizontal",
+                            "paddingEnd": "@marginHorizontal",
+                            "items": [
+                              {
+                                "when": "${primaryText}",
+                                "type": "Text",
+                                "style": "${primaryTextStyle}",
+                                "text": "${primaryText}"
+                              },
+                              {
+                                "when": "${secondaryText}",
+                                "type": "Text",
+                                "paddingTop": "8dp",
+                                "style": "${secondaryTextStyle}",
+                                "text": "${secondaryText}"
+                              }
+                            ]
+                          }
+                        ],
+                        "onScroll": [
+                          "${onScroll}"
+                        ],
+                        "onMount": [
+                          {
+                            "type": "Parallel",
+                            "commands": [
+                              {
+                                "when": "${scrollPosition}",
+                                "type": "Scroll",
+                                "distance": "${scrollPosition}"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "when": "${!useScrollView}",
+                        "type": "Container",
+                        "width": "100%",
+                        "height": "100%",
+                        "justifyContent": "center",
+                        "paddingTop": "${containerPaddingTop}",
+                        "paddingBottom": "@marginHorizontal",
+                        "paddingStart": "@marginHorizontal",
+                        "paddingEnd": "@marginHorizontal",
+                        "items": [
+                          {
+                            "when": "${primaryText}",
+                            "type": "Text",
+                            "style": "${primaryTextStyle}",
+                            "text": "${primaryText}"
+                          },
+                          {
+                            "when": "${secondaryText}",
+                            "type": "Text",
+                            "paddingTop": "${primaryText ? 8dp : ''}",
+                            "style": "${secondaryTextStyle}",
+                            "text": "${secondaryText}"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "when": "${footerEnabled}",
+                    "type": "Container",
+                    "direction": "row",
+                    "alignItems": "end",
+                    "justifyContent": "end",
+                    "position": "absolute",
+                    "bottom": "@defaultButtonBottomDim",
+                    "end": "@marginHorizontal",
+                    "items": [
+                      {
+                        "when": "${negativeButtonText}",
+                        "type": "Container",
+                        "items": [
+                          {
+                            "type": "AlexaButton",
+                            "touchForward": true,
+                            "buttonText": "${negativeButtonText}",
+                            "paddingEnd": "8dp",
+                            "buttonStyle": "outlined",
+                            "theme": "${theme}",
+                            "primaryAction": [
+                              {
+                                "when": "${negativeButtonEventName && negativeButtonTouchToneName}",
+                                "type": "SendEvent",
+                                "arguments": [
+                                  {
+                                    "event": "${negativeButtonEventName}"
+                                  },
+                                  {
+                                    "event": "playAudio",
+                                    "data": {
+                                      "eventName": "${negativeButtonTouchToneName}",
+                                      "playImmediately": true
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "when": "${!negativeButtonEventName && negativeButtonTouchToneName}",
+                                "type": "SendEvent",
+                                "arguments": [
+                                  {
+                                    "event": "playAudio",
+                                    "data": {
+                                      "eventName": "${negativeButtonTouchToneName}",
+                                      "playImmediately": true
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "when": "${negativeButtonEventName && !negativeButtonTouchToneName}",
+                                "type": "SendEvent",
+                                "arguments": [
+                                  {
+                                    "event": "${negativeButtonEventName}"
+                                  }
+                                ]
+                              },
+                              "${negativeButtonCommand}"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "when": "${positiveButtonText}",
+                        "type": "Container",
+                        "items": [
+                          {
+                            "type": "AlexaButton",
+                            "id": "footerContinueButton",
+                            "buttonStyle": "ingress",
+                            "touchForward": true,
+                            "buttonText": "${positiveButtonText}",
+                            "theme": "${theme}",
+                            "primaryAction": [
+                              {
+                                "when": "${positiveButtonEventName && positiveButtonTouchToneName}",
+                                "type": "SendEvent",
+                                "arguments": [
+                                  {
+                                    "event": "${positiveButtonEventName}"
+                                  },
+                                  {
+                                    "event": "playAudio",
+                                    "data": {
+                                      "eventName": "${positiveButtonTouchToneName}",
+                                      "playImmediately": true
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "when": "${!positiveButtonEventName && positiveButtonTouchToneName}",
+                                "type": "SendEvent",
+                                "arguments": [
+                                  {
+                                    "event": "playAudio",
+                                    "data": {
+                                      "eventName": "${positiveButtonTouchToneName}",
+                                      "playImmediately": true
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "when": "${positiveButtonEventName && !positiveButtonTouchToneName}",
+                                "type": "SendEvent",
+                                "arguments": [
+                                  {
+                                    "event": "${positiveButtonEventName}"
+                                  }
+                                ]
+                              },
+                              "${positiveButtonCommand}"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "SetupListItem": {
+        "parameters": [
+          {
+            "name": "subHeaderText",
+            "description": "Sub header text that will be shown above the list item",
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "theme",
+            "description": "Colors will be switched depending on the specified theme (light/dark). Default to dark theme",
+            "type": "string",
+            "default": "@defaultSetupTheme"
+          },
+          {
+            "name": "hideOrdinal",
+            "description": "Toggle to hide ordinal in list item. Defaults to false.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "hideDivider",
+            "description": "Toggle to hide the divider that appears at the bottom of each item to help separate it from the content below. Default to false",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "hideHorizontalMargin",
+            "description": "Toggle to hide the default left and right padding of the text list item. Except for TV Overlay Landscape.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "primaryText",
+            "description": "Primary text for each list item so that users can understand and select an item.",
+            "type": "string"
+          },
+          {
+            "name": "secondaryText",
+            "description": "Secondary text for each list item so that users can understand, the Metadata for an item.",
+            "type": "string"
+          },
+          {
+            "name": "secondaryTextPosition",
+            "description": "The position of Secondary text, can be top or bottom.",
+            "type": "string",
+            "default": "bottom"
+          },
+          {
+            "name": "primaryAction",
+            "description": "The action that is triggered when the item is selected.",
+            "type": "any"
+          },
+          {
+            "name": "touchForward",
+            "description": "Toggle to switch between touch forward and voice forward. Defaults to false, voice forward",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "disabled",
+            "description": "If true, this component does not respond to touch or focus.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "entities",
+            "description": "Array of entity data bind to this layout",
+            "type": "any"
+          },
+          {
+            "name": "gestures",
+            "description": "Array of gesture handlers",
+            "type": "any"
+          },
+          {
+            "name": "bind",
+            "description": "Array of bindings",
+            "type": "any"
+          },
+          {
+            "name": "textAlignmentCenter",
+            "description": "Boolean to set the text to be center aligned for Hub Round only when hideOrdinal is true",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "layoutDirection",
+            "description": "The layoutDirection of AlexaTextListItem. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+            "type": "string",
+            "default": "${environment.layoutDirection}"
+          },
+          {
+            "name": "accessibilityLabel",
+            "description": "Voice over will read this string when the user selects this component.",
+            "type": "string"
+          },
+          {
+            "name": "touchTone",
+            "description": "Boolean to play the touch tone on the list item",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "touchToneName",
+            "description": "Touch tone event name to play",
+            "type": "string",
+            "default": "nav_forward"
+          },
+          {
+            "name": "iconName",
+            "description": "Icon name that need to be shown in the list",
+            "type": "string"
+          },
+          {
+            "name": "iconColor",
+            "description": "Color of the given icon",
+            "type": "color",
+            "default": "@defaultIconFillColor"
+          },
+          {
+            "name": "iconSize",
+            "description": "Size of the given icon",
+            "type": "dimension",
+            "default": "48dp"
+          },
+          {
+            "name": "primaryTextStyle",
+            "description": "Primary text style",
+            "type": "string",
+            "default": "listPrimaryText"
+          },
+          {
+            "name": "secondaryTextStyle",
+            "description": "Secondary text style",
+            "type": "string",
+            "default": "listSecondaryText"
+          }
+        ],
+        "item": {
+          "type": "Container",
+          "paddingTop": "${@viewportProfileGroup == @auto ? @listItemOuterPadding : 0}",
+          "paddingBottom": "${@viewportProfileGroup == @auto ? @listItemOuterPadding : 0}",
+          "bind": [
+            {
+              "name": "containerPaddingStart",
+              "value": "${hideHorizontalMargin ? ((@viewportProfile != @tvLandscapeOverlay) ? 0 : '@listItemMarginLeft') : (@viewportProfileGroup == 'auto' ? 0 : @listItemMarginLeft)}"
+            },
+            {
+              "name": "containerPaddingEnd",
+              "value": "${hideHorizontalMargin ? ((@viewportProfile != @tvLandscapeOverlay) ? 0 : '@listItemMarginRight') : (@viewportProfileGroup == 'auto' ? 0 : @listItemMarginRight)}"
+            }
+          ],
+          "items": [
+            {
+              "when": "${subHeaderText}",
+              "type": "Container",
+              "direction": "row",
+              "justifyContent": "start",
+              "paddingStart": "${containerPaddingStart}",
+              "paddingEnd": "${containerPaddingEnd}",
+              "paddingLeft": "${containerPaddingStart}",
+              "paddingRight": "${containerPaddingEnd}",
+              "paddingTop": "30px",
+              "paddingBottom": "12px",
+              "inheritParentState": true,
+              "grow": 1,
+              "shrink": 1,
+              "alignItems": "${alignItemsPosition}",
+              "width": "@listItemTextMaxWidth",
+              "items": [
+                {
+                  "type": "Text",
+                  "style": "listSubHeaderText",
+                  "inheritParentState": true,
+                  "textAlign": "${alignItemsPosition}",
+                  "maxLines": 1,
+                  "text": "${subHeaderText}",
+                  "maxWidth": "@listItemTextMaxWidth"
+                }
+              ]
+            },
+            {
+              "type": "TouchWrapper",
+              "paddingLeft": "${@viewportProfileGroup == @auto ? @listItemMarginLeft : 0}",
+              "paddingRight": "${@viewportProfileGroup == @auto ? @listItemMarginRight : 0}",
+              "entities": "${entities}",
+              "disabled": "${disabled}",
+              "onPress": [
+                {
+                  "type": "Parallel",
+                  "commands": [
+                    {
+                      "when": "${@viewportProfileGroup == @auto}",
+                      "type": "resizeTextListItem"
+                    },
+                    {
+                      "when": "${touchTone}",
+                      "type": "SendEvent",
+                      "arguments": [
+                        {
+                          "event": "playAudio",
+                          "data": {
+                            "eventName": "${touchToneName}",
+                            "playImmediately": true
+                          }
+                        }
+                      ]
+                    },
+                    "${primaryAction}"
+                  ]
+                }
+              ],
+              "items": [
+                {
+                  "type": "Frame",
+                  "style": "onPressStyle",
+                  "inheritParentState": true,
+                  "layoutDirection": "${layoutDirection}",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "width": "100%",
+                      "paddingStart": "${containerPaddingStart}",
+                      "paddingEnd": "${containerPaddingEnd}",
+                      "paddingLeft": "${containerPaddingStart}",
+                      "paddingRight": "${containerPaddingEnd}",
+                      "inheritParentState": true,
+                      "bind": [
+                        {
+                          "name": "aplVersion",
+                          "value": "${environment.aplVersion}",
+                          "type": "number"
+                        },
+                        {
+                          "name": "alignItemsPosition",
+                          "value": "${@viewportProfileCategory == @hubRound && textAlignmentCenter && hideOrdinal ? 'center' : (aplVersion >= 1.7 ? 'start' : layoutDirection == 'RTL' ? 'right' : 'left')}"
+                        },
+                        {
+                          "name": "colorText",
+                          "type": "color",
+                          "value": "${@viewportProfileGroup == @auto ? '@themeColorText' : (theme == @themeModeLight ? '@colorTextReversed' : '@colorText')}"
+                        }
+                      ],
+                      "items": [
+                        {
+                          "type": "Container",
+                          "direction": "row",
+                          "justifyContent": "start",
+                          "paddingTop": "${secondaryText ? '18dp': '26dp'}",
+                          "paddingBottom": "${secondaryText ? '18dp': '26dp'}",
+                          "paddingStart": "${@viewportProfileGroup == @auto ? @listItemBackgroundPadding : 0}",
+                          "paddingEnd": "${@viewportProfileGroup == @auto ? @listItemBackgroundPadding : 0}",
+                          "inheritParentState": true,
+                          "bind": [
+                            {
+                              "name": "listTextPaddingTop",
+                              "type": "dimension",
+                              "value": "${(touchForward ? @listItemOrdinalContainerHeightTouchForward : @listItemOrdinalContainerHeightVoiceForward) >= @ordinalDiameter ? '0' : (@ordinalDiameter - (touchForward ? @listItemOrdinalContainerHeightTouchForward : @listItemOrdinalContainerHeightVoiceForward))/2}"
+                            }
+                          ],
+                          "items": [
+                            {
+                              "when": "${iconName}",
+                              "type": "Container",
+                              "grow": 1,
+                              "shrink": 1,
+                              "justifyContent": "center",
+                              "alignItems": "${alignItemsPosition}",
+                              "inheritParentState": true,
+                              "paddingEnd": "26px",
+                              "items": [
+                                {
+                                  "type": "AlexaIcon",
+                                  "iconName": "${iconName}",
+                                  "iconSize": "${iconSize}",
+                                  "iconColor": "${iconColor}"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "Container",
+                              "grow": 1,
+                              "shrink": 1,
+                              "justifyContent": "center",
+                              "alignItems": "${alignItemsPosition}",
+                              "width": "@listItemTextMaxWidth",
+                              "inheritParentState": true,
+                              "items": [
+                                {
+                                  "type": "Text",
+                                  "style": "${primaryTextStyle}",
+                                  "inheritParentState": true,
+                                  "textAlign": "${alignItemsPosition}",
+                                  "color": "${colorText}",
+                                  "maxLines": 1,
+                                  "text": "${primaryText}",
+                                  "maxWidth": "@listItemTextMaxWidth"
+                                },
+                                {
+                                  "when": "${secondaryText}",
+                                  "type": "Text",
+                                  "inheritParentState": true,
+                                  "text": "${secondaryText}",
+                                  "textAlign": "${alignItemsPosition}",
+                                  "style": "${secondaryTextStyle}",
+                                  "color": "${colorText}",
+                                  "maxLines": 1,
+                                  "maxWidth": "@listItemTextMaxWidth"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "when": "${!hideDivider}",
+                          "type": "AlexaDivider",
+                          "theme": "${theme}"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "gestures": "${gestures}",
+              "bind": "${bind}"
+            }
+          ]
+        }
+      },
+      "SetupTextListItem": {
+        "parameters": [
+        {
+            "name": "theme",
+            "description": "Colors will be switched depending on the specified theme (light/dark). Default to dark theme",
+            "type": "string",
+            "default": "@defaultSetupTheme"
+        },
+        {
+            "name": "hideDivider",
+            "description": "Toggle to hide the divider that appears at the bottom of each item to help separate it from the content below. Default to false",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "name": "hideHorizontalMargin",
+            "description": "Toggle to hide the default left and right padding of the text list item. Except for TV Overlay Landscape.",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "name": "primaryText",
+            "description": "Primary text for each list item so that users can understand and select an item.",
+            "type": "string"
+        },
+        {
+            "name": "secondaryText",
+            "description": "Secondary text for each list item so that users can understand, the Metadata for an item.",
+            "type": "string"
+        },
+        {
+            "name": "tertiaryText",
+            "description": "Tertiary text for each list item so that users can understand.",
+            "type": "string"
+        },
+        {
+            "name": "secondaryTextPosition",
+            "description": "The position of Secondary text, can be top or bottom.",
+            "type": "string",
+            "default": "bottom"
+        },
+        {
+            "name": "tertiaryTextPosition",
+            "description": "The position of Tertiary text, can be right or bottom.",
+            "type": "string",
+            "default": "right"
+        },
+        {
+            "name": "imageThumbnailSource",
+            "description": "URI for the image",
+            "type": "string"
+        },
+        {
+            "name": "imageScale",
+            "description": "Scale setting for the image. Options are none, fill, best-fit, best-fill, best-fit-down. Default to best-fit",
+            "type": "string",
+            "default": "best-fit"
+        },
+        {
+            "name": "imageAlignment",
+            "description": "Alignment setting for the image. Options are bottom, bottom-left, bottom-right, center, left, right, top, top-left, top-right. Default to center",
+            "type": "string",
+            "default": "center"
+        },
+        {
+            "name": "imageBlurredBackground",
+            "description": "Set a blurred version of the image to appear behind the image to create a visually consistent container size",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "name": "primaryAction",
+            "description": "The action that is triggered when the item is selected.",
+            "type": "any"
+        },
+        {
+            "name": "radioButtonAction",
+            "description": "The action that is triggered when the item with radio button is selected.",
+            "type": "any",
+            "default": {
+              "type": "ManageRadioButtonGroupState"
+            }
+        },
+        {
+            "name": "touchForward",
+            "description": "Toggle to switch between touch forward and voice forward. Defaults to false, voice forward",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "name": "entities",
+            "description": "Array of entity data bind to this layout",
+            "type": "any"
+        },
+        {
+            "name": "gestures",
+            "description": "Array of gesture handlers",
+            "type": "any"
+        },
+        {
+            "name": "bind",
+            "description": "Array of bindings",
+            "type": "any"
+        },
+        {
+            "name": "radioButtonList",
+            "description": "Add a radio button to each item in the list",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "name": "radioButtonId",
+            "description": "Add ID for radio buttons",
+            "type": "string"
+        },
+        {
+            "name": "selected",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "name": "layoutDirection",
+            "description": "The layoutDirection of AlexaTextListItem. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+            "type": "string",
+            "default": "${environment.layoutDirection}"
+        },
+        {
+          "name": "primaryTextStyle",
+          "description": "Primary text style",
+          "type": "string",
+          "default": "listPrimaryText"
+        },
+        {
+          "name": "secondaryTextStyle",
+          "description": "Secondary text style",
+          "type": "string",
+          "default": "listSecondaryText"
+        }
+        ],
+        "items": [
+        {
+            "type": "TouchWrapper",
+            "entities": "${entities}",
+            "onPress": {
+                "type": "Sequential",
+              "commands": [
+                {
+                  "when": "${radioButtonList}",
+                  "type": "Sequential",
+                  "commands" : [
+                    "${radioButtonAction}"
+                  ]
+                },
+                "${primaryAction}"
+              ]
+            },
+            "id": "itemId-${ordinal}",
+            "layoutDirection": "${layoutDirection}",
+            "items": [
+            {
+                "type": "Frame",
+                "bind": [
+                  {
+                    "when": "${radioButtonList}",
+                    "name": "radioButtonEvent",
+                    "value":{
+                      "type": "Sequential",
+                      "commands": [
+                        "${radioButtonAction}",
+                        "${primaryAction}"
+                      ]
+                    }
+                  }
+                ],
+                "style": "${@viewportProfile == @tvLandscapeOverlay ? (theme == 'light' ? 'touchableTextListItemLight' : 'touchableTextListItemDark') : ''}",
+                "inheritParentState": true,
+                "layoutDirection": "${layoutDirection}",
+                "items": [
+                {
+                    "type": "Container",
+                    "width": "100%",
+                    "paddingLeft": "${hideHorizontalMargin ? ((@viewportProfile != @tvLandscapeOverlay) ? 0 : '@listItemMarginLeft') : @listItemMarginLeft}",
+                    "paddingRight": "${hideHorizontalMargin ? ((@viewportProfile != @tvLandscapeOverlay) ? 0 : '@listItemMarginRight') : @listItemMarginLeft}",
+                    "inheritParentState": true,
+                    "items": [
+                    {
+                        "type": "Container",
+                        "direction": "row",
+                        "justifyContent": "start",
+                        "paddingTop": "17dp",
+                        "paddingBottom": "16dp",
+                        "inheritParentState": true,
+                        "items": [
+                        {
+                            "type": "Container",
+                            "grow": 1,
+                            "shrink": 1,
+                            "justifyContent": "${(imageThumbnailSource && @viewportProfile != @tvLandscapeOverlay) ? 'center' : 'start'}",
+                            "width": "@listItemTextMaxWidth",
+                            "paddingTop": "${(touchForward ? @listItemOrdinalContainerHeightTouchForward : @listItemOrdinalContainerHeightVoiceForward) >= @ordinalDiameter ? '0' : (@ordinalDiameter - (touchForward ? @listItemOrdinalContainerHeightTouchForward : @listItemOrdinalContainerHeightVoiceForward))/2}",
+                            "inheritParentState": true,
+                            "items": [
+                            {
+                                "type": "Text",
+                                "style": "${primaryTextStyle}",
+                                "inheritParentState": true,
+                                "textAlign": "start",
+                                "text": "${primaryText}",
+                                "maxWidth": "@listItemTextMaxWidth"
+                            },
+                            {
+                                "when": "${secondaryText && secondaryTextPosition == 'bottom'}",
+                                "type": "Text",
+                                "inheritParentState": true,
+                                "text": "${secondaryText}",
+                                "textAlign": "start",
+                                "style": "${secondaryTextStyle}",
+                                "maxLines": 1,
+                                "maxWidth": "@listItemTextMaxWidth"
+                            },
+                            {
+                                "when": "${(tertiaryText && tertiaryTextPosition == 'bottom') || (@viewportProfile == @tvLandscapeOverlay && tertiaryText)}",
+                                "type": "Text",
+                                "inheritParentState": true,
+                                "text": "${tertiaryText}",
+                                "textAlign": "start",
+                                "style": "@listItemSecondaryTextFontStyle",
+                                "maxLines": 1,
+                                "maxWidth": "@listItemTextMaxWidth"
+                            }
+
+                            ]
+                        },
+                        {
+                            "when": "${radioButtonList}",
+                            "type": "Container",
+                            "justifyContent": "center",
+                            "items": [
+                            {
+                                "type": "AlexaRadioButton",
+                                "id" : "${radioButtonId}",
+                                "disabled": false,
+                                "radioButtonWidth": "100dp",
+                                "checked": "${selected}",
+                                "theme": "${theme}",
+                                "primaryAction": "${radioButtonEvent}"
+                            }
+                            ]
+                        }
+                        ]
+                    },
+                    {
+                        "when": "${!hideDivider && @viewportProfile != @tvLandscapeOverlay}",
+                        "type": "AlexaDivider",
+                        "theme": "${theme}"
+                    }
+                    ]
+                }
+                ]
+            }
+            ],
+            "gestures": "${gestures}",
+            "bind": "${bind}"
+        }
+        ]
+    },
+      "SetupTextList": {
+        "parameters": [
+          {
+            "name": "theme",
+            "description": "Colors will be switched depending on the specified theme (light/dark). Default to dark theme",
+            "type": "string",
+            "default": "@defaultSetupTheme"
+          },
+          {
+            "name": "headerTitle",
+            "description": "Primary text to render in header.",
+            "type": "string"
+          },
+          {
+            "name": "headerSubtitle",
+            "description": "Secondary text to render in header.",
+            "type": "string"
+          },
+          {
+            "name": "headerAttributionText",
+            "description": "Attribution text to render in header.  Only shown when no headerAttributionImage is provided, and when headerAttributionPrimacy is true, or on a device that shows Title/Subtitle and Attribution.",
+            "type": "string"
+          },
+          {
+            "name": "headerAttributionImage",
+            "description": "URL for attribution image source. Only shown when headerAttributionPrimacy is true, or on a device that shows Title/Subtitle and Attribution.",
+            "type": "string"
+          },
+          {
+            "name": "headerAttributionPrimacy",
+            "description": "On devices that can only display one element due to screen size, Attribution is prioritized. Setting False displays Title/Subtitle.  Defaults to true.",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "headerBackButton",
+            "description": "Toggle to display back button in header.  Defaults to false.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "headerBackButtonCommand",
+            "description": "Command that is issued when back button is pressed.",
+            "type": "any",
+            "default": {
+              "type": "SendEvent",
+              "arguments": [
+                {
+                  "event": "goBack"
+                },
+                {
+                  "event": "playAudio",
+                  "data": {
+                    "eventName": "nav_backward",
+                    "playImmediately": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "continueButtonCommand",
+            "description": "Command that is issued when continue button is pressed.",
+            "type": "any",
+            "default": {}
+          },
+          {
+            "name": "skipButtonCommand",
+            "description": "Command that is issued when skip button is pressed.",
+            "type": "any",
+            "default": {}
+          },
+          {
+            "name": "headerDivider",
+            "description": "When true, display a divider below the header to help separate it from content.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "headerBackgroundColor",
+            "description": "Optional color value to use as background color for Header. Defaults to transparent.",
+            "type": "color",
+            "default": "transparent"
+          },
+          {
+            "name": "useSetupListItem",
+            "description": "Toogle to use SetupListItem or SetupTextListItem for showing content",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "hideDivider",
+            "description": "Toggle to hide the divider that appears at the bottom of each item to help separate it from the content below. Default to false",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "customHeader",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "alexaHeader",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "setupHeader",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "headerAttributionIconButton",
+            "description": "Toggle to display refresh button in header. Defaults to false",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "headerAttributionIconButtonSource",
+            "description": "Vector source for the header attribution icon button",
+            "type": "string"
+          },
+          {
+            "name": "headerAttributionIconButtonAccessibilityLabel",
+            "description": "An accessibility label to describe the refresh button to customers who use a screen reader.",
+            "type": "string"
+          },
+          {
+            "name": "headerAttributionIconButtonCommand",
+            "description": "Command that is issued when refresh button is clicked.",
+            "type": "any"
+          },
+          {
+            "name": "primaryAction",
+            "description": "The action that is triggered when the item is selected.",
+            "type": "any"
+          },
+          {
+            "name": "touchForward",
+            "description": "Toggle to switch between touch forward and voice forward. Defaults to false, voice forward",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "secondaryTextPosition",
+            "description": "The position of Secondary text, can be top or bottom.",
+            "type": "string",
+            "default": "bottom"
+          },
+          {
+            "name": "primaryTextStyle",
+            "description": "The Style of Primary text.",
+            "type": "string",
+            "default": "listPrimaryText"
+          },
+          {
+            "name": "secondaryTextStyle",
+            "description": "The Style of Secondary text.",
+            "type": "string",
+            "default": "listSecondaryText"
+          },
+          {
+            "name": "tertiaryTextPosition",
+            "description": "Tertiary text for each list item so that users can understand,",
+            "type": "string",
+            "default": "right"
+          },
+          {
+            "name": "hideHorizontalMargin",
+            "description": "Toggle to hide the default left and right padding of the text list item. Except for TV Overlay Landscape.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "listItems",
+            "description": "Array of list item datasources to present in list.  See documentation on list item datasources for required data signature.",
+            "type": "any"
+          },
+          {
+            "name": "entities",
+            "description": "Array of entity data bind to this layout",
+            "type": "any"
+          },
+          {
+            "name": "listDescriptionText",
+            "description": "brief about the list rendered",
+            "type": "string"
+          },
+          {
+            "name": "listDescription",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "footer",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "footerContinueButton",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "footerContinueButtonText",
+            "type": "string"
+          },
+          {
+            "name": "footerSkipButton",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "footerSkipButtonText",
+            "type": "string"
+          },
+          {
+            "name": "radioButtonList",
+            "description": "Show the items as a radio button",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "currentSelectedRadioButtonId",
+            "description": "Property to hold current selected radio button ID to handle radio button event",
+            "type": "string",
+            "default": "radioId1"
+          },
+          {
+            "name": "selectedRadioButtonId",
+            "description": "Property to hold newly selected radio button ID to handle radio button event",
+            "type": "string",
+            "default": "radioId1"
+          },
+          {
+            "name": "layoutDirection",
+            "description": "The layoutDirection of AlexaTextList. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+            "type": "string",
+            "default": "${environment.layoutDirection}"
+          },
+          {
+            "name": "lang",
+            "description": "The lang property of AlexaTextList. Set the lang property to a BCP-47 string (e.g., en-US). By default, it uses environment lang.",
+            "type": "string",
+            "default": "${environment.lang}"
+          },
+          {
+            "name": "subHeaderText",
+            "description": "ub header text that will be shown above the list item",
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "touchTone",
+            "description": "Boolean to play the touch tone on the list item",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "touchToneName",
+            "description": "Touch tone event name to play",
+            "type": "string",
+            "default": "nav_forward"
+          },
+          {
+            "name": "iconName",
+            "description": "Icon name that need to be shown in the list",
+            "type": "string"
+          },
+          {
+            "name": "iconColor",
+            "description": "Color of the given icon",
+            "type": "color",
+            "default": "@defaultIconFillColor"
+          },
+          {
+            "name": "iconSize",
+            "description": "Size of the given icon",
+            "type": "dimension",
+            "default": "48px"
+          },
+          {
+            "name": "onListMount",
+            "description": "Command that will be executed on list mounted",
+            "type": "any"
+          },
+          {
+            "name": "onScroll",
+            "description": "Command that will be executed on scroll",
+            "type": "any"
+          },
+          {
+            "name": "scrollPosition",
+            "description": "Scroll the list to the given position on mount",
+            "type": "any"
+          },
+          {
+            "name": "dontAnimate",
+            "description": "Boolean set to true, then won't animate the content on mount",
+            "type": "boolean",
+            "default": false
+          }
+        ],
+        "items": [
+          {
+            "type": "Container",
+            "width": "100%",
+            "height": "100%",
+            "layoutDirection": "${layoutDirection}",
+            "bind": [
+              {
+                "name": "footerEnabled",
+                "value": "${footer || footerContinueButton || footerSkipButton}"
+              }
+            ],
+            "entities": "${entities}",
+            "items": [
+              {
+                "type": "SetupBackground"
+              },
+              {
+                "type": "Container",
+                "width": "100%",
+                "height": "100%",
+                "onMount": [
+                  {
+                    "when": "${!dontAnimate}",
+                    "type": "AnimateItem",
+                    "easing": "ease-in-out",
+                    "duration": 400,
+                    "value": [
+                      {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                      }
+                    ]
+                  }
+                ],
+                "items": [
+                  {
+                    "when": "${@viewportProfileCategory != @hubRound}",
+                    "type": "Container",
+                    "width": "100%",
+                    "height": "${footerEnabled ? @defaultScrollViewHeight : '100%'}",
+                    "items": [
+                      {
+                        "when": "${alexaHeader && !setupHeader}",
+                        "type": "AlexaHeader",
+                        "id": "AlexaItemList_Header",
+                        "theme": "${theme}",
+                        "headerTitle": "${headerTitle}",
+                        "headerSubtitle": "${headerSubtitle}",
+                        "headerAttributionText": "${headerAttributionText}",
+                        "headerAttributionImage": "${headerAttributionImage}",
+                        "headerAttributionPrimacy": "${headerAttributionPrimacy}",
+                        "headerDivider": "${headerDivider}",
+                        "headerBackButton": "${headerBackButton}",
+                        "headerBackButtonCommand": "${headerBackButtonCommand}",
+                        "headerBackgroundColor": "${headerBackgroundColor}",
+                        "layoutDirection": "${layoutDirection}"
+                      },
+                      {
+                        "when": "${setupHeader}",
+                        "type": "SetupHeader",
+                        "id": "SetupHeader",
+                        "theme": "${theme}",
+                        "headerTitle": "${headerTitle}",
+                        "headerSubtitle": "${headerSubtitle}",
+                        "headerAttributionPrimacy": "${headerAttributionPrimacy}",
+                        "headerDivider": "${headerDivider}",
+                        "headerBackButton": "${headerBackButton}",
+                        "headerBackButtonAccessibilityLabel": "${headerBackButtonAccessibilityLabel}",
+                        "headerBackButtonCommand": "${headerBackButtonCommand}",
+                        "headerAttributionIconButton": "${headerAttributionIconButton}",
+                        "headerAttributionIconButtonSource": "${headerAttributionIconButtonSource}",
+                        "headerAttributionIconButtonAccessibilityLabel": "${headerAttributionIconButtonAccessibilityLabel}",
+                        "headerAttributionIconButtonCommand": "${headerRefreshButtonCommand}",
+                        "headerBackgroundColor": "${headerBackgroundColor}"
+                      },
+                      {
+                        "type": "Sequence",
+                        "scrollDirection": "@textListScrollDirection",
+                        "data": "${listItems}",
+                        "width": "100%",
+                        "paddingLeft": "@textListPaddingLeft",
+                        "numbered": true,
+                        "grow": 1,
+                        "items": [
+                          {
+                            "type": "Container",
+                            "paddingRight": "@textListGutter",
+                            "items": [
+                              {
+                                "when": "${listDescription && ordinal == 1}",
+                                "type": "Container",
+                                "width": "100%",
+                                "paddingTop": "24dp",
+                                "paddingBottom": "8dp",
+                                "backgroundColor": "${backgroundColor}",
+                                "items": [
+                                  {
+                                    "type": "Text",
+                                    "style": "listDescriptionText",
+                                    "paddingLeft": "@marginHorizontal",
+                                    "paddingRight": "@marginHorizontal",
+                                    "textAlign": "start",
+                                    "text": "${listDescriptionText}"
+                                  }
+                                ]
+                              },
+                              {
+                                "when": "${!useSetupListItem}",
+                                "type": "SetupTextListItem",
+                                "hideHorizontalMargin": "${hideHorizontalMargin}",
+                                "primaryAction": "${data.primaryAction ? data.primaryAction : primaryAction}",
+                                "touchForward": "${touchForward}",
+                                "entities": "${data.entities ? data.entities : entities}",
+                                "primaryText": "${data.primaryText}",
+                                "secondaryText": "${data.secondaryText}",
+                                "tertiaryText": "${data.tertiaryText}",
+                                "secondaryTextPosition": "${data.secondaryTextPosition ? data.secondaryTextPosition : secondaryTextPosition}",
+                                "secondaryTextStyle": "${data.secondaryTextStyle ? data.secondaryTextStyle : secondaryTextStyle}",
+                                "tertiaryTextPosition": "${data.tertiaryTextPosition ? data.tertiaryTextPosition : tertiaryTextPosition}",
+                                "radioButtonList": "${data.radioButtonList ? data.radioButtonList : radioButtonList}",
+                                "currentSelectedRadioButtonId": "${data.currentSelectedRadioButtonId ? data.currentSelectedRadioButtonId : currentSelectedRadioButtonId}",
+                                "selectedRadioButtonId": "${data.selectedRadioButtonId ? data.selectedRadioButtonId : selectedRadioButtonId}",
+                                "radioButtonId": "radioId${ordinal}",
+                                "selected": "${data.selected}",
+                                "hideDivider": "${data.hideDivider}"
+                              },
+                              {
+                                "when": "${useSetupListItem}",
+                                "type": "SetupListItem",
+                                "primaryAction": "${data.primaryAction ? data.primaryAction : primaryAction}",
+                                "touchForward": "${touchForward}",
+                                "entities": "${data.entities ? data.entities : entities}",
+                                "primaryText": "${data.primaryText}",
+                                "secondaryText": "${data.secondaryText}",
+                                "tertiaryText": "${data.tertiaryText}",
+                                "secondaryTextPosition": "${data.secondaryTextPosition ? data.secondaryTextPosition : secondaryTextPosition}",
+                                "secondaryTextStyle": "${data.secondaryTextStyle ? data.secondaryTextStyle : secondaryTextStyle}",
+                                "primaryTextStyle": "${data.primaryTextStyle ? data.primaryTextStyle : primaryTextStyle}",
+                                "subHeaderText": "${data.subHeaderText}",
+                                "iconName": "${data.iconName}",
+                                "iconColor": "${data.iconColor}",
+                                "touchTone": "${data.touchTone}",
+                                "touchToneName": "${data.touchToneName}",
+                                "hideDivider": "${data.hideDivider}"
+                              }
+                            ]
+                          }
+                        ],
+                        "onScroll": [
+                          {
+                            "type": "SetValue",
+                            "componentId": "headerdivider",
+                            "property": "opacity",
+                            "value": "${event.source.position == 0 ? 0 : 1}"
+                          },
+                          "${onScroll}"
+                        ],
+                        "onMount": [
+                          {
+                            "type": "Parallel",
+                            "commands": [
+                              {
+                                "type": "Scroll",
+                                "distance": "${scrollPosition}"
+                              },
+                              "${onListMount}"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "when": "${footerEnabled}",
+                    "type": "Container",
+                    "direction": "row",
+                    "alignItems": "end",
+                    "justifyContent": "end",
+                    "position": "absolute",
+                    "bottom": "@defaultButtonBottomDim",
+                    "end": "64dp",
+                    "items": [
+                      {
+                        "when": "${footerSkipButtonText}",
+                        "type": "Container",
+                        "items": [
+                          {
+                            "type": "AlexaButton",
+                            "touchForward": true,
+                            "buttonText": "${footerSkipButtonText}",
+                            "paddingEnd": "8dp",
+                            "buttonStyle": "outlined",
+                            "theme": "${theme}",
+                            "primaryAction": {
+                              "type": "SendEvent",
+                              "arguments": [
+                                {
+                                  "event": "skip"
+                                },
+                                "${skipButtonCommand}"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "when": "${footerContinueButtonText}",
+                        "type": "Container",
+                        "items": [
+                          {
+                            "type": "AlexaButton",
+                            "id": "footerContinueButton",
+                            "buttonStyle": "ingress",
+                            "touchForward": true,
+                            "buttonText": "${footerContinueButtonText}",
+                            "theme": "${theme}",
+                            "primaryAction": {
+                              "type": "SendEvent",
+                              "arguments": [
+                                {
+                                  "event": "continue"
+                                },
+                                "${continueButtonCommand}"
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "HyperLinkText": {
+        "parameters": [
+          {
+            "name": "theme",
+            "description": "Colors will be switched depending on the specified theme (light/dark). Default to dark theme",
+            "type": "string",
+            "default": "@defaultSetupTheme"
+          },
+          {
+            "name": "text",
+            "description": "Text that need to be shown",
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "eventName",
+            "description": "Event Name",
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "isLink",
+            "description": "Event Name",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "style",
+            "description": "Text style",
+            "type": "string",
+            "default": "descriptionText"
+          },
+          {
+            "name": "textColor",
+            "description": "color of the text present",
+            "type": "color",
+            "default": "@defaultTextColor"
+          },
+          {
+            "name": "textLinkColor",
+            "description": "color of the text link present",
+            "type": "color",
+            "default": "@defaultTextLinkColor"
+          }
+        ],
+        "items": [
+          {
+            "type": "Frame",
+            "item": [
+              {
+                "when": "${!isLink}",
+                "type": "Text",
+                "style": "${style}",
+                "text": "${text}",
+                "color": "${textColor}",
+                "paddingRight": "7px"
+              },
+              {
+                "when": "${isLink}",
+                "type": "TouchWrapper",
+                "paddingRight": "7px",
+                "item": [
+                  {
+                    "type": "Text",
+                    "style": "${style}",
+                    "text": "${text}",
+                    "color": "${textLinkColor}"
+                  }
+                ],
+                "onPress": [
+                  {
+                    "type": "SendEvent",
+                    "arguments": [
+                      {
+                        "event": "${eventName}"
+                      },
+                      {
+                        "event": "playAudio",
+                        "data": {
+                          "eventName": "nav_forward",
+                          "playImmediately": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "EmbeddedHyperLinkTextContainer": {
+        "parameters": [
+          {
+            "name": "data",
+            "description": "Array of hyper link text data",
+            "type": "any"
+          },
+          {
+            "name": "eventName",
+            "description": "Event Name",
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "style",
+            "description": "Text style",
+            "type": "string",
+            "default": "descriptionText"
+          }
+        ],
+        "items": [
+          {
+            "type": "Container",
+            "direction": "row",
+            "wrap": "wrap",
+            "data": "${data}",
+            "items": [
+              {
+                "type": "HyperLinkText",
+                "style": "${style}",
+                "text": "${data.text}",
+                "isLink": "${data.isLink}",
+                "eventName": "${data.eventName}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "commands": {
+      "validateHexPasswd": {
+        "command": [
+          {
+            "type": "Sequential",
+            "commands": [
+              {
+                "type": "SetValue",
+                "property": "validHexPasswd",
+                "value": true
+              },
+              {
+                "type": "SetValue",
+                "property": "vhpIndex",
+                "value": 0
+              },
+              {
+                "type": "Sequential",
+                "repeatCount": "${String.length(password) - 1}",
+                "commands": [
+                  {
+                    "type": "SetValue",
+                    "property": "vhpCurrHexDigit",
+                    "value": "${String.slice(upperCasePwd, vhpIndex, vhpIndex + 1)}"
+                  },
+                  {
+                    "type": "SetValue",
+                    "property": "validHexPasswd",
+                    "value": "${validHexPasswd && ((vhpCurrHexDigit >= '0' && vhpCurrHexDigit <= '9') || (vhpCurrHexDigit >= 'A' && vhpCurrHexDigit <= 'F'))}"
+                  },
+                  {
+                    "type": "SetValue",
+                    "property": "vhpIndex",
+                    "value": "${vhpIndex + 1}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "ManageRadioButtonGroupState": {
+        "type": "Sequential",
+        "command": [
+          {
+            "type": "SetValue",
+            "description": "Save the ID of the new item into a bound variable called selectedRadioButtonId.",
+            "property": "selectedRadioButtonId",
+            "value": "radioId${ordinal}"
+          },
+          {
+            "when": "${selectedRadioButtonId != currentSelectedRadioButtonId}",
+            "type": "Sequential",
+            "description": "User selected a different radio button.",
+            "commands": [
+              {
+                "type": "SetValue",
+                "description": "Set the checked property for the previously selected item to false.",
+                "componentId": "${currentSelectedRadioButtonId}",
+                "property": "checked",
+                "value": false
+              },
+              {
+                "type": "SetValue",
+                "description": "Save the ID of the new item into a bound variable called currentSelectedRadioButtonId.",
+                "property": "currentSelectedRadioButtonId",
+                "value": "${selectedRadioButtonId}"
+              },
+              {
+                "type": "SetValue",
+                "componentId": "${currentSelectedRadioButtonId}",
+                "property": "checked",
+                "value": true
+              }
+            ]
+          },
+          {
+            "when": "${selectedRadioButtonId == currentSelectedRadioButtonId}",
+            "description": "User selected the same option. Override normal AlexaRadioButton behavior and reselect this item.",
+            "type": "SetValue",
+            "componentId": "${currentSelectedRadioButtonId}",
+            "property": "checked",
+            "value": true
+          }
+        ]
+      }
+    }
+}

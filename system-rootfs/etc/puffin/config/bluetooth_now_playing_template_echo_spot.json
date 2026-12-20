@@ -1,0 +1,1109 @@
+{
+  "type": "APL",
+  "version": "2024.3",
+  "description": "BT NPS for Brioche round-screen (480x480 hubRoundSmall). Componentized like the News round-nps package: resources -> graphics -> layouts (RoundBackgroundArt, RoundMetadataHeader, RoundPausePlayButton, RoundTransportControls) -> commands -> thin mainTemplate.",
+  "onConfigChange": {
+    "type": "Reinflate"
+  },
+  "theme": "dark",
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "version": "1.7.0"
+    },
+    {
+      "name": "alexa-icon",
+      "version": "2.0.0"
+    }
+  ],
+  "resources": [
+    {
+      "colors": {
+        "colorBackground": "#000000",
+        "colorText": "rgba(250, 249, 251, 0.8)",
+        "colorButtonBg": "#313131",
+        "colorIcon": "#E2E2E2",
+        "colorBorder": "#000000",
+        "colorCoverArtBg": "rgba(213, 219, 232, 0.2)"
+      },
+      "dimensions": {
+        "coverArtSize": "144dp",
+        "coverArtRadius": "4dp",
+        "btIconSize": "48dp",
+        "transportButtonSize": "60dp",
+        "transportIconSize": "30dp",
+        "metadataTextSize": 24,
+        "timestampTextSize": 13,
+        "domeInset": "10dp",
+        "domeWidth": "460dp",
+        "domeHeight": "290dp",
+        "domeRadius": "60dp",
+        "domeRadiusBottom": "51dp",
+        "bezelSize": "480dp",
+        "bezelRadius": "240dp",
+        "bezelBorder": "10dp",
+        "providerLogoWidth": "108dp",
+        "providerLogoHeight": "27dp",
+        "metadataWidth": "382dp",
+        "metadataGap": "24dp",
+        "titleRowHeight": "69dp",
+        "buttonRadiusLarge": "30dp",
+        "buttonRadiusSmall": "20dp",
+        "buttonRadiusInner": "14dp",
+        "buttonGap": "7dp"
+      },
+      "strings": {
+        "fontFamilyDisplay": "Alexa Sans Display Dark",
+        "fontWeight": "500"
+      }
+    }
+  ],
+  "graphics": {
+    "BluetoothIcon": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 48,
+      "height": 48,
+      "viewportWidth": 38.4,
+      "viewportHeight": 38.4,
+      "parameters": [
+        {
+          "name": "fillColor",
+          "type": "string",
+          "default": "#FAF9FB"
+        }
+      ],
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M18.047 19.2L9.289 10.7531L8.138 9.6422V9.6407L10.36 7.3375L11.511 8.4485L17.6 14.3203V2.5094L20.124 4.2938L28.924 10.5172L30.502 11.6328H30.5L30.502 11.6344L29.111 12.9766L25.975 16L22.656 19.2L25.975 22.4L29.111 25.423L30.502 26.766L30.5 26.767H30.502L28.924 27.883L20.124 34.106L17.6 35.891V24.08L11.511 29.952L10.36 31.063L8.138 28.759V28.758L9.289 27.647L18.047 19.2ZM20.8 29.709L21.371 29.306V29.305L22.677 28.381L25.496 26.388L20.8 21.8563V29.709ZM20.8 16.5438L25.496 12.0125L22.677 10.0188L21.371 9.0953V9.0938L20.8 8.6906V16.5438Z",
+          "fill": "${fillColor}"
+        }
+      ]
+    },
+    "DomeGlow": {
+      "description": "APL-native dome, fully self-contained: takes ONE baseHex string param and computes its own dark/light shades at render time via rgba(). The hex->RGB channel split and shade math live in the group 'bind' below (AVG items support bind). Worked example for #7351AD (R=115,G=81,B=173): dark = round(115*0.45)=52, round(81*0.45)=36, round(173*0.45)=78 -> rgba(52,36,78,a); light = round(115+(255-115)*0.45)=178, round(81+(255-81)*0.45)=159, round(173+(255-173)*0.45)=210 -> rgba(178,159,210,a).",
+      "type": "AVG",
+      "version": "1.2",
+      "width": 460,
+      "height": 290,
+      "viewportWidth": 460,
+      "viewportHeight": 290,
+      "items": [
+        {
+          "type": "group",
+          "description": "Computes base channels + dark/light shades once from baseHex; all glow paths below inherit these binds.",
+          "bind": [
+            {
+              "name": "baseR",
+              "value": "${Math.int(String.slice(baseHex,1,3),16)}"
+            },
+            {
+              "name": "baseG",
+              "value": "${Math.int(String.slice(baseHex,3,5),16)}"
+            },
+            {
+              "name": "baseB",
+              "value": "${Math.int(String.slice(baseHex,5,7),16)}"
+            },
+            {
+              "name": "darkR",
+              "value": "${Math.round(baseR*0.45)}"
+            },
+            {
+              "name": "darkG",
+              "value": "${Math.round(baseG*0.45)}"
+            },
+            {
+              "name": "darkB",
+              "value": "${Math.round(baseB*0.45)}"
+            },
+            {
+              "name": "lightR",
+              "value": "${Math.round(baseR+(255-baseR)*0.45)}"
+            },
+            {
+              "name": "lightG",
+              "value": "${Math.round(baseG+(255-baseG)*0.45)}"
+            },
+            {
+              "name": "lightB",
+              "value": "${Math.round(baseB+(255-baseB)*0.45)}"
+            }
+          ],
+          "items": [
+            {
+              "type": "path",
+              "description": "Wash: dark shade of the base hue, vertical dark->transparent (base hue at bottom).",
+              "pathData": "M60,0 L400,0 A60,60 0 0 1 460,60 L460,239 A51,51 0 0 1 409,290 L51,290 A51,51 0 0 1 0,239 L0,60 A60,60 0 0 1 60,0 Z",
+              "fill": {
+                "type": "linear",
+                "x1": 0.5,
+                "y1": 0.0,
+                "x2": 0.5,
+                "y2": 1.0,
+                "colorRange": [
+                  "rgba(${darkR},${darkG},${darkB},0.9)",
+                  "rgba(${darkR},${darkG},${darkB},0.65)",
+                  "rgba(${darkR},${darkG},${darkB},0)"
+                ],
+                "inputRange": [
+                  0,
+                  0.55,
+                  1
+                ]
+              }
+            },
+            {
+              "type": "path",
+              "description": "Spotlight 1 (top-left): light shade of the base hue.",
+              "pathData": "M60,0 L400,0 A60,60 0 0 1 460,60 L460,239 A51,51 0 0 1 409,290 L51,290 A51,51 0 0 1 0,239 L0,60 A60,60 0 0 1 60,0 Z",
+              "fill": {
+                "type": "radial",
+                "colorRange": [
+                  "rgba(${lightR},${lightG},${lightB},0.5)",
+                  "rgba(${lightR},${lightG},${lightB},0.15)",
+                  "rgba(${lightR},${lightG},${lightB},0)"
+                ],
+                "inputRange": [
+                  0,
+                  0.55,
+                  1
+                ],
+                "centerX": 0.06,
+                "centerY": 0.04,
+                "radius": 0.85
+              }
+            },
+            {
+              "type": "path",
+              "description": "Spotlight 2 (top-right): light shade of the base hue.",
+              "pathData": "M60,0 L400,0 A60,60 0 0 1 460,60 L460,239 A51,51 0 0 1 409,290 L51,290 A51,51 0 0 1 0,239 L0,60 A60,60 0 0 1 60,0 Z",
+              "fill": {
+                "type": "radial",
+                "colorRange": [
+                  "rgba(${lightR},${lightG},${lightB},0.5)",
+                  "rgba(${lightR},${lightG},${lightB},0.15)",
+                  "rgba(${lightR},${lightG},${lightB},0)"
+                ],
+                "inputRange": [
+                  0,
+                  0.55,
+                  1
+                ],
+                "centerX": 0.94,
+                "centerY": 0.04,
+                "radius": 0.85
+              }
+            },
+            {
+              "type": "path",
+              "description": "Faint bloom (middle-left): light shade of the base hue.",
+              "pathData": "M60,0 L400,0 A60,60 0 0 1 460,60 L460,239 A51,51 0 0 1 409,290 L51,290 A51,51 0 0 1 0,239 L0,60 A60,60 0 0 1 60,0 Z",
+              "fill": {
+                "type": "radial",
+                "colorRange": [
+                  "rgba(${lightR},${lightG},${lightB},0.2)",
+                  "rgba(${lightR},${lightG},${lightB},0.05)",
+                  "rgba(${lightR},${lightG},${lightB},0)"
+                ],
+                "inputRange": [
+                  0,
+                  0.5,
+                  1
+                ],
+                "centerX": 0.3,
+                "centerY": 0.5,
+                "radius": 0.5
+              }
+            },
+            {
+              "type": "path",
+              "description": "Solid black overlay on top of all glow layers for uniform darkening; the rgba() alpha arg (0-1) sets the strength (e.g. 0.3=subtle, 0.6=strong).",
+              "pathData": "M60,0 L400,0 A60,60 0 0 1 460,60 L460,239 A51,51 0 0 1 409,290 L51,290 A51,51 0 0 1 0,239 L0,60 A60,60 0 0 1 60,0 Z",
+              "fill": "rgba(0, 0, 0, ${OverlayAlpha})"
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "baseHex",
+          "type": "string",
+          "default": "#7351AD"
+        },
+        {
+          "name": "OverlayAlpha",
+          "type": "number",
+          "default": 0.6
+        }
+      ]
+    },
+    "MarqueeText": {
+      "description": "Scrolling marquee rendered as AVG text. A units:userSpace linear gradient fixed across the window fades the glyph alpha at the edges; the left stop is driven by LeftAlpha (opaque while paused, transparent while scrolling). Two copies (x=Offset, x=Offset+CopyW) loop; CopyW is the measured text width + gap. Font, Label, Offset, CopyW, LeftAlpha are params.",
+      "type": "AVG",
+      "version": "1.2",
+      "width": 382,
+      "height": 36,
+      "viewportWidth": 382,
+      "viewportHeight": 36,
+      "parameters": [
+        {
+          "name": "Font",
+          "type": "string",
+          "default": "Alexa Sans Display Dark"
+        },
+        {
+          "name": "Label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "Offset",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "CopyW",
+          "type": "number",
+          "default": 640
+        },
+        {
+          "name": "LeftAlpha",
+          "type": "number",
+          "default": 0.8
+        }
+      ],
+      "items": [
+        {
+          "type": "text",
+          "text": "${Label}",
+          "x": "${Offset}",
+          "y": 27,
+          "fontFamily": "${Font}",
+          "fontSize": "@metadataTextSize",
+          "fontWeight": "500",
+          "textAnchor": "start",
+          "fill": {
+            "type": "linear",
+            "units": "userSpace",
+            "x1": 0,
+            "y1": 0,
+            "x2": 382,
+            "y2": 0,
+            "colorRange": [
+              "rgba(250,249,251,${LeftAlpha})",
+              "rgba(250,249,251,0.8)",
+              "rgba(250,249,251,0.8)",
+              "rgba(250,249,251,0)"
+            ],
+            "inputRange": [
+              0,
+              0.1,
+              0.9,
+              1
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "${Label}",
+          "x": "${Offset + CopyW}",
+          "y": 27,
+          "fontFamily": "${Font}",
+          "fontSize": "@metadataTextSize",
+          "fontWeight": "500",
+          "textAnchor": "start",
+          "fill": {
+            "type": "linear",
+            "units": "userSpace",
+            "x1": 0,
+            "y1": 0,
+            "x2": 382,
+            "y2": 0,
+            "colorRange": [
+              "rgba(250,249,251,${LeftAlpha})",
+              "rgba(250,249,251,0.8)",
+              "rgba(250,249,251,0.8)",
+              "rgba(250,249,251,0)"
+            ],
+            "inputRange": [
+              0,
+              0.1,
+              0.9,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "BottomArc90": {
+      "type": "AVG",
+      "version": "1.2",
+      "description": "Bottom progress arc for playback: strokeDashOffset reveals the fill; progressFraction is the played fraction 0..1 (the arc's angular sweep is applied internally).",
+      "resources": [
+        {
+          "description": "Arc geometry constants (defined once): arcSweepRad is the 80-degree sweep in radians (80*PI/180); arcStrokePath is the arc centerline radius in dp (the stroke straddles it, so the outer edge is arcStrokePath + strokeWidth/2). Arc length is computed as arcStrokePath * arcSweepRad.",
+          "numbers": {
+            "arcSweepRad": "${80 * Math.PI / 180}",
+            "arcStrokePath": 205.63
+          }
+        }
+      ],
+      "width": 480,
+      "height": 480,
+      "parameters": [
+        {
+          "name": "progressFraction",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "trackColor",
+          "type": "color",
+          "default": "rgba(255,255,255,0.15)"
+        },
+        {
+          "name": "fillColor",
+          "type": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "name": "arcOffsetY",
+          "type": "number",
+          "default": 0
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "description": "Wraps track + fill so the whole arc can be moved vertically with one number (arcOffsetY). Endpoint coordinates are computed from arcSweepRad and arcStrokePath about the arc center; position is the group translate only.",
+          "transform": [
+            {
+              "type": "translate",
+              "y": "${arcOffsetY}"
+            }
+          ],
+          "items": [
+            {
+              "type": "path",
+              "description": "Track arc (background): arc center is above screen center; sweep and radius come from arcSweepRad / arcStrokePath. Lift with arcOffsetY. Leading dash gap so the track begins after the fill end + 15, leaving a real gap with rounded caps on both sides.",
+              "pathData": "M 109.19,397.66 A 205.63,205.63 0 0 0 373.55,397.66",
+              "stroke": "${trackColor}",
+              "strokeWidth": 8.39,
+              "strokeLineCap": "round",
+              "fill": "none",
+              "strokeDashArray": [
+                0,
+                "${(@arcStrokePath * @arcSweepRad * progressFraction) + 15}",
+                "${@arcStrokePath * @arcSweepRad}"
+              ]
+            },
+            {
+              "type": "path",
+              "description": "Progress fill: same arc as the track, revealed via strokeDashOffset (arc length = arcStrokePath * arcSweepRad).",
+              "pathData": "M 109.19,397.66 A 205.63,205.63 0 0 0 373.55,397.66",
+              "stroke": "${fillColor}",
+              "strokeWidth": 8.39,
+              "strokeLineCap": "round",
+              "fill": "none",
+              "strokeDashArray": [
+                "${@arcStrokePath * @arcSweepRad}",
+                "${@arcStrokePath * @arcSweepRad}"
+              ],
+              "strokeDashOffset": "${(@arcStrokePath * @arcSweepRad) - (@arcStrokePath * @arcSweepRad * progressFraction)}"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "commands": {
+    "Shrink": {
+      "command": [
+        {
+          "type": "SetValue",
+          "property": "transform",
+          "value": {
+            "scale": 0.98
+          }
+        }
+      ]
+    },
+    "BackToOriginal": {
+      "command": [
+        {
+          "type": "SetValue",
+          "property": "transform",
+          "value": {
+            "scale": 1
+          }
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "RoundBackgroundArt": {
+      "description": "Round-screen background: solid color plate (recolor knob), semi-transparent dome glow PNG (node 26973-26590) tinted by the plate, and a 10dp black bezel ring.",
+      "parameters": [
+        {
+          "name": "baseHex",
+          "type": "string",
+          "default": "#7351AD"
+        }
+      ],
+      "item": {
+        "type": "Container",
+        "width": "@bezelSize",
+        "height": "@bezelSize",
+        "items": [
+          {
+            "description": "Back layer: solid color plate driven by visualizerColorHash. The semi-transparent dome above tints to this color.",
+            "type": "Frame",
+            "position": "absolute",
+            "top": "@domeInset",
+            "left": "@domeInset",
+            "width": "@domeWidth",
+            "height": "@domeHeight",
+            "borderTopLeftRadius": "@domeRadius",
+            "borderTopRightRadius": "@domeRadius",
+            "borderBottomLeftRadius": "@domeRadiusBottom",
+            "borderBottomRightRadius": "@domeRadiusBottom",
+            "backgroundColor": "${baseHex}"
+          },
+          {
+            "description": "Middle layer: APL-native dome glow (VectorGraphic -> DomeGlow AVG radial gradient). Semi-transparent so the plate colour shows through and tints it.",
+            "type": "VectorGraphic",
+            "position": "absolute",
+            "top": "@domeInset",
+            "left": "@domeInset",
+            "width": "@domeWidth",
+            "height": "@domeHeight",
+            "source": "DomeGlow",
+            "scale": "fill",
+            "baseHex": "${baseHex}"
+          },
+          {
+            "description": "Bezel ring: 10dp black circular border.",
+            "type": "Frame",
+            "position": "absolute",
+            "top": "0dp",
+            "left": "0dp",
+            "width": "@bezelSize",
+            "height": "@bezelSize",
+            "borderRadius": "@bezelRadius",
+            "borderWidth": "@bezelBorder",
+            "borderColor": "@colorBorder",
+            "backgroundColor": "transparent"
+          }
+        ]
+      }
+    },
+    "RoundMetadataHeader": {
+      "description": "Media metadata column (Figma node 26973-26590): [hidden MSP logo] -> BT cover-art tile -> track text with first-render static line and isTruncated-gated marquee.",
+      "parameters": [
+        {
+          "name": "primaryText",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "secondaryText",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "item": {
+        "type": "Container",
+        "width": "@metadataWidth",
+        "direction": "column",
+        "alignItems": "center",
+        "items": [
+          {
+            "description": "Music Provider Logo slot -- empty/hidden for BT; reserves 108x27dp per Figma.",
+            "type": "Container",
+            "width": "@providerLogoWidth",
+            "height": "@providerLogoHeight"
+          },
+          {
+            "type": "Container",
+            "height": "@metadataGap"
+          },
+          {
+            "type": "Frame",
+            "width": "@coverArtSize",
+            "height": "@coverArtSize",
+            "borderRadius": "@coverArtRadius",
+            "backgroundColor": "@colorCoverArtBg",
+            "items": [
+              {
+                "type": "Container",
+                "width": "100%",
+                "height": "100%",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "items": [
+                  {
+                    "type": "VectorGraphic",
+                    "source": "BluetoothIcon",
+                    "width": "@btIconSize",
+                    "height": "@btIconSize",
+                    "fillColor": "#FAF9FB"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "width": "@metadataWidth",
+            "height": "@titleRowHeight",
+            "justifyContent":"center",
+            "bind": [
+              {
+                "name": "isLong",
+                "type": "boolean",
+                "value": false
+              },
+              {
+                "name": "ScrollTick",
+                "type": "number",
+                "value": 0
+              },
+              {
+                "name": "TextW",
+                "type": "number",
+                "value": 600
+              },
+              {
+                "name": "trackText",
+                "type": "string",
+                "value": "${String.length(primaryText) > 0 && String.length(secondaryText) > 0 ? primaryText + ' \u2022 ' + secondaryText : (String.length(primaryText) > 0 ? primaryText : secondaryText)}"
+              }
+            ],
+            "items": [
+              {
+                "position": "absolute",
+                "opacity": "${isLong ? 0 : 1}",
+                "type": "Text",
+                "width": "@metadataWidth",
+                "maxLines": 1,
+                "text": "${trackText}",
+                "fontFamily": "@fontFamilyDisplay",
+                "fontSize": "@metadataTextSize",
+                "fontWeight": "@fontWeight",
+                "color": "@colorText",
+                "textAlign": "center"
+              },
+              {
+                "description": "Hidden, unconstrained (wide) so it never truncates; measures true text width via event.textWidth. Guarded against null.",
+                "type": "Text",
+                "position": "absolute",
+                "width": "4000dp",
+                "opacity": 0,
+                "maxLines": 1,
+                "textAlign": "start",
+                "text": "<nobr>${trackText}</nobr>",
+                "fontFamily": "@fontFamilyDisplay",
+                "fontSize": "@metadataTextSize",
+                "fontWeight": "@fontWeight",
+                "onTextLayout": [
+                  {
+                    "type": "SetValue",
+                    "property": "TextW",
+                    "value": "${event.textWidth > 0 ? event.textWidth : TextW}"
+                  },
+                  {
+                    "type": "SetValue",
+                    "property": "isLong",
+                    "value": "${event.textWidth > 382}"
+                  },
+                  {
+                    "type": "SetValue",
+                    "property": "ScrollTick",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "description": "AVG-text marquee; scrolling text only (display gated on isLong).",
+                "type": "VectorGraphic",
+                "source": "MarqueeText",
+                "scale": "none",
+                "position": "absolute",
+                "top": "0dp",
+                "left": "0dp",
+                "width": "@metadataWidth",
+                "height": "@titleRowHeight",
+                "display": "${isLong ? 'normal' : 'none'}",
+                "Font": "@fontFamilyDisplay",
+                "Label": "${trackText}",
+                "Offset": "${(ScrollTick % (250 + Math.round((TextW + 40) / 1.2))) < 250 ? 0 : 0 - ((ScrollTick % (250 + Math.round((TextW + 40) / 1.2))) - 250) * 1.2}",
+                "LeftAlpha": "${(ScrollTick % (250 + Math.round((TextW + 40) / 1.2))) < 50 ? (ScrollTick % (250 + Math.round((TextW + 40) / 1.2))) * 0.016 : ((ScrollTick % (250 + Math.round((TextW + 40) / 1.2))) < 250 ? 0.8 : 0)}",
+                "CopyW": "${TextW + 40}"
+              }
+            ],
+            "handleTick": [
+              {
+                "when": "${isLong}",
+                "minimumDelay": 20,
+                "commands": [
+                  {
+                    "type": "SetValue",
+                    "property": "ScrollTick",
+                    "value": "${ScrollTick + 1}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "RoundPausePlayButton": {
+      "description": "Play/Pause toggle: 60x60dp rounded-rect (r=20) Frame button, 30dp icon. Uses SendEvent commands; visibility driven by the 'playing' parameter.",
+      "parameters": [
+        {
+          "name": "playing",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "item": {
+        "type": "Container",
+        "width": "@transportButtonSize",
+        "height": "@transportButtonSize",
+        "items": [
+          {
+            "type": "TouchWrapper",
+            "display": "${playing ? 'normal' : 'none'}",
+            "onPress": [
+              {
+                "type": "SendEvent",
+                "arguments": [
+                  "btPause"
+                ]
+              }
+            ],
+            "onDown": [
+              {
+                "type": "Shrink"
+              }
+            ],
+            "onUp": [
+              {
+                "type": "BackToOriginal"
+              }
+            ],
+            "item": {
+              "type": "Frame",
+              "width": "@transportButtonSize",
+              "height": "@transportButtonSize",
+              "borderRadius": "@buttonRadiusSmall",
+              "backgroundColor": "@colorButtonBg",
+              "items": [
+                {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "100%",
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "items": [
+                    {
+                      "type": "AlexaIcon",
+                      "iconName": "ic_pause_solid",
+                      "iconColor": "@colorIcon",
+                      "iconSize": "@transportIconSize"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "TouchWrapper",
+            "display": "${!playing ? 'normal' : 'none'}",
+            "onPress": [
+              {
+                "type": "SendEvent",
+                "arguments": [
+                  "btPlay"
+                ]
+              }
+            ],
+            "onDown": [
+              {
+                "type": "Shrink"
+              }
+            ],
+            "onUp": [
+              {
+                "type": "BackToOriginal"
+              }
+            ],
+            "item": {
+              "type": "Frame",
+              "width": "@transportButtonSize",
+              "height": "@transportButtonSize",
+              "borderRadius": "@buttonRadiusSmall",
+              "backgroundColor": "@colorButtonBg",
+              "items": [
+                {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "100%",
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "items": [
+                    {
+                      "type": "AlexaIcon",
+                      "iconName": "ic_play_solid",
+                      "iconColor": "@colorIcon",
+                      "iconSize": "@transportIconSize"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "RoundTransportControls": {
+      "description": "Transport row: previous (pill-left), play/pause (rounded rect), next (pill-right). 60x60dp Frame buttons, 30dp icons, 6dp gaps, press feedback via Shrink/BackToOriginal.",
+      "parameters": [
+        {
+          "name": "playing",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "item": {
+        "type": "Container",
+        "width": "205dp",
+        "height": "80dp",
+        "direction": "row",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "paddingTop": "20dp",
+        "paddingBottom": "20dp",
+        "paddingLeft": "5dp",
+        "paddingRight": "5dp",
+        "items": [
+          {
+            "type": "TouchWrapper",
+            "onPress": {
+              "type": "SendEvent",
+              "arguments": [
+                "btPrevious"
+              ]
+            },
+            "onDown": [
+              {
+                "type": "Shrink"
+              }
+            ],
+            "onUp": [
+              {
+                "type": "BackToOriginal"
+              }
+            ],
+            "item": {
+              "type": "Frame",
+              "width": "@transportButtonSize",
+              "height": "@transportButtonSize",
+              "borderTopLeftRadius": "@buttonRadiusLarge",
+              "borderTopRightRadius": "@buttonRadiusInner",
+              "borderBottomRightRadius": "@buttonRadiusInner",
+              "borderBottomLeftRadius": "@buttonRadiusLarge",
+              "backgroundColor": "@colorButtonBg",
+              "items": [
+                {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "100%",
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "items": [
+                    {
+                      "type": "AlexaIcon",
+                      "iconName": "ic_previous_solid",
+                      "iconColor": "@colorIcon",
+                      "iconSize": "@transportIconSize"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "Container",
+            "width": "@buttonGap"
+          },
+          {
+            "type": "RoundPausePlayButton",
+            "playing": "${playing}"
+          },
+          {
+            "type": "Container",
+            "width": "@buttonGap"
+          },
+          {
+            "type": "TouchWrapper",
+            "onPress": {
+              "type": "SendEvent",
+              "arguments": [
+                "btNext"
+              ]
+            },
+            "onDown": [
+              {
+                "type": "Shrink"
+              }
+            ],
+            "onUp": [
+              {
+                "type": "BackToOriginal"
+              }
+            ],
+            "item": {
+              "type": "Frame",
+              "width": "@transportButtonSize",
+              "height": "@transportButtonSize",
+              "borderTopLeftRadius": "@buttonRadiusInner",
+              "borderTopRightRadius": "@buttonRadiusLarge",
+              "borderBottomRightRadius": "@buttonRadiusLarge",
+              "borderBottomLeftRadius": "@buttonRadiusInner",
+              "backgroundColor": "@colorButtonBg",
+              "items": [
+                {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "100%",
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "items": [
+                    {
+                      "type": "AlexaIcon",
+                      "iconName": "ic_next_solid",
+                      "iconColor": "@colorIcon",
+                      "iconSize": "@transportIconSize"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "mainTemplate": {
+    "parameters": [
+      "nowPlayingData",
+      "nowPlayingConfig"
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "id": "btNpsRoot",
+        "width": "100vw",
+        "height": "100vh",
+        "backgroundColor": "@colorBackground",
+        "alignItems": "center",
+        "preserve": [
+          "playerActivityStatus",
+          "btPositionMs",
+          "btDurationMs"
+        ],
+        "bind": [
+          {
+            "name": "playerActivityStatus",
+            "type": "string",
+            "value": "PAUSED"
+          },
+          {
+            "name": "VisualizerColors",
+            "value": [
+              "#7351AD",
+              "#9756C4",
+              "#B34687",
+              "#A12B3B",
+              "#C5602E",
+              "#C78316",
+              "#457ABA",
+              "#17939E",
+              "#57A3BB",
+              "#437D73",
+              "#519670"
+            ],
+            "description": "Per-track colour palette (source of truth). The author may edit or extend this freely; numColors = ${VisualizerColors.length} adapts. The dome shades are computed at render time in the DomeGlow AVG via rgba()."
+          },
+          {
+            "name": "numColors",
+            "value": "${VisualizerColors.length}"
+          },
+          {
+            "name": "btTitle",
+            "value": "${nowPlayingData[0].infoText.primaryText}"
+          },
+          {
+            "name": "btArtist",
+            "value": "${nowPlayingData[0].infoText.secondaryText}"
+          },
+          {
+            "name": "btAlbum",
+            "value": "${nowPlayingData[0].infoText.tertiaryText}"
+          },
+          {
+            "name": "btPositionMs",
+            "type": "number",
+            "value": 0
+          },
+          {
+            "name": "btDurationMs",
+            "type": "number",
+            "value": 0
+          },
+          {
+            "name": "progressFraction",
+            "type": "number",
+            "value": "${btDurationMs > 0 ? btPositionMs / btDurationMs : 0}"
+          },
+          {
+            "name": "viewW",
+            "type": "number",
+            "value": 480
+          },
+          {
+            "name": "labelBoxW",
+            "type": "number",
+            "value": 64
+          },
+          {
+            "name": "labelGap",
+            "type": "number",
+            "value": 46
+          },
+          {
+            "name": "labelTop",
+            "type": "number",
+            "value": 354
+          }
+        ],
+        "handleTick": [
+          {
+            "description": "Force VectorGraphic redraw of the progress arc. On round devices the AVG parameter does not reactively repaint from a derived bind, so re-SetValue progressFraction every 250ms from the live position/duration.",
+            "minimumDelay": 250,
+            "commands": [
+              {
+                "type": "SetValue",
+                "property": "progressFraction",
+                "value": "${btDurationMs > 0 ? btPositionMs / btDurationMs : 0}"
+              }
+            ]
+          }
+        ],
+        "items": [
+          {
+            "type": "RoundBackgroundArt",
+            "baseHex": "${VisualizerColors[(nowPlayingConfig.visualizerColorHash != null ? nowPlayingConfig.visualizerColorHash : 0) % numColors]}"
+          },
+          {
+            "type": "RoundMetadataHeader",
+            "position": "absolute",
+            "top": "36dp",
+            "left": "49dp",
+            "primaryText": "${btTitle}",
+            "secondaryText": "${btArtist}"
+          },
+          {
+            "type": "VectorGraphic",
+            "id": "btProgressBar",
+            "position": "absolute",
+            "width": "480dp",
+            "height": "480dp",
+            "source": "BottomArc90",
+            "progressFraction": "${progressFraction}",
+            "arcOffsetY": 0,
+            "trackColor": "rgba(255,255,255,0.15)",
+            "fillColor": "#FFFFFF",
+            "display": "${btDurationMs > 0 ? 'normal' : 'none'}"
+          },
+          {
+            "type": "Text",
+            "position": "absolute",
+            "top": "${labelTop}dp",
+            "left": "${labelGap}dp",
+            "width": "${labelBoxW}dp",
+            "height": "22dp",
+            "textAlign": "center",
+            "textAlignVertical": "center",
+            "bind": [
+              {
+                "name": "elapsedStr",
+                "type": "string",
+                "value": "${btPositionMs >= 3600000 ? Time.format('HHH:mm:ss', btPositionMs) : Time.format('mmm:ss', btPositionMs)}"
+              }
+            ],
+            "transform": [
+              {
+                "rotate": 50.9
+              }
+            ],
+            "text": "${elapsedStr}",
+            "fontSize": "@timestampTextSize",
+            "fontFamily": "@fontFamilyDisplay",
+            "fontWeight": "@fontWeight",
+            "color": "@colorText",
+            "display": "${btDurationMs > 0 ? 'normal' : 'none'}"
+          },
+          {
+            "type": "Text",
+            "position": "absolute",
+            "top": "${labelTop}dp",
+            "left": "${viewW - labelGap - labelBoxW}dp",
+            "width": "${labelBoxW}dp",
+            "height": "22dp",
+            "textAlign": "center",
+            "textAlignVertical": "center",
+            "bind": [
+              {
+                "name": "totalStr",
+                "type": "string",
+                "value": "${btDurationMs >= 3600000 ? Time.format('HHH:mm:ss', btDurationMs) : Time.format('mmm:ss', btDurationMs)}"
+              }
+            ],
+            "transform": [
+              {
+                "rotate": -50.9
+              }
+            ],
+            "text": "${totalStr}",
+            "fontSize": "@timestampTextSize",
+            "fontFamily": "@fontFamilyDisplay",
+            "fontWeight": "@fontWeight",
+            "color": "@colorText",
+            "display": "${btDurationMs > 0 ? 'normal' : 'none'}"
+          },
+          {
+            "type": "RoundTransportControls",
+            "position": "absolute",
+            "top": "314dp",
+            "left": "138dp",
+            "playing": "${playerActivityStatus == 'PLAYING'}"
+          }
+        ]
+      }
+    ]
+  },
+  "onMount": [
+    {
+      "when": "${environment.reason != 'reinflation'}",
+      "type": "SetValue",
+      "componentId": "btNpsRoot",
+      "property": "playerActivityStatus",
+      "value": "PLAYING"
+    }
+  ]
+}

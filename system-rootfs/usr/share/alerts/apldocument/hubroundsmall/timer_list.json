@@ -1,0 +1,1062 @@
+{
+  "type": "APL",
+  "version": "2026.1",
+  "extensions": [
+    {
+      "name": "Alert",
+      "uri": "aplext:alert:10"
+    }
+  ],
+  "settings": {
+    "supportsResizing": true
+  },
+  "onConfigChange": [
+    {
+      "when": "${environment.colorTheme != event.colorTheme}",
+      "type": "Reinflate"
+    }
+  ],
+  "description": "offline timer list screen - Hub Round Small (physics-based scroll)",
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts-2.0.0.json",
+      "version": "2.0.0-development"
+    },
+    {
+      "name": "alexa-color-theme-style",
+      "version": "1.0.0",
+      "source": "file:///usr/share/apl-runtime/assets/color-theme/color-theme-1.0.0.json"
+    }
+  ],
+  "resources": [
+    {
+      "colors": {
+        "colorBackground": "@colorBlack",
+        "colorTextPrimary": "@colorTextPrimary",
+        "colorTextSecondary": "@colorTextSecondary",
+        "colorFillTertiary": "@colorTertiary",
+        "colorIcon": "@colorIcon",
+        "colorScrollBar": "@colorTextSecondary"
+      },
+      "numbers": {
+        "peekTravelTop": 10,
+        "peekTravelBottom": 10,
+        "peekFadeFraction": 0.5,
+        "edgeOpacity": 0.7,
+        "navIconOverdragMax": 28,
+        "friction": 0.95,
+        "snapStiffness": 0.15,
+        "bounceStiffness": 0.16,
+        "velocityThreshold": 0.01,
+        "pixelsPerStep": 87.5,
+        "overdragRange": 0.5,
+        "overdragResistance": 15,
+        "dragWarmupStartGain": 0.3,
+        "dragWarmupFrames": 30,
+        "deadZone": 10,
+        "strokeRest": 6,
+        "strokeOverdrag": 4.5,
+        "scrollbarGap": 9.5
+      },
+      "dimensions": {
+        "viewportSize": "480dp",
+        "listItemWidth": "330dp",
+        "listItemHeight": "82.5dp",
+        "listItemBorderRadius": "58dp",
+        "labelFontSize": "18dp",
+        "countdownFontSize": "23dp",
+        "pauseButtonSize": "40dp",
+        "pauseButtonBorderRadius": "20dp",
+        "pauseIconSize": "20dp",
+        "noWifiIconSize": "25dp",
+        "itemPaddingStart": "18dp",
+        "itemPaddingEnd": "30dp",
+        "textPaddingStart": "20dp",
+        "pauseButtonSpacing": "10dp"
+      }
+    }
+  ],
+  "styles": {
+    "timerCountdownStyle": {
+      "values": [
+        {
+          "fontSize": "@countdownFontSize",
+          "color": "@colorTextPrimary",
+          "fontWeight": "@fontWeightRegular",
+          "fontFamily": "Alexa Sans Display"
+        }
+      ]
+    },
+    "timerLabelTextStyle": {
+      "values": [
+        {
+          "fontSize": "@labelFontSize",
+          "color": "@colorTextSecondary",
+          "fontWeight": "@fontWeightRegular",
+          "fontFamily": "Alexa Sans Text"
+        }
+      ]
+    },
+    "noWifiTextStyle": {
+      "values": [
+        {
+          "fontSize": "@labelFontSize",
+          "color": "@colorTextSecondary",
+          "fontWeight": "@fontWeightRegular",
+          "fontFamily": "Alexa Sans Text"
+        }
+      ]
+    }
+  },
+  "graphics": {
+    "CurvedTextArc": {
+      "description": "AVG canvas backing the CurvedText layout -- see that layout's description for why this block is duplicated across the hubroundsmall templates. Update all copies together.",
+      "type": "AVG",
+      "version": "1.2",
+      "width": "${viewportWidth}",
+      "height": "${viewportHeight}",
+      "parameters": [
+        { "name": "viewportWidth", "type": "number", "default": 480 },
+        { "name": "viewportHeight", "type": "number", "default": 480 },
+        { "name": "text", "type": "string", "default": "" },
+        { "name": "textPath", "type": "string", "default": "M 40 240 A 200 200 0 0 1 440 240" },
+        { "name": "startOffset", "type": "number", "default": 0 },
+        { "name": "perpendicularOffset", "type": "number", "default": 0 },
+        { "name": "textAnchor", "type": "string", "default": "middle" },
+        { "name": "fontFamily", "type": "string", "default": "Amazon Ember" },
+        { "name": "fontSize", "type": "number", "default": 24 },
+        { "name": "fontWeight", "type": "string", "default": "normal" },
+        { "name": "fontStyle", "type": "string", "default": "normal" },
+        { "name": "letterSpacing", "type": "number", "default": 0 },
+        { "name": "fill", "type": "color", "default": "#FFFFFFFF" },
+        { "name": "fillOpacity", "type": "number", "default": 1 },
+        { "name": "stroke", "type": "color", "default": "transparent" },
+        { "name": "strokeWidth", "type": "number", "default": 0 },
+        { "name": "strokeOpacity", "type": "number", "default": 1 }
+      ],
+      "items": [
+        {
+          "type": "text",
+          "text": "${text}",
+          "textPath": "${textPath}",
+          "startOffset": "${startOffset}",
+          "perpendicularOffset": "${perpendicularOffset}",
+          "textAnchor": "${textAnchor}",
+          "fontFamily": "${fontFamily}",
+          "fontSize": "${fontSize}",
+          "fontWeight": "${fontWeight}",
+          "fontStyle": "${fontStyle}",
+          "letterSpacing": "${letterSpacing}",
+          "fill": "${fill}",
+          "fillOpacity": "${fillOpacity}",
+          "stroke": "${stroke}",
+          "strokeWidth": "${strokeWidth}",
+          "strokeOpacity": "${strokeOpacity}"
+        }
+      ]
+    },
+    "ScrollArc": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 480,
+      "height": 480,
+      "viewportWidth": 480,
+      "viewportHeight": 480,
+      "parameters": [
+        {
+          "name": "fillPercent",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "strokeW",
+          "type": "number",
+          "default": 6
+        },
+        {
+          "name": "thumbLength",
+          "type": "number",
+          "default": 50
+        },
+        {
+          "name": "halfSpan",
+          "type": "number",
+          "default": 29
+        },
+        {
+          "name": "gapLength",
+          "type": "number",
+          "default": 9.5
+        }
+      ],
+      "items": [
+        {
+          "type": "path",
+          "fill": "none",
+          "stroke": "@colorTertiary",
+          "strokeWidth": "${strokeW}",
+          "strokeLineCap": "round",
+          "strokeOpacity": "${(fillPercent / 100) * (217 * 2 * halfSpan * 3.14159265 / 180 - thumbLength) > gapLength ? 1 : 0}",
+          "pathData": "M ${240 + 217 * Math.cos((-halfSpan) * 3.14159265 / 180)},${240 + 217 * Math.sin((-halfSpan) * 3.14159265 / 180)} A 217,217 0 0 1 ${240 + 217 * Math.cos((-halfSpan + ((fillPercent / 100) * (217 * 2 * halfSpan * 3.14159265 / 180 - thumbLength) - gapLength) * 180 / (217 * 3.14159265)) * 3.14159265 / 180)},${240 + 217 * Math.sin((-halfSpan + ((fillPercent / 100) * (217 * 2 * halfSpan * 3.14159265 / 180 - thumbLength) - gapLength) * 180 / (217 * 3.14159265)) * 3.14159265 / 180)}"
+        },
+        {
+          "type": "path",
+          "fill": "none",
+          "stroke": "@colorTertiary",
+          "strokeWidth": "${strokeW}",
+          "strokeLineCap": "round",
+          "strokeOpacity": "${(1 - fillPercent / 100) * (217 * 2 * halfSpan * 3.14159265 / 180 - thumbLength) > gapLength ? 1 : 0}",
+          "pathData": "M ${240 + 217 * Math.cos((-halfSpan + ((fillPercent / 100) * (217 * 2 * halfSpan * 3.14159265 / 180 - thumbLength) + thumbLength + gapLength) * 180 / (217 * 3.14159265)) * 3.14159265 / 180)},${240 + 217 * Math.sin((-halfSpan + ((fillPercent / 100) * (217 * 2 * halfSpan * 3.14159265 / 180 - thumbLength) + thumbLength + gapLength) * 180 / (217 * 3.14159265)) * 3.14159265 / 180)} A 217,217 0 0 1 ${240 + 217 * Math.cos((halfSpan) * 3.14159265 / 180)},${240 + 217 * Math.sin((halfSpan) * 3.14159265 / 180)}"
+        },
+        {
+          "type": "path",
+          "fill": "none",
+          "stroke": "@colorIcon",
+          "strokeWidth": "${strokeW}",
+          "strokeLineCap": "round",
+          "pathData": "M ${240 + 217 * Math.cos((-halfSpan + (fillPercent / 100) * (217 * 2 * halfSpan * 3.14159265 / 180 - thumbLength) * 180 / (217 * 3.14159265)) * 3.14159265 / 180)},${240 + 217 * Math.sin((-halfSpan + (fillPercent / 100) * (217 * 2 * halfSpan * 3.14159265 / 180 - thumbLength) * 180 / (217 * 3.14159265)) * 3.14159265 / 180)} A 217,217 0 0 1 ${240 + 217 * Math.cos((-halfSpan + ((fillPercent / 100) * (217 * 2 * halfSpan * 3.14159265 / 180 - thumbLength) + thumbLength) * 180 / (217 * 3.14159265)) * 3.14159265 / 180)},${240 + 217 * Math.sin((-halfSpan + ((fillPercent / 100) * (217 * 2 * halfSpan * 3.14159265 / 180 - thumbLength) + thumbLength) * 180 / (217 * 3.14159265)) * 3.14159265 / 180)}"
+        }
+      ]
+    },
+    "ic_pause": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 16,
+      "height": 16,
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M4.666 12.669H6.333V3.336H4.666V12.669ZM10.999 3.336H9.333V12.669H10.999V3.336Z",
+          "fill": "@colorTextSecondary"
+        }
+      ]
+    },
+    "ic_wifi_off_large": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 48,
+      "height": 48,
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M45.0117 7.0625L40.2188 11.8535C42.9231 13.2208 45.4321 14.9183 47.6914 16.8945L44.8574 19.7285C42.5707 17.7618 40.003 16.1125 37.2227 14.8496L34.0488 18.0234C36.8723 19.2096 39.4449 20.8738 41.6582 22.9238L38.8301 25.752C36.5814 23.6981 33.9043 22.1066 30.9492 21.123L27.6699 24.4023C30.7893 25.0906 33.5873 26.633 35.8047 28.7754L32.9766 31.6035C30.6595 29.3884 27.5262 28.0198 24.0723 28L6.82812 45.2461L4 42.418L42.1836 4.23438L45.0117 7.0625Z",
+          "fill": "@colorIcon"
+        },
+        {
+          "type": "path",
+          "pathData": "M24 32C26.2091 32 28 33.7909 28 36C28 38.2091 26.2091 40 24 40C21.7909 40 20 38.2091 20 36C20 33.7909 21.7909 32 24 32Z",
+          "fill": "@colorIcon"
+        },
+        {
+          "type": "path",
+          "pathData": "M24.748 16.0117L20.4746 20.2852C16.1555 20.9807 12.2565 22.9293 9.16602 25.752L6.33594 22.9219C10.9734 18.6266 17.1786 16 23.998 16C24.2489 16 24.4989 16.0047 24.748 16.0117Z",
+          "fill": "@colorIcon"
+        },
+        {
+          "type": "path",
+          "pathData": "M24.002 8C26.7121 8 29.3518 8.3013 31.8906 8.86914L28.4531 12.3066C26.9984 12.1042 25.5124 12 24.002 12C16.0348 12 8.74754 14.9113 3.14648 19.7285L0.3125 16.8945C6.64339 11.357 14.9302 8 24.002 8Z",
+          "fill": "@colorIcon"
+        }
+      ]
+    },
+    "ic_wifi_off": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 25,
+      "height": 25,
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M23.4444 3.68L20.9481 6.1753C22.3566 6.8875 23.6634 7.7716 24.8401 8.8009L23.364 10.2769C22.173 9.2526 20.8358 8.3936 19.3876 7.7358L17.7346 9.3888C19.2051 10.0066 20.545 10.8734 21.6977 11.9411L20.2248 13.4141C19.0536 12.3444 17.6593 11.5155 16.1202 11.0032L14.4123 12.7111C16.0369 13.0696 17.4943 13.873 18.6491 14.9887L17.1761 16.4617C15.9692 15.3081 14.3374 14.5953 12.5385 14.585L3.5571 23.5673L2.0841 22.0944L21.9714 2.207L23.4444 3.68Z",
+          "fill": "@colorIcon"
+        },
+        {
+          "type": "path",
+          "pathData": "M12.5009 16.6683C13.6514 16.6683 14.5841 17.601 14.5841 18.7516C14.5841 19.9022 13.6514 20.835 12.5009 20.835C11.3502 20.835 10.4175 19.9022 10.4175 18.7516C10.4175 17.601 11.3502 16.6683 12.5009 16.6683Z",
+          "fill": "@colorIcon"
+        },
+        {
+          "type": "path",
+          "pathData": "M12.8904 8.3411L10.6647 10.5668C8.4151 10.9291 6.3844 11.944 4.7748 13.4141L3.3008 11.9401C5.7161 9.703 8.948 8.335 12.4998 8.335C12.6305 8.335 12.7606 8.3374 12.8904 8.3411Z",
+          "fill": "@colorIcon"
+        },
+        {
+          "type": "path",
+          "pathData": "M12.5019 4.1683C13.9134 4.1683 15.2883 4.3252 16.6105 4.621L14.8201 6.4113C14.0625 6.3059 13.2885 6.2516 12.5019 6.2516C8.3523 6.2516 4.5568 7.7679 1.6396 10.2769L0.1636 8.8009C3.4609 5.9167 7.777 4.1683 12.5019 4.1683Z",
+          "fill": "@colorIcon"
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "CurvedText": {
+      "description": "Native curved-text component (AVG text on a textPath), copied verbatim from CircularAPLUIDevKit/CurvedText/NativeCurvedText. DELIBERATELY DUPLICATED across the hubroundsmall templates (timer_list, alarm_list, timer_preringing): APL has no local include, so de-duplicating would mean either a hosted import package -- which adds a render-time fetch to a core alerts screen -- or merging a shared fragment at load time. Inlining was chosen to keep each document self-contained and dependency-free. WHEN EDITING: update all copies together and keep them identical to the DevKit source.",
+      "parameters": [
+        { "name": "graphicId", "type": "string", "default": "" },
+        { "name": "width", "type": "number", "default": 480 },
+        { "name": "height", "type": "number", "default": 480 },
+        { "name": "position", "type": "string", "default": "absolute" },
+        { "name": "align", "type": "string", "default": "center" },
+        { "name": "text", "type": "string", "default": "" },
+        { "name": "textPath", "type": "string", "default": "M 40 240 A 200 200 0 0 1 440 240" },
+        { "name": "startOffset", "type": "number", "default": 0 },
+        { "name": "perpendicularOffset", "type": "number", "default": 0 },
+        { "name": "textAnchor", "type": "string", "default": "middle" },
+        { "name": "fontFamily", "type": "string", "default": "Amazon Ember" },
+        { "name": "fontSize", "type": "number", "default": 24 },
+        { "name": "fontWeight", "type": "string", "default": "normal" },
+        { "name": "fontStyle", "type": "string", "default": "normal" },
+        { "name": "letterSpacing", "type": "number", "default": 0 },
+        { "name": "fill", "type": "color", "default": "#FFFFFFFF" },
+        { "name": "fillOpacity", "type": "number", "default": 1 },
+        { "name": "stroke", "type": "color", "default": "transparent" },
+        { "name": "strokeWidth", "type": "number", "default": 0 },
+        { "name": "strokeOpacity", "type": "number", "default": 1 },
+        { "name": "accessibilityLabel", "type": "string", "default": "" },
+        { "name": "role", "type": "string", "default": "text" }
+      ],
+      "items": [
+        {
+          "type": "VectorGraphic",
+          "id": "${graphicId}",
+          "source": "CurvedTextArc",
+          "width": "${width}",
+          "height": "${height}",
+          "position": "${position}",
+          "align": "${align}",
+          "scale": "best-fit",
+          "accessibilityLabel": "${accessibilityLabel == '' ? text : accessibilityLabel}",
+          "role": "${role}",
+          "viewportWidth": "${width}",
+          "viewportHeight": "${height}",
+          "text": "${text}",
+          "textPath": "${textPath}",
+          "startOffset": "${startOffset}",
+          "perpendicularOffset": "${perpendicularOffset}",
+          "textAnchor": "${textAnchor}",
+          "fontFamily": "${fontFamily}",
+          "fontSize": "${fontSize}",
+          "fontWeight": "${fontWeight}",
+          "fontStyle": "${fontStyle}",
+          "letterSpacing": "${letterSpacing}",
+          "fill": "${fill}",
+          "fillOpacity": "${fillOpacity}",
+          "stroke": "${stroke}",
+          "strokeWidth": "${strokeWidth}",
+          "strokeOpacity": "${strokeOpacity}"
+        }
+      ]
+    },
+    "TimerPill": {
+      "parameters": [
+        {
+          "name": "timerLabel",
+          "type": "string"
+        },
+        {
+          "name": "triggerTime",
+          "type": "number"
+        },
+        {
+          "name": "p",
+          "type": "number"
+        }
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "position": "absolute",
+          "left": "75dp",
+          "top": "142.5dp",
+          "width": "330dp",
+          "height": "${ p < -2 ? 33 : p < -1 ? (10 + 56 * (p + 2)) * 330 / (100 + 164 * (p + 2)) : p < 2 ? 82.5 : p < 3 ? (10 + 56 * (3 - p)) * 330 / (100 + 164 * (3 - p)) : 33 }dp",
+          "display": "${p > -2 && p < 3 ? 'normal' : 'invisible'}",
+          "opacity": "${ p < -2 - @peekFadeFraction ? 0 : p < -2 ? @edgeOpacity * (p + 2 + @peekFadeFraction) / @peekFadeFraction : p < -1 ? @edgeOpacity : p < 0 ? @edgeOpacity + (p + 1) * (1 - @edgeOpacity) : p < 1 ? 1 : p < 2 ? 1 - (p - 1) * (1 - @edgeOpacity) : p < 3 ? @edgeOpacity : p < 3 + @peekFadeFraction ? @edgeOpacity * (3 + @peekFadeFraction - p) / @peekFadeFraction : 0 }",
+          "transform": [
+            {
+              "translateY": "${ p < -3 ? -97.5 - @peekTravelTop : p < -2 ? -97.5 - @peekTravelTop + (p + 3) * @peekTravelTop : p < -1 ? -81 + 43 * (p + 2) - (10 + 56 * (p + 2)) * 165 / (100 + 164 * (p + 2)) : p < 0 ? -79.25 + (p + 1) * 79.25 : p < 1 ? p * 87.5 : p < 2 ? 87.5 + (p - 1) * 79.25 : p < 3 ? 122 + 43 * p - (10 + 56 * (3 - p)) * 165 / (100 + 164 * (3 - p)) : p < 4 ? 234.5 + (p - 3) * @peekTravelBottom : 234.5 + @peekTravelBottom }dp"
+            },
+            {
+              "scaleX": "${ p < -3 ? 0 : p < -2 ? (p + 3) * 0.303 : p < -1 ? 0.303 + (p + 2) * 0.497 : p < 0 ? 0.8 + (p + 1) * 0.2 : p < 1 ? 1 : p < 2 ? 1 - (p - 1) * 0.2 : p < 3 ? 0.8 - (p - 2) * 0.497 : p < 4 ? 0.303 - (p - 3) * 0.303 : 0 }"
+            },
+            {
+              "scaleY": "${ p < -3 ? 0 : p < -2 ? (p + 3) * 0.1212 : p < -1 ? 0.1212 + (p + 2) * 0.6788 : p < 0 ? 0.8 + (p + 1) * 0.2 : p < 1 ? 1 : p < 2 ? 1 - (p - 1) * 0.2 : p < 3 ? 0.8 - (p - 2) * 0.6788 : p < 4 ? 0.1212 - (p - 3) * 0.1212 : 0 }"
+            }
+          ],
+          "items": [
+            {
+              "type": "Frame",
+              "width": "100%",
+              "height": "100%",
+              "borderRadius": "@listItemBorderRadius",
+              "backgroundColor": "@colorFillTertiary",
+              "items": [
+                {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "100%",
+                  "direction": "row",
+                  "alignItems": "center",
+                  "paddingLeft": "@itemPaddingStart",
+                  "paddingRight": "@itemPaddingEnd",
+                  "opacity": "${ p < -1.75 ? 0 : p < -1 ? 0.7 * (1 - ((-p - 1) / 0.75)) : p < 0 ? 0.7 + (p + 1) * 0.3 : p < 1 ? 1 : p < 2 ? 1 - (p - 1) * 0.3 : p < 2.75 ? 0.7 * (1 - ((p - 2) / 0.75)) : 0 }",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "grow": 1,
+                      "shrink": 1,
+                      "paddingStart": "@textPaddingStart",
+                      "justifyContent": "center",
+                      "items": [
+                        {
+                          "when": "${timerLabel}",
+                          "type": "Text",
+                          "style": "timerLabelTextStyle",
+                          "text": "${timerLabel}",
+                          "maxLines": 1
+                        },
+                        {
+                          "type": "Text",
+                          "style": "timerCountdownStyle",
+                          "text": "${Time.format('HH', triggerTime - utcTime) != '00' ? Time.format('HH:mm:ss', triggerTime - utcTime) : Time.format('mm:ss', triggerTime - utcTime)}"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Frame",
+                      "width": "@pauseButtonSize",
+                      "height": "@pauseButtonSize",
+                      "borderRadius": "@pauseButtonBorderRadius",
+                      "backgroundColor": "@colorPrimary",
+                      "opacity": 0.3,
+                      "spacing": "@pauseButtonSpacing",
+                      "item": {
+                        "type": "Container",
+                        "width": "100%",
+                        "height": "100%",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "items": [
+                          {
+                            "type": "VectorGraphic",
+                            "source": "ic_pause",
+                            "width": "@pauseIconSize",
+                            "height": "@pauseIconSize",
+                            "scale": "best-fit"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "onMount": [
+    {
+      "type": "Sequential",
+      "sequencer": "MountSequencer",
+      "commands": [
+        {
+          "type": "Alert:SetScreenID",
+          "notificationId": "LIST_ALERTS"
+        }
+      ]
+    }
+  ],
+  "mainTemplate": {
+    "parameters": [
+      "payload"
+    ],
+    "bind": [
+      {
+        "name": "shouldDisplayList",
+        "value": "${payload.listItems.length > 0}"
+      }
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "id": "timerListRoot",
+        "width": "480dp",
+        "height": "480dp",
+        "bind": [
+          {
+            "name": "ScrollPosition",
+            "value": 0,
+            "type": "number"
+          },
+          {
+            "name": "Velocity",
+            "value": 0,
+            "type": "number"
+          },
+          {
+            "name": "LastY",
+            "value": 0,
+            "type": "number"
+          },
+          {
+            "name": "IsDragging",
+            "value": false,
+            "type": "boolean"
+          },
+          {
+            "name": "IsSnapping",
+            "value": false,
+            "type": "boolean"
+          },
+          {
+            "name": "SnapTarget",
+            "value": 0,
+            "type": "number"
+          },
+          {
+            "name": "TotalItems",
+            "value": "${payload.listItems.length}",
+            "type": "number"
+          },
+          {
+            "name": "MaxScroll",
+            "value": "${Math.max(0, payload.listItems.length - 2)}",
+            "type": "number"
+          },
+          {
+            "name": "VelocitySmoothed",
+            "value": 0,
+            "type": "number"
+          },
+          {
+            "name": "MoveFrames",
+            "value": 0,
+            "type": "number"
+          },
+          {
+            "name": "NeedsReinit",
+            "value": true,
+            "type": "boolean"
+          },
+          {
+            "name": "TouchState",
+            "value": "idle",
+            "type": "string"
+          },
+          {
+            "name": "StartY",
+            "value": 0,
+            "type": "number"
+          }
+        ],
+        "handleTick": [
+          {
+            "description": "INERTIA — apply friction, clamp overdrag, trigger snap when velocity drops",
+            "minimumDelay": 8,
+            "when": "${shouldDisplayList && !IsDragging && !IsSnapping && Math.abs(Velocity) >= @velocityThreshold}",
+            "commands": [
+              {
+                "type": "SetValue",
+                "property": "ScrollPosition",
+                "value": "${ScrollPosition + Velocity}"
+              },
+              {
+                "type": "SetValue",
+                "property": "Velocity",
+                "value": "${ScrollPosition < 0 || ScrollPosition > MaxScroll ? Velocity * @friction * 0.6 : Velocity * @friction}"
+              },
+              {
+                "type": "SetValue",
+                "property": "ScrollPosition",
+                "value": "${Math.min(MaxScroll + @overdragRange, Math.max(-@overdragRange, ScrollPosition))}"
+              },
+              {
+                "type": "SetValue",
+                "when": "${Math.abs(Velocity) < @velocityThreshold && (ScrollPosition < 0 || ScrollPosition > MaxScroll)}",
+                "property": "Velocity",
+                "value": 0
+              },
+              {
+                "type": "SetValue",
+                "when": "${Math.abs(Velocity) < @velocityThreshold && (ScrollPosition < 0 || ScrollPosition > MaxScroll)}",
+                "property": "VelocitySmoothed",
+                "value": 0
+              },
+              {
+                "type": "SetValue",
+                "when": "${Math.abs(Velocity) < @velocityThreshold && (ScrollPosition < 0 || ScrollPosition > MaxScroll)}",
+                "property": "IsSnapping",
+                "value": true
+              },
+              {
+                "type": "SetValue",
+                "when": "${Math.abs(Velocity) < @velocityThreshold && (ScrollPosition < 0 || ScrollPosition > MaxScroll)}",
+                "property": "SnapTarget",
+                "value": "${ScrollPosition < 0 ? 0 : MaxScroll}"
+              },
+              {
+                "type": "SetValue",
+                "when": "${Math.abs(Velocity) < @velocityThreshold && !(ScrollPosition < 0 || ScrollPosition > MaxScroll)}",
+                "property": "IsSnapping",
+                "value": true
+              },
+              {
+                "type": "SetValue",
+                "when": "${Math.abs(Velocity) < @velocityThreshold && !(ScrollPosition < 0 || ScrollPosition > MaxScroll)}",
+                "property": "SnapTarget",
+                "value": "${Math.round(Math.min(MaxScroll, Math.max(0, ScrollPosition)))}"
+              }
+            ]
+          },
+          {
+            "description": "SNAP — use bounceStiffness for overdrag return, snapStiffness otherwise",
+            "minimumDelay": 8,
+            "when": "${shouldDisplayList && IsSnapping}",
+            "commands": [
+              {
+                "type": "SetValue",
+                "property": "ScrollPosition",
+                "value": "${ScrollPosition + (SnapTarget - ScrollPosition) * ((SnapTarget <= 0 && ScrollPosition < 0) || (SnapTarget >= MaxScroll && ScrollPosition > MaxScroll) ? @bounceStiffness : @snapStiffness)}"
+              },
+              {
+                "type": "SetValue",
+                "when": "${Math.abs(SnapTarget - ScrollPosition) < 0.006}",
+                "property": "ScrollPosition",
+                "value": "${SnapTarget}"
+              },
+              {
+                "type": "SetValue",
+                "when": "${Math.abs(SnapTarget - ScrollPosition) < 0.006}",
+                "property": "IsSnapping",
+                "value": false
+              },
+              {
+                "type": "SetValue",
+                "when": "${Math.abs(SnapTarget - ScrollPosition) < 0.006}",
+                "property": "Velocity",
+                "value": 0
+              },
+              {
+                "type": "SetValue",
+                "when": "${Math.abs(SnapTarget - ScrollPosition) < 0.006}",
+                "property": "VelocitySmoothed",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "description": "BOUNCE-BACK — catch stalled overdrag state",
+            "minimumDelay": 8,
+            "when": "${shouldDisplayList && !IsDragging && !IsSnapping && Math.abs(Velocity) < @velocityThreshold && (ScrollPosition < 0 || ScrollPosition > MaxScroll)}",
+            "commands": [
+              {
+                "type": "SetValue",
+                "property": "IsSnapping",
+                "value": true
+              },
+              {
+                "type": "SetValue",
+                "property": "SnapTarget",
+                "value": "${ScrollPosition < 0 ? 0 : MaxScroll}"
+              },
+              {
+                "type": "SetValue",
+                "property": "Velocity",
+                "value": 0
+              },
+              {
+                "type": "SetValue",
+                "property": "VelocitySmoothed",
+                "value": 0
+              }
+            ]
+          }
+        ],
+        "items": [
+          {
+            "type": "AlexaBackground"
+          },
+          {
+            "when": "${shouldDisplayList}",
+            "description": "NAV-TITLE LAYER — Cross-fade between no-wifi banner and page title on scroll.",
+            "type": "Container",
+            "position": "absolute",
+            "width": "480dp",
+            "height": "160dp",
+            "items": [
+              {
+                "description": "No-wifi banner — fades out and translates up as ScrollPosition goes 0→1.",
+                "type": "Container",
+                "position": "absolute",
+                "top": "57.5dp",
+                "width": "480dp",
+                "alignItems": "center",
+                "opacity": "${ ScrollPosition <= 0.5 ? 1 : ScrollPosition >= 0.75 ? 0 : 1 - (ScrollPosition - 0.5) / 0.25 }",
+                "transform": [
+                  {
+                    "translateY": "${ ScrollPosition < 0 ? Math.min(@navIconOverdragMax, -ScrollPosition / @overdragRange * @navIconOverdragMax) : ScrollPosition > 1 ? -36 : -36 * ScrollPosition }dp"
+                  }
+                ],
+                "items": [
+                  {
+                    "type": "Container",
+                    "direction": "row",
+                    "alignItems": "center",
+                    "items": [
+                      {
+                        "type": "VectorGraphic",
+                        "source": "ic_wifi_off",
+                        "width": "@noWifiIconSize",
+                        "height": "@noWifiIconSize",
+                        "scale": "best-fit"
+                      },
+                      {
+                        "type": "Text",
+                        "text": "${payload.documentData.noWifiMessage}",
+                        "style": "noWifiTextStyle",
+                        "paddingLeft": "5dp"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "Curved page title — always visible when empty, fades in on scroll when list has items. Native AVG CurvedText (migrated off deprecated Rive).",
+            "type": "CurvedText",
+            "graphicId": "curvedTextAnim",
+            "position": "absolute",
+            "align": "center",
+            "width": 480,
+            "height": 480,
+            "text": "${payload.documentData.headerTitle}",
+            "textPath": "M 80 139.4 A 189 189 0 0 1 400 139.4",
+            "fill": "@colorTextPrimary",
+            "fontFamily": "Alexa Sans Display, sans-serif",
+            "fontSize": 17.5,
+            "fontWeight": "@fontWeightRegular",
+            "letterSpacing": 1.75,
+            "opacity": "${!shouldDisplayList ? 1 : Math.max(0, Math.min(1, (ScrollPosition - 0.75) * 4))}",
+            "transform": [
+              {
+                "translateY": "${!shouldDisplayList ? 0 : (1 - Math.min(1, ScrollPosition)) * 36}dp"
+              }
+            ],
+            "accessibilityHidden": "yes"
+          },
+          {
+            "when": "${!shouldDisplayList}",
+            "type": "Container",
+            "position": "absolute",
+            "width": "480dp",
+            "height": "480dp",
+            "alignItems": "center",
+            "justifyContent": "center",
+            "items": [
+              {
+                "type": "VectorGraphic",
+                "source": "ic_wifi_off_large",
+                "width": "60dp",
+                "height": "60dp",
+                "scale": "best-fit"
+              },
+              {
+                "type": "Text",
+                "text": "${payload.documentData.noWifiMessage}",
+                "fontFamily": "Alexa Sans Display",
+                "fontWeight": "@fontWeightRegular",
+                "fontSize": "30dp",
+                "color": "@colorTextPrimary",
+                "paddingTop": "12dp",
+                "textAlign": "center"
+              }
+            ]
+          },
+          {
+            "when": "${shouldDisplayList}",
+            "type": "Container",
+            "position": "absolute",
+            "width": "480dp",
+            "height": "480dp",
+            "transform": [
+              {
+                "translateY": "${ ScrollPosition < 0 ? Math.min(43.75, -ScrollPosition / @overdragRange * 43.75) : ScrollPosition > MaxScroll ? Math.max(-43.75, -(ScrollPosition - MaxScroll) / @overdragRange * 43.75) : 0 }dp"
+              }
+            ],
+            "data": "${payload.listItems}",
+            "items": [
+              {
+                "type": "TimerPill",
+                "timerLabel": "${data.timerLabel}",
+                "triggerTime": "${data.triggerTime}",
+                "p": "${index - ScrollPosition}"
+              }
+            ]
+          },
+          {
+            "when": "${shouldDisplayList && TotalItems >= 3}",
+            "type": "VectorGraphic",
+            "source": "ScrollArc",
+            "position": "absolute",
+            "top": "0dp",
+            "left": "0dp",
+            "width": "480dp",
+            "height": "480dp",
+            "fillPercent": "${MaxScroll > 0 ? Math.min(100, Math.max(0, Math.min(ScrollPosition, MaxScroll)) / MaxScroll * 100) : 0}",
+            "strokeW": "${ScrollPosition < 0 ? @strokeRest - (-ScrollPosition / @overdragRange) * (@strokeRest - @strokeOverdrag) : ScrollPosition > MaxScroll ? @strokeRest - ((ScrollPosition - MaxScroll) / @overdragRange) * (@strokeRest - @strokeOverdrag) : @strokeRest}",
+            "thumbLength": 50,
+            "transform": [
+              {
+                "rotate": "${ScrollPosition < 0 ? Math.max(-7, ScrollPosition / @overdragRange * 7) : ScrollPosition > MaxScroll ? Math.min(7, (ScrollPosition - MaxScroll) / @overdragRange * 7) : 0}"
+              }
+            ],
+            "halfSpan": "${ScrollPosition < 0 ? 29 * (1 + 0.1 * Math.min(1, -ScrollPosition / @overdragRange)) : ScrollPosition > MaxScroll ? 29 * (1 + 0.1 * Math.min(1, (ScrollPosition - MaxScroll) / @overdragRange)) : 29}",
+            "gapLength": "${@scrollbarGap}"
+          },
+          {
+            "when": "${shouldDisplayList}",
+            "type": "TouchWrapper",
+            "position": "absolute",
+            "width": "480dp",
+            "height": "480dp",
+            "onDown": [
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "IsDragging",
+                "value": true
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "IsSnapping",
+                "value": false
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "Velocity",
+                "value": 0
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "VelocitySmoothed",
+                "value": 0
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "LastY",
+                "value": "${event.component.y}"
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "StartY",
+                "value": "${event.component.y}"
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "TouchState",
+                "value": "undecided"
+              }
+            ],
+            "onMove": [
+              {
+                "description": "DEAD ZONE — only commit to scrolling once vertical movement exceeds deadZone threshold",
+                "type": "SetValue",
+                "when": "${TouchState == 'undecided' && Math.abs(event.component.y - StartY) > @deadZone}",
+                "componentId": "timerListRoot",
+                "property": "TouchState",
+                "value": "scrolling"
+              },
+              {
+                "description": "VELOCITY SMOOTHING — EMA blend (0.6 old + 0.4 new), clamped, with teleport guard",
+                "type": "SetValue",
+                "when": "${TouchState == 'scrolling'}",
+                "componentId": "timerListRoot",
+                "property": "Velocity",
+                "value": "${NeedsReinit || Math.abs(LastY - event.component.y) > 120 ? 0 : Math.max(-0.5, Math.min(0.5, VelocitySmoothed * 0.6 + (LastY - event.component.y) / @pixelsPerStep * 0.4))}"
+              },
+              {
+                "type": "SetValue",
+                "when": "${TouchState == 'scrolling'}",
+                "componentId": "timerListRoot",
+                "property": "VelocitySmoothed",
+                "value": "${NeedsReinit || Math.abs(LastY - event.component.y) > 120 ? 0 : Math.max(-0.5, Math.min(0.5, VelocitySmoothed * 0.6 + (LastY - event.component.y) / @pixelsPerStep * 0.4))}"
+              },
+              {
+                "description": "SCROLL POSITION — with drag warmup gain and overdrag resistance",
+                "type": "SetValue",
+                "when": "${TouchState == 'scrolling'}",
+                "componentId": "timerListRoot",
+                "property": "ScrollPosition",
+                "value": "${NeedsReinit || Math.abs(LastY - event.component.y) > 120 ? ScrollPosition : Math.min(MaxScroll + @overdragRange, Math.max(-@overdragRange, ScrollPosition + Math.max(-0.5, Math.min(0.5, (LastY - event.component.y) / @pixelsPerStep)) * Math.min(1, @dragWarmupStartGain + MoveFrames * (1 - @dragWarmupStartGain) / Math.max(1, @dragWarmupFrames - 1)) * ((ScrollPosition + Math.max(-0.5, Math.min(0.5, (LastY - event.component.y) / @pixelsPerStep)) * Math.min(1, @dragWarmupStartGain + MoveFrames * (1 - @dragWarmupStartGain) / Math.max(1, @dragWarmupFrames - 1))) < 0 ? 1 / (1 + (-(ScrollPosition + Math.max(-0.5, Math.min(0.5, (LastY - event.component.y) / @pixelsPerStep)) * Math.min(1, @dragWarmupStartGain + MoveFrames * (1 - @dragWarmupStartGain) / Math.max(1, @dragWarmupFrames - 1)))) * @overdragResistance) : (ScrollPosition + Math.max(-0.5, Math.min(0.5, (LastY - event.component.y) / @pixelsPerStep)) * Math.min(1, @dragWarmupStartGain + MoveFrames * (1 - @dragWarmupStartGain) / Math.max(1, @dragWarmupFrames - 1))) > MaxScroll ? 1 / (1 + ((ScrollPosition + Math.max(-0.5, Math.min(0.5, (LastY - event.component.y) / @pixelsPerStep)) * Math.min(1, @dragWarmupStartGain + MoveFrames * (1 - @dragWarmupStartGain) / Math.max(1, @dragWarmupFrames - 1))) - MaxScroll) * @overdragResistance) : 1)))}"
+              },
+              {
+                "type": "SetValue",
+                "when": "${TouchState == 'scrolling'}",
+                "componentId": "timerListRoot",
+                "property": "LastY",
+                "value": "${event.component.y}"
+              },
+              {
+                "description": "WARMUP FRAME COUNTER — ramps drag gain from 0.3 to 1.0 over 30 frames",
+                "type": "SetValue",
+                "when": "${TouchState == 'scrolling'}",
+                "componentId": "timerListRoot",
+                "property": "MoveFrames",
+                "value": "${NeedsReinit || Math.abs(LastY - event.component.y) > 120 ? MoveFrames : Math.min(@dragWarmupFrames, MoveFrames + 1)}"
+              },
+              {
+                "type": "SetValue",
+                "when": "${TouchState == 'scrolling'}",
+                "componentId": "timerListRoot",
+                "property": "NeedsReinit",
+                "value": false
+              }
+            ],
+            "onUp": [
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "IsDragging",
+                "value": false
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "Velocity",
+                "value": "${(ScrollPosition < 0 || ScrollPosition > MaxScroll) ? 0 : VelocitySmoothed}"
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "VelocitySmoothed",
+                "value": "${(ScrollPosition < 0 || ScrollPosition > MaxScroll) ? 0 : VelocitySmoothed}"
+              },
+              {
+                "type": "SetValue",
+                "when": "${ScrollPosition < 0 || ScrollPosition > MaxScroll}",
+                "componentId": "timerListRoot",
+                "property": "IsSnapping",
+                "value": true
+              },
+              {
+                "type": "SetValue",
+                "when": "${ScrollPosition < 0 || ScrollPosition > MaxScroll}",
+                "componentId": "timerListRoot",
+                "property": "SnapTarget",
+                "value": "${ScrollPosition < 0 ? 0 : MaxScroll}"
+              },
+              {
+                "type": "SetValue",
+                "when": "${!(ScrollPosition < 0 || ScrollPosition > MaxScroll) && Math.abs(VelocitySmoothed) < @velocityThreshold && Math.abs(ScrollPosition - Math.round(ScrollPosition)) > 0.001}",
+                "componentId": "timerListRoot",
+                "property": "IsSnapping",
+                "value": true
+              },
+              {
+                "type": "SetValue",
+                "when": "${!(ScrollPosition < 0 || ScrollPosition > MaxScroll) && Math.abs(VelocitySmoothed) < @velocityThreshold && Math.abs(ScrollPosition - Math.round(ScrollPosition)) > 0.001}",
+                "componentId": "timerListRoot",
+                "property": "SnapTarget",
+                "value": "${Math.round(Math.min(MaxScroll, Math.max(0, ScrollPosition)))}"
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "NeedsReinit",
+                "value": true
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "MoveFrames",
+                "value": 0
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "TouchState",
+                "value": "idle"
+              }
+            ],
+            "onCancel": [
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "IsDragging",
+                "value": false
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "Velocity",
+                "value": "${(ScrollPosition < 0 || ScrollPosition > MaxScroll) ? 0 : VelocitySmoothed}"
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "VelocitySmoothed",
+                "value": "${(ScrollPosition < 0 || ScrollPosition > MaxScroll) ? 0 : VelocitySmoothed}"
+              },
+              {
+                "type": "SetValue",
+                "when": "${ScrollPosition < 0 || ScrollPosition > MaxScroll}",
+                "componentId": "timerListRoot",
+                "property": "IsSnapping",
+                "value": true
+              },
+              {
+                "type": "SetValue",
+                "when": "${ScrollPosition < 0 || ScrollPosition > MaxScroll}",
+                "componentId": "timerListRoot",
+                "property": "SnapTarget",
+                "value": "${ScrollPosition < 0 ? 0 : MaxScroll}"
+              },
+              {
+                "type": "SetValue",
+                "when": "${!(ScrollPosition < 0 || ScrollPosition > MaxScroll) && Math.abs(VelocitySmoothed) < @velocityThreshold && Math.abs(ScrollPosition - Math.round(ScrollPosition)) > 0.001}",
+                "componentId": "timerListRoot",
+                "property": "IsSnapping",
+                "value": true
+              },
+              {
+                "type": "SetValue",
+                "when": "${!(ScrollPosition < 0 || ScrollPosition > MaxScroll) && Math.abs(VelocitySmoothed) < @velocityThreshold && Math.abs(ScrollPosition - Math.round(ScrollPosition)) > 0.001}",
+                "componentId": "timerListRoot",
+                "property": "SnapTarget",
+                "value": "${Math.round(Math.min(MaxScroll, Math.max(0, ScrollPosition)))}"
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "NeedsReinit",
+                "value": true
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "MoveFrames",
+                "value": 0
+              },
+              {
+                "type": "SetValue",
+                "componentId": "timerListRoot",
+                "property": "TouchState",
+                "value": "idle"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

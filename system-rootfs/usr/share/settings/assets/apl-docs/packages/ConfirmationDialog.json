@@ -1,0 +1,737 @@
+{
+  "type": "APL",
+  "version": "2023.3",
+  "import": [
+    {
+      "name": "settings-common-layouts",
+      "version": "1.0.0",
+      "source": "file:///pkg/assets/layouts/settings/settings-common-layouts.json"
+    },
+    {
+      "name": "settings-layouts",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-layouts/1.0.0/package.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "settings-resources",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-resources.json"
+    }
+  ],
+  "styles": {
+    "confirmDialogPrimaryButtonStyle": {
+      "values": [
+        {
+          "backgroundColor": "@confirmDialogButtonBg"
+        },
+        {
+          "when": "${state.pressed}",
+          "backgroundColor": "@pillPressedColor"
+        },
+        {
+          "when": "${state.disabled}",
+          "opacity": "@confirmDialogButtonDisabledOpacity",
+          "description": "Fades the button while it is disabled"
+        }
+      ]
+    }
+  },
+  "resources": [
+    {
+      "description": "Dimensions for Confirmation Dialog",
+      "dimensions": {
+        "confirmation-dialog-contentPaddingStart": "36dp",
+        "confirmation-dialog-contentPaddingEnd": "4dp",
+        "confirmation-dialog-buttonPaddingTop": "16dp",
+        "confirmation-dialog-buttonPaddingBottom": "0dp"
+      }
+    },
+    {
+      "description": "Dimensions for Preview Confirmation Dialog",
+      "dimensions": {
+        "previewConfirmation-dialog-buttonsSpacing": "32dp",
+        "previewConfirmation-dialog-buttonsTopPadding": "8dp",
+        "previewConfirmation-dialog-buttonsBottomPadding": "16dp",
+        "previewConfirmation-dialog-defaultImageHeight": "144dp",
+        "previewConfirmation-dialog-defaultImageWidth": "256dp"
+      }
+    },
+    {
+      "description": "Done Icon path string",
+      "strings": {
+        "doneIcon": "M9 19C8.74 19 8.48 18.89 8.3 18.7l-6-6C1.99 12.47 1.84 12.07 1.92 11.69 2.01 11.3 2.3 11.01 2.69 10.92 3.07 10.84 3.47 10.99 3.7 11.3L9 16.58l11.3-11.3C20.55 5 20.93 4.88 21.3 4.97 21.66 5.06 21.94 5.34 22.03 5.71 22.11 6.07 21.99 6.46 21.7 6.7l-12 12C9.52 18.89 9.26 19 9 19z"
+      }
+    },
+    {
+      "description": "Cancel Icon path string",
+      "strings": {
+        "cancelIcon": "M19.07 17.66L13.41 12l5.66-5.66C19.41 5.94 19.39 5.35 19.02 4.98 18.65 4.61 18.06 4.59 17.66 4.93L12 10.59 6.34 4.93C5.94 4.59 5.35 4.61 4.98 4.98 4.61 5.35 4.59 5.94 4.93 6.34L10.59 12l-5.66 5.66C4.64 17.9 4.52 18.29 4.61 18.65 4.7 19.02 4.98 19.3 5.35 19.39 5.71 19.48 6.1 19.36 6.34 19.07L12 13.41l5.66 5.66C18.06 19.41 18.65 19.39 19.02 19.02 19.39 18.65 19.41 18.06 19.07 17.66z"
+      }
+    },
+    {
+      "description": "ConfirmationDialog layout dimensions and colors for round 480x480 viewport",
+      "dimensions": {
+        "confirmDialogHeaderHeight": "125dp",
+        "confirmDialogHeaderTextSize": "24",
+        "confirmDialogDescriptionTop": "142dp",
+        "confirmDialogDescriptionLeft": "92dp",
+        "confirmDialogDescriptionWidth": "330dp",
+        "confirmDialogDescriptionHeight": "240dp",
+        "confirmDialogDescriptionPaddingTop": "24dp",
+        "confirmDialogDescriptionFontSize": "20dp",
+        "confirmDialogButtonBottom": "40dp",
+        "confirmDialogButtonHeight": "50dp",
+        "confirmDialogButtonBorderRadius": "25dp",
+        "confirmDialogButtonPaddingHorizontal": "25dp",
+        "confirmDialogButtonFontSize": "20dp",
+        "confirmDialogFooterHeight": "140dp",
+        "confirmDialogScrimTop": "380dp",
+        "confirmDialogScrimHeight": "100dp",
+        "confirmDialogScrollArcTop": "162dp",
+        "confirmDialogScrollArcWidth": "64dp",
+        "confirmDialogScrollArcHeight": "160dp"
+      },
+      "colors": {
+        "confirmDialogTextPrimary": "@pillSecondaryTextColor",
+        "confirmDialogIconColor": "@dimmedIconColor",
+        "confirmDialogButtonBg": "@dialogButtonBgColor",
+        "confirmDialogFadeColor": "@backgroundColor",
+        "confirmDialogFadeMidColor": "#00000047"
+      },
+      "numbers": {
+        "confirmDialogButtonDisabledOpacity": 0.5,
+        "confirmDialogScrimEndOpacity": 0.247
+      }
+    }
+  ],
+  "layouts": {
+    "ConfirmationDialog": {
+      "parameters": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Curved title displayed at the top"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Body description text"
+        },
+        {
+          "name": "okPrompt",
+          "type": "string",
+          "description": "Text shown on the primary action button"
+        },
+        {
+          "name": "cancelPrompt",
+          "type": "string",
+          "description": "Text shown on the cancel action (currently used only for back navigation)"
+        },
+        {
+          "name": "onOkAction",
+          "type": "any",
+          "description": "Command(s) executed when the primary action button is pressed"
+        },
+        {
+          "name": "onCancelAction",
+          "type": "any",
+          "description": "Command(s) executed when the back/cancel action is triggered"
+        },
+        {
+          "name": "noCancel",
+          "type": "boolean",
+          "description": "flag to indicate if only ok button needs to be present",
+          "default": false
+        },
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "okButtonId",
+          "type": "string",
+          "default": "okButtonId"
+        },
+        {
+          "name": "preBodyComponentSlot",
+          "description": "Plug In extra component before description",
+          "type": "any"
+        },
+        {
+          "name": "postBodyComponentSlot",
+          "description": "Plug In extra component post description",
+          "type": "any"
+        },
+        {
+          "name": "hideBackButton",
+          "description": "When true, the top-left back arrow is not rendered. Use when the primary button is the only intended exit (e.g. a 'Cancel' action).",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "descriptionTop",
+          "description": "Y offset of the description ScrollView from the top of the 480dp dialog. Defaults to @confirmDialogDescriptionTop (142dp) so existing consumers are unchanged.",
+          "type": "dimension",
+          "default": "@confirmDialogDescriptionTop"
+        },
+        {
+          "name": "descriptionLeft",
+          "description": "X offset (start edge) of the description ScrollView within the 480dp dialog. Defaults to @confirmDialogDescriptionLeft (92dp) so existing consumers are unchanged.",
+          "type": "dimension",
+          "default": "@confirmDialogDescriptionLeft"
+        },
+        {
+          "name": "descriptionWidth",
+          "description": "Width of the description ScrollView. Defaults to @confirmDialogDescriptionWidth (330dp) so existing consumers are unchanged.",
+          "type": "dimension",
+          "default": "@confirmDialogDescriptionWidth"
+        },
+        {
+          "name": "descriptionHeight",
+          "description": "Height of the description ScrollView. Defaults to @confirmDialogDescriptionHeight (240dp) so existing consumers are unchanged. Pass 242dp with showFooterGradient so the viewport ends exactly at the gradient's opaque edge (142 + 242 = 384dp).",
+          "type": "dimension",
+          "default": "@confirmDialogDescriptionHeight"
+        },
+        {
+          "name": "descriptionPaddingBottom",
+          "description": "Bottom padding inside the description ScrollView. Default 0dp (unchanged behaviour). With showFooterGradient pass about 40dp (viewport bottom 384dp - fade start ~346dp) so copy that reaches the bottom overflows by at least that much and can be scrolled until its last line sits fully above the fade.",
+          "type": "dimension",
+          "default": "0dp"
+        },
+        {
+          "name": "showFooterGradient",
+          "description": "Opt-in Figma Button-Footer backdrop: a bottom-anchored background gradient (@confirmDialogFooterHeight tall) that fades description copy out behind the button instead of hard-clipping it. Default false so existing consumers are unchanged.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "showScrim",
+          "description": "Opt-in Figma 'Partial-Bottom' scrim: a soft transparent-to-background fade over the last 100dp of the screen. Default false so existing consumers are unchanged.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "descriptionPaddingTop",
+          "description": "Top padding above the description block. Defaults to @confirmDialogDescriptionPaddingTop.",
+          "type": "dimension",
+          "default": "24dp"
+        },
+        {
+          "name": "descriptionFontFamily",
+          "description": "Font family of the description text. Defaults to the previous hardcoded Alexa Sans Text so existing consumers are unchanged.",
+          "type": "string",
+          "default": "Alexa Sans Text, sans-serif"
+        },
+        {
+          "name": "descriptionFontSize",
+          "description": "Font size of the description text. Defaults to the @confirmDialogDescriptionFontSize resource so existing consumers are unchanged.",
+          "type": "dimension",
+          "default": "@confirmDialogDescriptionFontSize"
+        },
+        {
+          "name": "descriptionTextAlign",
+          "description": "Horizontal alignment of the description text (start, center, end). Defaults to 'start', the Text default that existing consumers already render with, so only dialogs that opt in change. The Bluetooth PIN pairing dialog passes 'center' per its Figma spec.",
+          "type": "string",
+          "default": "start"
+        }
+      ],
+      "item": {
+        "type": "Container",
+        "id": "${id}",
+        "width": "480dp",
+        "height": "480dp",
+        "bind": [
+          {
+            "name": "scrollProgress",
+            "value": 0,
+            "type": "number"
+          },
+          {
+            "name": "observedMaxPos",
+            "value": 1,
+            "type": "number"
+          },
+          {
+            "name": "isScrollable",
+            "value": false,
+            "type": "boolean"
+          }
+        ],
+        "items": [
+          {
+            "type": "SettingsBackground"
+          },
+          {
+            "type": "CurvedText",
+            "id": "${id}_curvedHeader",
+            "graphicId": "curvedHeader",
+            "position": "absolute",
+            "align": "top",
+            "width": 480,
+            "height": 150,
+            "text": "${title}",
+            "textPath": "M 40 130 A 300 300 0 0 1 440 130",
+            "fontWeight": "normal",
+            "role": "header"
+          },
+          {
+            "type": "ScrollView",
+            "id": "${id}_scrollView",
+            "width": "${descriptionWidth}",
+            "height": "${descriptionHeight}",
+            "position": "absolute",
+            "top": "${descriptionTop}",
+            "start": "${descriptionLeft}",
+            "onMount": [
+              {
+                "type": "SetValue",
+                "property": "isScrollable",
+                "value": "${event.source.allowForward || event.source.allowBackwards}"
+              }
+            ],
+            "onLayout": [
+              {
+                "type": "SetValue",
+                "property": "isScrollable",
+                "value": "${event.source.allowForward || event.source.allowBackwards}"
+              }
+            ],
+            "onScroll": [
+              {
+                "type": "SetValue",
+                "property": "isScrollable",
+                "value": "${event.source.allowForward || event.source.allowBackwards}"
+              },
+              {
+                "when": "${!event.source.allowForward}",
+                "type": "SetValue",
+                "property": "observedMaxPos",
+                "value": "${event.source.position}"
+              },
+              {
+                "type": "SetValue",
+                "property": "scrollProgress",
+                "value": "${observedMaxPos > 0.001 ? Math.min(100, Math.max(0, (event.source.position / observedMaxPos) * 100)) : 0}"
+              },
+              {
+                "type": "SetValue",
+                "componentId": "${id}_scrollArc",
+                "property": "fillPercent",
+                "value": "${observedMaxPos > 0.001 ? Math.min(100, Math.max(0, (event.source.position / observedMaxPos) * 100)) : 0}"
+              }
+            ],
+            "item": {
+              "type": "Container",
+              "width": "100%",
+              "paddingTop": "${descriptionPaddingTop}",
+              "paddingBottom": "${descriptionPaddingBottom}",
+              "onLayout": [
+                {
+                  "type": "SetValue",
+                  "componentId": "${id}",
+                  "property": "isScrollable",
+                  "value": "${event.height > descriptionHeight}",
+                  "description": "Recompute scrollability from the actual body content height (ScrollView visible height is @confirmDialogDescriptionHeight = 240dp). This fires whenever the content re-lays out - e.g. when the description changes (deep vs shallow) - unlike the ScrollView's own onLayout/onMount, which don't re-fire because the ScrollView size is fixed. Prevents a stale 'scrollable' state (and a phantom scroll arc) when switching from a long to a short description."
+                }
+              ],
+              "items": [
+                {
+                  "when": "${preBodyComponentSlot}",
+                  "type": "Container",
+                  "items": [
+                    "${preBodyComponentSlot}"
+                  ]
+                },
+                {
+                  "type": "Text",
+                  "text": "${description}",
+                  "fontFamily": "${descriptionFontFamily}",
+                  "fontSize": "${descriptionFontSize}",
+                  "color": "@confirmDialogTextPrimary",
+                  "lineHeight": "150%",
+                  "fontWeight": 400,
+                  "textAlign": "${descriptionTextAlign}",
+                  "width": "100%"
+                },
+                {
+                  "when": "${postBodyComponentSlot}",
+                  "type": "Container",
+                  "items": [
+                    "${postBodyComponentSlot}"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "when": "${showScrim}",
+            "type": "Frame",
+            "position": "absolute",
+            "top": "@confirmDialogScrimTop",
+            "start": "0dp",
+            "width": "100%",
+            "height": "@confirmDialogScrimHeight",
+            "opacity": "@confirmDialogScrimEndOpacity",
+            "background": {
+              "type": "linear",
+              "colorRange": [
+                "transparent",
+                "@confirmDialogFadeColor"
+              ],
+              "inputRange": [
+                0,
+                1
+              ],
+              "angle": 180
+            },
+            "accessibilityHidden": "yes",
+            "pointerEvents": "none",
+            "description": "Figma Scrim 'Partial-Bottom' (CircularScrim master 3025:896), x1.25: a 600dp gradient whose bottom sits 120dp below the screen, stops 63.33% (0) / 86.25% (34%). Only the 380-480dp segment is on screen and it lies on the linear ramp between those two stops, so it is drawn exactly as transparent -> background at 0.247 opacity over the last 100dp. Non-touchable, so scroll gestures pass through to the ScrollView beneath."
+          },
+          {
+            "when": "${showFooterGradient}",
+            "type": "Frame",
+            "position": "absolute",
+            "bottom": "0dp",
+            "start": "0dp",
+            "width": "100%",
+            "height": "@confirmDialogFooterHeight",
+            "background": {
+              "type": "linear",
+              "colorRange": [
+                "transparent",
+                "transparent",
+                "@confirmDialogFadeMidColor",
+                "@confirmDialogFadeColor",
+                "@confirmDialogFadeColor"
+              ],
+              "inputRange": [
+                0,
+                0.04444,
+                0.16706,
+                0.35833,
+                1
+              ],
+              "angle": 180
+            },
+            "accessibilityHidden": "yes",
+            "pointerEvents": "none",
+            "description": "Figma Button-Footer backdrop (384x120 band -> 150dp), anchored to the bottom, with the Figma stops 4.44% (0), 16.7% (28%), 35.8% (100%) of the band. Band deliberately 140dp instead of 150dp so the opaque edge lands on the button top (~390dp) rather than 8dp above it: fade starts ~346dp, 28% at ~363dp, opaque from ~390dp. With the description starting at 142dp this keeps an 8-line body legible (last line dimmed at most ~35%). Pair with descriptionHeight 242dp (viewport ends at 142 + 242 = 384dp, just inside the opaque edge) and descriptionPaddingBottom ~40dp so copy that fits is never hidden; only overflowing copy scrolls beneath it and is faded out here instead of hard-clipped. Non-touchable."
+          },
+          {
+            "type": "VectorGraphic",
+            "id": "${id}_scrollArc",
+            "source": "CircularScrollArc",
+            "display": "${isScrollable ? 'normal' : 'none'}",
+            "width": "@confirmDialogScrollArcWidth",
+            "height": "@confirmDialogScrollArcHeight",
+            "position": "absolute",
+            "top": "@confirmDialogScrollArcTop",
+            "end": "-16dp",
+            "scale": "best-fit",
+            "transform": [
+              {
+                "scaleX": "${environment.layoutDirection == 'RTL' ? -1 : 1}"
+              }
+            ],
+            "fillPercent": "${scrollProgress}"
+          },
+          {
+            "type": "Container",
+            "position": "absolute",
+            "bottom": "@confirmDialogButtonBottom",
+            "left": "0dp",
+            "width": "100%",
+            "alignItems": "center",
+            "items": [
+              {
+                "type": "TouchWrapper",
+                "onPress": "${onOkAction}",
+                "id": "${okButtonId}",
+                "item": {
+                  "type": "Frame",
+                  "height": "@confirmDialogButtonHeight",
+                  "minWidth": "120dp",
+                  "borderRadius": "@confirmDialogButtonBorderRadius",
+                  "paddingLeft": "@confirmDialogButtonPaddingHorizontal",
+                  "paddingRight": "@confirmDialogButtonPaddingHorizontal",
+                  "style": "confirmDialogPrimaryButtonStyle",
+                  "inheritParentState": true,
+                  "item": {
+                    "type": "Container",
+                    "height": "100%",
+                    "width": "100%",
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "item": {
+                      "type": "Text",
+                      "text": "${okPrompt}",
+                      "fontFamily": "Alexa Sans Text, sans-serif",
+                      "fontSize": "@confirmDialogButtonFontSize",
+                      "color": "@pillPrimaryTextColor",
+                      "textAlign": "center",
+                      "lineHeight": "150%"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "when": "${!hideBackButton}",
+            "type": "SettingsBackButton",
+            "id": "${id}_backBtn",
+            "iconColor": "@confirmDialogIconColor",
+            "command": "${noCancel ? onOkAction : onCancelAction}"
+          }
+        ]
+      }
+    },
+    "PreviewConfirmationDialog": {
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "imageSource",
+          "description": "URI/AVG for the VectorGraphic. Note: Size of the image must be 256x144",
+          "type": "string"
+        },
+        {
+          "name": "imageScale",
+          "description": "Scale setting for the image. Options are none, fill, best-fit, best-fill. Default to best-fit",
+          "type": "string",
+          "default": "best-fit"
+        },
+        {
+          "name": "imageAlignment",
+          "description": "Alignment setting for the image. Options are bottom, bottom-left, bottom-right, center, left, right, top, top-left, top-right. Default to center",
+          "type": "string",
+          "default": "center"
+        },
+        {
+          "name": "imageParameters",
+          "description": "Image Parameters",
+          "type": "any"
+        },
+        {
+          "name": "onOkAction",
+          "description": "Action to Trigger on Okay button click",
+          "type": "any"
+        },
+        {
+          "name": "onCancelAction",
+          "description": "Action to Trigger on Cancel button click",
+          "type": "any"
+        },
+        {
+          "name": "useCloudImage",
+          "description": "Use image from cloud",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "cloudUrl",
+          "description": "Cloud URL for the image",
+          "type": "string"
+        },
+        {
+          "name": "loadingMessage",
+          "type": "string",
+          "default": "Loading..."
+        },
+        {
+          "name": "textStyle",
+          "type": "string",
+          "default": "loadingTextStyle"
+        }
+      ],
+      "item": [
+        {
+          "type": "SettingsPage",
+          "id": "${id}_previewConfirmationDialog",
+          "showHeader": false,
+          "showScrollBar": false,
+          "showFooter": false,
+          "items": [
+            {
+              "display": "${useCloudImage ? 'none' : 'normal'}",
+              "type": "Container",
+              "id": "CD_VectorGraphicContainer",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "items": [
+                {
+                  "type": "VectorGraphic",
+                  "scale": "${imageScale}",
+                  "width": "@previewConfirmation-dialog-defaultImageWidth",
+                  "height": "@previewConfirmation-dialog-defaultImageHeight",
+                  "source": "${imageSource}",
+                  "align": "${imageAlignment}",
+                  "parameters": "${imageParameters}"
+                }
+              ]
+            },
+            {
+              "display": "${useCloudImage ? 'normal' : 'none'}",
+              "type": "Container",
+              "id": "CD_DynamicImageContainer",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "items": [
+                {
+                  "type": "Container",
+                  "shrink": 1,
+                  "grow": 1,
+                  "id": "CD_AlexaProgressDots",
+                  "display": "normal",
+                  "justifyContent": "center",
+                  "width": "@previewConfirmation-dialog-defaultImageWidth",
+                  "height": "@previewConfirmation-dialog-defaultImageHeight",
+                  "alignItems": "center",
+                  "items": [
+                    {
+                      "type": "SettingsProgressDots",
+                      "dotSize": "@dotSize",
+                      "dotColor": "@headerIconColor",
+                      "spacing": "@spacingMedium",
+                      "componentId": "SettingsProgressDots${id}"
+                    },
+                    {
+                      "type": "SettingsText",
+                      "text": "${loadingMessage}",
+                      "fontFamily": "Alexa Sans Text, sans-serif",
+                      "style": "${textStyle}",
+                      "color": "@primaryTextColor",
+                      "textAlign": "center",
+                      "paddingTop": "@loadingMessageTopPadding"
+                    }
+                  ]
+                },
+                {
+                  "type": "VectorGraphic",
+                  "id": "CD_onDeviceImage",
+                  "display": "none",
+                  "scale": "${imageScale}",
+                  "width": "@previewConfirmation-dialog-defaultImageWidth",
+                  "height": "@previewConfirmation-dialog-defaultImageHeight",
+                  "source": "${imageSource}",
+                  "align": "${imageAlignment}",
+                  "parameters": "${imageParameters}"
+                },
+                {
+                  "type": "Image",
+                  "id": "CD_OnlineImage",
+                  "componentId": "CD_OnlineImage",
+                  "display": "none",
+                  "source": "${cloudUrl}",
+                  "width": "@previewConfirmation-dialog-defaultImageWidth",
+                  "height": "@previewConfirmation-dialog-defaultImageHeight",
+                  "align": "${imageAlignment}",
+                  "scale": "fill",
+                  "onMount": [
+                    {
+                      "type": "SetValue",
+                      "sequencer": "MAIN",
+                      "componentId": "CD_AlexaProgressDots",
+                      "property": "display",
+                      "value": "normal"
+                    },
+                    {
+                      "type": "SetValue",
+                      "sequencer": "MAIN",
+                      "componentId": "CD_OnlineImage",
+                      "property": "display",
+                      "value": "none"
+                    },
+                    {
+                      "type": "Log",
+                      "sequencer": "MAIN",
+                      "level": "${Level.INFO}",
+                      "message": "ConfirmationDialog Online Image onMount"
+                    }
+                  ],
+                  "onLoad": [
+                    {
+                      "type": "SetValue",
+                      "sequencer": "MAIN",
+                      "componentId": "CD_AlexaProgressDots",
+                      "property": "display",
+                      "value": "none"
+                    },
+                    {
+                      "type": "SetValue",
+                      "sequencer": "MAIN",
+                      "componentId": "CD_OnlineImage",
+                      "property": "display",
+                      "value": "normal"
+                    },
+                    {
+                      "type": "Log",
+                      "sequencer": "MAIN",
+                      "level": "${Level.INFO}",
+                      "message": "ConfirmationDialog Online Image loaded"
+                    }
+                  ],
+                  "onFail": [
+                    {
+                      "type": "SetValue",
+                      "sequencer": "MAIN",
+                      "componentId": "CD_AlexaProgressDots",
+                      "property": "display",
+                      "value": "none"
+                    },
+                    {
+                      "type": "SetValue",
+                      "sequencer": "MAIN",
+                      "componentId": "CD_onDeviceImage",
+                      "property": "display",
+                      "value": "normal"
+                    },
+                    {
+                      "type": "Log",
+                      "sequencer": "MAIN",
+                      "level": "${Level.INFO}",
+                      "message": "ConfirmationDialog Online Image load failed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Container",
+              "direction": "row",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "paddingTop": "@previewConfirmation-dialog-buttonsTopPadding",
+              "paddingBottom": "@previewConfirmation-dialog-buttonsBottomPadding",
+              "items": [
+                {
+                  "type": "Container",
+                  "paddingEnd": "@previewConfirmation-dialog-buttonsSpacing",
+                  "items": [
+                    {
+                      "type": "AlexaIconButton",
+                      "buttonStyle": "contained",
+                      "vectorSource": "@cancelIcon",
+                      "primaryAction": "${onCancelAction}",
+                      "buttonId": "${id}_cancelIcon"
+                    }
+                  ]
+                },
+                {
+                  "type": "AlexaIconButton",
+                  "buttonStyle": "contained",
+                  "vectorSource": "@doneIcon",
+                  "primaryAction": "${onOkAction}",
+                  "buttonId": "${id}_doneIcon"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

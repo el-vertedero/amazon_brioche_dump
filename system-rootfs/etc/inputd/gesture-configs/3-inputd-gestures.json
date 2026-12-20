@@ -1,0 +1,17 @@
+{
+    "version": 1,
+    "gestures": [
+        {
+            "name": "notification_panel_swipe",
+            "type": "pan-down"
+        },
+        {
+            "name": "conversation_swipe_launcher",
+            "type": "swipe-up"
+        },
+        {
+            "type": "swipe-down",
+            "enabled": false
+        }
+    ]
+}

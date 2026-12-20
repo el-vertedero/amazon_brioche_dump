@@ -1,0 +1,16 @@
+# mute led UDEV rules
+
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="button:red:micmute", RUN+="/bin/chgrp system /sys/class/leds/button:red:micmute/max_brightness"
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="button:red:micmute", RUN+="/bin/chgrp system /sys/class/leds/button:red:micmute/brightness"
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="button:red:micmute", RUN+="/bin/chgrp system /sys/class/leds/button:red:micmute/power"
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="button:red:micmute", RUN+="/bin/chgrp system /sys/class/leds/button:red:micmute/trigger"
+
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="button:red:micmute", RUN+="/bin/chmod g+r /sys/class/leds/button:red:micmute/max_brightness"
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="button:red:micmute", RUN+="/bin/chmod g+rw /sys/class/leds/button:red:micmute/brightness"
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="button:red:micmute", RUN+="/bin/chmod g+rw /sys/class/leds/button:red:micmute/power"
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="button:red:micmute", RUN+="/bin/chmod g+r /sys/class/leds/button:red:micmute/trigger"
+
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="button:red:micmute", RUN+="/usr/bin/chsmack -a 'System' /sys/class/leds/button:red:micmute/max_brightness"
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="button:red:micmute", RUN+="/usr/bin/chsmack -a 'System' /sys/class/leds/button:red:micmute/brightness"
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="button:red:micmute", RUN+="/usr/bin/chsmack -a 'System' /sys/class/leds/button:red:micmute/power"
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="button:red:micmute", RUN+="/usr/bin/chsmack -a 'System' /sys/class/leds/button:red:micmute/trigger"

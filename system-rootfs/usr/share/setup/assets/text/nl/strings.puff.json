@@ -1,0 +1,19 @@
+{
+    "note": "String resource of MM-OOBE",
+    "resources": {
+        "openAlexaApp": "Scan om de Alexa-app te openen",
+        "searching": "Zoeken...",
+        "connecting": "Verbinden...",
+        "connected": "Verbonden",
+        "success": "Geslaagd",
+        "error": "Configuratiefout",
+        "AlmostDone": "Bijna klaar",
+        "restart": "Opnieuw opstarten",
+        "networkError": "Netwerkfout",
+        "timeout": "Time-out configureren",
+        "updating": "Bijwerken...",
+        "searchingWithoutDots" : "Zoeken",
+        "connectingWithoutDots": "Verbinden",
+        "updatingWithoutDots":"Bijwerken"
+    }
+}

@@ -1,0 +1,59 @@
+[Unit]
+Description=Environment Context Service
+After=lifecycle-manager.service PuffinApp.service inputd.service vega-rhea-als.service sensor-manager.service
+Conflicts=shutdown.target
+StartLimitBurst=5
+StartLimitIntervalSec=60
+Wants=service-registrar.service sensor-manager.service
+PartOf=service-registrar.service
+
+[Service]
+User=ecs
+Group=ecs
+ExecStart=/usr/bin/ecs
+
+Restart=always
+RestartSec=1s
+
+SmackProcessLabel=System
+
+# Make AIPC visible
+ReadWritePaths=/var/lib/data/ace/aipc/
+SupplementaryGroups=aipc
+
+# Make IPCN visible for IPCv4
+ReadWritePaths=-/dev/binder
+BindPaths=-/dev/binder
+PrivateDevices=yes
+DeviceAllow=/dev/binder rw
+
+# Further restrict the API subtrees, as most services don't need these.
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+# Restrict the permitted syscalls to a reasonable set used by common system services.
+# If an unexpected syscall occurs, return EPERM instead of terminating.
+SystemCallFilter=@system-service @network-io
+SystemCallErrorNumber=EPERM
+
+# Restrict the service's capabilities to only those specified, and then grant them when the service
+# is started. For now, we don't need any extra capabilities, so we leave the set empty and comment
+# out the line for granting capabilities
+CapabilityBoundingSet=
+# AmbientCapabilities=
+
+# Fortifying the service
+RestrictNamespaces=true
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelLogs=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+# State Directory (for Arcus config)
+StateDirectory=data/ecs
+
+[Install]
+WantedBy=multi-user.target

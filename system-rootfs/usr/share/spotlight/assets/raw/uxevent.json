@@ -1,0 +1,16 @@
+{
+    "events": [
+        {
+            "name": "ful_ui_spotlight_new_feature_notification",
+            "earcon": [
+                "ful_ui_spotlight_new_feature_notification.mp3"
+            ]
+        },
+        {
+            "name": "spotlight_toggle_sound_1",
+            "earcon": [
+                "spotlight_toggle_sound_1.mp3"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+# Non Type-C USB connected
+ATTR{cable.0/state}=="1", RUN+="/sbin/android_switch_usb.sh connected"
+
+# Non Type-C USB disconnect
+ATTR{cable.0/state}=="0", RUN+="/sbin/android_switch_usb.sh disconnected"
+

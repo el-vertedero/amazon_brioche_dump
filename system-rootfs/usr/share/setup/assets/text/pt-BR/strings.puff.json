@@ -1,0 +1,19 @@
+{
+    "note": "String resource of MM-OOBE",
+    "resources": {
+        "openAlexaApp": "Digitalize para abrir o aplicativo Alexa",
+        "searching": "Procurando...",
+        "connecting": "Conectando...",
+        "connected": "Conectado",
+        "success": "Sucesso",
+        "error": "Erro na configuração",
+        "AlmostDone": "Quase lá",
+        "restart": "Reiniciar",
+        "networkError": "Erro de rede",
+        "timeout": "Tempo limite de configuração",
+        "updating": "Atualizando...",
+        "searchingWithoutDots" : "Procurando",
+        "connectingWithoutDots": "Conectando",
+        "updatingWithoutDots":"Atualizando"
+    }
+}

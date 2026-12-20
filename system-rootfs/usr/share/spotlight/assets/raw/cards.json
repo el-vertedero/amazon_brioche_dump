@@ -1,0 +1,32 @@
+{
+    "version": 0,
+    "cards": [
+        "SpotlightInfo",
+        "PremiumUpsell",
+        "FireTVGuidedSetup",
+        "FireTVGuidedSetupEchoShow15Gen1",
+        "FireTVGuidedSetupEchoShow16",
+        "FireTVGuidedSetupRA",
+        "FireTVGuidedSetupEchoShow15Gen1RA",
+        "WelcomeToAlexaPlusMLRA",
+        "WelcomeToAlexaPlusSRA",
+        "WelcomeToAlexaPlusXLXXLRA",
+        "GetToKnowAlexaPlusSML",
+        "GetToKnowAlexaPlusXLXXL",
+        "ChangeAlexaVoice",
+        "ChangeAlexaVoiceS",
+        "HomeEducationCXS",
+        "HomeEducationCXML",
+        "HomeEducationCXXLXXL",
+        "WakeWordFree",
+        "WakeWordFreeSmallDevice",
+        
+        "AutoSleep",
+        "AutoDim",
+        "Captioning",
+        "FollowUpMode",
+        "AdaptiveContentML",
+        "AdaptiveContentRALXLXXL",
+        "Gestures"
+    ]
+}

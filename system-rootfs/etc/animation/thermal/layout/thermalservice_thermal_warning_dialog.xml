@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+   PROPRIETARY/CONFIDENTIAL.  USE IS SUBJECT TO LICENSE TERMS.
+-->
+<RelativeLayout
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     android:gravity ="bottom"
+     android:layout_height="600dp"
+     android:layout_width="match_parent"
+     android:background = "#151920"
+     android:paddingLeft="72dp"
+     android:paddingRight="72dp">
+
+     <ImageView
+         android:id="@+id/thermalservice_img_ic_warning"
+         android:src="@drawable/thermalservice_img_ic_warning"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+         android:gravity ="bottom|left"
+         android:layout_above="@+id/thermal_warning_device_hot"
+         android:layout_marginBottom="16dp"/>
+
+     <TextView
+         android:id="@+id/thermal_warning_device_hot"
+         android:textSize = "48sp"
+         android:fontFamily = "Amazon Ember"
+         android:textColor = "#F0F1EF"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+         android:layout_gravity ="bottom"
+         android:layout_above="@+id/thermal_warning_cool_down"
+         android:text="@string/thermal_warning_device_hot"
+         android:layout_marginBottom="8dp"/>
+
+     <TextView
+         android:id="@+id/thermal_warning_cool_down"
+         android:textSize = "32sp"
+         android:fontFamily = "Amazon Ember"
+         android:textColor = "#F0F1EF"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+         android:layout_gravity ="bottom"
+         android:text="@string/thermal_warning_cool_down"
+         android:layout_marginBottom="56dp"/>
+
+</RelativeLayout>

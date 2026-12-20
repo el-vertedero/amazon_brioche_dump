@@ -1,0 +1,50 @@
+{
+  "type": "APL",
+  "version": "2023.2",
+  "settings": {},
+  "import": [
+    {
+      "name": "settings-resources",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-resources.json"
+    },
+    {
+      "name": "alexa-layouts",
+      "source": "file:///usr/share/setup/assets/packages/alexa-layouts.json",
+      "version": "1.4.0"
+    }
+  ],
+  "export": {
+    "layouts": [
+      {
+        "name": "SettingsBackground",
+        "description": "Component to set background of a settings page"
+      }
+    ]
+  },
+  "resources": [],
+  "styles": {},
+  "onMount": [],
+  "graphics": {},
+  "commands": {},
+  "layouts": {
+    "SettingsBackground": {
+      "parameters": [
+        {
+          "name": "theme",
+          "default": "@currentTheme"
+        },
+        {
+          "name": "backgroundColor",
+          "default": "@backgroundColor"
+        }
+      ],
+      "items": [
+        {
+          "type": "AlexaBackground",
+          "backgroundColor": "${backgroundColor}"
+        }
+      ]
+    }
+  }
+}

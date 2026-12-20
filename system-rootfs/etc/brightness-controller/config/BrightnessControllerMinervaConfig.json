@@ -1,0 +1,45 @@
+{
+   "comments": "BrightnessController Minerva Config",
+   "configs": [
+     {
+             "ServiceName": "BrightnessController",
+             "MethodName": "emitErrorMetricWithMetadata",
+             "GroupId": "gwgj905v",
+             "SchemaId": "nxsw/2/03330400",
+          "MetricNameAsKey": true,
+         "Active": true
+     },
+     {
+             "ServiceName": "BrightnessController",
+             "MethodName": "emitErrorMetric",
+             "GroupId": "gwgj905v",
+             "SchemaId": "fnu0/2/02330400",
+          "MetricNameAsKey": true,
+         "Active": true
+     },
+     {
+             "ServiceName": "BrightnessController",
+             "MethodName": "emitCounterMetric",
+             "GroupId": "gwgj905v",
+             "SchemaId": "mstc/2/01330400",
+          "MetricNameAsKey": true,
+         "Active": true
+     },
+     {
+	     "ServiceName": "BrightnessController",
+	     "MethodName": "emitErrorMetricWithMetadata",
+	     "GroupId": "gwgj905v",
+	     "SchemaId": "mlw0/2/02330460",
+	     "MetricNameAsKey": true,
+	     "Active": true
+     },
+     {
+	     "ServiceName": "BrightnessController",
+             "MethodName": "emitErrorMetric",
+             "GroupId": "gwgj905v",
+             "SchemaId": "c6ab/2/02330460",
+             "MetricNameAsKey": true,
+             "Active": true
+     }
+   ]
+}

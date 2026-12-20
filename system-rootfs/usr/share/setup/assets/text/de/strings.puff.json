@@ -1,0 +1,19 @@
+{
+    "note": "String resource of MM-OOBE",
+    "resources": {
+        "openAlexaApp": "Zum Öffnen der Alexa App scannen",
+        "searching": "Suche läuft ...",
+        "connecting": "Verbindung wird hergestellt ...",
+        "connected": "Verbunden",
+        "success": "Geschafft",
+        "error": "Fehler bei der Einrichtung",
+        "AlmostDone": "Fast fertig",
+        "restart": "Neu starten",
+        "networkError": "Netzwerkfehler",
+        "timeout": "Zeitüberschreitung bei der Einrichtung",
+        "updating": "Aktualisierung läuft ...",
+        "searchingWithoutDots" : "Suche läuft ",
+        "connectingWithoutDots": "Verbindung wird hergestellt ",
+        "updatingWithoutDots":"Aktualisierung läuft "
+    }
+}

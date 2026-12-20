@@ -1,0 +1,365 @@
+{
+  "type": "APL",
+  "version": "2023.3",
+  "export": [
+    {
+      "name": "OtaListItem"
+    }
+  ],
+  "import": [
+    {
+      "name": "settings-layouts",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-layouts/1.0.0/package.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "settings-resources",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-resources.json"
+    }
+  ],
+  "extensions": [
+    {
+      "name": "Settings",
+      "uri": "aplext:settings:10"
+    },
+    {
+      "name": "Navigation",
+      "uri": "aplext:navigation:10"
+    }
+  ],
+  "Settings:OnSettingUpdated": [
+    {
+      "when": "${event.name == 'firmwareStatus'}",
+      "type": "Parallel",
+      "delay": 0,
+      "commands": [
+        {
+          "type": "Log",
+          "level": "info",
+          "message": "firmwareStatus: ${Settings.firmwareStatus}, FallbackCheckedForUpdates: ${FallbackCheckedForUpdates}, updateVersionName: ${Settings.updateVersionName}, updateTypeInProgress: {Settings.updateTypeInProgress}, buildVersionName: ${Settings.buildDesc}"
+        },
+        {
+          "when": "${Settings.firmwareStatus == 'updateDownloadThrottled'}",
+          "type": "Settings:Set",
+          "name": "startUpdate",
+          "value": 0
+        },
+        {
+          "description": "updateVersionName is only available after OTA becomes available and it doesn't provide value change events. This requires the live data value to be Refreshed explicitly",
+          "when": "${Settings.firmwareStatus == 'updateDownloadThrottled' || Settings.firmwareStatus == 'updateDownloadInprogress'}",
+          "type": "Settings:Refresh",
+          "name": "updateVersionName"
+        },
+        {
+          "description": "updateTypeInProgress is only available after OTA becomes available and it doesn't provide value change events. This requires the live data value to be Refreshed explicitly",
+          "when": "${Settings.firmwareStatus == 'updateDownloadStart'}",
+          "type": "Settings:Refresh",
+          "name": "updateTypeInProgress"
+        },
+        {
+          "when": "${Settings.firmwareStatus == 'updateNone' || Settings.firmwareStatus == 'updateStart' || Settings.firmwareStatus == 'updateFail'}",
+          "type": "Sequential",
+          "sequencer": "otaSequencer",
+          "commands": [
+            {
+              "type": "SetValue",
+              "componentId": "${otaListItemId}",
+              "property": "fallBackOTAPrimaryText",
+              "value": "${eval(OTAListItemStrings.label)}"
+            },
+            {
+              "when": "${FallbackCheckedForUpdates}",
+              "type": "SetValue",
+              "componentId": "${otaListItemId}",
+              "property": "fallBackOTASecondaryText",
+              "value": "${eval(OTAListItemStrings.noUpdatesAvailableText)}"
+            },
+            {
+              "when": "${!FallbackCheckedForUpdates}",
+              "type": "SetValue",
+              "componentId": "${otaListItemId}",
+              "property": "fallBackOTASecondaryText",
+              "value": "${eval(OTAListItemStrings.currentVersionText)}"
+            }
+          ]
+        },
+        {
+          "when": "${Settings.firmwareStatus == 'updateSync' || Settings.firmwareStatus == 'updateDownloadStart' || Settings.firmwareStatus == 'updateInitialized'}",
+          "type": "Sequential",
+          "sequencer": "otaSequencer",
+          "commands": [
+            {
+              "type": "SetValue",
+              "componentId": "${otaListItemId}",
+              "property": "fallBackOTAPrimaryText",
+              "value": "${eval(OTAListItemStrings.label)}"
+            },
+            {
+              "type": "SetValue",
+              "componentId": "${otaListItemId}",
+              "property": "fallBackOTASecondaryText",
+              "value": "${eval(OTAListItemStrings.checkingForUpdatesText)}"
+            }
+          ]
+        },
+        {
+          "when": "${Settings.firmwareStatus == 'updateDownloadThrottled' || Settings.firmwareStatus == 'updateDownloadInprogress'}",
+          "type": "Sequential",
+          "sequencer": "otaSequencer",
+          "commands": [
+            {
+              "type": "SetValue",
+              "componentId": "${otaListItemId}",
+              "property": "fallBackOTAPrimaryText",
+              "value": "${eval(OTAListItemStrings.label)}"
+            },
+            {
+              "type": "SetValue",
+              "componentId": "${otaListItemId}",
+              "property": "fallBackOTASecondaryText",
+              "value": "${eval(OTAListItemStrings.downloadingText)} ${(Settings.OTAProgress%2==0)?' ':''}"
+            }
+          ]
+        },
+        {
+          "when": "${Settings.firmwareStatus == 'allComponentsUpdated'}",
+          "type": "Sequential",
+          "sequencer": "otaSequencer",
+          "commands": [
+            {
+              "type": "SetValue",
+              "componentId": "${otaListItemId}",
+              "property": "IsOTACompleted",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "commands": {
+    "onUpdateCheckClickAction": {
+      "command": [
+        {
+          "type": "SetValue",
+          "componentId": "${otaListItemId}",
+          "property": "CheckedForUpdates",
+          "value": true
+        },
+        {
+          "type": "SetValue",
+          "sequencer": "otaSequencer",
+          "componentId": ":root",
+          "property": "FallbackCheckedForUpdates",
+          "value": true
+        },
+        {
+          "type": "Settings:Set",
+          "name": "checkForUpdates",
+          "value": 0
+        }
+      ]
+    },
+    "onSoftwareUpdateClick": {
+      "description": "Shared tap action for the software-update row/item. Branches on the current OTA firmwareStatus: when a download is complete and pending install, either open the OTA confirmation dialog (non-APP_OTA) or start the install directly (APP_OTA); when idle/completed, trigger an update check through re-auth. No-op while checking/downloading/installing. Requires the caller to have updateTypeInProgress in scope and to import re-auth-client (for handleReAuthSettingClick).",
+      "command": [
+        {
+          "when": "${(Settings.firmwareStatus == 'updateDownloadComplete' || Settings.firmwareStatus == 'updateSuccessPriorToReboot') && updateTypeInProgress != '' && updateTypeInProgress != 'APP_OTA'}",
+          "type": "Navigation:RenderDocument",
+          "document": "OtaConfirmationDialog.json",
+          "data_source": "OtaConfirmationDialog-data.json"
+        },
+        {
+          "when": "${(Settings.firmwareStatus == 'updateDownloadComplete' || Settings.firmwareStatus == 'updateSuccessPriorToReboot') && updateTypeInProgress == 'APP_OTA'}",
+          "type": "Settings:Set",
+          "name": "startInstall",
+          "value": 0
+        },
+        {
+          "when": "${Settings.firmwareStatus == 'updateNone' || Settings.firmwareStatus == 'updateStart' || Settings.firmwareStatus == 'updateFail' || Settings.firmwareStatus == 'allComponentsUpdated'}",
+          "type": "handleReAuthSettingClick",
+          "settingClickAction": "onUpdateCheckClickAction",
+          "reAuthProtectionStatus": "${Settings.softwareVersion_passwordProtected}"
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "OtaListItem": {
+      "description": "Custom component to wrap UI states for OTA lifecycle",
+      "parameters": [
+        {
+          "name": "OTAProgress",
+          "type": "string"
+        },
+        {
+          "name": "firmwareStatus",
+          "type": "string"
+        },
+        {
+          "name": "updateVersionName",
+          "type": "string"
+        },
+        {
+          "name": "updateTypeInProgress",
+          "type": "string"
+        },
+        {
+          "name": "buildVersionName",
+          "type": "string"
+        },
+        {
+          "name": "reAuthActionOverride",
+          "type": "any"
+        },
+        {
+          "name": "softwareUpdateCheckDisabled",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "bind": [
+        {
+          "name": "NoUpdatesAvailableText",
+          "type": "string",
+          "value": "${eval(OTAListItemStrings.noUpdatesAvailableText)}"
+        },
+        {
+          "name": "UpdatesNotCheckedText",
+          "type": "string",
+          "value": "${eval(OTAListItemStrings.currentVersionText)}"
+        },
+        {
+          "name": "IsIdleOrCompleted",
+          "description": "Boolean expression representing OTA state when no update is in progress or update is completed",
+          "type": "boolean",
+          "value": "${firmwareStatus == 'updateNone' || firmwareStatus == 'updateStart' || firmwareStatus == 'updateFail' || firmwareStatus == 'allComponentsUpdated'}"
+        },
+        {
+          "name": "IsCheckingForUpdate",
+          "description": "Boolean expression representing OTA state when user has triggered a OTA check & check is in progress",
+          "type": "boolean",
+          "value": "${firmwareStatus == 'updateSync' || firmwareStatus == 'updateDownloadStart' || firmwareStatus == 'updateInitialized'}"
+        },
+        {
+          "name": "IsDownloadingUpdate",
+          "description": "Boolean expression representing OTA state when OTA check is completed, OTA is available & download has started",
+          "type": "boolean",
+          "value": "${firmwareStatus == 'updateDownloadThrottled' || firmwareStatus == 'updateDownloadInprogress'}"
+        },
+        {
+          "name": "IsDownloadCompleteAndPendingInstall",
+          "description": "Boolean expression representing OTA state when download has completed & OTA is ready to install",
+          "type": "boolean",
+          "value": "${(firmwareStatus == 'updateDownloadComplete' || firmwareStatus == 'updateSuccessPriorToReboot') && updateTypeInProgress != ''}"
+        },
+        {
+          "name": "IsOTAInstalling",
+          "description": "Boolean expression representing OTA state when it is installing",
+          "type": "boolean",
+          "value": "${firmwareStatus == 'updateInstalling'}"
+        },
+        {
+          "name": "IsOTACompleted",
+          "description": "Boolean expression representing OTA state when all components are updated",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "CheckedForUpdates",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "fallBackOTAPrimaryText",
+          "value": "${eval(OTAListItemStrings.label)}"
+        },
+        {
+          "name": "fallBackOTASecondaryText",
+          "value": ""
+        }
+      ],
+      "item": {
+        "type": "Container",
+        "id": "ota_root_container",
+        "items": [
+          {
+            "display": "${!(IsIdleOrCompleted || IsCheckingForUpdate || IsDownloadingUpdate || IsDownloadCompleteAndPendingInstall || IsOTAInstalling) ? 'normal' : 'none'}",
+            "type": "SettingsAlexaTextListItem",
+            "primaryText": "${fallBackOTAPrimaryText}",
+            "hideSecondaryText": false,
+            "secondaryText": "${fallBackOTASecondaryText}"
+          },
+          {
+            "display": "${IsIdleOrCompleted ? 'normal' : 'none'}",
+            "type": "SettingsAlexaTextListItem",
+            "primaryText": "${IsOTACompleted ? eval(OTAListItemStrings.OTAInstalledText) : eval(OTAListItemStrings.label)}",
+            "secondaryText": "${IsOTACompleted ? eval(OTAListItemStrings.PostOTAInstalledDescription) : (CheckedForUpdates ? NoUpdatesAvailableText : UpdatesNotCheckedText)}",
+            "hideSecondaryText": false,
+            "disabled": "${softwareUpdateCheckDisabled}",
+            "primaryAction": [
+              {
+                "when": "${IsOTACompleted}",
+                "type": "SetValue",
+                "componentId": "${otaListItemId}",
+                "property": "IsOTACompleted",
+                "value": false
+              },
+              {
+                "when": "${!reAuthActionOverride}",
+                "type": "onUpdateCheckClickAction"
+              },
+              "${reAuthActionOverride}"
+            ]
+          },
+          {
+            "display": "${IsCheckingForUpdate ? 'normal' : 'none'}",
+            "type": "SettingsAlexaTextListItem",
+            "primaryText": "${eval(OTAListItemStrings.label)}",
+            "secondaryText": "${eval(OTAListItemStrings.checkingForUpdatesText)}",
+            "hideSecondaryText": false,
+            "primaryAction": []
+          },
+          {
+            "display": "${IsDownloadingUpdate ? 'normal' : 'none'}",
+            "type": "SettingsAlexaTextListItem",
+            "primaryText": "${eval(OTAListItemStrings.label)}",
+            "secondaryText": "${eval(OTAListItemStrings.downloadingText)} ${(OTAProgress%2==0)?' ':''}",
+            "hideSecondaryText": false,
+            "primaryAction": []
+          },
+          {
+            "display": "${IsOTAInstalling ? 'normal' : 'none'}",
+            "type": "SettingsAlexaTextListItem",
+            "primaryText": "${ updateTypeInProgress == 'APP_OTA' ? eval(OTAListItemStrings.appOtaInstallLabel) : eval(OTAListItemStrings.labelPostDownload)}",
+            "secondaryText": "${eval(OTAListItemStrings.OtaInstallingDescription)}",
+            "hideSecondaryText": false,
+            "primaryAction": []
+          },
+          {
+            "display": "${IsDownloadCompleteAndPendingInstall ? 'normal' : 'none'}",
+            "type": "SettingsAlexaTextListItem",
+            "primaryText": "${ updateTypeInProgress == 'APP_OTA' ? eval(OTAListItemStrings.appOtaInstallLabel) : eval(OTAListItemStrings.labelPostDownload)}",
+            "secondaryText": "${eval(OTAListItemStrings.descriptionPostDownload)}",
+            "hideSecondaryText": false,
+            "primaryAction": [
+              {
+                "when": "${updateTypeInProgress != 'APP_OTA'}",
+                "type": "Navigation:RenderDocument",
+                "document": "OtaConfirmationDialog.json",
+                "data_source": "OtaConfirmationDialog-data.json"
+              },
+              {
+                "when": "${updateTypeInProgress == 'APP_OTA'}",
+                "type": "Settings:Set",
+                "name": "startInstall",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

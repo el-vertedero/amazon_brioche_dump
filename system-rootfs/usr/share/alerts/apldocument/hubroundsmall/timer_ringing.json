@@ -1,0 +1,452 @@
+{
+    "type": "APL",
+    "version": "2023.3",
+    "extensions": [
+        {
+            "name": "Alert",
+            "uri": "aplext:alert:10"
+        }
+    ],
+    "settings": {
+        "Alert": {
+            "isImplicitDismissSupported": true
+        },
+        "supportsResizing": true
+    },
+    "onConfigChange": [
+        {
+            "when": "${environment.colorTheme != event.colorTheme}",
+            "type": "Reinflate"
+        }
+    ],
+    "description": "Timer ringing screen - Hub Round Small",
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts-2.0.0.json",
+            "version": "2.0.0-development"
+        },
+        {
+            "name": "alexa-color-theme-style",
+            "version": "1.0.0",
+            "source": "file:///usr/share/apl-runtime/assets/color-theme/color-theme-1.0.0.json"
+        }
+    ],
+    "styles": {
+        "timerRingingRoundSmallTextStyle": {
+            "values": [
+                {
+                    "fontSize": "35dp",
+                    "color": "@colorTextPrimary",
+                    "fontWeight": "@fontWeightRegular",
+                    "fontFamily": "Alexa Sans Display"
+                }
+            ]
+        }
+    },
+    "graphics": {
+        "dismissButtonBg": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 100,
+            "height": 70,
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M50 70C57.069 70 64.0616 69.6735 70.964 69.0351C88.0986 67.4504 100 52.2078 100 35C100 15.67 84.33 0 65 0H35C15.67 0 0 15.67 0 35C0 52.2078 11.9013 67.4504 29.036 69.0351C35.9384 69.6735 42.931 70 50 70Z",
+                    "fill": "@colorSecondary"
+                }
+            ]
+        },
+        "dismissIconOutline": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 32,
+            "height": 32,
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M29.3021 8.94271L13.026 25.2188L2.75 14.9427L4.63541 13.0573L13.026 21.4479L27.4167 7.05729L29.3021 8.94271Z",
+                    "fill": "@colorIcon"
+                }
+            ]
+        },
+        "ic_timer": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 150,
+            "height": 150,
+            "parameters": [
+                {
+                    "name": "playbackSpeed",
+                    "default": 1
+                },
+                {
+                    "name": "repeatMode",
+                    "default": "restart"
+                },
+                {
+                    "name": "repeatCount",
+                    "default": 0
+                },
+                {
+                    "name": "__ELAPSED_TIME",
+                    "default": 0
+                }
+            ],
+            "items": {
+                "type": "group",
+                "items": [
+                    {
+                        "type": "group",
+                        "items": [
+                            {
+                                "type": "group",
+                                "items": [
+                                    {
+                                        "type": "path",
+                                        "pathData": "M0,-90 C49.706,-90 90,-49.706 90,0 C90,49.706 49.706,90 0,90 C-49.706,90 -90,49.706 -90,0 C-90,-25.86 -79.09299999999999,-49.173 -61.629,-65.589",
+                                        "stroke": "@colorIcon",
+                                        "strokeWidth": 20,
+                                        "strokeLineCap": "butt",
+                                        "strokeLineJoin": "miter"
+                                    },
+                                    {
+                                        "type": "group",
+                                        "items": [
+                                            {
+                                                "type": "path",
+                                                "pathData": "M-43.348,-78.892 C-36.894999999999996,-82.445 -29.804000000000002,-85.269 -22.509,-87.161",
+                                                "stroke": "@colorIcon",
+                                                "strokeWidth": 20,
+                                                "strokeLineCap": "butt",
+                                                "strokeLineJoin": "miter"
+                                            }
+                                        ],
+                                        "scaleX": "${(@ease4(frame)*0.01)}",
+                                        "scaleY": "${(@ease4(frame)*0.01)}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "group",
+                                "items": [
+                                    {
+                                        "type": "path",
+                                        "pathData": "M10,-53 l0,50 l-20,0 l0,-50 z",
+                                        "fill": "@colorIcon"
+                                    }
+                                ],
+                                "rotation": "${@ease3(frame)}"
+                            }
+                        ],
+                        "type": "group",
+                        "translateX": 75,
+                        "translateY": "${@ease2(frame)}",
+                        "rotation": "${@ease1(frame)}",
+                        "scaleX": 0.42,
+                        "scaleY": 0.42
+                    }
+                ],
+                "bind": [
+                    {
+                        "name": "frames",
+                        "value": 120
+                    },
+                    {
+                        "name": "startFrame",
+                        "value": 0
+                    },
+                    {
+                        "name": "__ELAPSED_FRAME",
+                        "value": "${Math.abs(playbackSpeed) * ((__ELAPSED_TIME ? __ELAPSED_TIME : elapsedTime) * 0.06)}"
+                    },
+                    {
+                        "name": "__ELAPSED_FRAME_CONSTRAINED",
+                        "value": "${repeatCount == -1 ? __ELAPSED_FRAME : __ELAPSED_FRAME < frames * (repeatCount + 1) ? __ELAPSED_FRAME : frames * (repeatCount + 1) - 1}"
+                    },
+                    {
+                        "name": "__FRAME",
+                        "value": "${__ELAPSED_FRAME_CONSTRAINED % frames}"
+                    },
+                    {
+                        "name": "__SEESAWED_FRAME",
+                        "value": "${__ELAPSED_FRAME_CONSTRAINED % (frames * 2) > frames ? frames * 2 - __ELAPSED_FRAME_CONSTRAINED % (frames * 2) - 1 : __ELAPSED_FRAME_CONSTRAINED % (frames * 2)}"
+                    },
+                    {
+                        "name": "__CURRENT_FRAME",
+                        "value": "${repeatMode == 'reverse' ? __SEESAWED_FRAME : __FRAME}"
+                    },
+                    {
+                        "name": "frame",
+                        "value": "${startFrame + (playbackSpeed < 0 ? (frames - __CURRENT_FRAME - 1) : __CURRENT_FRAME)}"
+                    }
+                ]
+            },
+            "resources": [
+                {
+                    "easing": {
+                        "ease1": "curve(0,0,0.333,0,0.667,1) curve(8,1,0.333,0,0.321,1) curve(23,-3,0.333,0,0.667,1) curve(31,1,0.333,0,0.667,1) end(40,0)",
+                        "ease2": "spatial(3,1) scurve(0,75,75,0,0,0,0,0,0,0,0.333,0,0.667,1) scurve(6,75,78,0,0,0,0,0,0,0,0.333,0,0.321,1) scurve(21,75,60,0,0,0,0,0,0,0,0.714,0,0.667,1) scurve(30,75,78,0,0,0,0,0,0,0,0.333,0,0.667,1) send(39,75,75,0)",
+                        "ease3": "curve(30,0,1,0,0.667,1) curve(60,363,0.333,0,0.667,1) end(65,360)",
+                        "ease4": "curve(5,100,0.33,0,0.09,1) curve(20,122.222,0.17,0.2,0.67,1) curve(30,91.667,0.33,0,0.67,1) end(38,100)"
+                    }
+                }
+            ]
+        }
+    },
+    "layouts": {
+        "TimerLabelText": {
+            "description": "Layout for timer label text",
+            "parameters": [
+                "timerLabel"
+            ],
+            "bind": [
+                {
+                    "name": "timerLabelSafeWidth",
+                    "type": "dimension",
+                    "value": "360dp"
+                }
+            ],
+            "items": [
+                {
+                    "type": "Container",
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "width": "100vw",
+                    "items": [
+                        {
+                            "type": "Text",
+                            "text": "${timerLabel}",
+                            "accessibilityLabel": "${timerLabel}",
+                            "style": "timerRingingRoundSmallTextStyle",
+                            "width": "${timerLabelSafeWidth}",
+                            "wrap": "wrap",
+                            "maxLines": 3,
+                            "textAlign": "center"
+                        }
+                    ]
+                }
+            ]
+        },
+        "TimerRingingTemplateRoundSmall": {
+            "description": "Timer ringing template for hub-round-small devices with custom dismiss button",
+            "parameters": [
+                {
+                    "name": "timerLabel",
+                    "type": "string"
+                },
+                {
+                    "name": "dismissButtonAccessibilityLabel",
+                    "type": "string"
+                }
+            ],
+            "bind": [
+                {
+                    "name": "dismissButtonPaddingBottom",
+                    "type": "dimension",
+                    "value": "45dp"
+                },
+                {
+                    "name": "mainContentPaddingTop",
+                    "type": "dimension",
+                    "value": "132dp"
+                },
+                {
+                    "name": "timerLabelTextPaddingTop",
+                    "type": "dimension",
+                    "value": "10dp"
+                }
+            ],
+            "items": [
+                {
+                    "type": "Container",
+                    "id": "timerRingingContainerRoundSmall",
+                    "height": "100%",
+                    "width": "100%",
+                    "alignItems": "center",
+                    "items": [
+                        {
+                            "type": "AlexaBackground"
+                        },
+                        {
+                            "type": "Container",
+                            "position": "absolute",
+                            "id": "mainContent",
+                            "width": "100%",
+                            "height": "100%",
+                            "alignItems": "center",
+                            "justifyContent": "center",
+                            "opacity": 0,
+                            "items": [
+                                {
+                                    "type": "Container",
+                                    "description": "Vertically centered icon + timer label block. top/bottom span keeps the block centered above the dismiss button; block shifts up as the label grows to 2-3 lines.",
+                                    "position": "absolute",
+                                    "top": "0",
+                                    "bottom": "70dp",
+                                    "width": "100%",
+                                    "alignItems": "center",
+                                    "justifyContent": "center",
+                                    "items": [
+                                        {
+                                            "type": "Container",
+                                            "description": "Frame sized to the full 132dp graphic canvas so the bounce animation is never clipped. The visible ring is ~76dp centered inside, leaving ~28dp transparent padding per side which is more than the bounce's peak travel (~13dp up), so the ring's top and bottom stay inside. Label spacing is measured from this frame edge, so it is set to 0 (the ~28dp bottom padding already provides the design's icon-to-label gap).",
+                                            "width": "132dp",
+                                            "height": "132dp",
+                                            "alignItems": "center",
+                                            "justifyContent": "center",
+                                            "items": [
+                                                {
+                                                    "type": "VectorGraphic",
+                                                    "source": "ic_timer",
+                                                    "width": "132dp",
+                                                    "height": "132dp",
+                                                    "scale": "best-fit",
+                                                    "align": "center",
+                                                    "handleTick": [
+                                                        {
+                                                            "minimumDelay": 16,
+                                                            "commands": [
+                                                                {
+                                                                    "type": "SetValue",
+                                                                    "property": "__ELAPSED_TIME",
+                                                                    "value": "${elapsedTime}"
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "TimerLabelText",
+                                            "id": "timerLabelText",
+                                            "timerLabel": "${timerLabel}",
+                                            "spacing": "0dp"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "TouchWrapper",
+                            "id": "dismissButton",
+                            "position": "absolute",
+                            "bottom": "${dismissButtonPaddingBottom}",
+                            "accessibilityLabel": "${dismissButtonAccessibilityLabel}",
+                            "opacity": 0,
+                            "onPress": {
+                                "type": "dismissTimer"
+                            },
+                            "item": {
+                                "type": "Container",
+                                "alignItems": "center",
+                                "justifyContent": "center",
+                                "items": [
+                                    {
+                                        "type": "VectorGraphic",
+                                        "source": "dismissButtonBg"
+                                    },
+                                    {
+                                        "type": "VectorGraphic",
+                                        "source": "dismissIconOutline",
+                                        "position": "absolute"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "onMount": [
+                        {
+                            "type": "Parallel",
+                            "description": "Entry animations for timer ringing screen",
+                            "commands": [
+                                {
+                                    "type": "AnimateItem",
+                                    "sequencer": "EntryContentOpacitySequencer",
+                                    "description": "Fade in entry animation for timer ringing container",
+                                    "easing": "cubic-bezier(0.50, 0.00, 0.25, 1.00)",
+                                    "componentId": "mainContent",
+                                    "duration": 100,
+                                    "value": [
+                                        {
+                                            "property": "opacity",
+                                            "from": 0,
+                                            "to": 1
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "AnimateItem",
+                                    "sequencer": "EntryContentTransformSequencer",
+                                    "description": "Zoom in entry animation for timer ringing container",
+                                    "easing": "cubic-bezier(0.20, 0.60, 0.50, 1.00)",
+                                    "componentId": "mainContent",
+                                    "duration": 250,
+                                    "value": [
+                                        {
+                                            "property": "transform",
+                                            "from": [
+                                                {
+                                                    "scale": "115%"
+                                                }
+                                            ],
+                                            "to": [
+                                                {
+                                                    "scale": "100%"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "AnimateItem",
+                                    "sequencer": "EntryDismissButtonOpacitySequencer",
+                                    "description": "Fade in entry animation for dismiss button",
+                                    "easing": "cubic-bezier(0.50, 0.00, 0.25, 1.00)",
+                                    "componentId": "dismissButton",
+                                    "duration": 250,
+                                    "value": [
+                                        {
+                                            "property": "opacity",
+                                            "from": 0,
+                                            "to": 1
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "onMount": [
+        {
+            "type": "Alert:SetScreenID",
+            "sequencer": "MountSequencer",
+            "notificationId": "${payload.timerRingingData.notificationId}"
+        }
+    ],
+    "mainTemplate": {
+        "parameters": [
+            "payload"
+        ],
+        "items": [
+            {
+                "type": "TimerRingingTemplateRoundSmall",
+                "timerLabel": "${payload.timerRingingData.timerLabel}",
+                "dismissButtonAccessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}"
+            }
+        ]
+    },
+    "commands": {
+        "dismissTimer": {
+            "command": {
+                "type": "Alert:Dismiss",
+                "notificationId": "${payload.timerRingingData.notificationId}"
+            }
+        }
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "Alexa": "Alexa",
+    "Amazon": "Amazon",
+    "Computer": "Computer",
+    "Echo": "Echo",
+    "Ziggy": "Ziggy",
+    "HINT_OPTIONS_TIMER_TRIGGERED": {
+        "TIMER_TRIGGERED_1": "Di: “{wakeword}, agrega 5 minutos a mi timer”",
+        "TIMER_TRIGGERED_2": "Di: “{wakeword}, para”"
+    },
+    "HINT_OPTIONS_ALARM_TRIGGERED": {
+        "ALARM_TRIGGERED_1": "Di: “{wakeword}, para”"
+    },
+    "HINT_OPTIONS_REMINDER_TRIGGERED": {
+        "REMINDER_TRIGGERED_1": "Di: \"{wakeword}, vuelve a recordármelo en 30 minutos\"",
+        "REMINDER_TRIGGERED_2": "Di: “{wakeword}, para”",
+        "REMINDER_TRIGGERED_3": "Di: \"{wakeword}, posponlo media hora\""
+    },
+    "HINT_OPTIONS_PREMIUM_REMINDER_TRIGGERED": {
+        "REMINDER_TRIGGERED_1": "Di: “{wakeword}, completé este recordatorio”"
+    },
+    "HINT_OPTIONS_REMINDER_FOLLOW_UP": {
+        "REMINDER_FOLLOW_UP_1": "Di: “{wakeword}, completé este recordatorio”"
+    },
+    "HINT_DEFAULT": "Di: “{wakeword}, para”",
+    "afternoon": "Buenas tardes",
+    "alarm_ringing_text": "Son la(s) {time}",
+    "am": "a. m.",
+    "dismiss": "Descartar",
+    "done": "Listo",
+    "stop": "Detener",
+    "snooze": "Posponer",
+    "evening": "Buenas noches",
+    "morning": "Buenos días",
+    "named_timer_ringing_text": "El timer <b>{timerName}</b> finalizó",
+    "pm": "p. m.",
+    "regular_timer_ringing_text": "El timer finalizó",
+    "reminder_ringing_time": "A la(s) {time}",
+    "reminder_ringing_title": "Recordatorio",
+    "snooze_alarm_text": "Alarma pospuesta<br>hasta ",
+    "alarm_list_title": "Alarmas",
+    "alarm_list_no_alarm": "No hay ninguna alarma establecida",
+    "alarm_list_no_alarm_short": "Sin alarmas",
+    "alarm_next_day_of_week": "Alarma siguiente, {dayOfWeek}",
+    "alarm_details_list_string": "Mostrar alarmas",
+    "tap_to_dismiss_string": "Presiona aquí para descartar",
+    "tap_to_snooze_string": "Presiona aquí para posponer",
+    "tap_to_add_five_minutes_string": "Presiona aquí para agregar 5 minutos",
+    "tap_to_cancel_string": "Presiona aquí para cancelar esta alarma",
+    "tap_to_view_all_alarms_string":"Presiona aquí para ver una lista de todas las alarmas",
+    "cancel_alarm_string": "Cancelar alarma",
+    "cancel_string": "Cancelar",
+    "alarm_canceled_text": "Alarma cancelada",
+    "timer_list_title": "Timers",
+    "timer_list_no_timer": "No hay timers configurados.",
+    "timer_list_no_timer_short": "No hay timers",
+    "timer_hour_label": "h",
+    "timer_minute_label": "min",
+    "timer_second_label": "s",
+    "no_wifi_message": "Sin Wifi",
+    "lra_status_text_timer_done": "el timer finalizó",
+    "lra_status_text_timer_done_capitalized": "El timer finalizó",
+    "lra_tap_to_stop_accessibility_label": "Presiona para detener",
+    "lra_ringing_container_accessibility_label": "Pantalla de timbre",
+    "lra_pre_ringing_container_accessibility_label": "Pantalla antes de sonar",
+    "Monday": "Lunes",
+    "Tuesday": "Martes",
+    "Wednesday": "Miércoles",
+    "Thursday": "Jueves",
+    "Friday": "Viernes",
+    "Saturday": "Sábado",
+    "Sunday": "Domingo"
+}

@@ -1,0 +1,685 @@
+{
+  "type": "APL",
+  "version": "2023.3",
+  "export": [
+    {
+      "name": "LanguagePickerCommon"
+    }
+  ],
+  "import": [
+    {
+      "name": "Values",
+      "source": "file:///pkg/assets/apl/values/values.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "progress-dots-screen",
+      "source": "file:///usr/share/settings/assets/apl-docs/progress-dots-screen.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "settings-layouts",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-layouts/1.0.0/package.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "ConfirmationDialog",
+      "source": "file:///usr/share/settings/assets/apl-docs/packages/ConfirmationDialog.json",
+      "version": "1.0.0"
+    }
+  ],
+  "extensions": [
+    {
+      "name": "Settings",
+      "uri": "aplext:settings:10"
+    },
+    {
+      "name": "Navigation",
+      "uri": "aplext:navigation:10"
+    },
+    {
+      "name": "Back",
+      "uri": "aplext:backstack:10"
+    }
+  ],
+  "resources": [
+    {
+      "dimensions": {
+        "VerticalPadding": "12dp",
+        "HorizontalPadding": "64dp"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubLandscapeXSmall}",
+      "dimensions": {
+        "VerticalPadding": "4dp",
+        "HorizontalPadding": "4dp"
+      }
+    }
+  ],
+  "styles": {
+    "defaultSubtitleStyle": {
+      "values": [
+        {
+          "fontFamily": "Amazon Ember Display",
+          "fontWeight": 700,
+          "fontSize": "24dp",
+          "lineHeight": "125%"
+        }
+      ]
+    },
+    "defaultDescriptionStyle": {
+      "values": [
+        {
+          "fontFamily": "Amazon Ember Display",
+          "fontWeight": 300,
+          "fontSize": "28dp",
+          "lineHeight": "128%"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "LanguageMismatchFlow": {
+      "command": [
+        {
+          "type": "SetPage",
+          "componentId": "LanguagePickerPager",
+          "sequencer": "pageChangeSequencer",
+          "position": "absolute",
+          "value": 1
+        },
+        {
+          "type": "Settings:Set",
+          "name": "isLanguageMismatch",
+          "value": {
+            "primaryLocale": "${newLocale.primaryLocale.locale}",
+            "secondaryLocales": "${newLocale.secondaryLocales.locale}"
+          }
+        },
+        {
+          "type": "Navigation:UpdateTimeoutPolicy",
+          "timeoutPolicy": "progressDots"
+        }
+      ]
+    },
+    "checkRAWarningFlow": {
+      "command": [
+        {
+          "type": "SetValue",
+          "componentId": "LanguagePickerPager",
+          "property": "showRAWarning",
+          "value": "${isRAEntitled && Array.indexOf(raSupportedLocales, currentPrimaryLocale) != -1 && Array.indexOf(raSupportedLocales, newLocale.primaryLocale.locale) == -1}"
+        },
+        {
+          "type": "SetPage",
+          "componentId": "LanguagePickerPager",
+          "sequencer": "pageChangeSequencer",
+          "position": "absolute",
+          "value": "${newLocale.secondaryLocales.locale == 'NONE' ? 4 : 3}"
+        },
+        {
+          "type": "Navigation:UpdateTimeoutPolicy",
+          "timeoutPolicy": "default"
+        }
+      ]
+    },
+    "BackFlow": {
+      "command": [
+        {
+          "when": "${backstackId != environment.extension.Back.backstack[-1]}",
+          "type": "Back:GoBack"
+        },
+        {
+          "when": "${backstackId == environment.extension.Back.backstack[-1]}",
+          "type": "Back:Clear"
+        },
+        {
+          "when": "${backstackId == environment.extension.Back.backstack[-1]}",
+          "type": "Navigation:RenderDocument",
+          "document": "settings-doc.json",
+          "data_source": "settings-data.json"
+        }
+      ]
+    },
+    "CommonCancelFlow": {
+      "command": [
+        {
+          "when": "${isPrimaryLanguagePicker}",
+          "type": "ChangeRadioButtonGroupState",
+          "radioButtonListId": "primaryLanguagePickerScreen",
+          "fromRadioButtonId": "${newLocale.primaryLocale.locale}",
+          "toRadioButtonId": "${currentPrimaryLocale}"
+        },
+        {
+          "when": "${!isPrimaryLanguagePicker}",
+          "type": "ChangeRadioButtonGroupState",
+          "radioButtonListId": "additionalLanguageList",
+          "fromRadioButtonId": "${newLocale.secondaryLocales.locale}",
+          "toRadioButtonId": "${currentSecondaryLocales}"
+        },
+        {
+          "type": "SetValue",
+          "description": "Resetting new Locale variable",
+          "componentId": "LanguagePickerPager",
+          "property": "newLocale",
+          "value": {}
+        },
+        {
+          "type": "SetPage",
+          "componentId": "LanguagePickerPager",
+          "sequencer": "pageChangeSequencer",
+          "position": "absolute",
+          "description": "Goto Language Picker Screen",
+          "value": 0
+        }
+      ]
+    },
+    "goToDownloadErrorScreen": {
+      "command": [
+        {
+          "description": "Goto Download Error Screen",
+          "sequencer": "pageChangeSequencer",
+          "type": "SetPage",
+          "componentId": "LanguagePickerPager",
+          "position": "absolute",
+          "value": -1
+        },
+        {
+          "type": "Navigation:UpdateTimeoutPolicy",
+          "timeoutPolicy": "default"
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "LanguagePickerCommon": {
+      "parameters": [
+        "primaryLocale",
+        "secondaryLocales",
+        "isPrimaryLanguagePicker",
+        "additionalLanguagePickerHeader",
+        "additionalLanguagePickerSubtext",
+        "primaryLanguagePickerHeader",
+        "primaryLanguagePickerMoreOptionsTitle",
+        "primaryLanguagePickerSupportedOptionSubtitle",
+        "primaryLanguagePickerSubtext",
+        "primaryLanguagePickerMoreOptionsSubtext",
+        "languageMismatchHeader",
+        "languageMismatchBody",
+        "dualLocaleConfirmationText",
+        "changeLanguageTitle",
+        "changeDescriptionTitle",
+        "downloadErrorTitle",
+        "failureDescription",
+        "loadingText",
+        "downloadingText",
+        "okText",
+        "cancelText",
+        "noneText",
+        "pointGuard_display",
+        "descriptionStyle",
+        "subtitleStyle",
+        "alexaPlusWarningTitle",
+        "alexaPlusWarningDescription",
+        "changeLanguageButtonText",
+        "alexaPlusSupportedLocales",
+        "isRAEntitled"
+      ],
+      "items": [
+        {
+          "type": "Pager",
+          "id": "LanguagePickerPager",
+          "height": "100%",
+          "width": "100%",
+          "bind": [
+            {
+              "name": "isPointguardEnabled",
+              "type": "boolean",
+              "value": "${(Settings.pointGuard_display == null || Settings.pointGuard_display == 'none') ? false : true}"
+            },
+            {
+              "name": "downloadInProgress",
+              "value": false
+            },
+            {
+              "name": "raSupportedLocales",
+              "type": "array",
+              "value": "${alexaPlusSupportedLocales}"
+            },
+            {
+              "name": "showRAWarning",
+              "type": "boolean",
+              "value": false
+            },
+            {
+              "name": "currentPrimaryLocale",
+              "value": "${primaryLocale[0].locale}"
+            },
+            {
+              "name": "currentSecondaryLocales",
+              "value": "${secondaryLocales[0].locale}"
+            },
+            {
+              "name": "localeDisplayString",
+              "type": "string",
+              "description": "Alexa Headers fails to render if localeDisplayString is not initialised.",
+              "value": "${currentSecondaryLocales != 'NONE' ?  primaryLocale[0].language + ' / ' + secondaryLocales[0].language : primaryLocale[0].language}"
+            }
+          ],
+          "handleTick": [
+            {
+              "when": "${isPointguardEnabled && downloadInProgress}",
+              "minimumDelay": 15000,
+              "description": "Adding download timout timer as 15secs",
+              "commands": [
+                {
+                  "type": "goToDownloadErrorScreen"
+                },
+                {
+                  "type": "SetValue",
+                  "sequencer": "pageChangeSequencer",
+                  "componentId": "LanguagePickerPager",
+                  "property": "downloadInProgress",
+                  "value": false
+                }
+              ]
+            }
+          ],
+          "navigation": "none",
+          "items": [
+            {
+              "when": "${!isPrimaryLanguagePicker}",
+              "description": "Additional Language Picker",
+              "type": "SettingsRadioList",
+              "id": "additionalLanguageList",
+              "headerTitle": "${additionalLanguagePickerHeader}",
+              "listDescription": true,
+              "listDescriptionText": "${additionalLanguagePickerSubtext}",
+              "listDescriptionStyle": "${descriptionStyle ? descriptionStyle : 'defaultDescriptionStyle'}",
+              "width": "100%",
+              "height": "100%",
+              "hideOrdinal": true,
+              "headerBackButton": true,
+              "touchForward": true,
+              "radioButtonList": true,
+              "radioIdKey": "locale",
+              "primaryTextName": "language",
+              "secondaryTextName": "country",
+              "selectedValue": "${currentSecondaryLocales}",
+              "selectedValueKey": "locale",
+              "evaluatePrimaryText": true,
+              "headerBackButtonCommand": {
+                "type": "BackFlow"
+              },
+              "listItems": "${supportedSecondaryLocales}",
+              "primaryAction": [
+                {
+                  "when": "${currentSecondaryLocales != supportedSecondaryLocales[ordinal-1].locale}",
+                  "type": "SetValue",
+                  "componentId": "LanguagePickerPager",
+                  "sequencer": "pageChangeSequencer",
+                  "property": "newLocale",
+                  "value": {
+                    "primaryLocale": "${primaryLocale[0]}",
+                    "secondaryLocales": "${supportedSecondaryLocales[ordinal-1]}"
+                  }
+                },
+                {
+                  "type": "SetValue",
+                  "componentId": "LanguagePickerPager",
+                  "property": "localeDisplayString",
+                  "value": "${supportedSecondaryLocales[ordinal-1].locale != 'NONE' ?  primaryLocale[0].language + ' / ' + supportedSecondaryLocales[ordinal-1].language : primaryLocale[0].language}"
+                },
+                {
+                  "when": "${currentSecondaryLocales != supportedSecondaryLocales[ordinal-1].locale}",
+                  "sequencer": "pageChangeSequencer",
+                  "type": "LanguageMismatchFlow"
+                }
+              ]
+            },
+            {
+              "when": "${isPrimaryLanguagePicker}",
+              "id": "primaryLanguagePickerScreen",
+              "description": "Primary Language Picker",
+              "type": "SettingsPage",
+              "headerTitle": "${primaryLanguagePickerHeader}",
+              "showScrollBar": "${@viewportProfile == @hubLandscapeXSmall ? false : true}",
+              "headerBackButtonCommand": {
+                "type": "BackFlow"
+              },
+              "bind": [
+                {
+                  "name": "selectedRadioButtonId",
+                  "type": "string",
+                  "description": "Custom selectedRadioButtonId for Primary Language Radio Group",
+                  "value": "${currentPrimaryLocale}"
+                }
+              ],
+              "items": [
+                {
+                  "type": "Container",
+                  "grow": 1,
+                  "paddingLeft": "@HorizontalPadding",
+                  "paddingRight": "@HorizontalPadding",
+                  "items": [
+                    {
+                      "type": "SettingsText",
+                      "paddingTop": "@VerticalPadding",
+                      "paddingBottom": "@VerticalPadding",
+                      "text": "${primaryLanguagePickerSubtext}",
+                      "style": "${descriptionStyle ? descriptionStyle : 'defaultDescriptionStyle'}"
+                    },
+                    {
+                      "type": "SettingsText",
+                      "paddingTop": "@VerticalPadding",
+                      "paddingBottom": "@VerticalPadding",
+                      "text": "${primaryLanguagePickerSupportedOptionSubtitle}",
+                      "style": "${subtitleStyle ? subtitleStyle : 'defaultSubtitleStyle'}"
+                    }
+                  ]
+                },
+                {
+                  "type": "Container",
+                  "data": "${recommendedPrimaryLocales}",
+                  "numbered": true,
+                  "grow": 1,
+                  "items": [
+                    {
+                      "type": "SettingsRadioListItem",
+                      "primaryText": "${data.language}",
+                      "secondaryText": "${data.country}",
+                      "radioButtonList": "${data.radioButtonList ? data.radioButtonList : radioButtonList}",
+                      "radioButtonId": "${data.locale}",
+                      "selected": "${currentPrimaryLocale == data.locale}",
+                      "primaryAction": [
+                        {
+                          "when": "${currentPrimaryLocale != recommendedPrimaryLocales[ordinal-1].locale}",
+                          "type": "SetValue",
+                          "componentId": "LanguagePickerPager",
+                          "sequencer": "pageChangeSequencer",
+                          "property": "newLocale",
+                          "value": {
+                            "primaryLocale": "${recommendedPrimaryLocales[ordinal-1]}"
+                          }
+                        },
+                        {
+                          "type": "SetValue",
+                          "componentId": "LanguagePickerPager",
+                          "property": "localeDisplayString",
+                          "value": "${recommendedPrimaryLocales[ordinal-1].language}"
+                        },
+                        {
+                          "when": "${currentPrimaryLocale!= recommendedPrimaryLocales[ordinal-1].locale}",
+                          "sequencer": "pageChangeSequencer",
+                          "type": "LanguageMismatchFlow"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Container",
+                  "grow": 1,
+                  "paddingLeft": "@HorizontalPadding",
+                  "paddingRight": "@HorizontalPadding",
+                  "items": [
+                    {
+                      "type": "SettingsText",
+                      "paddingTop": "@VerticalPadding",
+                      "paddingBottom": "@VerticalPadding",
+                      "text": "${primaryLanguagePickerMoreOptionsTitle}",
+                      "style": "${subtitleStyle ? subtitleStyle : 'defaultSubtitleStyle'}"
+                    },
+                    {
+                      "type": "SettingsText",
+                      "paddingTop": "@VerticalPadding",
+                      "paddingBottom": "@VerticalPadding",
+                      "text": "${primaryLanguagePickerMoreOptionsSubtext}",
+                      "style": "${descriptionStyle ? descriptionStyle : 'defaultDescriptionStyle'}"
+                    }
+                  ]
+                },
+                {
+                  "type": "Container",
+                  "data": "${additionalPrimaryLocales}",
+                  "numbered": true,
+                  "grow": 1,
+                  "items": [
+                    {
+                      "type": "SettingsRadioListItem",
+                      "primaryText": "${data.language}",
+                      "secondaryText": "${data.country}",
+                      "radioButtonList": "${data.radioButtonList ? data.radioButtonList : radioButtonList}",
+                      "radioButtonId": "${data.locale}",
+                      "selected": "${currentPrimaryLocale == data.locale}",
+                      "primaryAction": [
+                        {
+                          "when": "${currentPrimaryLocale != additionalPrimaryLocales[ordinal-1].locale}",
+                          "type": "SetValue",
+                          "componentId": "LanguagePickerPager",
+                          "sequencer": "pageChangeSequencer",
+                          "property": "newLocale",
+                          "value": {
+                            "primaryLocale": "${additionalPrimaryLocales[ordinal-1]}"
+                          }
+                        },
+                        {
+                          "type": "SetValue",
+                          "componentId": "LanguagePickerPager",
+                          "property": "localeDisplayString",
+                          "value": "${additionalPrimaryLocales[ordinal-1].language}"
+                        },
+                        {
+                          "when": "${currentPrimaryLocale != additionalPrimaryLocales[ordinal-1].locale}",
+                          "sequencer": "pageChangeSequencer",
+                          "type": "LanguageMismatchFlow"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SettingsProgressDotsScreen",
+              "id": "LanguagePickerLoadingScreen",
+              "loadingMessage": "${loadingText}"
+            },
+            {
+              "type": "ConfirmationDialog",
+              "title": "${languageMismatchHeader}",
+              "description": "${eval(languageMismatchBody)}",
+              "okPrompt": "${okText}",
+              "cancelPrompt": "${cancelText}",
+              "onOkAction": {
+                "type": "checkRAWarningFlow"
+              },
+              "onCancelAction": {
+                "type": "CommonCancelFlow"
+              }
+            },
+            {
+              "when": "${!isPrimaryLanguagePicker}",
+              "type": "ConfirmationDialog",
+              "title": "${localeDisplayString}",
+              "description": "${eval(dualLocaleConfirmationText)}",
+              "okPrompt": "${okText}",
+              "cancelPrompt": "${cancelText}",
+              "onOkAction": {
+                "type": "SetPage",
+                "componentId": "LanguagePickerPager",
+                "sequencer": "pageChangeSequencer",
+                "position": "absolute",
+                "description": "Goto download confrmation screen",
+                "value": 4
+              },
+              "onCancelAction": {
+                "type": "CommonCancelFlow"
+              }
+            },
+            {
+              "type": "ConfirmationDialog",
+              "title": "${showRAWarning ? alexaPlusWarningTitle : changeLanguageTitle}",
+              "description": "${showRAWarning ? alexaPlusWarningDescription : changeDescriptionTitle}",
+              "okPrompt": "${showRAWarning ? changeLanguageButtonText : okText}",
+              "cancelPrompt": "${cancelText}",
+              "onOkAction": [
+                {
+                  "when": "${isPointguardEnabled}",
+                  "type": "SetValue",
+                  "componentId": "LanguagePickerPager",
+                  "sequencer": "pageChangeSequencer",
+                  "property": "downloadInProgress",
+                  "value": true
+                },
+                {
+                  "type": "SetPage",
+                  "componentId": "LanguagePickerPager",
+                  "sequencer": "pageChangeSequencer",
+                  "position": "absolute",
+                  "description": "Goto loading screen while we wait for locale set result",
+                  "value": -2
+                },
+                {
+                  "type": "Settings:Set",
+                  "name": "setLocale",
+                  "value": {
+                    "primaryLocale": "${newLocale.primaryLocale.locale}",
+                    "secondaryLocales": "${newLocale.secondaryLocales.locale}"
+                  }
+                },
+                {
+                  "type": "Navigation:UpdateTimeoutPolicy",
+                  "timeoutPolicy": "progressDots"
+                }
+              ],
+              "onCancelAction": {
+                "type": "CommonCancelFlow"
+              }
+            },
+            {
+              "type": "SettingsProgressDotsScreen",
+              "id": "LanguagePickerDownloadingScreen",
+              "loadingMessage": "${downloadingText}"
+            },
+            {
+              "type": "ConfirmationDialog",
+              "title": "${downloadErrorTitle}",
+              "description": "${failureDescription}",
+              "okPrompt": "${okText}",
+              "noCancel": true,
+              "onOkAction": [
+                {
+                  "type": "CommonCancelFlow"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "Settings:OnSettingUpdated": [
+    {
+      "sequencer": "${event.name}",
+      "when": "${event.name == 'primaryLocale' && event.SettingEventName == 'localeChanged'}",
+      "description": "Currently, there is no difference between primaryLocale and secondaryLocale event",
+      "type": "Sequential",
+      "commands": [
+        {
+          "type": "SetValue",
+          "description": "Resetting new Locale variable",
+          "componentId": "LanguagePickerPager",
+          "property": "newLocale",
+          "value": {}
+        },
+        {
+          "description": "Goto Primary/Secondary Language Picker",
+          "sequencer": "pageChangeSequencer",
+          "type": "SetPage",
+          "componentId": "LanguagePickerPager",
+          "position": "absolute",
+          "value": 0
+        },
+        {
+          "type": "Navigation:UpdateTimeoutPolicy",
+          "timeoutPolicy": "default"
+        },
+        {
+          "when": "${isPointguardEnabled}",
+          "type": "SetValue",
+          "componentId": "LanguagePickerPager",
+          "sequencer": "pageChangeSequencer",
+          "property": "downloadInProgress",
+          "value": false
+        },
+        {
+          "type": "Navigation:RenderDocument",
+          "document": "${backstackId}-screen.json",
+          "data_source": "common-language-picker-screen-data.json"
+        }
+      ]
+    },
+    {
+      "when": "${event.name == 'isLanguageMismatch'}",
+      "description": "Handle LanguageMismatch Events",
+      "type": "Sequential",
+      "commands": [
+        {
+          "when": "${value == true}",
+          "description": "Goto Language Mismatch Screen",
+          "sequencer": "pageChangeSequencer",
+          "type": "SetPage",
+          "componentId": "LanguagePickerPager",
+          "position": "absolute",
+          "value": 2
+        },
+        {
+          "when": "${value == false}",
+          "description": "No Language Mismatch - Check RA Warning",
+          "type": "checkRAWarningFlow"
+        },
+        {
+          "type": "Navigation:UpdateTimeoutPolicy",
+          "timeoutPolicy": "default"
+        }
+      ]
+    }
+  ],
+  "Settings:OnSettingUpdateFailed": [
+    {
+      "sequencer": "${event.name}",
+      "when": "${isPointguardEnabled && event.SettingEventName == 'requestedLocaleChangeFailed'}",
+      "description": "Requested Locale change failure event",
+      "type": "Sequential",
+      "commands": [
+        {
+          "type": "goToDownloadErrorScreen"
+        }
+      ]
+    },
+    {
+      "sequencer": "${event.name}",
+      "when": "${backstackId == 'primary-language-picker' && event.name == 'primaryLocale' && event.SettingEventName == 'localeChangeFailed' && newLocale.primaryLocale.locale == event.value[0].locale}",
+      "description": "Primary Locale change failure event",
+      "type": "Sequential",
+      "commands": [
+        {
+          "type": "goToDownloadErrorScreen"
+        }
+      ]
+    },
+    {
+      "sequencer": "${event.name}",
+      "when": "${backstackId == 'additional-language-picker' && event.name == 'secondaryLocales' && event.SettingEventName == 'localeChangeFailed' && newLocale.secondaryLocales.locale == event.value[0].locale}",
+      "description": "Secondary Locale change failure event",
+      "type": "Sequential",
+      "commands": [
+        {
+          "type": "goToDownloadErrorScreen"
+        }
+      ]
+    }
+  ]
+}

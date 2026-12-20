@@ -1,0 +1,10 @@
+{
+    "requests": [
+        {
+            "requestId": "GoldenPathSetup",
+            "url": {
+                "US": "https://alexa.amazon.com/nexus/v1/graphql"
+            }
+        }
+    ]
+}

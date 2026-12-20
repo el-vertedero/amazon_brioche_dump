@@ -1,0 +1,414 @@
+{
+    "type": "APL",
+    "version": "1.7",
+    "import": [
+        {
+            "name": "quickLaunchIcon",
+            "version": "1.0.0",
+            "source": "file:///usr/share/systemui/shortcuts/quickLaunchIcon.json"
+        }
+    ],
+    "resources": [
+        {
+            "description": "Public resource definitions for numbers",
+            "strings": {
+                "dnd_off_icon_name": "dnd_off"
+            }
+        },
+        {
+            "when": "${@viewportProfile == @hubLandscapeXSmall}",
+            "description": "Public resource definitions for numbers",
+            "strings": {
+                "dnd_off_icon_name": "dnd_on"
+            }
+        }
+    ],
+    "commands": {
+        "sendNavigationAlarmEvent": {
+            "parameters": [
+                {
+                    "name": "timeZone",
+                    "description": "current device timezone",
+                    "type": "string"
+                }
+            ],
+            "command": [
+                {
+                    "type": "Navigation:SendEvent",
+                    "event": {
+                        "header": {
+                            "namespace": "NotificationsApp",
+                            "name": "ListNotification"
+                        },
+                        "payload": {
+                            "notificationType": "ALARM",
+                            "dateTimeZoneId": "${timeZone}"
+                        }
+                    },
+                    "touchUplData": {
+                        "activityName": "SystemUIActivity",
+                        "interactionLabel": "SystemUI_LaunchAlarms",
+                        "epochInMillis": "${utcTime}"
+                    }
+                }
+            ]
+        }
+    },
+    "layouts": {
+        "alarm": {
+            "parameters": [
+                {
+                    "name": "timeZone",
+                    "description": "current device timezone",
+                    "type": "string"
+                }
+            ],
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "alarm",
+                "btnText": "${strings.alarms_label}",
+                "primaryAction": [
+                    {
+                        "when": "${isNetworkConnected}",
+                        "type": "sendNavigationAlarmEvent",
+                        "timeZone": "${timeZone}"
+                    },
+                    {
+                        "when": "${!isNetworkConnected}",
+                        "type": "Settings:Set",
+                        "name": "alarmsLocalListPage",
+                        "value": "ListAlarms"
+                    },
+                    {
+                        "type": "MetricsRecorder:RecordCounterMetrics",
+                        "metricName": "${isNetworkConnected ? 'ALARM_LAUNCH_COUNT' : 'OFFLINE_ALARM_LAUNCH_COUNT'}",
+                        "metricSourceName": "INGRESS_COUNTER"
+                    },
+                    {
+                        "type": "Finish"
+                    }
+                ]
+            }
+        },
+        "brightness": {
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "brightness",
+                "counterMetricName": "BRIGHTNESS_LAUNCH_COUNT",
+                "btnText": "${strings.brightness_label}",
+                "launchUrl": "os://settings?navigateTo=Brightness"
+            }
+        },
+        "comms": {
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "comms",
+                "counterMetricName": "COMMS_LAUNCH_COUNT",
+                "interactionLabel": "SystemUI_LaunchComms",
+                "btnText": "${strings.communication_label}",
+                "skillEvent": {
+                    "header": {
+                        "name": "FetchCommsOptionsEvent",
+                        "namespace": "DeviceMessaging"
+                    },
+                    "payload": {}
+                }
+            }
+        },
+        "dnd_off": {
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "@dnd_off_icon_name",
+                "iconRole": "switch",
+                "iconSelected": false,
+                "counterMetricName": "DND_LAUNCH_COUNT",
+                "btnText": "${strings.dnd_label}",
+                "primaryAction": [
+                    {
+                        "type": "Settings:Set",
+                        "name": "DoNotDisturb",
+                        "value": 1
+                    },
+                    {
+                        "type": "MetricsRecorder:RecordCounterMetrics",
+                        "metricName": "${counterMetricName}",
+                        "metricSourceName": "INGRESS_COUNTER"
+                    },
+                    {
+                        "type": "Finish",
+                        "delay": 700
+                    }
+                ]
+            }
+        },
+        "dnd_on": {
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "dnd_on",
+                "iconRole": "switch",
+                "iconSelected": true,
+                "counterMetricName": "DND_LAUNCH_COUNT",
+                "btnText": "${strings.dnd_label}",
+                "customContainedTheme": "iconButtonDndOnContainedTheme",
+                "customIconTheme": "iconDndOnTheme",
+                "primaryAction": [
+                    {
+                        "type": "Settings:Set",
+                        "name": "DoNotDisturb",
+                        "value": 0
+                    },
+                    {
+                        "type": "MetricsRecorder:RecordCounterMetrics",
+                        "metricName": "${counterMetricName}",
+                        "metricSourceName": "INGRESS_COUNTER"
+                    }
+                ]
+            }
+        },
+        "home": {
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "home",
+                "counterMetricName": "HOME_LAUNCH_COUNT",
+                "btnText": "${strings.home_label}",
+                "launchUrl": "orpheus://com.amazon.homelauncher.main"
+            }
+        },
+        "music": {
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "music",
+                "counterMetricName": "MUSIC_LAUNCH_COUNT",
+                "interactionLabel": "SystemUI_LaunchMusic",
+                "btnText": "${strings.music_label}",
+                "skillEvent": {
+                    "header": {
+                        "name": "listItemEvent",
+                        "namespace": "ListRenderer",
+                        "payloadVersion": "1",
+                        "interactionId": "amzn1.1.Domain:Application:Music#LRID#d8027e4f-a714-4778-8420-7d691170a6e1.CSM_10b6988b-af4a-4446-b77f-a7833384082d_1632509813966",
+                        "messageId": "amzn1.1.Domain:Application:Music#LRID#d8027e4f-a714-4778-8420-7d691170a6e1.CSM_10b6988b-af4a-4446-b77f-a7833384082d_1632509813966"
+                    },
+                    "payload": {
+                        "eventType": "ElementSelected",
+                        "eventPayload": {
+                            "id": "ShowLandingPage",
+                            "eventSource": "DiscoveryPanel"
+                        },
+                        "listItem": {
+                            "ordinal": 0,
+                            "listItemPayload": {},
+                            "listItemIdentifier": ""
+                        },
+                        "listToken": "amzn1.as-lt.v1.Domain:Application:Music#LRID#d8027e4f-a714-4778-8420-7d691170a6e1"
+                    }
+                }
+            }
+        },
+        "notifications": {
+            "parameters": [
+                {
+                    "name": "locale",
+                    "description": "current device locale",
+                    "default": "${environment.lang}",
+                    "type": "string"
+                }
+            ],
+            "items": [
+                {
+                    "type": "quickLaunchIcon",
+                    "iconName": "notifications",
+                    "counterMetricName": "NOTIFICATIONS_LAUNCH_COUNT",
+                    "interactionLabel": "SystemUI_LaunchNotifications",
+                    "btnText": "${strings.notification_label}",
+                    "skillEvent": {
+                        "header": {
+                            "namespace": "AlexaNotifications",
+                            "name": "NotificationSummaryTapped"
+                        },
+                        "payload": {
+                            "locale": "${locale}"
+                        }
+                    }
+                }
+            ]
+        },
+        "routines": {
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "routines",
+                "counterMetricName": "ROUTINES_LAUNCH_COUNT",
+                "interactionLabel": "SystemUI_LaunchRoutines",
+                "btnText": "${strings.routines_label}",
+                "skillEvent": {
+                    "header": {
+                        "namespace": "Alexa.Skill.Connections",
+                        "name": "StartConnection"
+                    },
+                    "payload": {
+                        "uri": "connection://AMAZON.ColdLaunch/1/?provider=amzn1.ask.skill.e354dc47-ca8d-4d13-b098-d6194e6ec54f",
+                        "requesterId": "amzn1.ask.skill.a2ae1592-41ef-44ae-bb3b-def74d8b5a26",
+                        "onCompletion": "SEND_ERRORS_ONLY"
+                    }
+                }
+            }
+        },
+        "settings": {
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "settings",
+                "counterMetricName": "SETTINGS_LAUNCH_COUNT",
+                "btnText": "${strings.settings_label}",
+                "launchUrl": "os://settings"
+            }
+        },
+        "smarthome": {
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "smart_home",
+                "counterMetricName": "SMARTHOME_LAUNCH_COUNT",
+                "interactionLabel": "SystemUI_LaunchSmartHome",
+                "btnText": "${strings.smart_home_label}",
+                "skillEvent": {
+                    "header": {
+                        "namespace": "Alexa.Skill.Connections",
+                        "name": "StartConnection"
+                    },
+                    "payload": {
+                        "uri": "connection://AMAZON.ColdLaunch/1/?provider=amzn1.ask.skill.a2ae1592-41ef-44ae-bb3b-def74d8b5a26",
+                        "requesterId": "amzn1.ask.skill.e354dc47-ca8d-4d13-b098-d6194e6ec54f",
+                        "onCompletion": "SEND_ERRORS_ONLY"
+                    }
+                }
+            }
+        },
+        "video": {
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "video",
+                "counterMetricName": "VIDEO_LAUNCH_COUNT",
+                "interactionLabel": "SystemUI_LaunchVideo",
+                "btnText": "${strings.video_label}",
+                "skillEvent": {
+                    "header": {
+                        "name": "listItemEvent",
+                        "namespace": "ListRenderer",
+                        "payloadVersion": "1",
+                        "interactionId": "amzn1.1.Domain:Application:Video#LRID#d8027e4f-a714-4778-8420-7d691170a6e1.CSM_10b6988b-af4a-4446-b77f-a7833384082d_1632509813966",
+                        "messageId": "amzn1.1.Domain:Application:Video#LRID#d8027e4f-a714-4778-8420-7d691170a6e1.CSM_10b6988b-af4a-4446-b77f-a7833384082d_1632509813966"
+                    },
+                    "payload": {
+                        "eventType": "ElementSelected",
+                        "eventPayload": {
+                            "id": "ShowLandingPage",
+                            "eventSource": "DiscoveryPanel"
+                        },
+                        "listItem": {
+                            "ordinal": 0,
+                            "listItemPayload": {},
+                            "listItemIdentifier": ""
+                        },
+                        "listToken": "amzn1.as-lt.v1.Domain:Application:Video#LRID#d8027e4f-a714-4778-8420-7d691170a6e1"
+                    }
+                }
+            }
+        },
+        "amazonKids": {
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "amazon_kids",
+                "counterMetricName": "AMAZONKIDS_LAUNCH_COUNT",
+                "interactionLabel": "SystemUI_LaunchAmazonKids",
+                "btnText": "${strings.amazon_kids_label}",
+                "skillEvent": {
+                    "header": {
+                        "namespace": "Alexa.Skill.Connections",
+                        "name": "StartConnection"
+                    },
+                    "payload": {
+                        "uri": "connection://amzn1.ask.skill.5eba5c3e-e271-48a3-bd96-2df2b4f52734.GeneralLaunchTask/1/?provider=amzn1.ask.skill.5eba5c3e-e271-48a3-bd96-2df2b4f52734",
+                        "requesterId": "amzn1.ask.skill.8ecbf1f7-6c9e-40e9-b760-760273fe73cd",
+                        "onCompletion": "SEND_ERRORS_ONLY",
+                        "input": {
+                            "requestSourceType": "MM_ICON"
+                        }
+                    }
+                }
+            }
+        },
+        "activeMediaOff": {
+            "bind": [
+                {
+                    "name": "activeMediaLrPresentationAndWindowName",
+                    "description": "For ADMKNMEVNL158 device Type we open Active Media in partial screen and in other devices it is full screen",
+                    "value": "${Settings['deviceTypeId'] == ADMKNMEVNL158_deviceTypeId ? 'partialPanelAMLPresentation.tpl&&windowId=MMPartialScreen_1' : 'amlPresentation.tpl'}"
+                }
+            ],
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "active_media_off",
+                "btnText": "${strings.active_media_off_label}",
+                "counterMetricName": "ACTIVE_MEDIA_LAUNCH_COUNT",
+                "interactionLabel": "SystemUI_LaunchActiveMedia",
+                "packageUri": "orpheus://com.amazon.arol.lr?package=package://amzn1.ask.skill.c22b56dd-a1a5-4a46-b0db-d97adaa4ba80_live/ActiveMediaList/presentations/${activeMediaLrPresentationAndWindowName}",
+                "skillEvent": {
+                    "header": {
+                        "namespace": "Alexa.Skill.Connections",
+                        "name": "StartConnection"
+                    },
+                    "payload": {
+                        "uri": "connection://amzn1.ask.skill.c22b56dd-a1a5-4a46-b0db-d97adaa4ba80.LaunchActiveMediaList/1/?provider=amzn1.ask.skill.c22b56dd-a1a5-4a46-b0db-d97adaa4ba80",
+                        "requesterId": "Domain:Application:Music",
+                        "onCompletion": "SEND_ERRORS_ONLY"
+                    }
+                }
+            }
+        },
+        "activeMediaOn": {
+            "bind": [
+                {
+                    "name": "activeMediaLrPresentationAndWindowName",
+                    "description": "For ADMKNMEVNL158 device Type we open Active Media in partial screen and in other devices it is full screen",
+                    "value": "${Settings['deviceTypeId'] == ADMKNMEVNL158_deviceTypeId ? 'partialPanelAMLPresentation.tpl&&windowId=MMPartialScreen_1' : 'amlPresentation.tpl'}"
+                }
+            ],
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "active_media_on",
+                "btnText": "${strings.active_media_label}",
+                "counterMetricName": "ACTIVE_MEDIA_LAUNCH_COUNT",
+                "interactionLabel": "SystemUI_LaunchActiveMedia",
+                "packageUri": "orpheus://com.amazon.arol.lr?package=package://amzn1.ask.skill.c22b56dd-a1a5-4a46-b0db-d97adaa4ba80_live/ActiveMediaList/presentations/${activeMediaLrPresentationAndWindowName}",
+                "skillEvent": {
+                    "header": {
+                        "namespace": "Alexa.Skill.Connections",
+                        "name": "StartConnection"
+                    },
+                    "payload": {
+                        "uri": "connection://amzn1.ask.skill.c22b56dd-a1a5-4a46-b0db-d97adaa4ba80.LaunchActiveMediaList/1/?provider=amzn1.ask.skill.c22b56dd-a1a5-4a46-b0db-d97adaa4ba80",
+                        "requesterId": "Domain:Application:Music",
+                        "onCompletion": "SEND_ERRORS_ONLY"
+                    }
+                }
+            }
+        },
+        "photoFrame": {
+            "item": {
+                "type": "quickLaunchIcon",
+                "iconName": "photo_frame",
+                "counterMetricName": "PHOTOFRAME_LAUNCH_COUNT",
+                "interactionLabel": "SystemUI_LaunchPhotoFrame",
+                "btnText": "${strings.photo_frame_label}",
+                "skillEvent": {
+                    "header": {
+                        "namespace": "Photos",
+                        "name": "FrameViewIngressTap"
+                    },
+                    "payload": {
+                        "location": "SysTray"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,187 @@
+{
+  "deeplyNestedSettings": [
+    {
+      "screenId": "freeTimeLockScreen",
+      "document": "freetime-lock-screen.json",
+      "data_source": "freetime-lock-screen-data.json",
+      "supportsExtension": true
+    },
+    {
+      "screenId": "CaptivePortal",
+      "document": "captivePortal-doc.json",
+      "data_source": "captivePortal-data.json",
+      "supportsExtension": true
+    },
+    {
+      "screenId": "NetworkReauth",
+      "document": "network-reauth-doc.json",
+      "data_source": "network-reauth-data.json",
+      "supportsExtension": true
+    },
+    {
+      "screenId": "Captioning",
+      "document": "captioning-doc.json",
+      "data_source": "captioning-data.json",
+      "supportsExtension": true
+    }
+  ],
+  "topLevelSettings": [
+    {
+      "primaryText": "Bluetooth",
+      "secondaryText": "${btProperties.pairedDevicesCount > 0?'${btProperties.pairedDevicesCount} paired':'No connected device'}",
+      "supportsExtension": true,
+      "document": "bluetooth-doc.json",
+      "data_source": "bluetooth-data.json",
+      "position": 0,
+      "screenId": "Bluetooth"
+    },
+    {
+      "primaryText": "Network",
+      "secondaryText": "${networkProperties.networkConnectionStatus}",
+      "supportsExtension": true,
+      "document": "network-doc.json",
+      "data_source": "network-data.json",
+      "position": 1,
+      "screenId": "Network"
+    },
+    {
+      "primaryText": "Your Profile & Family",
+      "supportsExtension": true,
+      "event": {
+        "header": {
+          "namespace": "Alexa.Identity.Enrollment",
+          "name": "Report"
+        },
+        "payload": {
+          "activity": "SETTINGS",
+          "trigger": "START_EXPERIENCE"
+        }
+      }
+    },
+    {
+      "primaryText": "Do Not Disturb",
+      "supportsExtension": true,
+      "document": "dnd.json",
+      "data_source": "dnd-data.json",
+      "position": 2,
+      "screenId": "DND"
+    },
+    {
+      "primaryText": "Display & Brightness",
+      "supportsExtension": true,
+      "document": "display-brightness-doc.json",
+      "data_source": "display-brightness-data.json",
+      "position": 3,
+      "screenId": "Brightness"
+    },
+    {
+      "primaryText": "Appearance",
+      "supportsExtension": true,
+      "document": "appearance-doc.json",
+      "data_source": "appearance-data.json",
+      "screenId": "Appearance"
+    },
+    {
+      "primaryText": "@amazon_kids_page_title",
+      "supportsExtension": true,
+      "document": "amazon-kids-doc.json",
+      "data_source": "amazon-kids-data.json",
+      "screenId": "AmazonKids"
+    },
+    {
+      "primaryText": "Home & Clock",
+      "supportsExtension": true,
+      "document": "home-clock.json",
+      "data_source": "home-clock-data.json",
+      "screenId": "HomeClock"
+    },
+    {
+      "primaryText": "Sounds",
+      "supportsExtension": true,
+      "document": "SoundsScreen.json",
+      "data_source": "sound-data.json"
+    },
+    {
+      "primaryText": "Camera",
+      "supportsExtension": true,
+      "document": "camera-doc.json",
+      "data_source": "camera-data.json",
+      "position": 6,
+      "screenId": "Camera"
+    },
+    {
+      "primaryText": "Communication",
+      "supportsExtension": true,
+      "document": "communication.json",
+      "data_source": "communication-data.json",
+      "screenId": "Communication"
+    },
+    {
+      "primaryText": "@device_page_title",
+      "supportsExtension": true,
+      "document": "device-options.json",
+      "data_source": "device-options-data.json",
+      "screenId": "DeviceOptions"
+    },
+    {
+      "primaryText": "Restrict Access",
+      "supportsExtension": true,
+      "document": "restrict-access-doc.json",
+      "data_source": "restrict-access-data.json",
+      "screenId": "RestrictAccess"
+    },
+    {
+      "primaryText": "Calendar",
+      "supportsExtension": true,
+      "event": {
+        "header": {
+          "namespace": "Calendar",
+          "name": "CalendarAndEmailSettingTap"
+        },
+        "payload": {}
+      }
+    },
+    {
+      "primaryText": "Things to try",
+      "supportsExtension": true,
+      "event": {
+        "header": {
+          "namespace": "KnightHomeThingsToTry",
+          "name": "DiscoverAlexaFeatureIntent"
+        },
+        "payload": {
+          "hintId": ""
+        }
+      }
+    },
+    {
+      "primaryText": "Data Collection Tool",
+      "supportsApplicationLaunch": true,
+      "launchURI": "orpheus://com.amazon.cvdata.peytodc.main"
+    },
+    {
+      "primaryText": "Computer Vision Debug Tool",
+      "supportsApplicationLaunch": true,
+      "launchURI": "orpheus://com.amazon.cvdata.peytodc.debug"
+    },
+    {
+      "primaryText": "@help_label",
+      "supportsApplicationLaunch": true,
+      "launchURI": "orpheus://com.amazon.csapp.main"
+    },
+    {
+      "primaryText": "Accessibility",
+      "supportsExtension": true,
+      "document": "accessibility-screen.json",
+      "data_source": "accessibility-data.json",
+      "screenId": "Accessibility"
+    },
+    {
+      "primaryText": "Legal & Compliance",
+      "supportsExtension": true,
+      "document": "legal-compliance.json",
+      "data_source": "legal-compliance-data.json",
+      "screenId": "Compliance"
+    }
+  ]
+}

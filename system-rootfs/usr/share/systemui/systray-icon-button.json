@@ -1,0 +1,406 @@
+{
+    "type": "APL",
+    "version": "1.6",
+    "export": {
+        "layouts": [
+            {
+                "name": "SystrayIconButton",
+                "description": "Forked from AlexaIconButton Component and uses some of the logic from AlexaIcon"
+            }
+        ]
+    },
+    "resources": [
+        {
+            "description": "Resource definition for icon buttons background shape",
+            "dimensions": {
+                "iconButtonBorderRadius": 9999
+            }
+        },
+        {
+            "description": "Public resource definitions for icon button background colors - theme dark",
+            "colors": {
+                "iconButtonBackgroundThemeDark": "rgba(${@colorComponent}, .2)",
+                "iconButtonBackgroundPressedThemeDark": "rgba(${@colorComponent}, .3)",
+                "iconButtonBackgroundFocusedThemeDark": "rgba(${@colorComponent}, 0)",
+                "iconButtonBackgroundDisabledThemeDark": "rgba(${@colorComponent}, .2)"
+            }
+        },
+        {
+            "when": "${@viewportProfile == @hubLandscapeXSmall}",
+            "description": "Public resource definitions for icon button background colors - theme dark",
+            "colors": {
+                "iconButtonBackgroundThemeDark": "rgba(30, 34, 34, 1)",
+                "iconButtonBackgroundPressedThemeDark": "rgba(250, 250, 250, 0.3)",
+                "iconButtonBackgroundFocusedThemeDark": "rgba(30, 34, 34, 0)",
+                "iconButtonBackgroundDisabledThemeDark": "rgba(30, 34, 34, .2)"
+            }
+        },
+        {
+            "description": "Public resource definitions for icon button background colors - theme light",
+            "colors": {
+                "iconButtonBackgroundThemeLight": "rgba(${@colorComponentReversed}, 0)",
+                "iconButtonBackgroundPressedThemeLight": "rgba(${@colorComponentReversed}, .5)",
+                "iconButtonBackgroundFocusedThemeLight": "rgba(${@colorComponentReversed}, 1)",
+                "iconButtonBackgroundDisabledThemeLight": "rgba(${@colorComponentReversed}, 0)"
+            }
+        },
+        {
+            "description": "Public resource definitions for contained icon button background colors - theme dark",
+            "colors": {
+                "iconButtonContainedBackgroundThemeDark": "rgba(${@colorComponent}, .3)",
+                "iconButtonContainedBackgroundPressedThemeDark": "rgba(${@colorComponent}, .5)",
+                "iconButtonContainedBackgroundFocusedThemeDark": "rgba(${@colorComponent}, 1)",
+                "iconButtonContainedBackgroundDisabledThemeDark": "rgba(${@colorComponent}, ${@opacityDisabled})"
+            }
+        },
+        {
+            "description": "Public resource definitions for contained icon button background colors - theme light",
+            "colors": {
+                "iconButtonContainedBackgroundThemeLight": "rgba(${@colorComponentReversed}, .1)",
+                "iconButtonContainedBackgroundPressedThemeLight": "rgba(${@colorComponentReversed}, .5)",
+                "iconButtonContainedBackgroundFocusedThemeLight": "rgba(${@colorComponentReversed}, 1)",
+                "iconButtonContainedBackgroundDisabledThemeLight": "rgba(${@colorComponentReversed}, .1)"
+            }
+        }
+    ],
+    "styles": {
+        "iconButtonDarkTheme": {
+            "values": [
+                {
+                    "description": "Changed from iconButtonBackgroundThemeDark to iconButtonBackgroundDisabledThemeDark",
+                    "backgroundColor": "@iconButtonBackgroundThemeDark"
+                },
+                {
+                    "when": "${state.focused || state.hover}",
+                    "backgroundColor": "@iconButtonBackgroundFocusedThemeDark"
+                },
+                {
+                    "when": "${state.pressed}",
+                    "backgroundColor": "@iconButtonBackgroundPressedThemeDark"
+                },
+                {
+                    "when": "${state.disabled}",
+                    "backgroundColor": "@iconButtonContainedBackgroundThemeDark"
+                }
+            ]
+        },
+        "iconButtonLightTheme": {
+            "values": [
+                {
+                    "backgroundColor": "@iconButtonBackgroundThemeLight"
+                },
+                {
+                    "when": "${state.focused || state.hover}",
+                    "backgroundColor": "@iconButtonBackgroundFocusedThemeLight"
+                },
+                {
+                    "when": "${state.pressed}",
+                    "backgroundColor": "@iconButtonBackgroundPressedThemeLight"
+                },
+                {
+                    "when": "${state.disabled}",
+                    "backgroundColor": "@iconButtonBackgroundDisabledThemeLight"
+                }
+            ]
+        },
+        "iconDarkTheme": {
+            "values": [
+                {
+                    "fillColor": "@colorComponent",
+                    "fillOpacity": 1
+                },
+                {
+                    "when": "${state.focused || state.hover}",
+                    "fillColor": "@colorComponentReversed",
+                    "fillOpacity": 1
+                },
+                {
+                    "when": "${state.pressed}",
+                    "fillColor": "@colorComponent",
+                    "fillOpacity": 1
+                },
+                {
+                    "when": "${state.disabled}",
+                    "fillColor": "@colorComponent",
+                    "fillOpacity": "@opacityDisabled"
+                }
+            ]
+        },
+        "iconLightTheme": {
+            "values": [
+                {
+                    "fillColor": "@colorComponentReversed",
+                    "fillOpacity": 1
+                },
+                {
+                    "when": "${state.focused || state.hover}",
+                    "fillColor": "@colorComponent",
+                    "fillOpacity": 1
+                },
+                {
+                    "when": "${state.pressed}",
+                    "fillColor": "@colorComponentReversed",
+                    "fillOpacity": 1
+                },
+                {
+                    "when": "${state.disabled}",
+                    "fillColor": "@colorComponentReversed",
+                    "fillOpacity": "@opacityDisabled"
+                }
+            ]
+        },
+        "iconButtonDndOnContainedTheme": {
+            "values": [
+                {
+                    "backgroundColor": "white"
+                },
+                {
+                    "when": "${@viewportProfile == @hubLandscapeXSmall}",
+                    "backgroundColor": "${iconButtonBackgroundThemeDark}"
+                },
+                {
+                    "when": "${state.focused || state.hover}",
+                    "backgroundColor": "@colorComponentReversed"
+                },
+                {
+                    "when": "${state.pressed}",
+                    "backgroundColor": "@iconButtonBackgroundPressedThemeDark"
+                },
+                {
+                    "when": "${@viewportProfile == @hubLandscapeXSmall &&  state.pressed}",
+                    "backgroundColor": "rgba(250, 250, 250, 0.3)"
+                },
+                {
+                    "when": "${state.disabled}",
+                    "backgroundColor": "@colorComponentReversed"
+                }
+            ]
+        },
+        "iconDndOnTheme": {
+            "when": "${@viewportProfile == @hubLandscapeXSmall}",
+            "values": [
+                {
+                    "fillColor": "rgba(52, 85, 103, 1)",
+                    "fillOpacity": 1
+                },
+                {
+                    "when": "${@viewportProfile == @hubLandscapeXSmall}",
+                    "fillColor": "rgba(131, 86, 220, 1)",
+                    "fillOpacity": 1
+                },
+                {
+                    "when": "${state.focused || state.hover}",
+                    "fillColor": "@colorComponent",
+                    "fillOpacity": 1
+                },
+                {
+                    "when": "${state.pressed}",
+                    "fillColor": "rgba(52, 85, 103, 1)",
+                    "fillOpacity": 1
+                },
+                {
+                    "when": "${@viewportProfile == @hubLandscapeXSmall &&  state.pressed}",
+                    "fillColor": "rgba(250, 250, 250, 1)",
+                    "fillOpacity": 1
+                },
+                {
+                    "when": "${state.disabled}",
+                    "fillColor": "@colorComponentReversed",
+                    "fillOpacity": "@opacityDisabled"
+                }
+            ]
+        },
+        "iconButtonWifiOffContainedTheme": {
+            "values": [
+              {
+                "backgroundColor": "black"
+              }
+            ]
+          },
+          "iconWifiOffTheme": {
+            "values": [
+              {
+                "fillColor": "white",
+                "fillOpacity": 1
+              }
+            ]
+        }
+    },
+    "layouts": {
+        "SystrayIconButtonContainer": {
+            "parameters": [
+                "buttonSize",
+                "theme",
+                "buttonId",
+                "localIcon",
+                "iconName",
+                {
+                    "name": "customIconTheme",
+                    "description": "Will override Icon theme",
+                    "type": "string"
+                }
+            ],
+            "item": {
+                "type": "Container",
+                "height": "@maxHeight",
+                "width": "@maxWidth",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "inheritParentState": true,
+                "items": [
+                    {
+                        "type": "VectorGraphic",
+                        "when": "${iconName && iconName != ''}",
+                        "id": "${buttonId}_VectorGraphic",
+                        "width": "@halfWidth",
+                        "height": "@halfHeight",
+                        "align": "center",
+                        "scale": "best-fit",
+                        "source": "${localIcon ? 'file:///usr/share/systemui/icons/${iconName}.json' : 'https://arl.assets.apl-alexa.com/packages/alexa-icon/1.0.0/icons/ic_${iconName}.json'}",
+                        "style": "${(!customIconTheme || customIconTheme == '' || customIconTheme.length == 0) ? (theme == 'light' ? 'iconLightTheme' : 'iconDarkTheme') : customIconTheme}",
+                        "inheritParentState": true
+                    }
+                ]
+            }
+        },
+        "SystrayIconButton": {
+            "parameters": [
+                {
+                    "name": "theme",
+                    "description": "Colors will be swiched depending on the specified theme (light/dark). Defaults to dark theme.",
+                    "type": "string",
+                    "default": "dark"
+                },
+                {
+                    "name": "customContainedTheme",
+                    "description": "Will override frame contained theme",
+                    "type": "string"
+                },
+                {
+                    "name": "customIconTheme",
+                    "description": "Will override Icon theme",
+                    "type": "string"
+                },
+                {
+                    "name": "primaryAction",
+                    "description": "The command that is triggered when the button is selected.",
+                    "type": "any"
+                },
+                {
+                    "name": "accessibilityLabel",
+                    "description": "Voice over will read this string when the user selects this component.",
+                    "type": "string",
+                    "default": "accessibilityLabel"
+                },
+                {
+                    "name": "buttonSize",
+                    "description": "Size (height and width) of the icon button. Defaults to 72dp.",
+                    "type": "dimension",
+                    "default": "72dp"
+                },
+                {
+                    "name": "buttonStyle",
+                    "description": "The visual of the icon. Defaults to image, which only displays the icon. If contained, there will be a circle around the icon.",
+                    "type": "string",
+                    "default": "image"
+                },
+                {
+                    "name": "btnText",
+                    "description": "The Text that labels the icon button",
+                    "type": "string"
+                },
+                {
+                    "name": "entities",
+                    "description": "Array of entity data bind to this layout",
+                    "type": "any"
+                },
+                {
+                    "name": "buttonId",
+                    "description": "Unique identifier of an AlexaIconButton",
+                    "type": "string"
+                },
+                {
+                    "name": "localIcon",
+                    "description": "Whether to use local AVG resource. Customized after insufficient from alexa-icon",
+                    "type": "boolean",
+                    "default": "true"
+                },
+                {
+                    "name": "iconName",
+                    "description": "Name of the icon, such as ic_battery_low forked part from alexa-icon"
+                },
+                {
+                    "name": "iconDisabled",
+                    "type":"boolean"
+                },
+                {
+                    "name": "iconRole",
+                    "description": "Role of the icon which helps the screen reader to identy the usageHint",
+                    "type": "string",
+                    "default": "button"
+                },
+                {
+                    "name": "iconSelected",
+                    "description": "state of icon switch, indicates if the icon is checked or not",
+                    "type": "boolean",
+                    "default": false
+                },
+                {
+                  "name": "isNotificationBannerIcon",
+                  "description": "indicates if the icon is a part of notification banner",
+                  "type": "boolean",
+                  "default": false
+                }
+            ],
+            "item": {
+                "type": "TouchWrapper",
+                "minHeight": "@buttonAndTextContainerHeight",
+                "width": "@buttonAndTextContainerWidth",
+                "onPress": "${primaryAction}",
+                "accessibilityLabel": "${accessibilityLabel}",
+                "role": "${iconRole}",
+                "checked": "${iconSelected}",
+                "entities": "${entities}",
+                "disabled": "${iconDisabled}",
+                "item": {
+                    "type": "Container",
+                    "alignItems": "${isNotificationBannerIcon ? 'start' : 'center'}",
+                    "inheritParentState": true,
+                    "items": [
+                        {
+                            "type": "Frame",
+                            "id": "${buttonId}_StyleImage",
+                            "height": "${buttonSize}",
+                            "width": "${buttonSize}",
+                            "style": "${(!customContainedTheme || customContainedTheme == '') ? (theme == 'light' ? 'iconButtonLightTheme' : 'iconButtonDarkTheme') : customContainedTheme}",
+                            "borderRadius": "${@iconButtonBorderRadius}",
+                            "inheritParentState": true,
+                            "item": {
+                                "type": "SystrayIconButtonContainer",
+                                "buttonSize": "${buttonSize}",
+                                "iconName": "${iconName}",
+                                "customIconTheme": "${customIconTheme}",
+                                "theme": "${theme}",
+                                "buttonId": "${buttonId}",
+                                "localIcon": "${localIcon}"
+                            }
+                        },
+                        {
+                            "type": "Text",
+                            "text": "${btnText}",
+                            "width": "@buttonTextContainerWidth",
+                            "minHeight": "@buttonTextContainerHeight",
+                            "spacing": "@buttonTextContainerTopMargin",
+                            "fontStyle": "normal",
+                            "fontFamily": "@textFontFamily",
+                            "fontSize": "@buttonTextFontSize",
+                            "fontWeight": "@textFontWeight",
+                            "textAlign": "center",
+                            "maxLines": "@buttonTextMaxLines"
+                          }
+                    ]
+                }
+            }
+        }
+    }
+}

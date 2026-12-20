@@ -1,0 +1,312 @@
+{
+    "Accessibility.Captions.AlexaCaptions.enablement": {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "DISABLED",
+            "group": "accessibility",
+            "key": "AlexaCaptioningEnabled"
+        }
+    },
+    "cardsInteractionStatus": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "cardsInteractionStatus"
+        }
+    },
+    "deviceType": {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "",
+            "group": "device-info",
+            "key": "device-type-id",
+            "shouldCache": "true"
+        }
+    },
+    "deviceLocale": {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "",
+            "group": "configuration",
+            "key": "locale",
+            "shouldCache": "true"
+        }
+    },
+    "alsLocation": {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "",
+            "group": "oobe",
+            "key": "alsCountryCode",
+            "shouldCache": "true"
+        }
+    },
+    "AutoSleepToggle": {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "ENABLED",
+            "group": "presencedetection",
+            "key": "AutoSleepToggle"
+        }
+    },
+    "spotlightSettingIngress": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "spotlightSettingIngress"
+        }
+    },
+    "cardsValidUntil": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "cardsValidUntil"
+        }
+    },
+    "cardsValidUntil_": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "cardsValidUntil"
+        }
+    },
+    "cardsValidUntil_SpotlightCards": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "cardsValidUntil_SpotlightCards"
+        }
+    },
+    "cardsValidUntil_PremiumUpsellSpotlightCards": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "cardsValidUntil_PremiumUpsellSpotlightCards"
+        }
+    },
+    "cardsValidUntil_SpotlightCardsRA": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "cardsValidUntil_SpotlightCardsRA"
+        }
+    },
+    "cardsDone": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "cardsDone"
+        }
+    },
+    "cardsAutoLaunchCount": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": 0,
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "cardsAutoLaunchCount"
+        }
+    },
+    "cardsAutoLaunchCount_": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": 0,
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "cardsAutoLaunchCount"
+        }
+    },
+    "cardsAutoLaunchCount_SpotlightCards": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": 0,
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "cardsAutoLaunchCount_SpotlightCards"
+        }
+    },
+    "cardsAutoLaunchCount_PremiumUpsellSpotlightCards": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": 0,
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "cardsAutoLaunchCount_PremiumUpsellSpotlightCards"
+        }
+    },
+    "cardsAutoLaunchCount_SpotlightCardsRA": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": 0,
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "cardsAutoLaunchCount_SpotlightCardsRA"
+        }
+    },
+    "MapViewStatus": {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "",
+            "group": "settings",
+            "key": "MapViewStatus"
+        }
+    },
+    "GoldenPathSetup": {
+        "provider": {
+            "type": "dcs",
+            "defaultValue": "",
+            "group": "settings",
+            "key": "GoldenPathSetup"
+        }
+    },
+    "bundleSetupValidUntil": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "bundleSetupValidUntil"
+        }
+    },
+    "bundleSetupDone": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.spotlight_data",
+            "namespace": "smartHomeGuidedSetup",
+            "key": "bundleSetupDone"
+        }
+    },
+    "bundleSetupLaunched": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": false,
+            "region": "com.amazon.spotlight_data",
+            "namespace": "smartHomeGuidedSetup",
+            "key": "bundleSetupLaunched"
+        }
+    },
+    "spotlightHomeIngress": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.mm.settings_settings",
+            "namespace": "settings.spotlight",
+            "key": "spotlightHomeIngress"
+        }
+    },
+    "benefitsProvider": {
+        "provider": {
+            "type": "aipc",
+            "defaultValue": "{\"benefits\": []}",
+            "key": "persist.ra.banyan.benefits",
+            "UUID": "com.amazon.puffin"
+        }
+    },
+    "PremiumUpsellCardIsEnabled": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "amzn1.ask.skill.2dc62f97-a100-4035-bcef-e4f200476ec3_live",
+            "namespace": "banyan-hero-card-1",
+            "key": "isEnabled"
+        }
+    },
+    "PremiumUpsellFullscreenData": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "amzn1.ask.skill.2dc62f97-a100-4035-bcef-e4f200476ec3_live",
+            "namespace": "banyan-sub-generic-1",
+            "key": "cardData"
+        }
+    },
+    "PremiumUpsellFullscreenIsOneClickPurchase": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "amzn1.ask.skill.2dc62f97-a100-4035-bcef-e4f200476ec3_live",
+            "namespace": "banyan-sub-generic-1",
+            "key": "isOneClickPurchase"
+        }
+    },
+    "PremiumUpsellHeroCardData": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "amzn1.ask.skill.2dc62f97-a100-4035-bcef-e4f200476ec3_live",
+            "namespace": "banyan-hero-card-1",
+            "key": "cardData"
+        }
+    },
+    "premiumUpsellValidUntil": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.spotlight_data",
+            "namespace": "validity",
+            "key": "PremiumFullscreenUpsell"
+        }
+    },
+    "spotlightCardsValidUntil": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.spotlight_data",
+            "namespace": "validity",
+            "key": "SpotlightCards"
+        }
+    },
+    "PremiumFullScreenUpsellScheduleEnd": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.spotlight_data",
+            "namespace": "premiumUpsell",
+            "key": "fullScreenUpsellScheduleCompleted"
+        }
+    },
+    "PremiumFullScreenUpsellCxDismissed": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.spotlight_data",
+            "namespace": "premiumUpsell",
+            "key": "fullScreenUpsellCxDismissed"
+        }
+    },
+    "PremiumUpsellCardsCxDismissed": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.spotlight_data",
+            "namespace": "premiumUpsell",
+            "key": "cardsUpsellCxDismissed"
+        }
+    },
+    "spotlightDataSyncValidUntil": {
+        "provider": {
+            "type": "ds",
+            "defaultValue": "",
+            "region": "com.amazon.spotlight_data",
+            "namespace": "premiumUpsell",
+            "key": "dataSyncValidUntil"
+        }
+    }
+}

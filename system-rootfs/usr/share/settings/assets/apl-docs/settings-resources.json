@@ -1,0 +1,600 @@
+{
+  "type": "APL",
+  "version": "2024.2",
+  "styles": {
+    "backButtonPressStyle": {
+      "values": [
+        {
+          "backgroundColor": "@backplateFillColor"
+        },
+        {
+          "when": "${state.pressed}",
+          "backgroundColor": "@backplatePressedColor"
+        }
+      ]
+    },
+    "circularBackButtonPressStyle": {
+      "description": "Back button plate on the round CircularSettingsPage, per the Figma 'Back Button/ADS (480)' component: resting fill is color theme/fill-tertiary and pressed fill is fill-secondary, the same token mapping the wheel pills use (pillBackgroundColor / pillPressedColor).",
+      "values": [
+        {
+          "backgroundColor": "@pillBackgroundColor"
+        },
+        {
+          "when": "${state.pressed}",
+          "backgroundColor": "@pillPressedColor"
+        }
+      ]
+    }
+  },
+  "import": [
+    {
+      "name": "alexa-color-theme-style",
+      "version": "1.0.0",
+      "source": "file:///usr/share/apl-runtime/assets/color-theme/color-theme-1.0.0.json"
+    }
+  ],
+  "resources": [
+    {
+      "strings": {
+        "currentTheme": "dark",
+        "footerAVG": "hubLandscapeXSmallGradientFooter",
+        "headerAVG": "hubLandscapeXSmallGradientHeader"
+      }
+    },
+    {
+      "booleans": {
+        "hideSecondaryText": true,
+        "stickyHeader": false,
+        "hideDividerForLastItem": false,
+        "soundScreenScrollBar": true,
+        "displayScreenScrollBar": true,
+        "deviceOptionsScrollBar": true,
+        "alarmToneScrollBar": true,
+        "bluetoothShowScrollBar": true,
+        "useShortAlarmVolumeHeader": true
+      }
+    },
+    {
+      "description": "Settings color palette",
+      "colors": {
+        "backgroundColor": "#000000",
+        "hyperlinkTextColor": "#66DFFF",
+        "defaultIconColor": "#FAFAFA",
+        "focusedColor": "@colorAccent",
+        "defaultHintTextColor": "#777777",
+        "defaultTextColor": "@colorTextPrimary",
+        "textColorSubdued": "@colorGray600",
+        "pressedStateColor": "@colorSecondary",
+        "primaryTextColor": "@colorTextPrimary",
+        "headerIconColor": "@colorIcon",
+        "textSecondaryColor": "#CDD5E3",
+        "backButtonIconColor": "@colorIcon",
+        "pillBackgroundColor": "@colorTertiary",
+        "pillPressedColor": "@colorSecondary",
+        "pillPrimaryTextColor": "@primaryTextColor",
+        "pillSecondaryTextColor": "@colorTextSecondary",
+        "pillInfoTextColor": "@colorIcon",
+        "pillInfoSecondaryTextColor": "@pillSecondaryTextColor",
+        "scrollBarTrackColor": "@colorTertiary",
+        "scrollStrokeColor": "@colorIcon",
+        "scrollBarThumbColor": "@colorIcon",
+        "backplateFillColor": "@colorBackplate",
+        "backplatePressedColor": "@colorSecondary",
+        "sliderBgColor": "@colorSecondary",
+        "sliderFillColor": "@colorFillAccent",
+        "sliderIconColor": "@colorSecondary",
+        "whiteColor": "@colorWhite",
+        "buttonFillPrimaryColor": "#033B91",
+        "accentActiveColor": "@colorControlBgOn",
+        "radioBorderColor": "@colorControlBgOff",
+        "switchThumbCheckedColor": "@colorControlFgOn",
+        "switchThumbUncheckedColor": "@colorControlFgOff",
+        "regulatoryLabelColor": "@colorTextSecondary",
+        "regulatoryValueColor": "@colorTextPrimary",
+        "dialogBackgroundColor": "#1E2F47",
+        "dialogButtonBgColor": "@colorTertiary",
+        "dimmedIconColor": "@colorIcon",
+        "lightThemeAccentColor": "#1CA0CE"
+      }
+    },
+    {
+      "description": "CircularList pill type scale. Unitless numbers, not dimensions: the pill appends 'dp' itself so these can also be used in arithmetic (e.g. ${@pillPrimaryFontSize * 1.2}). Consumed as the defaults of CircularList/DefaultPill's primaryFontSize, secondaryFontSize, infoFontSize and infoSecondaryFontSize.",
+      "numbers": {
+        "pillPrimaryFontSize": 22.5,
+        "pillSecondaryFontSize": 17.5,
+        "pillInfoFontSize": 18,
+        "pillInfoSecondaryFontSize": 14
+      }
+    },
+    {
+      "dimensions": {
+        "dotSize": "18dp",
+        "loadingMessageTopPadding": "24dp",
+        "layoutMarginBottom": "32dp",
+        "layoutMarginTop": "40dp"
+      }
+    }
+  ],
+  "layouts": {
+    "CurvedText": {
+      "parameters": [
+        { "name": "graphicId", "type": "string", "default": "" },
+        { "name": "width", "type": "number", "default": 480 },
+        { "name": "height", "type": "number", "default": 480 },
+        { "name": "position", "type": "string", "default": "absolute" },
+        { "name": "align", "type": "string", "default": "center" },
+        { "name": "text", "type": "string", "default": "" },
+        { "name": "textPath", "type": "string", "default": "M 40 240 A 200 200 0 0 1 440 240" },
+        { "name": "startOffset", "type": "number", "default": 0 },
+        { "name": "perpendicularOffset", "type": "number", "default": 0 },
+        { "name": "textAnchor", "type": "string", "default": "middle" },
+        { "name": "fontFamily", "type": "string", "default": "Alexa Sans Display, sans-serif" },
+        { "name": "fontSize", "type": "number", "default": 17.5 },
+        { "name": "fontWeight", "type": "string", "default": "normal" },
+        { "name": "fontStyle", "type": "string", "default": "normal" },
+        { "name": "letterSpacing", "type": "number", "default": 2 },
+        { "name": "fill", "type": "color", "default": "@primaryTextColor" },
+        { "name": "fillOpacity", "type": "number", "default": 1 },
+        { "name": "stroke", "type": "color", "default": "transparent" },
+        { "name": "strokeWidth", "type": "number", "default": 0 },
+        { "name": "strokeOpacity", "type": "number", "default": 1 },
+        { "name": "accessibilityLabel", "type": "string", "default": "" },
+        { "name": "role", "type": "string", "default": "text" }
+      ],
+      "items": [
+        {
+          "type": "VectorGraphic",
+          "id": "${graphicId}",
+          "source": "CurvedTextArc",
+          "width": "${width}",
+          "height": "${height}",
+          "position": "${position}",
+          "align": "${align}",
+          "scale": "best-fit",
+          "accessibilityLabel": "${accessibilityLabel == '' ? text : accessibilityLabel}",
+          "role": "${role}",
+          "viewportWidth": "${width}",
+          "viewportHeight": "${height}",
+          "text": "${text}",
+          "textPath": "${textPath}",
+          "startOffset": "${startOffset}",
+          "perpendicularOffset": "${perpendicularOffset}",
+          "textAnchor": "${textAnchor}",
+          "fontFamily": "${fontFamily}",
+          "fontSize": "${fontSize}",
+          "fontWeight": "${fontWeight}",
+          "fontStyle": "${fontStyle}",
+          "letterSpacing": "${letterSpacing}",
+          "fill": "${fill}",
+          "fillOpacity": "${fillOpacity}",
+          "stroke": "${stroke}",
+          "strokeWidth": "${strokeWidth}",
+          "strokeOpacity": "${strokeOpacity}",
+          "pointerEvents": "none"
+        }
+      ]
+    },
+    "SettingsBackButton": {
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "default": "settingsBackBtn",
+          "description": "Component id of the TouchWrapper."
+        },
+        {
+          "name": "command",
+          "type": "any",
+          "default": [
+            {
+              "type": "Back:GoBack"
+            }
+          ],
+          "description": "Command(s) run on press. Defaults to Back:GoBack."
+        },
+        {
+          "name": "iconColor",
+          "type": "color",
+          "default": "@backButtonIconColor",
+          "description": "Arrow colour. Defaults to @backButtonIconColor (Figma color theme/icon)."
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "default": "backButtonPressStyle",
+          "description": "Style applied to the plate; must provide the resting and ${state.pressed} backgroundColor."
+        }
+      ],
+      "item": {
+        "type": "TouchWrapper",
+        "id": "${id}",
+        "position": "absolute",
+        "start": "2.5dp",
+        "top": "210dp",
+        "width": "60dp",
+        "height": "60dp",
+        "onPress": "${command}",
+        "item": {
+          "type": "Container",
+          "width": "60dp",
+          "height": "60dp",
+          "alignItems": "center",
+          "justifyContent": "center",
+          "inheritParentState": true,
+          "item": {
+            "type": "Frame",
+            "width": "40dp",
+            "height": "40dp",
+            "borderRadius": "10dp",
+            "inheritParentState": true,
+            "style": "${style}",
+            "padding": "10dp",
+            "item": {
+              "type": "VectorGraphic",
+              "source": "ic_settings_back_arrow",
+              "width": "20dp",
+              "height": "20dp",
+              "scale": "best-fit",
+              "layoutDirection": "${environment.layoutDirection}",
+              "fillColor": "${iconColor}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "graphics": {
+    "CurvedTextArc": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": "${viewportWidth}",
+      "height": "${viewportHeight}",
+      "parameters": [
+        { "name": "viewportWidth", "type": "number", "default": 480 },
+        { "name": "viewportHeight", "type": "number", "default": 480 },
+        { "name": "text", "type": "string", "default": "" },
+        { "name": "textPath", "type": "string", "default": "M 40 240 A 200 200 0 0 1 440 240" },
+        { "name": "startOffset", "type": "number", "default": 0 },
+        { "name": "perpendicularOffset", "type": "number", "default": 0 },
+        { "name": "textAnchor", "type": "string", "default": "middle" },
+        { "name": "fontFamily", "type": "string", "default": "Alexa Sans Display, sans-serif" },
+        { "name": "fontSize", "type": "number", "default":17.5 },
+        { "name": "fontWeight", "type": "string", "default": "normal" },
+        { "name": "fontStyle", "type": "string", "default": "normal" },
+        { "name": "letterSpacing", "type": "number", "default": 2 },
+        { "name": "fill", "type": "color", "default": "@primaryTextColor" },
+        { "name": "fillOpacity", "type": "number", "default": 1 },
+        { "name": "stroke", "type": "color", "default": "transparent" },
+        { "name": "strokeWidth", "type": "number", "default": 0 },
+        { "name": "strokeOpacity", "type": "number", "default": 1 }
+      ],
+      "items": [
+        {
+          "type": "text",
+          "text": "${text}",
+          "textPath": "${textPath}",
+          "startOffset": "${startOffset}",
+          "perpendicularOffset": "${perpendicularOffset}",
+          "textAnchor": "${textAnchor}",
+          "fontFamily": "${fontFamily}",
+          "fontSize": "${fontSize}",
+          "fontWeight": "${fontWeight}",
+          "fontStyle": "${fontStyle}",
+          "letterSpacing": "${letterSpacing}",
+          "fill": "${fill}",
+          "fillOpacity": "${fillOpacity}",
+          "stroke": "${stroke}",
+          "strokeWidth": "${strokeWidth}",
+          "strokeOpacity": "${strokeOpacity}"
+        }
+      ]
+    },
+    "ConfirmedTickIcon": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 40,
+      "height": 40,
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M20 0C8.954 0 0 8.954 0 20C0 31.046 8.954 40 20 40C31.046 40 40 31.046 40 20C40 8.954 31.046 0 20 0ZM17.488 29.966L8.21 20.688L11.038 17.86L17.486 24.308L29.586 12.21L32.416 15.038L17.488 29.966Z",
+          "fill": "@headerIconColor"
+        }
+      ]
+    },
+    "HeaderCurvedText": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 480,
+      "height": 100,
+      "parameters": [
+        {
+          "name": "curvedText",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "default": 200
+        },
+        {
+          "name": "centerX",
+          "type": "number",
+          "default": 240
+        },
+        {
+          "name": "centerY",
+          "type": "number",
+          "default": 240
+        },
+        {
+          "name": "textColor",
+          "type": "color",
+          "default": "@dimmedIconColor"
+        },
+        {
+          "name": "textSize",
+          "type": "number",
+          "default": 24
+        },
+        {
+          "name": "charSpacing",
+          "type": "number",
+          "default": 4
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "data": "${Array.range(40)}",
+          "items": [
+            {
+              "type": "group",
+              "transform": "${'rotate(' + ((data - (Math.min(String.length(curvedText), 40) - 1) / 2) * charSpacing) + ', ' + centerX + ', ' + centerY + ') translate(' + centerX + ', ' + (centerY - radius) + ')'}",
+              "items": [
+                {
+                  "type": "text",
+                  "text": "${data < String.length(curvedText) ? String.charAt(curvedText, data) : ''}",
+                  "fontSize": "${textSize}",
+                  "fill": "${textColor}",
+                  "textAnchor": "middle",
+                  "fontFamily": "Alexa Sans Text, sans-serif",
+                  "y": "${textSize * 0.35}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "CircularScrollArc": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 64,
+      "height": 160,
+      "parameters": [
+        {
+          "name": "fillPercent",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "trackColor",
+          "type": "color",
+          "default": "@scrollBarTrackColor"
+        },
+        {
+          "name": "thumbColor",
+          "type": "color",
+          "default": "@colorIcon"
+        }
+      ],
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M26.6,3 A234,234 0 0,1 26.6,157",
+          "fill": "none",
+          "stroke": "${trackColor}",
+          "strokeWidth": 5,
+          "strokeLineCap": "round"
+        },
+        {
+          "type": "path",
+          "pathData": "M26.6,3 A234,234 0 0,1 26.6,157",
+          "fill": "none",
+          "stroke": "${thumbColor}",
+          "strokeWidth": 5,
+          "strokeLineCap": "round",
+          "strokeDashArray": [
+            30,
+            160
+          ],
+          "strokeDashOffset": "${-(fillPercent / 100) * 130}"
+        }
+      ]
+    },
+    "ic_settings_back_arrow": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor",
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of the icon. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+          "type": "string",
+          "default": "${environment.layoutDirection ? environment.layoutDirection : 'LTR'}"
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "scaleX": "${ (layoutDirection == 'RTL') ? -1 : 1 }",
+          "translateX": "${ (layoutDirection == 'RTL') ? 24 : 0 }",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M9.70703 18.9141L11.1211 17.5L6.82812 13.207L21.9141 13.207V11.207L6.82812 11.207L11.1211 6.91406L9.70703 5.5L3 12.207L9.70703 18.9141Z",
+              "fill": "${fillColor}"
+            }
+          ]
+        }
+      ]
+    },
+    "ic_device_options": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 32,
+      "height": 40,
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M4 24C6.20914 24 8 25.7909 8 28C8 29.4795 7.19419 30.767 6 31.459V40H2V31.459C0.805806 30.767 0 29.4795 0 28C0 25.7909 1.79086 24 4 24ZM16 16C18.2091 16 20 17.7909 20 20C20 21.4795 19.1942 22.767 18 23.459V40H14V23.459C12.8058 22.767 12 21.4795 12 20C12 17.7909 13.7909 16 16 16ZM30 40H26V20H30V40ZM6 20H2V0H6V20ZM30 8.53906C31.1947 9.23092 32 10.5201 32 12C32 14.2091 30.2091 16 28 16C25.7909 16 24 14.2091 24 12C24 10.5201 24.8053 9.23092 26 8.53906V0H30V8.53906ZM18 12H14V0H18V12Z",
+          "fill": "@headerIconColor"
+        }
+      ]
+    },
+    "ic_a11y_screen": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 31,
+      "height": 41,
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M30.8711 11.2754C27.5762 12.9593 24.0386 14.0878 20.4004 14.6289C20.3244 23.2111 22.8794 31.6183 27.7324 38.7129L24.4316 40.9707C21.498 36.6819 19.3316 31.955 17.9922 27H12.8047C11.4653 31.955 9.29891 36.6819 6.36523 40.9707L3.06445 38.7129C7.9178 31.6177 10.4709 23.2098 10.3945 14.627C6.78473 14.0901 3.27317 12.9771 0 11.3145L1.8125 7.74805C6.03321 9.89184 10.7016 11.0059 15.4355 11C20.1696 10.9941 24.8353 9.86731 29.0508 7.71289L30.8711 11.2754ZM15.3984 0C17.6076 0 19.3984 1.79086 19.3984 4C19.3984 6.20914 17.6076 8 15.3984 8C13.1893 8 11.3984 6.20914 11.3984 4C11.3984 1.79086 13.1893 0 15.3984 0Z",
+          "fill": "@headerIconColor"
+        }
+      ]
+    },
+    "ic_alexa_help": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 44,
+      "height": 44,
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M20 0C31.0457 0 40 8.9543 40 20C40 31.0457 31.0457 40 20 40C8.9543 40 0 31.0457 0 20C0 8.9543 8.9543 0 20 0ZM20 4C11.1634 4 4 11.1634 4 20C4 28.8366 11.1634 36 20 36C28.8366 36 36 28.8366 36 20C36 11.1634 28.8366 4 20 4ZM20 26.5996C21.2148 26.5996 22.1988 27.5842 22.1992 28.7988C22.1992 30.0139 21.215 31 20 31C18.785 31 17.8008 30.0138 17.8008 28.7988C17.8012 27.5842 18.7853 26.5996 20 26.5996ZM17.6367 9.95703C19.2532 9.26419 21.1 9.31367 22.6836 10.1055L22.916 10.2227L23.2637 10.4102C24.9515 11.4086 25.9999 13.2305 26 15.2109C26 16.9665 25.1739 18.6204 23.7695 19.6738L23.1992 20.0996C22.444 20.6662 22 21.5559 22 22.5V24H18V22.5C18 20.2967 19.0381 18.2224 20.8008 16.9004L21.3691 16.4727L21.5098 16.3535C21.8206 16.0576 22 15.6454 22 15.2109C21.9999 14.6879 21.7414 14.2038 21.3184 13.9121L21.127 13.8008L20.8945 13.6836C20.4016 13.4371 19.8323 13.4067 19.3203 13.5918L19.1055 13.6836C18.428 14.0224 18 14.7152 18 15.4727V16H14V15.4727C14 13.2001 15.2838 11.1219 17.3164 10.1055L17.6367 9.95703Z",
+          "fill": "@headerIconColor"
+        }
+      ]
+    },
+    "ic_alexa_privacy": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 48,
+      "height": 48,
+      "items": [
+        {
+          "type": "group",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M24 2C29.5228 2 34 6.47715 34 12V16H40V44H8V16H14V12C14 6.47715 18.4772 2 24 2ZM12 40H36V20H12V40ZM31.4141 27.9141L23 36.3281L16.5859 29.9141L19.4141 27.0859L23 30.6719L28.5859 25.0859L31.4141 27.9141ZM24 6C20.6863 6 18 8.68629 18 12V16H30V12C30 8.68629 27.3137 6 24 6Z",
+              "fill": "@headerIconColor"
+            }
+          ]
+        }
+      ]
+    },
+    "ic_legal_and_compliance": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 48,
+      "height": 48,
+      "items": [
+        {
+          "type": "group",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M24 4C35.0457 4 44 12.9543 44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4ZM20.584 32C21.3535 34.7852 22.5107 37.4091 24 39.8066C25.4893 37.4091 26.6465 34.7852 27.416 32H20.584ZM31.5469 32C30.9337 34.5351 30.0362 36.9583 28.8906 39.2363C32.6985 38.0137 35.8839 35.4033 37.8535 32H31.5469ZM10.1465 32C12.1153 35.4021 15.2994 38.0112 19.1055 39.2344C17.9608 36.9571 17.0657 34.5341 16.4531 32H10.1465ZM32.2617 20C32.4159 21.312 32.5 22.6464 32.5 24C32.5 25.3536 32.416 26.688 32.2617 28H39.4961C39.8251 26.7215 40 25.3812 40 24C40 22.6188 39.8251 21.2785 39.4961 20H32.2617ZM19.7676 20C19.5931 21.3086 19.5 22.6436 19.5 24C19.5 25.3565 19.5949 26.6913 19.7695 28H28.2305C28.4051 26.6913 28.5 25.3565 28.5 24C28.5 22.6436 28.4069 21.3086 28.2324 20H19.7676ZM8.50391 20C8.17485 21.2785 8 22.6188 8 24C8 25.3812 8.17485 26.7215 8.50391 28H15.7383C15.5841 26.688 15.5 25.3536 15.5 24C15.5 22.6465 15.5822 21.312 15.7363 20H8.50391ZM28.8926 8.76367C30.0378 11.0416 30.9341 13.4651 31.5469 16H37.8535C35.8843 12.5972 32.6996 9.98655 28.8926 8.76367ZM24 8.19141C22.5101 10.5895 21.3515 13.2138 20.582 16H27.418C26.6485 13.2138 25.4899 10.5895 24 8.19141ZM19.1055 8.76367C15.2992 9.98679 12.1154 12.5977 10.1465 16H16.4531C17.0656 13.4652 17.9606 11.0415 19.1055 8.76367Z",
+              "fill": "@headerIconColor"
+            }
+          ]
+        }
+      ]
+    },
+    "ic_slider_volume": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 24,
+      "height": 22,
+      "parameters": [
+        "fillColor",
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of the icon. It can be LTR or RTL. By default, it uses environment layoutDirection. Mirrored in RTL to match ic_sounds_screen (upstream alexa-icon pre-mirrors it) and platform convention for speaker icons.",
+          "type": "string",
+          "default": "${environment.layoutDirection ? environment.layoutDirection : 'LTR'}"
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "scaleX": "${ (layoutDirection == 'RTL') ? -1 : 1 }",
+          "translateX": "${ (layoutDirection == 'RTL') ? 24 : 0 }",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M13.3561 21.8554L4.85676 15.7845H0V6.07094H4.85676L13.3561 0V21.8554ZM6.26778 8.04756L5.63459 8.49932H2.42838V13.3561H5.63459L6.26778 13.8078L10.9277 17.1362V4.71803L6.26778 8.04756ZM19.408 2.24163C21.6663 4.4465 23.0708 7.52284 23.0708 10.9283C23.0707 14.2822 21.7083 17.3166 19.5098 19.5139L17.7943 17.7984C19.5533 16.0405 20.6423 13.6116 20.6424 10.9283C20.6424 8.245 19.5532 5.81612 17.7943 4.05817L19.51 2.3436L19.408 2.24163ZM19.5098 19.5139L19.51 19.5142L19.4534 19.57L19.5098 19.5139ZM18.214 10.9247C18.2139 8.91348 17.3976 7.09329 16.0797 5.7751L14.3628 7.49204C15.2412 8.37078 15.7855 9.58405 15.7856 10.9247C15.7856 12.2657 15.2414 13.4798 14.3628 14.3586L16.0797 16.0756C17.3978 14.7572 18.214 12.9362 18.214 10.9247Z",
+              "fill": "${fillColor}",
+              "fillRule": "evenOdd"
+            }
+          ]
+        }
+      ]
+    },
+    "ic_slider_volume_off": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 24,
+      "height": 24,
+      "description": "Muted speaker (Constellation ic_volume_adjust_off, outline style), the Figma Slider-Chunky 'Level=0% (off)' glyph. Shown by SettingsSlider in place of iconLeftGraphicSource when the value is 0 (iconLeftOffGraphicSource). Mirrored in RTL like ic_slider_volume.",
+      "parameters": [
+        "fillColor",
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of the icon. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+          "type": "string",
+          "default": "${environment.layoutDirection ? environment.layoutDirection : 'LTR'}"
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "scaleX": "${ (layoutDirection == 'RTL') ? -1 : 1 }",
+          "translateX": "${ (layoutDirection == 'RTL') ? 24 : 0 }",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M22.51 3.53L17 9.04V22L9.52 16.52L3.41 22.62L2 21.21L21.09 2.12L22.51 3.53ZM10.95 15.09L15 18.05V11.04L10.95 15.09ZM17 3.39L12.7 7.69L10.76 9.11L10.23 9.5H7V13.39L5 15.39V7.5H9.57L17 2.05V3.39Z",
+              "fill": "${fillColor}",
+              "fillRule": "evenOdd"
+            }
+          ]
+        }
+      ]
+    },
+    "ic_slider_brightness": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 25,
+      "height": 25,
+      "parameters": [
+        "fillColor"
+      ],
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M10.9277 0H13.3561V4.85676H10.9277V0ZM15.1774 12.1419C15.1774 10.4654 13.8183 9.10642 12.1419 9.10642C10.4654 9.10642 9.10642 10.4654 9.10642 12.1419C9.10642 13.8183 10.4654 15.1774 12.1419 15.1774C13.8183 15.1774 15.1774 13.8183 15.1774 12.1419ZM17.6057 12.1419C17.6057 9.12429 15.1595 6.67804 12.1419 6.67804C9.12429 6.67804 6.67804 9.12429 6.67804 12.1419C6.67804 15.1595 9.12429 17.6057 12.1419 17.6057C15.1595 17.6057 17.6057 15.1595 17.6057 12.1419ZM13.3561 24.2838V19.427H10.9277V24.2838H13.3561ZM24.2838 13.3561H19.427V10.9277H24.2838V13.3561ZM4.85676 13.3561V10.9277H0V13.3561H4.85676ZM2.69754 4.41566L4.41466 2.69854L7.84891 6.13279L6.13178 7.84991L2.69754 4.41566ZM18.152 16.4341L16.4348 18.1512L19.8691 21.5854L21.5862 19.8683L18.152 16.4341ZM21.5862 4.41566L19.8691 2.69854L16.4349 6.13279L18.152 7.84991L21.5862 4.41566ZM6.13183 16.4341L7.84895 18.1512L4.4147 21.5854L2.69758 19.8683L6.13183 16.4341Z",
+          "fill": "${fillColor}",
+          "fillRule": "evenOdd"
+        }
+      ]
+    }
+  }
+}

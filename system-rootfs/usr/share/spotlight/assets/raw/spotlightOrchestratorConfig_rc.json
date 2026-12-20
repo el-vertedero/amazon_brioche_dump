@@ -1,0 +1,1249 @@
+{
+    "version": "V2",
+    "Vega": {
+        "CampaignVersions": [
+            {
+                "identifier": "DSAccessSpotlightRegionPermissionUpdate",
+                "Version": "V1"
+            },
+            {
+                "identifier": "SmartHomeGuidedSetup",
+                "Version": "V1"
+            },
+            {
+                "identifier": "RADataStoreUpdate",
+                "Version": "V1"
+            },
+            {
+                "identifier": "PremiumFullScreenUpsell",
+                "Version": "V1"
+            },
+            {
+                "identifier": "CookieConsent",
+                "Version": "V1"
+            },
+            {
+                "identifier": "PremiumUpsellSpotlightCards",
+                "Version": "V1"
+            },
+            {
+                "identifier": "SpotlightCardsRA2",
+                "Version": "V1"
+            },
+            {
+                "identifier": "SpotlightCards",
+                "Version": "V1"
+            }
+        ],
+        "features": [
+            {
+                "featureName": "DSAccessSpotlightRegionPermissionUpdate",
+                "instantTrigger": true,
+                "persistentLaunch": false,
+                "event": [
+                    "OOBE",
+                    "Boot",
+                    "Periodic",
+                    "RA_Auto_Launch",
+                    "RA_Auto_Launch_OOBE",
+                    "RA_Auto_Launch_Transition"
+                ],
+                "launchValidators": {
+                    "type": "Group",
+                    "comparator": "And",
+                    "validators": [
+                        {
+                            "description": "Device should be an Echo Show 8+ Vega device",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/device-info/device-type-id",
+                            "comparator": "Contains",
+                            "values": [
+                                "A345JHMQDGG1M5",
+                                "A2LLN0UXRW4N50"
+                            ]
+                        }
+                    ]
+                },
+                "action": [
+                    {
+                        "description": "Setting DataStore access policy to allow widget to access data.",
+                        "type": "DataStoreWrite",
+                        "region": "com.amazon.spotlight_data",
+                        "namespace": "_access",
+                        "key": "_default",
+                        "dataType": "STRING",
+                        "value": "{\"DEVICEAPP_com.amazon.alexaext.spotlight.10.service\":\"RWD\",\"DEVICEAPP_com.amazon.spotlight\":\"RWD\",\"SKILL_amzn1.ask.skill.59239c96-c0a2-47fc-ba7a-c03d6d55a5dd_live\":\"R\",\"DEFAULT\":\"R\"}"
+                    }
+                ],
+                "completionValidators": {
+                    "type": "Group",
+                    "comparator": "Or",
+                    "validators": [
+                        {
+                            "type": "DataStore",
+                            "defaultValue": "",
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "_access",
+                            "key": "_default",
+                            "dataType": "STRING",
+                            "comparator": "NotContains",
+                            "values": [
+                                ""
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "featureName": "SmartHomeGuidedSetup",
+                "persistentLaunch": false,
+                "timeout": 5,
+                "event": [
+                    "OOBE"
+                ],
+                "launchValidators": {
+                    "type": "Group",
+                    "comparator": "And",
+                    "validators": [
+                        {
+                            "description": "Device should be an Echo Hub device",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/device-info/device-type-id",
+                            "comparator": "Contains",
+                            "values": [
+                                "ADMKNMEVNL158"
+                            ]
+                        },
+                        {
+                            "description": "Device should be golden path setup eligible",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/settings/GoldenPathSetup",
+                            "defaultValue": "INELIGIBLE",
+                            "comparator": "Contains",
+                            "values": [
+                                "ELIGIBLE"
+                            ]
+                        },
+                        {
+                            "description": "Bundle setup should not be marked done",
+                            "type": "DataStore",
+                            "defaultValue": "false",
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "smartHomeGuidedSetup",
+                            "key": "bundleSetupDone",
+                            "dataType": "STRING",
+                            "comparator": "NotContains",
+                            "values": [
+                                "true"
+                            ]
+                        }
+                    ]
+                },
+                "action": [
+                    {
+                        "type": "LaunchSkill",
+                        "payload": {
+                            "namespace": "Alexa.Skill.Connections",
+                            "eventName": "StartConnection",
+                            "skillId": "amzn1.ask.skill.66df3da8-52c4-458c-aa29-4483f1a7633a",
+                            "skillPayload": {
+                                "uri": "connection://amzn1.ask.skill.66df3da8-52c4-458c-aa29-4483f1a7633a.LaunchGuidedSetup/1?provider=amzn1.ask.skill.66df3da8-52c4-458c-aa29-4483f1a7633a",
+                                "requesterId": "amzn1.ask.skill.66df3da8-52c4-458c-aa29-4483f1a7633a",
+                                "onCompletion": "SEND_ERRORS_ONLY",
+                                "input": {
+                                    "requestOrigin": "VEGASPOTLIGHT_ORCHESTRATOR"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "completionValidators": {
+                    "type": "Group",
+                    "comparator": "Or",
+                    "validators": [
+                        {
+                            "type": "DataStore",
+                            "defaultValue": "false",
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "smartHomeGuidedSetup",
+                            "key": "bundleSetupLaunched",
+                            "dataType": "STRING",
+                            "comparator": "Contains",
+                            "values": [
+                                "true"
+                            ]
+                        },
+                        {
+                            "description": "Bundle setup should be marked done",
+                            "type": "DataStore",
+                            "defaultValue": "false",
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "smartHomeGuidedSetup",
+                            "key": "bundleSetupDone",
+                            "dataType": "STRING",
+                            "comparator": "Contains",
+                            "values": [
+                                "true"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "featureName": "RADataStoreUpdate",
+                "persistentLaunch": false,
+                "event": [
+                    "Boot",
+                    "OOBE",
+                    "Periodic",
+                    "RA_Auto_Launch",
+                    "RA_Auto_Launch_OOBE",
+                    "RA_Auto_Launch_Transition"
+                ],
+                "launchValidators": {
+                    "type": "Group",
+                    "comparator": "And",
+                    "validators": [
+                        {
+                            "type": "Benefit",
+                            "comparator": "Contains",
+                            "benefitId": "alexa_premium_default",
+                            "values": [
+                                "ENTITLED"
+                            ]
+                        }
+                    ]
+                },
+                "action": [
+                    {
+                        "description": "Setting data sync to inifinite.",
+                        "type": "DataStoreWrite",
+                        "region": "com.amazon.spotlight_data",
+                        "namespace": "dataSync",
+                        "key": "nextDataSyncTime",
+                        "dataType": "STRING",
+                        "value": "2035-12-31T18:00:00.000Z"
+                    },
+                    {
+                        "description": "Setting premium upsell launch to inifinite.",
+                        "type": "DataStoreWrite",
+                        "region": "com.amazon.spotlight_data",
+                        "namespace": "validity",
+                        "key": "PremiumFullscreenUpsell",
+                        "dataType": "STRING",
+                        "value": "2035-12-31T18:00:00.000Z"
+                    },
+                    {
+                        "description": "Setting premium upsell Spotlight Cards to inifinite.",
+                        "type": "DataStoreWrite",
+                        "region": "com.amazon.mm.settings_settings",
+                        "namespace": "settings.spotlight",
+                        "key": "cardsValidUntil_PremiumUpsellSpotlightCards",
+                        "dataType": "STRING",
+                        "value": "2035-12-31T18:00:00.000Z"
+                    },
+                    {
+                        "description": "Setting RA Mode start date with current timestamp.",
+                        "type": "DataStoreWrite",
+                        "region": "com.amazon.spotlight_data",
+                        "namespace": "RA_Mode",
+                        "key": "startDate",
+                        "dataType": "STRING",
+                        "value": "DataStoreWriteActions.CURRENT_TIMESTAMP"
+                    }
+                ],
+                "completionValidators": {
+                    "type": "Group",
+                    "comparator": "Or",
+                    "validators": [
+                        {
+                            "description": "Checking if any of the Date is valid for launch, if yes we will make them infinite",
+                            "type": "Group",
+                            "comparator": "And",
+                            "validators": [
+                                {
+                                    "description": "Checking whether data sync is already set to inifinite or not.",
+                                    "type": "DataStore",
+                                    "defaultValue": "1970-01-01T00:00:00Z",
+                                    "region": "com.amazon.spotlight_data",
+                                    "namespace": "dataSync",
+                                    "key": "nextDataSyncTime",
+                                    "dataType": "STRING",
+                                    "comparator": "Contains",
+                                    "values": [
+                                        "2035-12-31T18:00:00.000Z"
+                                    ]
+                                },
+                                {
+                                    "description": "Checking whether premium upsell launch is already set to inifinite or not.",
+                                    "type": "DataStore",
+                                    "defaultValue": "1970-01-01T00:00:00Z",
+                                    "region": "com.amazon.spotlight_data",
+                                    "namespace": "validity",
+                                    "key": "PremiumFullscreenUpsell",
+                                    "dataType": "STRING",
+                                    "comparator": "Contains",
+                                    "values": [
+                                        "2035-12-31T18:00:00.000Z"
+                                    ]
+                                },
+                                {
+                                    "description": "Checking whether premium upsell Spotlight Cards is already set to inifinite or not.",
+                                    "type": "DataStore",
+                                    "defaultValue": "1970-01-01T00:00:00Z",
+                                    "region": "com.amazon.mm.settings_settings",
+                                    "namespace": "settings.spotlight",
+                                    "key": "cardsValidUntil_PremiumUpsellSpotlightCards",
+                                    "dataType": "STRING",
+                                    "comparator": "Contains",
+                                    "values": [
+                                        "2035-12-31T18:00:00.000Z"
+                                    ]
+                                },
+                                {
+                                    "description": "Checking whether RA Mode start date is set or not.",
+                                    "type": "DataStore",
+                                    "defaultValue": "",
+                                    "region": "com.amazon.spotlight_data",
+                                    "namespace": "RA_Mode",
+                                    "key": "startDate",
+                                    "dataType": "STRING",
+                                    "comparator": "NotEmpty"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "featureName": "PremiumFullScreenUpsell",
+                "persistentLaunch": true,
+                "presenceDetectionRequired": true,
+                "event": [
+                    "Boot",
+                    "Periodic"
+                ],
+                "schedule": {
+                    "fixed": {
+                        "startDateDSKey": {
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "premiumUpsell",
+                            "key": "startDate"
+                        },
+                        "startDate": "1970-01-01T00:00",
+                        "daysValidity": 21,
+                        "days": [
+                            1,
+                            2,
+                            5,
+                            7,
+                            15,
+                            16,
+                            19,
+                            21
+                        ],
+                        "endDateDSKey": {
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "premiumUpsell",
+                            "key": "fullScreenUpsellScheduleCompleted"
+                        }
+                    }
+                },
+                "launchValidators": {
+                    "type": "Group",
+                    "comparator": "And",
+                    "validators": [
+                        {
+                            "description": "Device should be a multimodal kepler device",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/device-info/device-type-id",
+                            "comparator": "Contains",
+                            "values": [
+                                "A11QM4H9HGV71H",
+                                "ADMKNMEVNL158",
+                                "A345JHMQDGG1M5",
+                                "A2LLN0UXRW4N50"
+                            ]
+                        },
+                        {
+                            "type": "Benefit",
+                            "comparator": "NotContains",
+                            "benefitId": "alexa_premium_default",
+                            "values": [
+                                "ENTITLED"
+                            ]
+                        },
+                        {
+                            "description": "Device should not be golden path setup eligible",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/settings/GoldenPathSetup",
+                            "defaultValue": "INELIGIBLE",
+                            "comparator": "Contains",
+                            "values": [
+                                "INELIGIBLE"
+                            ]
+                        },
+                        {
+                            "description": "Device should be registered in allowlisted countries",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/oobe/alsCountryCode",
+                            "comparator": "Contains",
+                            "values": [
+                                "US",
+                                "CA",
+                                "MX",
+                                "GB",
+                                "ES",
+                                "IT",
+                                "AT",
+                                "DE",
+                                "FR",
+                                "BR",
+                                "IN",
+                                "NL",
+                                "IE"
+                            ]
+                        },
+                        {
+                            "description": "Device should have supported locales only",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/configuration/locale",
+                            "comparator": "Contains",
+                            "values": [
+                                "en-US",
+                                "en-CA",
+                                "es-MX",
+                                "en-GB",
+                                "es-ES",
+                                "it-IT",
+                                "de-DE",
+                                "fr-FR",
+                                "pt-BR",
+                                "en-IN",
+                                "hi-IN",
+                                "nl-NL",
+                                "en-IE"
+                            ]
+                        },
+                        {
+                            "description": "Device should not be in Kids Mode",
+                            "type": "Group",
+                            "comparator": "Or",
+                            "validators": [
+                                {
+                                    "type": "DeviceConfigStore",
+                                    "key": "com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode",
+                                    "comparator": "Empty"
+                                },
+                                {
+                                    "type": "DeviceConfigStore",
+                                    "key": "com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode",
+                                    "comparator": "Contains",
+                                    "values": [
+                                        "DEFAULT",
+                                        ""
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "description": "User Input should be enabled on device i.e device should not be in enterprise mode",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/oobe/userInput",
+                            "comparator": "Contains",
+                            "values": [
+                                "ENABLED"
+                            ]
+                        },
+                        {
+                            "description": "Check if Premium upsell is enabled for this customer.",
+                            "type": "DataStore",
+                            "defaultValue": "false",
+                            "region": "amzn1.ask.skill.2dc62f97-a100-4035-bcef-e4f200476ec3_live",
+                            "namespace": "banyan-sub-generic-1",
+                            "key": "isEnabled",
+                            "dataType": "STRING",
+                            "comparator": "Contains",
+                            "values": [
+                                "true"
+                            ]
+                        },
+                        {
+                            "description": "The Premium Upsell fullscreen should launch after the time in the DS for PermiumUpsell had passed.",
+                            "type": "DataStore",
+                            "defaultValue": "1970-01-01T00:00:00Z",
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "validity",
+                            "key": "PremiumFullscreenUpsell",
+                            "dataType": "DATE",
+                            "comparator": "Expires"
+                        }
+                    ]
+                },
+                "action": [
+                    {
+                        "type": "LaunchApp",
+                        "uri": "orpheus://com.amazon.spotlight.upsell",
+                        "extras": {
+                            "RELAUNCH_TIME_IN_HOURS": 4,
+                            "FULLSCREEN_CX_DISMISS_BACKOFF_TIME_IN_DAYS": 15,
+                            "CLOSE_RESTART_COOLOFF_PERIOD": "3",
+                            "USER_DISMISS_MAX_COUNT": "2"
+                        }
+                    }
+                ],
+                "completionValidators": {
+                    "type": "Group",
+                    "comparator": "And",
+                    "validators": [
+                        {
+                            "description": "Check if feature has completed. Premium upsell gets completed on cx dismiss, one week of schedule has been completed or user has compelted OOBE after premium upsell launch date",
+                            "type": "DataStore",
+                            "defaultValue": "false",
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "premiumUpsell",
+                            "key": "fullScreenUpsellScheduleCompleted",
+                            "comparator": "Contains",
+                            "dataType": "STRING",
+                            "values": [
+                                "true"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "featureName": "CookieConsent",
+                "persistentLaunch": true,
+                "event": [
+                    "OOBE",
+                    "Boot",
+                    "Periodic"
+                ],
+                "launchValidators": {
+                    "type": "Group",
+                    "comparator": "And",
+                    "validators": [
+                        {
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/device-info/device-type-id",
+                            "comparator": "Contains",
+                            "values": [
+                                "A11QM4H9HGV71H",
+                                "A345JHMQDGG1M5",
+                                "A2LLN0UXRW4N50"
+                            ]
+                        },
+                        {
+                            "description": "Device should be registered in allowlisted countries",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/oobe/alsCountryCode",
+                            "comparator": "Contains",
+                            "values": [
+                                "IT",
+                                "GB",
+                                "DE"
+                            ]
+                        },
+                        {
+                            "description": "Device should not be in Kids Mode",
+                            "type": "Group",
+                            "comparator": "Or",
+                            "validators": [
+                                {
+                                    "type": "DeviceConfigStore",
+                                    "key": "com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode",
+                                    "comparator": "Empty"
+                                },
+                                {
+                                    "type": "DeviceConfigStore",
+                                    "key": "com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode",
+                                    "comparator": "Contains",
+                                    "values": [
+                                        "DEFAULT",
+                                        ""
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "description": "User Input should be enabled on device i.e device should not be in enterprise mode",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/oobe/userInput",
+                            "comparator": "Contains",
+                            "values": [
+                                "ENABLED"
+                            ]
+                        }
+                    ]
+                },
+                "action": [
+                    {
+                        "type": "LaunchSkill",
+                        "payload": {
+                            "namespace": "Alexa.Skill.Connections",
+                            "eventName": "StartConnection",
+                            "skillPayload": {
+                                "uri": "connection://amzn1.ask.skill.c786fb52-dbd3-4fc4-a19e-36e4270e00d0.AlexaConsentPrompt/1?provider=amzn1.ask.skill.c786fb52-dbd3-4fc4-a19e-36e4270e00d0",
+                                "onCompletion": "SEND_ERRORS_ONLY",
+                                "requesterId": "amzn1.ask.skill.e354dc47-ca8d-4d13-b098-d6194e6ec54f"
+                            }
+                        }
+                    }
+                ],
+                "completionValidators": {
+                    "type": "Group",
+                    "comparator": "And",
+                    "validators": [
+                        {
+                            "type": "DataStore",
+                            "defaultValue": "1970-01-01T00:00:00Z",
+                            "region": "amzn1.ask.skill.c786fb52-dbd3-4fc4-a19e-36e4270e00d0_live",
+                            "namespace": "juno.cars",
+                            "key": "validUntil",
+                            "dataType": "DATE",
+                            "comparator": "NotExpires"
+                        }
+                    ]
+                }
+            },
+            {
+                "featureName": "PremiumUpsellSpotlightCards",
+                "persistentLaunch": true,
+                "presenceDetectionRequired": true,
+                "event": [
+                    "OOBE",
+                    "Boot",
+                    "Periodic"
+                ],
+                "launchValidators": {
+                    "type": "Group",
+                    "comparator": "And",
+                    "validators": [
+                        {
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/device-info/device-type-id",
+                            "comparator": "Contains",
+                            "values": [
+                                "A11QM4H9HGV71H",
+                                "ADMKNMEVNL158",
+                                "A345JHMQDGG1M5",
+                                "A2LLN0UXRW4N50"
+                            ]
+                        },
+                        {
+                            "description": "Device should not be in Kids Mode",
+                            "type": "Group",
+                            "comparator": "Or",
+                            "validators": [
+                                {
+                                    "type": "DeviceConfigStore",
+                                    "key": "com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode",
+                                    "comparator": "Empty"
+                                },
+                                {
+                                    "type": "DeviceConfigStore",
+                                    "key": "com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode",
+                                    "comparator": "Contains",
+                                    "values": [
+                                        "DEFAULT",
+                                        ""
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "description": "User Input should be enabled on device i.e device should not be in enterprise mode",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/oobe/userInput",
+                            "comparator": "Contains",
+                            "values": [
+                                "ENABLED"
+                            ]
+                        },
+                        {
+                            "description": "Check if device is not RA entitled and premium upsell is enabled for this customer",
+                            "type": "Group",
+                            "comparator": "And",
+                            "validators": [
+                                {
+                                    "description": "Check if device is CA",
+                                    "type": "Benefit",
+                                    "comparator": "NotContains",
+                                    "benefitId": "alexa_premium_default",
+                                    "values": [
+                                        "ENTITLED"
+                                    ]
+                                },
+                                {
+                                    "description": "Check if Premium upsell is enabled for this customer.",
+                                    "type": "DataStore",
+                                    "defaultValue": "false",
+                                    "region": "amzn1.ask.skill.2dc62f97-a100-4035-bcef-e4f200476ec3_live",
+                                    "namespace": "banyan-sub-generic-1",
+                                    "key": "isEnabled",
+                                    "dataType": "STRING",
+                                    "comparator": "Contains",
+                                    "values": [
+                                        "true"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "description": "Device should not be golden path setup eligible",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/settings/GoldenPathSetup",
+                            "defaultValue": "INELIGIBLE",
+                            "comparator": "Contains",
+                            "values": [
+                                "INELIGIBLE"
+                            ]
+                        }
+                    ]
+                },
+                "schedule": {
+                    "reference": {
+                        "startDateDSKey": {
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "premiumUpsell",
+                            "key": "startDate"
+                        },
+                        "daysValidity": 90,
+                        "skipOnEvents": [
+                            "OOBE"
+                        ],
+                        "endDateDSKey": {
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "premiumUpsell",
+                            "key": "cardUpsellScheduleCompleted"
+                        }
+                    }
+                },
+                "action": [
+                    {
+                        "type": "LaunchApp",
+                        "uri": "orpheus://com.amazon.spotlight.cards.service?launchReason=AutoLaunch",
+                        "sendLaunchEvent": true,
+                        "extras": {
+                            "FEATURE_TYPE": "PremiumUpsellCards",
+                            "CARDS_AUTO_CLOSE_BACKOFF_TIME_IN_DAYS": 7,
+                            "CARDS_CX_DISMISS_BACKOFF_TIME_IN_DAYS": 30,
+                            "FULLSCREEN_CX_DISMISS_BACKOFF_TIME_IN_DAYS": 15,
+                            "AUTO_DISMISS_TIMEOUT_IN_SECS": 300,
+                            "AUTO_DISMISS_RELAUNCH_LOCAL_TIME": 18
+                        }
+                    }
+                ],
+                "completionValidators": {
+                    "type": "Group",
+                    "comparator": "Or",
+                    "validators": [
+                        {
+                            "description": "Check if feature has completed. Premium cards upsell gets completed after schedule has ended",
+                            "type": "DataStore",
+                            "defaultValue": "false",
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "premiumUpsell",
+                            "key": "cardUpsellScheduleCompleted",
+                            "dataType": "STRING",
+                            "comparator": "Contains",
+                            "values": [
+                                "true"
+                            ]
+                        },
+                        {
+                            "type": "DataStore",
+                            "defaultValue": "1970-01-01T00:00:00Z",
+                            "region": "com.amazon.mm.settings_settings",
+                            "namespace": "settings.spotlight",
+                            "key": "cardsValidUntil_PremiumUpsellSpotlightCards",
+                            "dataType": "DATE",
+                            "comparator": "NotExpires"
+                        }
+                    ]
+                }
+            },
+            {
+                "featureName": "SpotlightCardsRA2",
+                "persistentLaunch": true,
+                "presenceDetectionRequired": true,
+                "event": [
+                    "Boot",
+                    "Periodic",
+                    "RA_Auto_Launch",
+                    "RA_Auto_Launch_OOBE",
+                    "RA_Auto_Launch_Transition"
+                ],
+                "launchValidators": {
+                    "type": "Group",
+                    "comparator": "And",
+                    "validators": [
+                        {
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/device-info/device-type-id",
+                            "comparator": "Contains",
+                            "values": [
+                                "A11QM4H9HGV71H",
+                                "ADMKNMEVNL158",
+                                "A345JHMQDGG1M5",
+                                "A2LLN0UXRW4N50"
+                            ]
+                        },
+                        {
+                            "description": "Check if device is RA entitled",
+                            "type": "Benefit",
+                            "comparator": "Contains",
+                            "benefitId": "alexa_premium_default",
+                            "values": [
+                                "ENTITLED"
+                            ]
+                        },
+                        {
+                            "description": "Device should not be in Kids Mode",
+                            "type": "Group",
+                            "comparator": "Or",
+                            "validators": [
+                                {
+                                    "type": "DeviceConfigStore",
+                                    "key": "com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode",
+                                    "comparator": "Empty"
+                                },
+                                {
+                                    "type": "DeviceConfigStore",
+                                    "key": "com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode",
+                                    "comparator": "Contains",
+                                    "values": [
+                                        "DEFAULT",
+                                        ""
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "description": "User Input should be enabled on device i.e device should not be in enterprise mode",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/oobe/userInput",
+                            "comparator": "Contains",
+                            "values": [
+                                "ENABLED"
+                            ]
+                        }
+                    ]
+                },
+                "action": [
+                    {
+                        "description": "Setting data sync to inifinite.",
+                        "type": "DataStoreWrite",
+                        "region": "com.amazon.spotlight_data",
+                        "namespace": "dataSync",
+                        "key": "nextDataSyncTime",
+                        "dataType": "STRING",
+                        "value": "2035-12-31T18:00:00.000Z"
+                    },
+                    {
+                        "description": "Setting premium upsell launch to inifinite.",
+                        "type": "DataStoreWrite",
+                        "region": "com.amazon.spotlight_data",
+                        "namespace": "validity",
+                        "key": "PremiumFullscreenUpsell",
+                        "dataType": "STRING",
+                        "value": "2035-12-31T18:00:00.000Z"
+                    },
+                    {
+                        "description": "Setting premium upsell Spotlight Cards to inifinite.",
+                        "type": "DataStoreWrite",
+                        "region": "com.amazon.mm.settings_settings",
+                        "namespace": "settings.spotlight",
+                        "key": "cardsValidUntil_PremiumUpsellSpotlightCards",
+                        "dataType": "STRING",
+                        "value": "2035-12-31T18:00:00.000Z"
+                    },
+                    {
+                        "type": "LaunchApp",
+                        "uri": "orpheus://com.amazon.spotlight.cards.service?launchReason=AutoLaunch&",
+                        "sendLaunchEvent": true,
+                        "extras": {
+                            "CARDS_AUTO_CLOSE_BACKOFF_TIME_IN_DAYS": 2,
+                            "AUTO_DISMISS_TIMEOUT_IN_SECS": 300,
+                            "AUTO_DISMISS_RELAUNCH_LOCAL_TIME": 18
+                        }
+                    }
+                ],
+                "completionValidators": {
+                    "type": "Group",
+                    "comparator": "Or",
+                    "validators": [
+                        {
+                            "type": "DataStore",
+                            "defaultValue": "1970-01-01T00:00:00Z",
+                            "region": "com.amazon.mm.settings_settings",
+                            "namespace": "settings.spotlight",
+                            "key": "cardsValidUntil_SpotlightCardsRA2",
+                            "dataType": "DATE",
+                            "comparator": "NotExpires"
+                        },
+                        {
+                            "type": "DataStore",
+                            "defaultValue": "false",
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "spotlightCardsRA2",
+                            "key": "scheduleCompleted",
+                            "dataType": "STRING",
+                            "comparator": "Contains",
+                            "values": [
+                                "true"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "featureName": "SpotlightCards",
+                "persistentLaunch": true,
+                "presenceDetectionRequired": true,
+                "event": [
+                    "OOBE",
+                    "Boot",
+                    "Periodic"
+                ],
+                "launchValidators": {
+                    "type": "Group",
+                    "comparator": "And",
+                    "validators": [
+                        {
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/device-info/device-type-id",
+                            "comparator": "Contains",
+                            "values": [
+                                "A11QM4H9HGV71H",
+                                "ADMKNMEVNL158",
+                                "A345JHMQDGG1M5",
+                                "A2LLN0UXRW4N50"
+                            ]
+                        },
+                        {
+                            "description": "Check if device is not RA",
+                            "type": "Benefit",
+                            "comparator": "NotContains",
+                            "benefitId": "alexa_premium_default",
+                            "values": [
+                                "ENTITLED"
+                            ]
+                        },
+                        {
+                            "description": "Check if Premium upsell is disbaled for this customer",
+                            "type": "Group",
+                            "comparator": "Or",
+                            "validators": [
+                                {
+                                    "description": "Check if Premium upsell isEnabled key is empty.",
+                                    "type": "DataStore",
+                                    "defaultValue": "",
+                                    "region": "amzn1.ask.skill.2dc62f97-a100-4035-bcef-e4f200476ec3_live",
+                                    "namespace": "banyan-sub-generic-1",
+                                    "key": "isEnabled",
+                                    "dataType": "STRING",
+                                    "comparator": "Empty"
+                                },
+                                {
+                                    "description": "Check if Premium upsell isEnabled key is found it should be false.",
+                                    "type": "DataStore",
+                                    "defaultValue": "false",
+                                    "region": "amzn1.ask.skill.2dc62f97-a100-4035-bcef-e4f200476ec3_live",
+                                    "namespace": "banyan-sub-generic-1",
+                                    "key": "isEnabled",
+                                    "dataType": "STRING",
+                                    "comparator": "Contains",
+                                    "values": [
+                                        "false"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "description": "Device should not be in Kids Mode",
+                            "type": "Group",
+                            "comparator": "Or",
+                            "validators": [
+                                {
+                                    "type": "DeviceConfigStore",
+                                    "key": "com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode",
+                                    "comparator": "Empty"
+                                },
+                                {
+                                    "type": "DeviceConfigStore",
+                                    "key": "com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode",
+                                    "comparator": "Contains",
+                                    "values": [
+                                        "DEFAULT",
+                                        ""
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "description": "User Input should be enabled on device i.e device should not be in enterprise mode",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/oobe/userInput",
+                            "comparator": "Contains",
+                            "values": [
+                                "ENABLED"
+                            ]
+                        }
+                    ]
+                },
+                "action": [
+                    {
+                        "type": "LaunchApp",
+                        "uri": "orpheus://com.amazon.spotlight.cards.service?launchReason=AutoLaunch&",
+                        "extras": {
+                            "CARDS_AUTO_CLOSE_BACKOFF_TIME_IN_DAYS": 2,
+                            "AUTO_DISMISS_TIMEOUT_IN_SECS": 300,
+                            "AUTO_DISMISS_RELAUNCH_LOCAL_TIME": 18
+                        },
+                        "sendLaunchEvent": true
+                    }
+                ],
+                "completionValidators": {
+                    "type": "Group",
+                    "comparator": "Or",
+                    "validators": [
+                        {
+                            "type": "DataStore",
+                            "defaultValue": "1970-01-01T00:00:00Z",
+                            "region": "com.amazon.mm.settings_settings",
+                            "namespace": "settings.spotlight",
+                            "key": "cardsValidUntil_SpotlightCards",
+                            "dataType": "DATE",
+                            "comparator": "NotExpires"
+                        },
+                        {
+                            "description": "Check if feature has completed. Premium cards upsell gets completed after schedule has ended",
+                            "type": "DataStore",
+                            "defaultValue": "false",
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "premiumUpsell",
+                            "key": "cardUpsellScheduleCompleted",
+                            "dataType": "STRING",
+                            "comparator": "Contains",
+                            "values": [
+                                "true"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ],
+        "taskConfigurations": [
+            {
+                "taskId": "com.amazon.spotlight.spotlight-data.sync.task",
+                "interval": 60,
+                "premiumUpsellScheduleInDays": 28,
+                "taskRetryConfiguration": {
+                    "maxRetryAttempts": 2,
+                    "oobeMaxRetryAttempts": 2,
+                    "initialDelayInMins": 1,
+                    "backoffFactor": 2,
+                    "successScheduleIntervalInHours": 24,
+                    "failureScheduleIntervalInHours": 1,
+                    "syncWaitTimeInSeconds": 30,
+                    "restartDateInLocal": "2026-06-12T00:00:00",
+                    "coolOffPeriodInDays": 7
+                },
+                "eligibilityValidator": {
+                    "type": "Group",
+                    "comparator": "And",
+                    "validators": [
+                        {
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/device-info/device-type-id",
+                            "comparator": "Contains",
+                            "values": [
+                                "A11QM4H9HGV71H",
+                                "ADMKNMEVNL158",
+                                "A345JHMQDGG1M5",
+                                "A2LLN0UXRW4N50"
+                            ]
+                        },
+                        {
+                            "description": "Device should not be golden path setup eligible",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/settings/GoldenPathSetup",
+                            "defaultValue": "INELIGIBLE",
+                            "comparator": "Contains",
+                            "values": [
+                                "INELIGIBLE"
+                            ]
+                        },
+                        {
+                            "type": "Benefit",
+                            "comparator": "NotContains",
+                            "benefitId": "alexa_premium_default",
+                            "values": [
+                                "ENTITLED"
+                            ]
+                        },
+                        {
+                            "description": "Device should be registered in allowlisted countries",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/oobe/alsCountryCode",
+                            "comparator": "Contains",
+                            "values": [
+                                "US",
+                                "CA",
+                                "MX",
+                                "GB",
+                                "ES",
+                                "IT",
+                                "AT",
+                                "DE",
+                                "FR",
+                                "BR",
+                                "IN",
+                                "NL",
+                                "IE"
+                            ]
+                        },
+                        {
+                            "description": "Device should have supported locales only",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/configuration/locale",
+                            "comparator": "Contains",
+                            "values": [
+                                "en-US",
+                                "en-CA",
+                                "es-MX",
+                                "en-GB",
+                                "es-ES",
+                                "it-IT",
+                                "de-DE",
+                                "fr-FR",
+                                "pt-BR",
+                                "en-IN",
+                                "hi-IN",
+                                "nl-NL",
+                                "en-IE"
+                            ]
+                        },
+                        {
+                            "description": "Device should not be in Kids Mode",
+                            "type": "Group",
+                            "comparator": "Or",
+                            "validators": [
+                                {
+                                    "type": "DeviceConfigStore",
+                                    "key": "com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode",
+                                    "comparator": "Empty"
+                                },
+                                {
+                                    "type": "DeviceConfigStore",
+                                    "key": "com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode",
+                                    "comparator": "Contains",
+                                    "values": [
+                                        "DEFAULT",
+                                        ""
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "description": "User Input should be enabled on device i.e device should not be in enterprise mode",
+                            "type": "DeviceConfigStore",
+                            "key": "com.amazon.devconf/system/oobe/userInput",
+                            "comparator": "Contains",
+                            "values": [
+                                "ENABLED"
+                            ]
+                        }
+                    ]
+                },
+                "completionValidator": {
+                    "description": "Checking for data sync schedule and permium upsell schedule.",
+                    "type": "Group",
+                    "comparator": "Or",
+                    "validators": [
+                        {
+                            "description": "Eligible to sync again as next sync time had already passed.",
+                            "type": "DataStore",
+                            "defaultValue": "1970-01-01T00:00:00Z",
+                            "region": "com.amazon.spotlight_data",
+                            "namespace": "dataSync",
+                            "key": "nextDataSyncTime",
+                            "dataType": "DATE",
+                            "comparator": "NotExpires"
+                        },
+                        {
+                            "description": "Premium Upsell Schedule has ended",
+                            "type": "Group",
+                            "comparator": "And",
+                            "validators": [
+                                {
+                                    "description": "Eligible to sync again as next sync time had already passed.",
+                                    "type": "DataStore",
+                                    "defaultValue": "",
+                                    "region": "com.amazon.spotlight_data",
+                                    "namespace": "premiumUpsell",
+                                    "key": "fullScreenUpsellScheduleCompleted",
+                                    "dataType": "STRING",
+                                    "comparator": "Contains",
+                                    "values": [
+                                        "true"
+                                    ]
+                                },
+                                {
+                                    "description": "Eligible to sync again as next sync time had already passed.",
+                                    "type": "DataStore",
+                                    "defaultValue": "",
+                                    "region": "com.amazon.spotlight_data",
+                                    "namespace": "premiumUpsell",
+                                    "key": "cardUpsellScheduleCompleted",
+                                    "dataType": "STRING",
+                                    "comparator": "Contains",
+                                    "values": [
+                                        "true"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ],
+        "appConfig": {
+            "regionOwnerClientIds": {
+                "DomainSetup": "SPEECHLET_MMOOBEService",
+                "com.amazon.spotlight_DomainSpotlightApp": "DEVICEAPP_com.amazon.spotlight",
+                "com.amazon.spotlight_data": "DEVICEAPP_com.amazon.spotlight",
+                "com.amazon.mm.settings_settings": "DEVICEAPP_com.system.id",
+                "amzn1.ask.skill.c786fb52-dbd3-4fc4-a19e-36e4270e00d0_live": "SKILL_amzn1.ask.skill.c786fb52-dbd3-4fc4-a19e-36e4270e00d0_live",
+                "amzn1.ask.skill.2dc62f97-a100-4035-bcef-e4f200476ec3_live": "SKILL_amzn1.ask.skill.2dc62f97-a100-4035-bcef-e4f200476ec3_live",
+                "DEVICEAPP_com.amazon.homelauncher": "DEVICEAPP_com.amazon.homelauncher",
+                "com.amazon.mm.clocks": "DEVICEAPP_com.amazon.homelauncher"
+            },
+            "dsNotificationTaskMappings": [
+                {
+                    "kind": "DATA",
+                    "region": "DomainSetup",
+                    "namespace": "registry",
+                    "key": "campaignHash",
+                    "notificationTypes": [
+                        "DATA_ADDED",
+                        "DATA_UPDATED"
+                    ],
+                    "taskLaunchUri": "pkg://com.amazon.spotlight.spotlight-data.sync.task"
+                },
+                {
+                    "kind": "CLIENT",
+                    "clientId": "com.amazon.spotlight_data",
+                    "notificationTypes": [
+                        "NAMESPACE_ADDED"
+                    ],
+                    "region": "",
+                    "namespace": "dataSync",
+                    "taskLaunchUri": "pkg://com.amazon.spotlight.spotlight-data.sync.task"
+                }
+            ]
+        }
+    }
+}

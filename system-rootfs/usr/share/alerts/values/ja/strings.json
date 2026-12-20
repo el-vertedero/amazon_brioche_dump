@@ -1,0 +1,73 @@
+{
+    "Alexa": "アレクサ",
+    "Amazon": "アマゾン",
+    "Computer": "コンピューター",
+    "Echo": "エコー",
+    "Ziggy": "ジギー",
+    "HINT_OPTIONS_TIMER_TRIGGERED": {
+        "TIMER_TRIGGERED_1": "「{wakeword}、タイマーに5分追加して」と言ってみて",
+        "TIMER_TRIGGERED_2": "「{wakeword}、止めて」と言ってみて"
+    },
+    "HINT_OPTIONS_ALARM_TRIGGERED": {
+        "ALARM_TRIGGERED_1": "「{wakeword}、止めて」と言ってみて"
+    },
+    "HINT_OPTIONS_REMINDER_TRIGGERED": {
+        "REMINDER_TRIGGERED_1": "「{wakeword}、30分後にリマインドして」と言ってみて",
+        "REMINDER_TRIGGERED_2": "「{wakeword}、止めて」と言ってみて",
+        "REMINDER_TRIGGERED_3": "「{wakeword}、30分間スヌーズして」と言ってみて"
+    },
+    "HINT_OPTIONS_PREMIUM_REMINDER_TRIGGERED": {
+        "REMINDER_TRIGGERED_1": "「{wakeword}、このリマインダーを完了」と言ってみて"
+    },
+    "HINT_OPTIONS_REMINDER_FOLLOW_UP": {
+        "REMINDER_FOLLOW_UP_1": "「{wakeword}、このリマインダーを完了」と言ってみて"
+    },
+    "HINT_DEFAULT": "「{wakeword}、止めて」と言ってみて",
+    "afternoon": "こんにちは",
+    "alarm_ringing_text": "{time}",
+    "am": "午前",
+    "dismiss": "解除",
+    "done": "完了",
+    "stop": "停止",
+    "snooze": "スヌーズ",
+    "evening": "こんばんは",
+    "morning": "朝です",
+    "named_timer_ringing_text": "<b>{timerName}</b>タイマーが終了しました",
+    "pm": "午後",
+    "regular_timer_ringing_text": "タイマーが終了しました",
+    "reminder_ringing_time": "{time}",
+    "reminder_ringing_title": "リマインダー",
+    "snooze_alarm_text": "アラームをスヌーズ中<br>:  ",
+    "alarm_list_title": "アラーム",
+    "alarm_list_no_alarm": "アラームはありません",
+    "alarm_list_no_alarm_short": "アラームなし",
+    "alarm_next_day_of_week": "次のアラーム、{dayOfWeek}",
+    "alarm_details_list_string": "アラームを表示",
+    "tap_to_dismiss_string": "タップして解除",
+    "tap_to_snooze_string": "タップしてスヌーズ",
+    "tap_to_add_five_minutes_string": "タップして5分追加",
+    "tap_to_cancel_string": "タップしてこのアラームをキャンセル",
+    "tap_to_view_all_alarms_string":"タップしてアラームのリストを表示",
+    "cancel_alarm_string": "アラームをキャンセル",
+    "cancel_string": "キャンセル",
+    "alarm_canceled_text": "アラームをキャンセルしました",
+    "timer_list_title": "タイマー",
+    "timer_list_no_timer": "タイマー未設定",
+    "timer_list_no_timer_short": "タイマーなし",
+    "timer_hour_label": "時間",
+    "timer_minute_label": "分",
+    "timer_second_label": "秒",
+    "no_wifi_message": "wifiなし",
+    "lra_status_text_timer_done": "タイマーが終了しました",
+    "lra_status_text_timer_done_capitalized": "タイマーが終了しました",
+    "lra_tap_to_stop_accessibility_label": "タップして停止",
+    "lra_ringing_container_accessibility_label": "画面を呼び出し中",
+    "lra_pre_ringing_container_accessibility_label": "画面を事前呼び出し中",
+    "Monday": "月曜日",
+    "Tuesday": "火曜日",
+    "Wednesday": "水曜日",
+    "Thursday": "木曜日",
+    "Friday": "金曜日",
+    "Saturday": "土曜日",
+    "Sunday": "日曜日"
+}

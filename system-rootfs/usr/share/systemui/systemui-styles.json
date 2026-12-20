@@ -1,0 +1,26 @@
+{
+    "type": "APL",
+    "version": "2024.2",
+    "resources": [
+      {
+        "description": "Public resource definitions for background colors",
+        "colors": {
+          "systemuiTopBackgroundColor": "#345567",
+          "systemuiButtonBackgroundColor": "rgba(34, 109, 129, 1)",
+          "systemuiNotificationBackgroundColor": "rgb(89, 153, 170)",
+          "RASystemuiTopBackgroundColor": "#1E2222",
+          "RASystemuiButtonBackgroundColor": "#1E2222",
+          "RASystemuiNotificationBackgroundColor": "#383D3D",
+          "notificationTextColor": "#FAFAFA",
+          "equilizerBackgroundColor": "#163954",
+          "RAEquilizerBackgroundColor": "#1E2222"
+        }
+      },
+      {
+        "strings": {
+          "equilizerPanelTheme" : "dark",
+          "RAEquilizerPanelTheme" : "dark"
+        }
+      }
+    ]
+}

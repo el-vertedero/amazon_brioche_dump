@@ -1,0 +1,81 @@
+#
+# Copyright 2026 Amazon.com, Inc. or its affiliates. All rights reserved.
+#
+# AMAZON PROPRIETARY/CONFIDENTIAL
+#
+# You may not use this file except in compliance with the terms and conditions
+# set forth in the accompanying LICENSE.TXT file.
+#
+# THESE MATERIALS ARE PROVIDED ON AN "AS IS" BASIS. AMAZON SPECIFICALLY
+# DISCLAIMS, WITH RESPECT TO THESE MATERIALS, ALL WARRANTIES, EXPRESS,
+# IMPLIED, OR STATUTORY, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+#
+[Unit]
+Description=USFC Edge Agent
+# Requires sensor-manager to be up before starting (ACE USRD stream via AIPC)
+After=sensor-manager.service
+Wants=sensor-manager.service
+# Requires UDSS for cloud credential directives (SetUploadConfiguration)
+After=udss-camp-d.service
+Wants=udss-camp-d.service
+
+[Service]
+Type=simple
+Slice=framework.slice
+
+# Restart on crash; backoff to avoid tight restart loops
+Restart=always
+RestartSec=3
+
+User=system
+Group=system
+SupplementaryGroups=aipc
+
+# ACE AIPC socket access (sensor client IPC)
+ReadWritePaths=/var/lib/data/ace/aipc/
+
+# Logging paths (needed since we use sd_journal / syslog)
+ReadWritePaths=-/dev/socket -/dev/log -/run/systemd/journal/socket
+BindPaths=-/dev/socket -/dev/log -/run/systemd/journal/socket
+
+# Security hardening
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# Restrict to native architecture only (ARM32 — no cross-arch syscalls)
+SystemCallArchitectures=native
+SmackProcessLabel=System
+CapabilityBoundingSet=none
+# AF_INET/AF_INET6 needed for S3 uploads via libcurl; PrivateNetwork cannot be set
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+NoNewPrivileges=true
+PrivateTmp=true
+# Minimal /dev — binder is bind-mounted in for AIPC transport
+PrivateDevices=true
+BindPaths=/dev/binder
+DeviceAllow=/dev/binder rw
+# Hides /proc entries of other processes from UEA's view (does not affect other services)
+ProtectProc=invisible
+# No home directory access needed
+ProtectHome=true
+# No hostname changes needed
+ProtectHostname=true
+ProtectClock=true
+ProtectKernelLogs=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+# No JIT compilation — deny writable+executable memory mappings
+MemoryDenyWriteExecute=true
+# No real-time scheduling needed
+RestrictRealtime=true
+# Does not need to look up other UIDs/GIDs — disabled (requires user namespace support)
+PrivateUsers=false
+
+ExecStart=/usr/sbin/usfc-edge-agent
+
+[Install]
+WantedBy=multi-user.target

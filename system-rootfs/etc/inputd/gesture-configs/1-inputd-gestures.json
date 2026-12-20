@@ -1,0 +1,9 @@
+{
+    "version": 1,
+    "gestures": [
+        {
+            "name": "notification_panel_swipe",
+            "type": "swipe-down"
+        }
+    ]
+}

@@ -1,0 +1,240 @@
+{
+    "type": "APL",
+    "version": "2023.3",
+    "extensions": [
+        {
+            "name": "Alert",
+            "uri": "aplext:alert:10"
+        }
+    ],
+    "settings": {
+        "supportsResizing": true
+    },
+    "onConfigChange": [
+        {
+            "when": "${environment.colorTheme != event.colorTheme}",
+            "type": "Reinflate"
+        }
+    ],
+    "description": "Upcoming (Next) alarm details screen - Hub Round Small",
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts-2.0.0.json",
+            "version": "2.0.0-development"
+        },
+        {
+            "name": "alexa-color-theme-style",
+            "version": "1.0.0",
+            "source": "file://usr/share/apl-runtime/assets/color-theme/color-theme-1.0.0.json"
+        }
+    ],
+    "styles": {
+        "alarmBodyTextStyle": {
+            "values": [
+                {
+                    "fontSize": "@fontSizeXSmall",
+                    "color": "@colorPrimary",
+                    "fontWeight": "@fontWeightRegular",
+                    "fontFamily": "Alexa Sans Display"
+                }
+            ]
+        }
+    },
+    "graphics": {
+        "ic_alarm": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 72,
+            "height": 72,
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M9.69616 20.6769C12.3292 16.1163 16.1163 12.3292 20.6769 9.69615L17.6769 4.5C12.2042 7.65966 7.65966 12.2042 4.5 17.6769L9.69616 20.6769ZM50.687 9.69615C55.2476 12.3292 59.0347 16.1163 61.6678 20.6769L66.8639 17.6769C63.7043 12.2042 59.1597 7.65966 53.687 4.5L50.687 9.69615ZM16.2805 43.7124C15.2251 41.1646 14.682 38.4339 14.682 35.6761C14.682 32.9183 15.2251 30.1876 16.2805 27.6397C17.3358 25.0919 18.8827 22.7769 20.8327 20.8269C22.7827 18.8768 25.0978 17.33 27.6456 16.2746C30.1934 15.2193 32.9242 14.6761 35.682 14.6761C38.4397 14.6761 41.1705 15.2193 43.7183 16.2746C46.2661 17.33 48.5812 18.8768 50.5312 20.8269C52.4812 22.7769 54.0281 25.0919 55.0834 27.6397C56.1388 30.1876 56.682 32.9183 56.682 35.6761C56.682 38.4339 56.1388 41.1646 55.0834 43.7124C54.0281 46.2603 52.4812 48.5753 50.5312 50.5253C48.5812 52.4754 46.2661 54.0222 43.7183 55.0776C41.1705 56.1329 38.4397 56.6761 35.682 56.6761C32.9242 56.6761 30.1934 56.1329 27.6456 55.0776C25.0978 54.0222 22.7827 52.4754 20.8327 50.5253C18.8827 48.5753 17.3358 46.2603 16.2805 43.7124ZM8.68195 35.6761C8.68195 39.2218 9.38033 42.7328 10.7372 46.0085C11.889 48.7893 13.4962 51.3543 15.4893 53.5997L8.68195 62.6761L13.482 66.2761L19.966 57.6308C21.6367 58.8267 23.4423 59.8309 25.3495 60.6208C28.6253 61.9777 32.1363 62.6761 35.682 62.6761C39.2276 62.6761 42.7386 61.9777 46.0144 60.6208C47.9216 59.8309 49.7273 58.8267 51.398 57.6308L57.882 66.2761L62.682 62.6761L55.8747 53.5997C57.8677 51.3543 59.4749 48.7893 60.6267 46.0086C61.9836 42.7328 62.682 39.2218 62.682 35.6761C62.682 32.1304 61.9836 28.6194 60.6267 25.3436C59.2698 22.0679 57.281 19.0914 54.7738 16.5842C52.2667 14.077 49.2902 12.0882 46.0144 10.7313C42.7386 9.37447 39.2276 8.6761 35.682 8.6761C32.1363 8.6761 28.6253 9.37447 25.3495 10.7313C22.0737 12.0882 19.0973 14.077 16.5901 16.5842C14.0829 19.0914 12.0941 22.0679 10.7372 25.3436C9.38033 28.6194 8.68195 32.1304 8.68195 35.6761ZM44.682 38.6761C43.1061 38.6761 41.5457 38.3657 40.0898 37.7626C38.6339 37.1596 37.311 36.2757 36.1967 35.1614C35.0824 34.0471 34.1985 32.7242 33.5954 31.2683C32.9923 29.8124 32.682 28.252 32.682 26.6761H26.682C26.682 29.0399 27.1475 31.3805 28.0521 33.5644C28.9567 35.7483 30.2826 37.7326 31.954 39.404C33.6255 41.0755 35.6098 42.4013 37.7937 43.3059C39.9775 44.2105 42.3182 44.6761 44.682 44.6761V38.6761Z",
+                    "fill": "@colorPrimary"
+                }
+            ]
+        },
+        "cancelButtonBg": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 106,
+            "height": 70,
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M106 35.6458C106 52.18 94.645 66.8415 78.208 68.634C69.9295 69.5365 61.519 70 53 70C44.4812 70 36.0707 69.5365 27.7922 68.634C11.3552 66.8415 0 52.18 0 35.6458C0 15.9592 15.9592 0 35.6458 0H70.3543C90.041 0 106 15.9592 106 35.6458Z",
+                    "fill": "@colorSecondary"
+                }
+            ]
+        },
+        "cancelIconOutline": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 24,
+            "height": 24,
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M19.707 5.707L13.414 12L19.707 18.293L18.293 19.707L12 13.414L5.707 19.707L4.293 18.293L10.586 12L4.293 5.707L5.707 4.293L12 10.586L18.293 4.293L19.707 5.707Z",
+                    "fill": "@colorPrimary"
+                }
+            ]
+        }
+    },
+    "layouts": {
+        "AlarmDetailsTemplateRoundSmall": {
+            "description": "Alarm details template for hub-round-small devices",
+            "parameters": [
+                {
+                    "name": "alarmDayOfWeek",
+                    "type": "string"
+                },
+                {
+                    "name": "alarmTimeText",
+                    "type": "string"
+                },
+                {
+                    "name": "alarmMarkerText",
+                    "type": "string"
+                },
+                {
+                    "name": "period",
+                    "type": "string"
+                },
+                {
+                    "name": "isNetworkConnected",
+                    "type": "boolean"
+                }
+            ],
+            "bind": [
+                {
+                    "name": "cancelButtonPaddingBottom",
+                    "type": "dimension",
+                    "value": "14dp"
+                },
+                {
+                    "name": "accessibilityTimePeriodBefore",
+                    "value": "${period == 'before' ? alarmMarkerText : ''}"
+                },
+                {
+                    "name": "accessibilityTimePeriodAfter",
+                    "value": "${period == 'after' ? alarmMarkerText : ''}"
+                },
+                {
+                    "name": "accessibilityTime",
+                    "value": "${accessibilityTimePeriodBefore} ${alarmTimeText} ${accessibilityTimePeriodAfter}"
+                }
+            ],
+            "items": [
+                {
+                    "type": "Container",
+                    "id": "alarmDetailsContainerRoundSmall",
+                    "height": "100%",
+                    "width": "100%",
+                    "alignItems": "center",
+                    "items": [
+                        {
+                            "type": "AlexaBackground",
+                            "backgroundColor": "@colorBlack"
+                        },
+                        {
+                            "type": "Container",
+                            "id": "alarmTextContainer",
+                            "height": "100%",
+                            "width": "100%",
+                            "position": "absolute",
+                            "alignItems": "center",
+                            "justifyContent": "center",
+                            "accessibilityLabel": "${alarmDayOfWeek}, ${accessibilityTime}",
+                            "items": [
+                                {
+                                    "type": "VectorGraphic",
+                                    "source": "ic_alarm"
+                                },
+                                {
+                                    "type": "Text",
+                                    "text": "${alarmDayOfWeek}",
+                                    "style": "alarmBodyTextStyle",
+                                    "textAlign": "center",
+                                    "paddingTop": "24dp"
+                                },
+                                {
+                                    "type": "Text",
+                                    "text": "${period == 'before' ? '${alarmMarkerText} ${alarmTimeText}' : '${alarmTimeText} ${alarmMarkerText}'}",
+                                    "style": "alarmBodyTextStyle",
+                                    "textAlign": "center"
+                                }
+                            ]
+                        },
+                        {
+                            "when": "${isNetworkConnected}",
+                            "type": "TouchWrapper",
+                            "id": "cancelButton",
+                            "position": "absolute",
+                            "bottom": "${cancelButtonPaddingBottom}",
+                            "accessibilityLabel": "${payload.accessibilityLabels.tapToCancel}",
+                            "onPress": {
+                                "type": "cancelAlarm"
+                            },
+                            "item": {
+                                "type": "Container",
+                                "alignItems": "center",
+                                "justifyContent": "center",
+                                "items": [
+                                    {
+                                        "type": "VectorGraphic",
+                                        "source": "cancelButtonBg"
+                                    },
+                                    {
+                                        "type": "VectorGraphic",
+                                        "source": "cancelIconOutline",
+                                        "position": "absolute"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "onMount": [
+        {
+            "type": "Alert:SetScreenID",
+            "sequencer": "MountSequencer",
+            "notificationId": "${payload.alertDetailsData.notificationId}"
+        }
+    ],
+    "mainTemplate": {
+        "parameters": [
+            "payload"
+        ],
+        "items": [
+            {
+                "type": "AlarmDetailsTemplateRoundSmall",
+                "alarmDayOfWeek": "${payload.alertDetailsData.alarmDayOfWeek}",
+                "alarmTimeText": "${payload.alertDetailsData.alarmTimeText}",
+                "alarmMarkerText": "${payload.alertDetailsData.alarmMarkerText}",
+                "period": "${payload.alertDetailsData.period}",
+                "isNetworkConnected": "${payload.alertDetailsData.isNetworkConnected}"
+            }
+        ]
+    },
+    "commands": {
+        "cancelAlarm": {
+            "command": {
+                "type": "Sequential",
+                "commands": [
+                    {
+                        "type": "Alert:Cancel",
+                        "notificationId": "${payload.alertDetailsData.notificationId}"
+                    },
+                    {
+                        "type": "Finish"
+                    }
+                ]
+            }
+        }
+    }
+}

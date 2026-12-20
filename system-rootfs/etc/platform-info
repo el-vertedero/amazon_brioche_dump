@@ -1,0 +1,8 @@
+PRODUCT_NAME="brioche"
+PRODUCT_MANUFACTURER="Amazon"
+HARDWARE_NAME="mt8169"
+PLATFORM_NAME="mt8169"
+PACKAGE_NAME="com.amazon.brioche.kepler.os"
+BOOTLOADER="unknown"
+PRODUCT_MODEL="AEOBO"
+PRODUCT_FAMILY="multimodal"

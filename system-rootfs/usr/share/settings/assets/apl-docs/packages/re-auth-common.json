@@ -1,0 +1,797 @@
+{
+  "type": "APL",
+  "version": "2026.1",
+  "import": [
+    {
+      "name": "settings-layouts",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-layouts/1.0.0/package.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "settings-resources",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-resources.json"
+    },
+    {
+      "name": "ConfirmationDialog",
+      "source": "file:///usr/share/settings/assets/apl-docs/packages/ConfirmationDialog.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "progress-dots-screen",
+      "source": "file:///usr/share/settings/assets/apl-docs/progress-dots-screen.json",
+      "version": "1.0.0"
+    }
+  ],
+  "styles": {
+    "timerTextStyle": {
+      "values": [
+        {
+          "fontFamily": "Amazon Ember Display",
+          "fontWeight": 400,
+          "fontSize": "28",
+          "lineHeight": "122%",
+          "color": "@whiteColor"
+        }
+      ]
+    },
+    "tivChannelTextStyle": {
+      "description": "Shared style for the TIV channel rows (SMS/email/push) in the TIVInfoPage postBodyComponentSlot. Matches the figma headline1 spec.",
+      "values": [
+        {
+          "fontFamily": "Alexa Sans Display, sans-serif",
+          "fontSize": "20dp",
+          "fontWeight": "500",
+          "color": "@colorTextPrimary",
+          "lineHeight": "120%",
+          "paddingTop": "16dp",
+          "paddingLeft": "15dp"
+        }
+      ]
+    }
+  },
+  "resources": [
+    {
+      "description": "Numbers of re-auth screen",
+      "numbers": {
+        "tivInfoPageTickDelay": 1000,
+        "tivApprovedPageTickDelay": 500
+      }
+    }
+  ],
+  "extensions": [
+    {
+      "name": "ReAuthExtension",
+      "uri": "aplext:reauth:10"
+    }
+  ],
+  "ReAuthExtension:OnAuthenticationRequested": [
+    {
+      "type": "displayReAuthHideConsumer"
+    },
+    {
+      "type": "SetValue",
+      "componentId": "ReauthPager",
+      "property": "AuthTypeInfo",
+      "value": "${authType}"
+    },
+    {
+      "type": "displayUserConfirmationPage"
+    }
+  ],
+  "ReAuthExtension:OnAuthenticationCancelled": [
+    {
+      "type": "displayConsumerHideReAuth"
+    }
+  ],
+  "ReAuthExtension:OnLoginBlocked": [
+    {
+      "type": "displayReAuthHideConsumer"
+    },
+    {
+      "type": "displayLoginBlockedPage"
+    },
+    {
+      "type": "SetValue",
+      "componentId": "ReauthPager",
+      "property": "AuthTypeInfo",
+      "value": "${authType}"
+    },
+    {
+      "type": "SetValue",
+      "componentId": "LoginBlockedPage",
+      "property": "loginBlockedTime",
+      "value": "${LoginBlockedTime}"
+    },
+    {
+      "type": "SetValue",
+      "componentId": "LoginBlockedPage",
+      "property": "isTimerActive",
+      "value": true
+    }
+  ],
+  "ReAuthExtension:OnTIVInitiated": [
+    {
+      "type": "displayReAuthHideConsumer"
+    },
+    {
+      "type": "displayTIVInfoPage"
+    },
+    {
+      "type": "SetValue",
+      "componentId": "ReauthPager",
+      "property": "EmailChannelInfo",
+      "value": "${TIVChannelInfo.Email}"
+    },
+    {
+      "type": "SetValue",
+      "componentId": "ReauthPager",
+      "property": "SmsChannelInfo",
+      "value": "${TIVChannelInfo.Sms}"
+    },
+    {
+      "type": "SetValue",
+      "componentId": "ReauthPager",
+      "property": "PushChannelInfo",
+      "value": "${TIVChannelInfo.Push}"
+    },
+    {
+      "type": "SetValue",
+      "componentId": "ReauthPager",
+      "property": "ResendTimeTIV",
+      "value": "${TIVResendTime}"
+    },
+    {
+      "type": "SetValue",
+      "componentId": "ReauthPager",
+      "property": "remainingResendTimeSeconds",
+      "value": "${TIVResendTime}"
+    },
+    {
+      "type": "SetValue",
+      "componentId": "ReauthPager",
+      "property": "isResendTimerActive",
+      "value": "true"
+    }
+  ],
+  "ReAuthExtension:OnTIVDenied": [
+    {
+      "type": "displayTIVDeniedPage"
+    },
+    {
+      "type": "SetValue",
+      "componentId": "ReauthPager",
+      "property": "AuthTypeInfo",
+      "value": "${authType}"
+    }
+  ],
+  "ReAuthExtension:OnTIVApproved": [
+    {
+      "type": "displayTIVApprovedPage"
+    },
+    {
+      "type": "SetValue",
+      "componentId": "ReauthPager",
+      "property": "AuthTypeInfo",
+      "value": "${authType}"
+    },
+    {
+      "type": "SetValue",
+      "componentId": "ReauthPager",
+      "property": "isConfirmationTimerActive",
+      "value": "true"
+    }
+  ],
+  "ReAuthExtension:OnTriggerFactoryReset": [
+    {
+      "type": "Settings:Set",
+      "name": "RequestFactoryReset",
+      "value": 1
+    }
+  ],
+  "commands": {
+    "displayConsumerHideReAuth": {
+      "commands": [
+        {
+          "type": "SetValue",
+          "componentId": "${consumerComponentId}",
+          "property": "display",
+          "value": "normal"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${reAuthComponentId}",
+          "property": "display",
+          "value": "none"
+        },
+        {
+          "type": "Navigation:UpdateTimeoutPolicy",
+          "sequencer": "pageChangeSequencer",
+          "timeoutPolicy": "default"
+        }
+      ]
+    },
+    "displayReAuthHideConsumer": {
+      "commands": [
+        {
+          "type": "SetValue",
+          "componentId": "${consumerComponentId}",
+          "property": "display",
+          "value": "none"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${reAuthComponentId}",
+          "property": "display",
+          "value": "normal"
+        },
+        {
+          "type": "Navigation:UpdateTimeoutPolicy",
+          "sequencer": "pageChangeSequencer",
+          "timeoutPolicy": "authentication"
+        }
+      ]
+    },
+    "displayUserConfirmationPage": {
+      "command": [
+        {
+          "sequencer": "pageChangeSequencer",
+          "type": "SetPage",
+          "componentId": "ReauthPager",
+          "position": "absolute",
+          "value": 1
+        }
+      ]
+    },
+    "displayTIVLoadingPage": {
+      "commands": [
+        {
+          "sequencer": "pageChangeSequencer",
+          "type": "SetPage",
+          "componentId": "ReauthPager",
+          "position": "absolute",
+          "value": 2
+        }
+      ]
+    },
+    "displayTIVInfoPage": {
+      "commands": [
+        {
+          "sequencer": "pageChangeSequencer",
+          "type": "SetValue",
+          "componentId": "resendButtonId",
+          "property": "disabled",
+          "value": true
+        },
+        {
+          "sequencer": "pageChangeSequencer",
+          "type": "SetPage",
+          "componentId": "ReauthPager",
+          "position": "absolute",
+          "value": 3
+        }
+      ]
+    },
+    "displayTIVApprovedPage": {
+      "commands": [
+        {
+          "sequencer": "pageChangeSequencer",
+          "type": "SetPage",
+          "componentId": "ReauthPager",
+          "position": "absolute",
+          "value": 4
+        }
+      ]
+    },
+    "displayTIVDeniedPage": {
+      "commands": [
+        {
+          "sequencer": "pageChangeSequencer",
+          "type": "SetPage",
+          "componentId": "ReauthPager",
+          "position": "absolute",
+          "value": 5
+        }
+      ]
+    },
+    "displayLoginBlockedPage": {
+      "commands": [
+        {
+          "sequencer": "pageChangeSequencer",
+          "type": "SetPage",
+          "componentId": "ReauthPager",
+          "position": "absolute",
+          "value": 6
+        }
+      ]
+    },
+    "onTIVInfoPageHandleTick": {
+      "commands": [
+        {
+          "type": "Sequential",
+          "when": "${isResendTimerActive && remainingResendTimeSeconds >= 0}",
+          "commands": [
+            {
+              "type": "Sequential",
+              "when": "${remainingResendTimeSeconds == 0}",
+              "commands": [
+                {
+                  "type": "SetValue",
+                  "componentId": "ReauthPager",
+                  "property": "isResendTimerActive",
+                  "value": false
+                },
+                {
+                  "type": "SetValue",
+                  "componentId": "resendButtonId",
+                  "property": "disabled",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "when": "${remainingResendTimeSeconds > 0}",
+              "type": "SetValue",
+              "componentId": "ReauthPager",
+              "property": "remainingResendTimeSeconds",
+              "value": "${remainingResendTimeSeconds - 1}"
+            }
+          ]
+        }
+      ]
+    },
+    "onTIVApprovedPageHandleTick": {
+      "commands": [
+        {
+          "type": "Sequential",
+          "when": "${isConfirmationTimerActive && confirmationLatencyDuration >= 0}",
+          "commands": [
+            {
+              "type": "Sequential",
+              "when": "${confirmationLatencyDuration == 0}",
+              "commands": [
+                {
+                  "type": "SetValue",
+                  "componentId": "ReauthPager",
+                  "property": "isConfirmationTimerActive",
+                  "value": false
+                },
+                {
+                  "type": "ReAuthExtension:CheckAccountAuthentication",
+                  "authType": "${AuthTypeInfo}"
+                }
+              ]
+            },
+            {
+              "when": "${confirmationLatencyDuration > 0}",
+              "type": "SetValue",
+              "componentId": "ReauthPager",
+              "property": "confirmationLatencyDuration",
+              "value": "${confirmationLatencyDuration - 500}"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "re-auth-common": {
+      "parameters": [
+        "title",
+        "description",
+        "okText",
+        "cancelText",
+        "loadingText",
+        "cancelAction",
+        "waitText",
+        "loginBlockedTitle",
+        "loginBlockedDescription",
+        "TIVTitle",
+        "TIVBody",
+        "resendText",
+        "confirmedText",
+        "deniedTitle",
+        "deniedBody",
+        "smsText",
+        "emailText",
+        "tivDeniedAckText",
+        "loadingMessageTextStyle",
+        "confirmedMessageTextStyle"
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "width": "100%",
+          "height": "100%",
+          "items": [
+            {
+              "type": "SettingsBackground"
+            },
+            {
+              "type": "Pager",
+              "id": "ReauthPager",
+              "navigation": "none",
+              "width": "100%",
+              "height": "100%",
+              "preserve": ["pageIndex"],
+              "bind": [
+                {
+                  "name": "loginBlockedTime",
+                  "value": 0
+                },
+                {
+                  "name": "AuthTypeInfo",
+                  "value": ""
+                },
+                {
+                  "name": "EmailChannelInfo",
+                  "value": ""
+                },
+                {
+                  "name": "SmsChannelInfo",
+                  "value": ""
+                },
+                {
+                  "name": "PushChannelInfo",
+                  "value": ""
+                },
+                {
+                  "name": "ResendTimeTIV",
+                  "value": 0
+                },
+                {
+                  "name": "isTimerActive",
+                  "value": false
+                },
+                {
+                  "name": "isResendTimerActive",
+                  "value": false
+                },
+                {
+                  "name": "isConfirmationTimerActive",
+                  "value": false
+                },
+                {
+                  "name": "confirmationLatencyDuration",
+                  "value": 1500
+                },
+                {
+                  "name": "remainingResendTimeSeconds",
+                  "value": 0
+                }
+              ],
+              "items": [
+                {
+                  "type": "Container",
+                  "id": "ReauthRestingPage",
+                  "width": "100%",
+                  "height": "100%",
+                  "description": "Blank initial page (index 0). Keeps UserConfirmationPage off the pager default page so every real page is reached via an explicit SetPage."
+                },
+                {
+                  "type": "ConfirmationDialog",
+                  "id": "UserConfirmationPage",
+                  "title": "${title}",
+                  "description": "${description}",
+                  "okPrompt": "${okText}",
+                  "cancelPrompt": "${cancelText}",
+                  "descriptionPaddingTop": "68dp",
+                  "onOkAction": [
+                    {
+                      "type": "ReAuthExtension:SendTIV"
+                    },
+                    {
+                      "type": "displayTIVLoadingPage"
+                    }
+                  ],
+                  "onCancelAction": [
+                    {
+                      "type": "ReAuthExtension:CancelAuthentication"
+                    },
+                    {
+                      "type": "Sequential",
+                      "commands": "${cancelAction}"
+                    }
+                  ]
+                },
+                {
+                  "type": "SettingsProgressDotsScreen",
+                  "id": "tivLoadingDots",
+                  "textStyle": "${loadingMessageTextStyle}",
+                  "loadingMessage": "${loadingText}"
+                },
+                {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "100%",
+                  "description": "Wrapper that owns the channel-enable flags and row strings as component binds so the ConfirmationDialog postBodyComponentSlot (inflated inside the imported layout) can read them by walking up the runtime tree - same pattern as LoginBlockedPage's timer text. Invocation-level binds on the ConfirmationDialog are not visible inside its slot.",
+                  "bind": [
+                    {
+                      "name": "enableEmail",
+                      "value": "${String.length(EmailChannelInfo) > 0}"
+                    },
+                    {
+                      "name": "enableSms",
+                      "value": "${String.length(SmsChannelInfo) > 0}"
+                    },
+                    {
+                      "name": "enablePush",
+                      "value": "${String.length(PushChannelInfo) > 0}"
+                    },
+                    {
+                      "name": "smsRowText",
+                      "value": "${smsText} ${SmsChannelInfo}"
+                    },
+                    {
+                      "name": "emailRowText",
+                      "value": "${emailText} ${EmailChannelInfo}"
+                    },
+                    {
+                      "name": "pushRowText",
+                      "value": "${PushChannelInfo}"
+                    }
+                  ],
+                  "handleTick": [
+                    {
+                      "minimumDelay": "@tivInfoPageTickDelay",
+                      "commands": [
+                        {
+                          "type": "onTIVInfoPageHandleTick"
+                        }
+                      ]
+                    }
+                  ],
+                  "item": {
+                    "type": "ConfirmationDialog",
+                    "id": "TIVInfoPage",
+                    "okButtonId": "resendButtonId",
+                    "title": "${TIVTitle}",
+                    "description": "${TIVBody}",
+                    "okPrompt": "${resendText}",
+                    "cancelPrompt": "${cancelText}",
+                    "postBodyComponentSlot": [
+                      {
+                        "type": "Text",
+                        "style": "tivChannelTextStyle",
+                        "display": "${enableSms ? 'normal': 'none'}",
+                        "text": "${smsRowText}",
+                        "width": "236dp"
+                      },
+                      {
+                        "type": "Text",
+                        "style": "tivChannelTextStyle",
+                        "display": "${enableEmail ? 'normal': 'none'}",
+                        "text": "${emailRowText}",
+                        "width": "236dp"
+                      },
+                      {
+                        "type": "Text",
+                        "style": "tivChannelTextStyle",
+                        "display": "${enablePush ? 'normal': 'none'}",
+                        "text": "${pushRowText}",
+                        "width": "236dp"
+                      }
+                    ],
+                    "onOkAction": [
+                      {
+                        "type": "ReAuthExtension:ResendTIV"
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "resendButtonId",
+                        "property": "disabled",
+                        "value": true
+                      }
+                    ],
+                    "onCancelAction": [
+                      {
+                        "type": "ReAuthExtension:CancelAuthentication"
+                      },
+                      {
+                        "type": "Sequential",
+                        "commands": "${cancelAction}"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "Container",
+                  "id": "TIVApprovedPage",
+                  "width": "100%",
+                  "height": "100%",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "handleTick": [
+                    {
+                      "minimumDelay": "@tivApprovedPageTickDelay",
+                      "commands": [
+                        {
+                          "type": "onTIVApprovedPageHandleTick"
+                        }
+                      ]
+                    }
+                  ],
+                  "items": [
+                    {
+                      "type": "SettingsBackground"
+                    },
+                    {
+                      "type": "VectorGraphic",
+                      "source": "ConfirmedTickIcon",
+                      "width": "50dp",
+                      "height": "50dp",
+                      "scale": "best-fit",
+                      "align": "center"
+                    },
+                    {
+                      "type": "SettingsText",
+                      "text": "${confirmedText}",
+                      "color": "@primaryTextColor",
+                      "style": "${confirmedMessageTextStyle}",
+                      "paddingTop": "20dp"
+                    }
+                  ]
+                },
+                {
+                  "type": "ConfirmationDialog",
+                  "id": "TIVDeniedPage",
+                  "title": "${deniedTitle}",
+                  "description": "${deniedBody}",
+                  "okPrompt": "${tivDeniedAckText}",
+                  "cancelPrompt": "${tivDeniedAckText}",
+                  "descriptionPaddingTop" : "68dp",
+                  "noCancel": true,
+                  "onOkAction": [
+                    {
+                      "type": "ReAuthExtension:CancelAuthentication"
+                    },
+                    {
+                      "type": "Sequential",
+                      "commands": "${cancelAction}"
+                    }
+                  ],
+                  "onCancelAction": [
+                    {
+                      "type": "ReAuthExtension:CancelAuthentication"
+                    },
+                    {
+                      "type": "Sequential",
+                      "commands": "${cancelAction}"
+                    }
+                  ]
+                },
+                {
+                  "type": "Container",
+                  "id": "LoginBlockedPage",
+                  "width": "100%",
+                  "height": "100%",
+                  "bind": [
+                    {
+                      "name": "remainingTimerDurationMinutes",
+                      "value": "${(loginBlockedTime % 60) ? Time.minutes(loginBlockedTime*1000) : (Time.minutes(loginBlockedTime*1000) - 1)}"
+                    },
+                    {
+                      "name": "remainingTimerDurationSeconds",
+                      "value": "${(loginBlockedTime % 60) ? Time.seconds(loginBlockedTime*1000) : (Time.seconds(loginBlockedTime*1000 - remainingTimerDurationMinutes*60*1000 - 1))}"
+                    },
+                    {
+                      "name": "remainingTimerDurationText",
+                      "value": "${remainingTimerDurationMinutes < 10 ? 0 : ''}${remainingTimerDurationMinutes}:${remainingTimerDurationSeconds < 10 ? 0 : ''}${remainingTimerDurationSeconds}"
+                    },
+                    {
+                      "name": "remainingTimerText",
+                      "value": "${waitText} (${remainingTimerDurationText})"
+                    },
+                    {
+                      "name": "skipSecondsUpdate",
+                      "value": false
+                    }
+                  ],
+                  "handleTick": [
+                    {
+                      "type": "Sequential",
+                      "when": "${isTimerActive && remainingTimerDurationMinutes >= 0 && remainingTimerDurationSeconds >= 0}",
+                      "minimumDelay": 1000,
+                      "commands": [
+                        {
+                          "type": "Sequential",
+                          "when": "${remainingTimerDurationSeconds == 0 && remainingTimerDurationMinutes == 0}",
+                          "commands": [
+                            {
+                              "type": "SetValue",
+                              "componentId": "LoginBlockedPage",
+                              "property": "isTimerActive",
+                              "value": false
+                            },
+                            {
+                              "sequencer": "pageChangeSequencer",
+                              "type": "displayUserConfirmationPage"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Sequential",
+                          "when": "${remainingTimerDurationSeconds == 0 && remainingTimerDurationMinutes > 0}",
+                          "commands": [
+                            {
+                              "type": "SetValue",
+                              "componentId": "LoginBlockedPage",
+                              "property": "remainingTimerDurationMinutes",
+                              "value": "${remainingTimerDurationMinutes - 1}"
+                            },
+                            {
+                              "type": "SetValue",
+                              "componentId": "LoginBlockedPage",
+                              "property": "remainingTimerDurationSeconds",
+                              "value": 59
+                            },
+                            {
+                              "type": "SetValue",
+                              "componentId": "LoginBlockedPage",
+                              "property": "skipSecondsUpdate",
+                              "value": true
+                            }
+                          ]
+                        },
+                        {
+                          "when": "${remainingTimerDurationSeconds > 0 && !skipSecondsUpdate}",
+                          "type": "SetValue",
+                          "componentId": "LoginBlockedPage",
+                          "property": "remainingTimerDurationSeconds",
+                          "value": "${remainingTimerDurationSeconds - 1}"
+                        },
+                        {
+                          "when": "${skipSecondsUpdate}",
+                          "type": "SetValue",
+                          "componentId": "LoginBlockedPage",
+                          "property": "skipSecondsUpdate",
+                          "value": false
+                        }
+                      ]
+                    }
+                  ],
+                  "item": {
+                    "type": "ConfirmationDialog",
+                    "title": "${loginBlockedTitle}",
+                    "description": "${loginBlockedDescription}",
+                    "okPrompt": "${cancelText}",
+                    "cancelPrompt": "${cancelText}",
+                    "hideBackButton": true,
+                    "preBodyComponentSlot": [
+                      {
+                        "type": "SettingsText",
+                        "alignSelf": "center",
+                        "text": "${remainingTimerDurationText}",
+                        "style": "timerTextStyle",
+                        "paddingTop": "8dp",
+                        "paddingBottom": "8dp"
+                      }
+                    ],
+                    "onOkAction": [
+                      {
+                        "type": "ReAuthExtension:CancelAuthentication"
+                      },
+                      {
+                        "type": "Sequential",
+                        "commands": "${cancelAction}"
+                      }
+                    ],
+                    "onCancelAction": [
+                      {
+                        "type": "ReAuthExtension:CancelAuthentication"
+                      },
+                      {
+                        "type": "Sequential",
+                        "commands": "${cancelAction}"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

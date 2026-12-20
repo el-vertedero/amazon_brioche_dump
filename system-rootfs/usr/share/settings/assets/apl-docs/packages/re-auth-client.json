@@ -1,0 +1,170 @@
+{
+  "type": "APL",
+  "version": "2023.3",
+  "import": [],
+  "description": [
+    "This is a Client APL document that allows consuming APL documents to trigger ReAuth (currently only supports TIV).",
+    "In order for client doc to work as expected,",
+    "(1) Please declare 'reAuthSucceedAction' (string & by default '') and ",
+    "'reAuthTriggered' (boolean & by defauly false) bind variables in root bind.",
+    "(2) Make a call to onDisplayStateChangeReAuthCallback command on onDisplayStateChange foreground event in a sequencer.",
+    "(3) Any action that requires reAuth protection, perform it through handleReAuthSettingClick command.",
+    "(4) Use Navigation and ReAuth Extension in main APL document.",
+    "(5) Please make sure that re-auth-doc.json and re-auth-data.json exists in application assets"
+  ],
+  "extensions": [
+    {
+      "name": "Navigation",
+      "uri": "aplext:navigation:10"
+    },
+    {
+      "name": "ReAuthExtension",
+      "uri": "aplext:reauth:10"
+    }
+  ],
+  "commands": {
+    "handleReAuthSettingClick": {
+      "parameters": [
+        {
+          "name": "settingClickAction",
+          "type": "string",
+          "description": "Name of the command that needs to be executed on ReAuth Success"
+        },
+        {
+          "name": "reAuthProtectionStatus",
+          "type": "string",
+          "description": "Status indicating whether ReAuth is required before executing settingClickAction"
+        }
+      ],
+      "commands": [
+        {
+          "when": "${reAuthProtectionStatus == 'enabled'}",
+          "type": "Sequential",
+          "sequencer": "MAIN",
+          "commands": [
+            {
+              "type": "SetValue",
+              "componentId": ":root",
+              "property": "reAuthSucceedAction",
+              "value": "${settingClickAction}"
+            },
+            {
+              "type": "ReAuthExtension:CheckAccountAuthentication",
+              "authType": "tiv"
+            }
+          ]
+        },
+        {
+          "when": "${reAuthProtectionStatus != 'enabled'}",
+          "type": "${settingClickAction}"
+        }
+      ]
+    },
+    "clearReAuthSucceedAction": {
+      "commands": [
+        {
+          "type": "SetValue",
+          "componentId": ":root",
+          "property": "reAuthSucceedAction",
+          "value": ""
+        }
+      ]
+    },
+    "initiateReAuthChallenge": {
+      "commands": [
+        {
+          "type": "Navigation:RenderDocument",
+          "document": "re-auth-doc.json",
+          "data_source": "re-auth-data.json"
+        }
+      ]
+    },
+    "onDisplayStateChangeReAuthCallback": {
+      "commands": [
+        {
+          "when": "${reAuthTriggered}",
+          "type": "ReAuthExtension:CheckAccountAuthentication",
+          "authType": "tiv"
+        },
+        {
+          "when": "${!reAuthTriggered && reAuthSucceedAction != ''}",
+          "type": "clearReAuthSucceedAction"
+        }
+      ]
+    },
+    "onReAuthTriggered": {
+      "commands": [
+        {
+          "type": "Sequential",
+          "description": "If ReAuth already triggered then treat this as ReAuth failed",
+          "sequencer": "MAIN",
+          "commands": [
+            {
+              "type": "SetValue",
+              "componentId": ":root",
+              "property": "reAuthTriggered",
+              "value": false
+            },
+            {
+              "type": "clearReAuthSucceedAction"
+            }
+          ]
+        }
+      ]
+    },
+    "onReAuthNotTriggered": {
+      "commands": [
+        {
+          "when": "${!reAuthTriggered}",
+          "type": "Sequential",
+          "description": "If ReAuth haven't been triggered then trigger ReAuth",
+          "sequencer": "MAIN",
+          "commands": [
+            {
+              "type": "SetValue",
+              "componentId": ":root",
+              "property": "reAuthTriggered",
+              "value": true
+            },
+            {
+              "type": "initiateReAuthChallenge"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ReAuthExtension:OnAuthenticationRequested": [
+    {
+      "type": "${reAuthTriggered ? 'onReAuthTriggered' : 'onReAuthNotTriggered'}",
+      "sequencer": "MAIN"
+    }
+  ],
+  "ReAuthExtension:OnLoginBlocked": [
+    {
+      "type": "${reAuthTriggered ? 'onReAuthTriggered' : 'onReAuthNotTriggered'}",
+      "sequencer": "MAIN",
+      "description": "Trigger ReAuth to display the message."
+    }
+  ],
+  "ReAuthExtension:OnAuthenticationSucceeded": [
+    {
+      "type": "Sequential",
+      "sequencer": "MAIN",
+      "commands": [
+        {
+          "type": "SetValue",
+          "componentId": ":root",
+          "property": "reAuthTriggered",
+          "value": false
+        },
+        {
+          "type": "${reAuthSucceedAction}"
+        },
+        {
+          "type": "clearReAuthSucceedAction"
+        }
+      ]
+    }
+  ]
+}

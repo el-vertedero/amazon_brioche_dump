@@ -1,0 +1,20 @@
+{
+    "note": "String resource of MM-OOBE",
+    "resources": {
+        "openAlexaApp": "امسح ضوئيًّا لفتح تطبيق أليكسا",
+        "searching": "جارٍ البحث...",
+        "connecting": "جارٍ الاتصال...",
+        "connected": "متصل",
+        "success": "نجح الأمر",
+        "error": "حدث خطأ في الإعداد",
+        "AlmostDone": "على وشك الانتهاء",
+        "restart": "إعادة التشغيل",
+        "networkError": "خطأ في الشبكة",
+        "timeout": "انتهت مهلة الإعداد",
+        "updating": "جارٍ التحديث...",
+        "searchingWithoutDots" : "جارٍ البحث",
+        "connectingWithoutDots": "جارٍ الاتصال",
+        "updatingWithoutDots":"جارٍ التحديث"
+    },
+    "dir": "rtl"
+}

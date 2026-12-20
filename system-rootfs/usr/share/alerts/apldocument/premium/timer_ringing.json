@@ -1,0 +1,763 @@
+{
+    "type": "APL",
+    "version": "2023.3",
+    "theme": "dark",
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts-2.0.0-development.json",
+            "version": "2.0.0-development"
+        },
+        {
+            "name": "alexa-icon",
+            "version": "1.0.0",
+            "source": "file:///usr/share/alerts/apldocument/packages/alexa-icon-1.0.0.json"
+        }
+    ],
+    "settings": {
+        "Alert": {
+            "isImplicitDismissSupported": true
+        },
+        "supportsResizing": true
+    },
+    "resources": [
+        {
+            "booleans": {
+                "isHubRoundSmall": "${@viewportProfile == @hubRoundSmall}",
+                "isXSmall": "${@viewportProfile == @hubLandscapeXSmall}",
+                "isHubLandscapeEleven": "${@viewportProfile == @hubLandscapeLarge && viewport.pixelWidth == 1920 && viewport.pixelHeight == 1200}"
+            }
+        }
+    ],
+    "extensions": [
+        {
+            "name": "Alert",
+            "uri": "aplext:alert:10"
+        }
+    ],
+    "graphics": {
+        "ft_backgroundVector": {
+            "type": "AVG",
+            "version": "1.2",
+            "height": 100,
+            "width": 100,
+            "scaleTypeWidth": "stretch",
+            "scaleTypeHeight": "stretch",
+            "resources": {
+                "gradients": {
+                "grayGradient": {
+                    "inputRange": [
+                    0,
+                    1
+                    ],
+                    "colorRange": [
+                    "#5dd9cc",
+                    "#009687"
+                    ],
+                    "type": "radial",
+                    "units": "boundingBox",
+                    "centerX": 1,
+                    "centerY": 0,
+                    "radius": 2
+                }
+            }
+        },
+        "items": [
+            {
+                "type": "path",
+                "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+                "fill": "@grayGradient",
+                "fillTransform": "translate(${-1*(elapsedTime/100)} 0) scale(0.5)",
+                "fillOpacity": "${elapsedTime/600}"
+            }
+        ]
+        },
+        "bottom_gradient": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": "${viewport.width}",
+            "height": "32dp",
+            "items": [
+            {
+                "type": "path",
+                "pathData": "M0 0h${width}v${height}H0z",
+                "fill": {
+                "type": "linear",
+                "colorRange": [
+                    "rgba(0,0,0,0)",
+                    "rgba(0,0,0,1)"
+                ],
+                "x1": 160,
+                "x2": 160,
+                "y1": 0,
+                "y2": 31,
+                "inputRange": [
+                    0,
+                    1
+                ],
+                "units": "userSpace"
+                }
+            }
+            ]
+        },
+        "ic_timer": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 150,
+            "height": 150,
+            "parameters": [
+                {
+                    "name": "fillColor",
+                    "default": "white"
+                },
+                {
+                    "name": "playbackSpeed",
+                    "default": 1
+                },
+                {
+                    "name": "repeatMode",
+                    "default": "restart"
+                },
+                {
+                    "name": "repeatCount",
+                    "default": 0
+                },
+                {
+                    "name": "__ELAPSED_TIME",
+                    "default": 0
+                }
+            ],
+            "items": {
+                "type": "group",
+                "items": [
+                    {
+                        "type": "group",
+                        "items": [
+                            {
+                                "type": "group",
+                                "items": [
+                                    {
+                                        "type": "path",
+                                        "pathData": "M0,-90 C49.706,-90 90,-49.706 90,0 C90,49.706 49.706,90 0,90 C-49.706,90 -90,49.706 -90,0 C-90,-25.86 -79.09299999999999,-49.173 -61.629,-65.589",
+                                        "stroke": "${fillColor}",
+                                        "strokeWidth": 20,
+                                        "strokeLineCap": "butt",
+                                        "strokeLineJoin": "miter"
+                                    },
+                                    {
+                                        "type": "group",
+                                        "items": [
+                                            {
+                                                "type": "path",
+                                                "pathData": "M-43.348,-78.892 C-36.894999999999996,-82.445 -29.804000000000002,-85.269 -22.509,-87.161",
+                                                "stroke": "${fillColor}",
+                                                "strokeWidth": 20,
+                                                "strokeLineCap": "butt",
+                                                "strokeLineJoin": "miter"
+                                            }
+                                        ],
+                                        "scaleX": "${(@ease4(frame)*0.01)}",
+                                        "scaleY": "${(@ease4(frame)*0.01)}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "group",
+                                "items": [
+                                    {
+                                        "type": "path",
+                                        "pathData": "M10,-53 l0,50 l-20,0 l0,-50 z",
+                                        "fill": "${fillColor}"
+                                    }
+                                ],
+                                "rotation": "${@ease3(frame)}"
+                            }
+                        ],
+                        "type": "group",
+                        "translateX": 75,
+                        "translateY": "${@ease2(frame)}",
+                        "rotation": "${@ease1(frame)}",
+                        "scaleX": 0.42,
+                        "scaleY": 0.42
+                    }
+                ],
+                "bind": [
+                    {
+                        "name": "frames",
+                        "value": 120
+                    },
+                    {
+                        "name": "startFrame",
+                        "value": 0
+                    },
+                    {
+                        "name": "__ELAPSED_FRAME",
+                        "value": "${Math.abs(playbackSpeed) * ((__ELAPSED_TIME ? __ELAPSED_TIME : elapsedTime) * 0.06)}"
+                    },
+                    {
+                        "name": "__ELAPSED_FRAME_CONSTRAINED",
+                        "value": "${repeatCount == -1 ? __ELAPSED_FRAME : __ELAPSED_FRAME < frames * (repeatCount + 1) ? __ELAPSED_FRAME : frames * (repeatCount + 1) - 1}"
+                    },
+                    {
+                        "name": "__FRAME",
+                        "value": "${__ELAPSED_FRAME_CONSTRAINED % frames}"
+                    },
+                    {
+                        "name": "__SEESAWED_FRAME",
+                        "value": "${__ELAPSED_FRAME_CONSTRAINED % (frames * 2) > frames ? frames * 2 - __ELAPSED_FRAME_CONSTRAINED % (frames * 2) - 1 : __ELAPSED_FRAME_CONSTRAINED % (frames * 2)}"
+                    },
+                    {
+                        "name": "__CURRENT_FRAME",
+                        "value": "${repeatMode == 'reverse' ? __SEESAWED_FRAME : __FRAME}"
+                    },
+                    {
+                        "name": "frame",
+                        "value": "${startFrame + (playbackSpeed < 0 ? (frames - __CURRENT_FRAME - 1) : __CURRENT_FRAME)}"
+                    }
+                ]
+            },
+            "resources": [
+                {
+                    "easing": {
+                        "ease1": "curve(0,0,0.333,0,0.667,1) curve(8,1,0.333,0,0.321,1) curve(23,-3,0.333,0,0.667,1) curve(31,1,0.333,0,0.667,1) end(40,0)",
+                        "ease2": "spatial(3,1) scurve(0,75,75,0,0,0,0,0,0,0,0.333,0,0.667,1) scurve(6,75,78,0,0,0,0,0,0,0,0.333,0,0.321,1) scurve(21,75,60,0,0,0,0,0,0,0,0.714,0,0.667,1) scurve(30,75,78,0,0,0,0,0,0,0,0.333,0,0.667,1) send(39,75,75,0)",
+                        "ease3": "curve(30,0,1,0,0.667,1) curve(60,363,0.333,0,0.667,1) end(65,360)",
+                        "ease4": "curve(5,100,0.33,0,0.09,1) curve(20,122.222,0.17,0.2,0.67,1) curve(30,91.667,0.33,0,0.67,1) end(38,100)"
+                    }
+                }
+            ]
+        }
+    },
+    "layouts": {
+        "mainText": {
+            "description": "Layout for timer label and greeting text",
+            "parameters": [
+                "timerLabel"
+            ],
+            "bind": [
+                {
+                    "name": "mainTextStyle",
+                    "value": "${{'hub-landscape-large': 'textStyleDisplay5', 'hub-landscape-xlarge': 'textStyleDisplay4', 'hub-portrait-medium': 'textStyleDisplay4'}[@viewportProfile] ?? 'textStyleDisplay6'}"
+                },
+                {
+                    "name": "greetingTop",
+                    "value": "${{'hub-landscape-xsmall': '24dp'}[@viewportProfile] ?? 0}"
+                }
+            ],
+            "items": [
+                {
+                    "type": "Container",
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "items": [
+                        {
+                            "type": "Container",
+                            "alignItems": "center",
+                            "width":"100vw",
+                            "top": "${greetingTop}",
+                            "paddingTop": "@listItemVerticalPaddingVoiceForward",
+                            "paddingBottom": "@listItemVerticalPaddingVoiceForward",
+                            "items": [
+                                {
+                                    "type": "Text",
+                                    "text": "${timerLabel}",
+                                    "accessibilityLabel": "${timerLabel}",
+                                    "style": "${mainTextStyle}",
+                                    "color": "${(@isXSmall || @isHubRoundSmall) ? '@colorWhite' : '@colorBlue100'}",
+                                    "wrap": "wrap",
+                                    "maxLines": 2,
+                                    "textAlign": "center"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "TimerRingingTemplate": {
+            "description": "Timer ringing template for multimodal devices",
+            "parameters": [
+                {
+                    "name": "timerLabel",
+                    "type": "string"
+                },
+                {
+                    "name": "isFreetime",
+                    "type": "boolean",
+                    "default": false
+                },
+                {
+                    "name": "isSnoozeSupported",
+                    "type": "boolean",
+                    "default": false
+                },
+                {
+                    "name": "dismissButtonText",
+                    "type": "string"
+                },
+                {
+                    "name": "dismissButtonAccessibilityLabel",
+                    "type": "string"
+                },
+                {
+                    "name": "snoozeButtonText",
+                    "type": "string"
+                },
+                {
+                    "name": "snoozeButtonAccessibilityLabel",
+                    "type": "string"
+                }
+            ],
+            "bind": [
+                {
+                    "name": "timerIconSize",
+                    "value": "${{'hub-landscape-xlarge': '92dp', 'hub-portrait-medium': '92dp'}[@viewportProfile] ?? '72dp'}"
+                },
+                {
+                    "name": "mainViewPaddingBottom",
+                    "value": "${{'hub-landscape-small': '@spacingXLarge', 'hub-landscape-medium': '${@spacingXLarge * 2}', 'hub-landscape-large': '${@spacing2XLarge * 3}', 'hub-portrait-medium': '${@spacing2XLarge * 10}', 'hub-landscape-xlarge': '${@spacingXLarge * 4}'}[@viewportProfile] ?? '@spacingXLarge'}"
+                },
+                {
+                    "name": "mainTextPaddingTop",
+                    "value": "${{'hub-landscape-small': '@spacing3XSmall', 'hub-landscape-medium': '@spacing3XSmall'}[@viewportProfile] ?? '@spacingXSmall'}"
+                },
+                {
+                    "name": "mainTextPaddingBottom",
+                    "value": "${{'hub-landscape-small': '@spacingMedium', 'hub-landscape-medium': '40dp', 'hub-landscape-large': '@spacingMedium', 'hub-portrait-medium': '95dp', 'hub-landscape-xlarge': '87dp'}[@viewportProfile] ?? '@spacingMedium'}"
+                },
+                {
+                    "name": "mainViewPaddingBottomAdjusted",
+                    "value": "${@isHubLandscapeEleven ? (@spacing2XLarge * 4) : mainViewPaddingBottom}"
+                }
+            ],
+            "items":[
+                {
+                    "type": "Container",
+                    "height": "100%",
+                    "width": "100%",
+                    "justifyContent": "center",
+                    "items": [
+                    {
+                        "type": "AlexaBackground"
+                    },
+                    {
+                        "when": "${isFreetime}",
+                        "type": "VectorGraphic",
+                        "source": "ft_backgroundVector",
+                        "width": "100vw",
+                        "height": "100vh",
+                        "scale": "best-fill",
+                        "position": "absolute"
+                    },
+                    {
+                        "type": "Container",
+                        "id": "mainView",
+                        "width": "100%",
+                        "height": "100%",
+                        "paddingBottom": "${mainViewPaddingBottomAdjusted}",
+                        "justifyContent": "end",
+                        "alignItems": "center",
+                        "items": [
+                            {
+                                "type": "Container",
+                                "width": "100%",
+                                "alignItems": "center",
+                                "justifyContent": "center",
+                                "items": [
+                                    {
+                                        "type": "VectorGraphic",
+                                        "id": "timerIcon",
+                                        "source": "ic_timer",
+                                        "width": "${timerIconSize}",
+                                        "height": "${timerIconSize}",
+                                        "scale": "best-fill",
+                                        "opacity": 0,
+                                        "onMount": [
+                                            {
+                                                "type": "AnimateItem",
+                                                "componentId": "timerIcon",
+                                                "duration": 416,
+                                                "delay": 166,
+                                                "easing": "cubic-bezier(0.00, 0.00, 1.00, 1.00)",
+                                                "value": [
+                                                    {
+                                                        "property": "opacity",
+                                                        "to": 1
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "mainText",
+                                        "id": "timerLabelText",
+                                        "timerLabel": "${timerLabel}",
+                                        "paddingTop": "${mainTextPaddingTop}",
+                                        "paddingBottom": "${mainTextPaddingBottom}",
+                                        "opacity": 0,
+                                        "onMount": [
+                                            {
+                                                "type": "AnimateItem",
+                                                "componentId": "timerLabelText",
+                                                "duration": 416,
+                                                "delay": 166,
+                                                "easing": "cubic-bezier(0.00, 0.00, 1.00, 1.00)",
+                                                "value": [
+                                                    {
+                                                        "property": "opacity",
+                                                        "to": 1
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "Container",
+                                "alignItems": "center",
+                                "justifyContent": "center",
+                                "alignSelf": "center",
+                                "direction": "${@viewportOrientation == @viewportOrientationLandscape ? 'row' : 'column'}",
+                                "bind": [
+                                    {
+                                        "name": "buttonSize",
+                                        "value": "${{'hub-landscape-small': 'small', 'hub-landscape-medium': 'small'}[@viewportProfile] ?? 'medium'}"
+                                    }
+                                ],
+                                "items": [
+                                    {
+                                        "when": "${isSnoozeSupported}",
+                                        "type": "AlexaButton",
+                                        "id": "snoozeButton",
+                                        "buttonStyle": "secondary",
+                                        "buttonText": "${snoozeButtonText}",
+                                        "primaryAction": {
+                                            "type": "Sequential",
+                                            "commands": [
+                                                {
+                                                    "type": "CancelSequencer",
+                                                    "sequencer": "EntrySnoozeButtonOpacitySequencer"
+                                                },
+                                                {
+                                                    "type": "snoozeTimer"
+                                                }
+                                            ]
+                                        },
+                                        "buttonSize": "${buttonSize}",
+                                        "accessibilityLabel": "${snoozeButtonAccessibilityLabel}",
+                                        "opacity": 0,
+                                        "onMount": [
+                                            {
+                                                "type": "AnimateItem",
+                                                "description": "Entry animation for snooze button opacity",
+                                                "sequencer": "EntrySnoozeButtonOpacitySequencer",
+                                                "componentId": "snoozeButton",
+                                                "delay": 166,
+                                                "duration": 416,
+                                                "easing": "cubic-bezier(0.00, 0.00, 1.00, 1.00)",
+                                                "value": [
+                                                    {
+                                                        "property": "opacity",
+                                                        "from": 0,
+                                                        "to": 1
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "AlexaButton",
+                                        "id": "dismissButton",
+                                        "buttonText": "${dismissButtonText}",
+                                        "primaryAction": {
+                                            "type": "Sequential",
+                                            "commands": [
+                                                {
+                                                    "type": "CancelSequencer",
+                                                    "sequencer": "EntryDismissButtonOpacitySequencer"
+                                                },
+                                                {
+                                                    "type": "dismissTimer"
+                                                }
+                                            ]
+                                        },
+                                        "buttonSize": "${buttonSize}",
+                                        "spacing": "3vw",
+                                        "accessibilityLabel": "${dismissButtonAccessibilityLabel}",
+                                        "opacity": 0,
+                                        "onMount": [
+                                            {
+                                                "type": "AnimateItem",
+                                                "description": "Entry animation for dismiss button opacity",
+                                                "sequencer": "EntryDismissButtonOpacitySequencer",
+                                                "componentId": "dismissButton",
+                                                "delay": 166,
+                                                "duration": 416,
+                                                "easing": "cubic-bezier(0.00, 0.00, 1.00, 1.00)",
+                                                "value": [
+                                                    {
+                                                        "property": "opacity",
+                                                        "from": 0,
+                                                        "to": 1
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                    ]
+                } 
+            ]
+        },
+        "TimerRingingTemplateXSmall": {
+            "description": "Timer ringing template for x-small and hub-round-small devices",
+            "parameters": [
+                {
+                    "name": "timerLabel",
+                    "type": "string"
+                },
+                {
+                    "name": "dismissButtonAccessibilityLabel",
+                    "type": "string"
+                }
+            ],
+            "bind": [
+                {
+                    "name": "buttonContainerHeight",
+                    "value": "${@isHubRoundSmall ? 128dp : 88dp}"
+                },
+                {
+                    "name": "timerLabelContainerHeight",
+                    "value": "${@isHubRoundSmall ? 88vh : 100vh}"
+                }
+            ],
+            "items":[
+                {
+                    "type": "Container",
+                    "height": "100vh",
+                    "items": [
+                    {
+                        "type": "AlexaBackground"
+                    },
+                    {
+                        "type": "Container",
+                        "id": "mainView",
+                        "height": "${timerLabelContainerHeight}",
+                        "justifyContent": "${@isHubRoundSmall ? 'center' : 'start'}",
+                        "opacity": 1,
+                        "items": [
+                        {
+                            "type": "mainText",
+                            "id": "timerLabelText",
+                            "timerLabel": "${timerLabel}"
+                        },
+                        {
+                        "type": "Container",
+                        "id": "callToActionButtonBar",
+                        "alignItems": "center",
+                        "width": "100%",
+                        "height": "${buttonContainerHeight}",
+                        "position": "absolute",
+                        "bottom": 0,
+                        "items": [
+                            {
+                                "type": "AlexaIconButton",
+                                "id": "icon_cancel",
+                                "iconSource": "ic_done",
+                                "primaryAction": {
+                                    "type": "dismissTimer"
+                                },
+                                "accessibilityLabel": "${dismissButtonAccessibilityLabel}"
+                            }
+                        ]
+                        }
+                        ]
+                    },
+                    {
+                        "type": "VectorGraphic",
+                        "id": "bottomGradient",
+                        "source": "bottom_gradient",
+                        "position": "absolute",
+                        "bottom": 0,
+                        "scale": "fill"
+                    }
+                    ]
+                }
+            ]
+        }
+    },
+    "onMount": [{
+        "type": "Sequential",
+        "sequencer": "MountSequencer",
+        "commands": [
+        {
+            "type": "Alert:SetScreenID",
+            "notificationId": "${payload.timerRingingData.notificationId}"
+        }
+        ]
+    },
+    {
+        "when": "${@isXSmall || @isHubRoundSmall}",
+        "type": "Parallel",
+        "sequencer": "EntryAnimationSequencer",
+        "commands": [
+            {
+                "type": "AnimateItem",
+                "description": "Entry animation for buttons to creep from the bottom of the screen",
+                "sequencer": "EntryCTATransformSequencer",
+                "easing": "cubic-bezier(0.42, 0.00, 0.06, 0.99)",
+                "componentId": "callToActionButtonBar",
+                "duration": 666,
+                "value": [
+                    {
+                        "property": "transform",
+                        "from": [
+                            {
+                                "translateY": 170
+                            }
+                        ],
+                        "to": [
+                            {
+                                "translateY": 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "AnimateItem",
+                "description": "Fade in entry animation for the timer label text",
+                "sequencer": "EntryTimerLabelTextSequencer",
+                "easing": "cubic-bezier(0.24, 0.77, 0.92, 0.5)",
+                "componentId": "timerLabelText",
+                "duration": 150,
+                "value": [
+                    {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                    },
+                    {
+                        "property": "transform",
+                        "from": [
+                            {
+                                "scale": "104%"
+                            }
+                        ],
+                        "to": [
+                            {
+                                "scale": "100%"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "AnimateItem",
+                "description": "Entry animation for the scrim/gradient",
+                "sequencer": "EntryBottomGradientSequencer",
+                "componentId": "bottomGradient",
+                "duration": 133,
+                "value": [
+                    {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                    }
+                ]
+            },
+            {
+                "type": "AnimateItem",
+                "description": "Entry animation for buttons to fade-in from the bottom of the screen. The buttons fade in after the transform animation",
+                "sequencer": "EntryCTAOpacitySequencer",
+                "componentId": "callToActionButtonBar",
+                "delay": 166,
+                "duration": 150,
+                "value": [
+                    {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                    }
+                ]
+            },
+            {
+                "type": "AnimateItem",
+                "description": "Exit animation for the scrim/gradient",
+                "sequencer": "ExitBottomGradientSequencer",
+                "componentId": "bottomGradient",
+                "delay": 666,
+                "duration": 333,
+                "value": [
+                    {
+                        "property": "opacity",
+                        "from": 1,
+                        "to": 0
+                    }
+                ]
+            }
+        ]
+    }
+    ],
+    "mainTemplate": {
+        "parameters": [
+        "payload"
+        ],
+        "items": [
+        {
+            "type": "Container",
+            "height": "100vh",
+            "width": "100vw",
+            "items": [
+            {
+                "when": "${!@isXSmall && !@isHubRoundSmall}",
+                "type": "TimerRingingTemplate",
+                "payload": "${payload}",
+                "timerLabel": "${payload.timerRingingData.timerLabel}",
+                "isFreetime": "${payload.timerRingingData.isFreetime}",
+                "isSnoozeSupported": "${payload.timerRingingData.isSnoozeSupported}",
+                "dismissButtonText": "${payload.timerRingingData.dismiss}",
+                "dismissButtonAccessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}",
+                "snoozeButtonText": "${payload.timerRingingData.snooze}",
+                "snoozeButtonAccessibilityLabel": "${payload.accessibilityLabels.tapToAddFiveMinutes}"
+            },
+            {
+                "when": "${@isXSmall || @isHubRoundSmall}",
+                "type": "TimerRingingTemplateXSmall",
+                "timerLabel": "${payload.timerRingingData.timerLabel}",
+                "dismissButtonAccessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}"
+            }
+            ]
+        }
+        ]
+    },
+    "commands": {
+        "dismissTimer": {
+            "command": {
+                "type": "Parallel",
+                "commands": [
+                {
+                    "type": "Alert:Dismiss",
+                    "notificationId": "${payload.timerRingingData.notificationId}"
+                }
+                ]
+            }
+        },
+        "snoozeTimer": {
+            "when":"${payload.timerPreRingingData.isSnoozeSupported}",
+            "command": {
+                "type": "Sequential",
+                "commands": [
+                {
+                    "type": "Alert:Snooze",
+                    "notificationId": "${payload.timerRingingData.notificationId}"
+                }
+                ]
+            }
+        }
+    }
+}

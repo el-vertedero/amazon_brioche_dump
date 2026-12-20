@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "device": {
+    "screenWidth": 320,
+    "screenHeight": 240,
+    "displayShape": "round",
+    "viewportProfile": "hubRoundSmall",
+    "deviceType": "A3EH2E0YZ30OD6"
+  },
+  "deviceOverrides": {
+    "roundVolumeArc": {
+      "screenWidth": 480,
+      "screenHeight": 480,
+      "volume": {
+        "panelWidthPercent": 0.99,
+        "panelHeightPercent": 0.3,
+        "panelBottomMargin": 96,
+        "contentStartPadding": 45,
+        "trackStartPadding": 75,
+        "trackEndPadding": 75,
+        "arc": {
+          "enabled": true,
+          "centerX": 240,
+          "centerY": 240,
+          "radius": 205,
+          "startAngle": -130,
+          "sweepAngle": 80,
+          "strokeWidth": 10,
+          "trackColor": "#213148",
+          "progressColor": "#C6D4FB",
+          "knobColor": "#C6D4FB",
+          "knobSize": 20,
+          "arcGapPercent": 8,
+          "arcBandTolerance": 35,
+          "iconColor": "#C6D4FB",
+          "lowIcon": {
+            "x": 78,
+            "y": 95,
+            "size": 26
+          },
+          "highIcon": {
+            "x": 384,
+            "y": 91,
+            "size": 26
+          },
+          "dragX": 58,
+          "dragY": 0,
+          "dragWidth": 364,
+          "dragHeight": 133,
+          "mapX": 108,
+          "mapWidth": 264,
+          "safeAreaX": 48,
+          "safeAreaY": 0,
+          "safeAreaW": 392,
+          "safeAreaH": 151,
+          "debugTouchRects": false,
+          "gradientStops": [
+            {
+              "color": "rgba(0,0,0,0.949)",
+              "position": 0.0
+            },
+            {
+              "color": "rgba(0,0,0,0.502)",
+              "position": 0.5
+            },
+            {
+              "color": "rgba(0,0,0,0.302)",
+              "position": 1.0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "panels": {
+    "volume": {
+      "translucentScreenHeightPercent": 0.3,
+      "panelWidthPercent": 0.99,
+      "panelHeightPercent": 0.4,
+      "panelBorderRadius": 14,
+      "panelBottomMargin": 72,
+      "contentTopPadding": 16,
+      "contentStartPadding": 30,
+      "sliderPaddingTop": 12,
+      "speakerIconSize": 32,
+      "trackHeight": 10,
+      "trackBorderRadius": 5,
+      "trackStartPadding": 50,
+      "trackEndPadding": 50,
+      "showRightIcon": true,
+      "staticSpeakerIcons": true,
+      "backgroundColor": "#1E2222",
+      "trackColor": "rgba(255,255,255,0.2)",
+      "fillColor": "#FFFFFF",
+      "textColor": "#FFFFFF",
+      "deviceNameFontSize": 0
+    },
+    "statusBar": {
+      "panelWidth": 912,
+      "panelHeight": 164,
+      "panelBorderRadius": 8,
+      "buttonSize": 72,
+      "buttonSpacing": 8,
+      "iconSize": 36,
+      "backgroundColor": "#345567",
+      "iconColor": "#FFFFFF",
+      "showHome": true,
+      "showBrightness": true,
+      "showDndOn": true,
+      "showDndOff": true,
+      "showSettings": true,
+      "showNotifications": true,
+      "showAlarm": true,
+      "statusBarContainerHeight": 468,
+      "row1Height": 164,
+      "row2Height": 164,
+      "row3Height": 136,
+      "row1BackgroundColor": "#345567",
+      "row2BackgroundColor": "#226D81",
+      "row3BackgroundColor": "#226D81",
+      "notificationBackgroundColor": "#5999AA",
+      "raRow1BackgroundColor": "#1E2222",
+      "raRow2BackgroundColor": "#1E2222",
+      "raRow3BackgroundColor": "#1E2222",
+      "raNotificationBackgroundColor": "#383D3D",
+      "isBaklava": false,
+      "showPhotoFrame": true,
+      "showComms": true,
+      "showMusic": true,
+      "showSmartHome": true,
+      "showVideo": true,
+      "showRoutines": true,
+      "showActiveMedia": true,
+      "showAlexaUpsell": false,
+      "haloNormalColor": "rgba(255,255,255,0.2)",
+      "haloPressedColor": "rgba(255,255,255,0.3)",
+      "haloDisabledColor": "rgba(255,255,255,0.2)",
+      "haloBorderRadius": 9999,
+      "dndActiveHaloColor": "#FFFFFF",
+      "dndActiveIconColor": "#1E2222",
+      "labelContainerWidth": 140,
+      "labelContainerHeight": 48,
+      "labelTopMargin": 8,
+      "labelFontSize": 18,
+      "labelColor": "#FFFFFF",
+      "labelMaxLines": 2
+    }
+  }
+}

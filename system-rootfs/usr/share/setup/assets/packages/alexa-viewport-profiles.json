@@ -1,0 +1,665 @@
+{
+  "type": "APL",
+  "version": "1.7",
+  "resources": [
+    {
+      "numbers": {
+        "viewportDensityXLow": 0,
+        "viewportDensityLow": 1,
+        "viewportDensityNormal": 2,
+        "viewportDensityHigh": 3,
+        "viewportDensityXHigh": 4,
+        "viewportDensityXXHigh": 5
+      }
+    },
+    {
+      "numbers": {
+        "viewportDensity": "@viewportDensityNormal"
+      }
+    },
+    {
+      "when": "${viewport.dpi >= 0 && viewport.dpi < 140}",
+      "numbers": {
+        "viewportDensity": "@viewportDensityXLow"
+      }
+    },
+    {
+      "when": "${viewport.dpi >= 140 && viewport.dpi < 200}",
+      "numbers": {
+        "viewportDensity": "@viewportDensityLow"
+      }
+    },
+    {
+      "when": "${viewport.dpi >= 200 && viewport.dpi < 280}",
+      "numbers": {
+        "viewportDensity": "@viewportDensityNormal"
+      }
+    },
+    {
+      "when": "${viewport.dpi >= 280 && viewport.dpi < 400}",
+      "numbers": {
+        "viewportDensity": "@viewportDensityHigh"
+      }
+    },
+    {
+      "when": "${viewport.dpi >= 400 && viewport.dpi < 560}",
+      "numbers": {
+        "viewportDensity": "@viewportDensityXHigh"
+      }
+    },
+    {
+      "when": "${viewport.dpi >= 560 && viewport.dpi < 720}",
+      "numbers": {
+        "viewportDensity": "@viewportDensityXXHigh"
+      }
+    },
+    {
+      "strings": {
+        "viewportOrientationEqual": "equal",
+        "viewportOrientationLandscape": "landscape",
+        "viewportOrientationPortrait": "portrait"
+      }
+    },
+    {
+      "strings": {
+        "viewportOrientation": "@viewportOrientationLandscape"
+      }
+    },
+    {
+      "when": "${viewport.width == viewport.height}",
+      "strings": {
+        "viewportOrientation": "@viewportOrientationEqual"
+      }
+    },
+    {
+      "when": "${viewport.width > viewport.height}",
+      "strings": {
+        "viewportOrientation": "@viewportOrientationLandscape"
+      }
+    },
+    {
+      "when": "${viewport.width < viewport.height}",
+      "strings": {
+        "viewportOrientation": "@viewportOrientationPortrait"
+      }
+    },
+    {
+      "strings": {
+        "viewportShapeRectangle": "rectangle",
+        "viewportShapeSquare": "square",
+        "viewportShapeRound": "round"
+      }
+    },
+    {
+      "strings": {
+        "viewportShape": "@viewportShapeRectangle"
+      }
+    },
+    {
+      "when": "${viewport.width != viewport.height}",
+      "strings": {
+        "viewportShape": "@viewportShapeRectangle"
+      }
+    },
+    {
+      "when": "${viewport.width == viewport.height}",
+      "strings": {
+        "viewportShape": "@viewportShapeSquare"
+      }
+    },
+    {
+      "when": "${viewport.shape == 'round'}",
+      "strings": {
+        "viewportShape": "@viewportShapeRound"
+      }
+    },
+    {
+      "numbers": {
+        "viewportSizeXSmall": 0,
+        "viewportSizeSmall": 1,
+        "viewportSizeMedium": 2,
+        "viewportSizeLarge": 3,
+        "viewportSizeXLarge": 4
+      }
+    },
+    {
+      "numbers": {
+        "viewportWidth": "@viewportSizeMedium",
+        "viewportHeight": "@viewportSizeMedium"
+      }
+    },
+    {
+      "when": "${viewport.width >= 0 && viewport.width < 600}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeXSmall"
+      }
+    },
+    {
+      "when": "${viewport.width >= 600 && viewport.width < 960}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeSmall"
+      }
+    },
+    {
+      "when": "${viewport.width >= 960 && viewport.width < 1280}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeMedium"
+      }
+    },
+    {
+      "when": "${viewport.width >= 1280 && viewport.width < 1920}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeLarge"
+      }
+    },
+    {
+      "when": "${viewport.width >= 1920}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeXLarge"
+      }
+    },
+    {
+      "when": "${viewport.height >= 0 && viewport.height < 600}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeXSmall"
+      }
+    },
+    {
+      "when": "${viewport.height >= 600 && viewport.height < 960}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeSmall"
+      }
+    },
+    {
+      "when": "${viewport.height >= 960 && viewport.height < 1280}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeMedium"
+      }
+    },
+    {
+      "when": "${viewport.height >= 1280 && viewport.height < 1920}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeLarge"
+      }
+    },
+    {
+      "when": "${viewport.height >= 1920}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeXLarge"
+      }
+    },
+    {
+      "numbers": {
+        "viewportSizeXSmall": 0,
+        "viewportSizeSmall": 1,
+        "viewportSizeMedium": 2,
+        "viewportSizeLarge": 3,
+        "viewportSizeXLarge": 4
+      }
+    },
+    {
+      "numbers": {
+        "viewportWidth": "@viewportSizeMedium",
+        "viewportHeight": "@viewportSizeMedium"
+      }
+    },
+    {
+      "when": "${viewport.width >= 0 && viewport.width < 600}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeXSmall"
+      }
+    },
+    {
+      "when": "${viewport.width >= 600 && viewport.width < 960}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeSmall"
+      }
+    },
+    {
+      "when": "${viewport.width >= 960 && viewport.width < 1280}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeMedium"
+      }
+    },
+    {
+      "when": "${viewport.width >= 1280 && viewport.width < 1920}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeLarge"
+      }
+    },
+    {
+      "when": "${viewport.width >= 1920}",
+      "numbers": {
+        "viewportWidth": "@viewportSizeXLarge"
+      }
+    },
+    {
+      "when": "${viewport.height >= 0 && viewport.height < 600}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeXSmall"
+      }
+    },
+    {
+      "when": "${viewport.height >= 600 && viewport.height < 960}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeSmall"
+      }
+    },
+    {
+      "when": "${viewport.height >= 960 && viewport.height < 1280}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeMedium"
+      }
+    },
+    {
+      "when": "${viewport.height >= 1280 && viewport.height < 1920}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeLarge"
+      }
+    },
+    {
+      "when": "${viewport.height >= 1920 && viewport.height <= 2560}",
+      "numbers": {
+        "viewportHeight": "@viewportSizeXLarge"
+      }
+    },
+    {
+      "numbers": {
+        "viewportClassXSmallXSmall": 0,
+        "viewportClassSmallSmall": 1,
+        "viewportClassSmallMedium": 2,
+        "viewportClassMediumXSmall": 3,
+        "viewportClassMediumSmall": 4,
+        "viewportClassMediumMedium": 5,
+        "viewportClassMediumLarge": 6,
+        "viewportClassMediumXLarge": 7,
+        "viewportClassLargeSmall": 8,
+        "viewportClassLargeMedium": 9,
+        "viewportClassLargeLarge": 10,
+        "viewportClassLargeXLarge": 11,
+        "viewportClassXLargeMedium": 12,
+        "viewportClassXLargeLarge": 13,
+        "viewportClassXLargeXLarge": 14
+      }
+    },
+    {
+      "numbers": {
+        "viewportSizeClass": "@viewportClassMediumMedium"
+      }
+    },
+    {
+      "when": "${@viewportWidth <= @viewportSizeXSmall && @viewportHeight <= @viewportSizeXSmall}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassXSmallXSmall"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeSmall && @viewportHeight == @viewportSizeSmall}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassSmallSmall"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeSmall && @viewportHeight == @viewportSizeMedium}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassSmallMedium"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeMedium && @viewportHeight == @viewportSizeXSmall}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassMediumXSmall"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeMedium && @viewportHeight == @viewportSizeSmall}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassMediumSmall"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeMedium && @viewportHeight == @viewportSizeMedium}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassMediumMedium"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeLarge && @viewportHeight == @viewportSizeSmall}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassLargeSmall"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeMedium && @viewportHeight == @viewportSizeLarge}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassMediumLarge"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeMedium && @viewportHeight == @viewportSizeXLarge}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassMediumXLarge"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeLarge && @viewportHeight == @viewportSizeMedium}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassLargeMedium"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeLarge && @viewportHeight == @viewportSizeLarge}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassLargeLarge"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeLarge && @viewportHeight == @viewportSizeXLarge}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassLargeXLarge"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeXLarge && @viewportHeight == @viewportSizeLarge}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassXLargeLarge"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeXLarge && @viewportHeight == @viewportSizeXLarge}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassXLargeXLarge"
+      }
+    },
+    {
+      "when": "${@viewportWidth == @viewportSizeXLarge && @viewportHeight == @viewportSizeMedium}",
+      "numbers": {
+        "viewportSizeClass": "@viewportClassXLargeMedium"
+      }
+    },
+    {
+      "dimensions": {
+        "tvFullscreenWidth": "960dp",
+        "tvFullscreenHeight": "540dp",
+        "tvOverlayPortraitWidth": "300dp",
+        "tvOverlayPortraitHeight": "540dp",
+        "tvOverlayLandscapeWidth": "960dp",
+        "tvOverlayLandscapeHeight": "200dp"
+      }
+    },
+    {
+      "dimensions": {
+        "hubWidgetXSmallMinWidth": "134dp",
+        "hubWidgetXSmallMinHeight": "66dp",
+        "hubWidgetXSmallMaxWidth": "425dp",
+        "hubWidgetXSmallMaxHeight": "221dp",
+        "hubWidgetMediumMinWidth": "134dp",
+        "hubWidgetMediumMinHeight": "222dp",
+        "hubWidgetMediumMaxWidth": "425dp",
+        "hubWidgetMediumMaxHeight": "711dp",
+        "hubWidgetXLargeMinWidth": "426dp",
+        "hubWidgetXLargeMinHeight": "222dp",
+        "hubWidgetXLargeMaxWidth": "1323dp",
+        "hubWidgetXLargeMaxHeight": "711dp",
+        "widgetXxsSize": "80dp",
+        "widgetMinSize": "66dp",
+        "widgetMaxHeight": "711dp",
+        "widgetMaxWidth": "1323dp"
+      }
+    },
+    {
+      "dimensions": {
+        "mobileBreakpointXSmall": "320dp",
+        "mobileBreakpointSmall": "600dp",
+        "mobileBreakpointMedium": "960dp",
+        "mobileBreakpointLarge": "1280dp",
+        "mobileBreakpointXLarge": "1920dp"
+      }
+    },
+    {
+      "dimensions": {
+        "autoBreakpointXXSmall": "400",
+        "autoBreakpointXSmall": "480",
+        "autoBreakpointSmall": "560",
+        "autoBreakpointMedium": "600",
+        "autoBreakpointLarge": "960",
+        "autoBreakpointXLarge": "1280"
+      }
+    },
+    {
+      "strings": {
+        "hubRoundSmall": "hub-round-small",
+        "hubLandscapeXSmall": "hub-landscape-xsmall",
+        "hubLandscapeSmall": "hub-landscape-small",
+        "hubLandscapeMedium": "hub-landscape-medium",
+        "hubLandscapeLarge": "hub-landscape-large",
+        "hubLandscapeXLarge": "hub-landscape-xlarge",
+        "hubPortraitMedium": "hub-portrait-medium",
+        "hubWidgetXSmall": "hub-widget-xsmall",
+        "hubWidgetMedium": "hub-widget-medium",
+        "hubWidgetXLarge": "hub-widget-xlarge",
+        "hubWidgetResizable": "hub-widget-resizable",
+        "mobileXSmall": "mobile-xsmall",
+        "mobileSmall": "mobile-small",
+        "mobileMedium": "mobile-medium",
+        "mobileLarge": "mobile-large",
+        "tvLandscapeXLarge": "tv-landscape-xlarge",
+        "tvPortraitOverlay": "tv-portrait-overlay",
+        "tvLandscapeOverlay": "tv-landscape-overlay",
+        "autoXSmall": "auto-xsmall",
+        "autoSmall": "auto-small",
+        "autoMedium": "auto-medium"
+      }
+    },
+    {
+      "strings": {
+        "hubMode": "hub",
+        "mobileMode": "mobile",
+        "tvMode": "tv",
+        "autoMode": "auto"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRound && @viewportOrientation == @viewportOrientationEqual && @viewportSizeClass == @viewportClassXSmallXSmall && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubRoundSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && @viewportSizeClass == @viewportClassXSmallXSmall && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubLandscapeXSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && @viewportSizeClass == @viewportClassMediumXSmall && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubLandscapeSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && @viewportSizeClass >= @viewportClassMediumSmall && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubLandscapeMedium"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && @viewportSizeClass >= @viewportClassLargeSmall && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubLandscapeLarge"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && @viewportSizeClass >= @viewportClassXLargeMedium && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubLandscapeXLarge"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationPortrait && @viewportSizeClass >= @viewportClassMediumXLarge && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubPortraitMedium"
+      }
+    },
+    {
+      "when": "${(viewport.autoWidth == true || viewport.autoHeight == true) && viewport.width >= @widgetMinSize &&viewport.width <= @widgetMaxWidth && viewport.height >= @widgetMinSize && viewport.height <= @widgetMaxHeight}",
+      "strings": {
+        "viewportProfile": "@hubWidgetResizable"
+      }
+    },
+    {
+      "when": "${(!viewport.autoWidth && !viewport.autoHeight) && @viewportShape == @viewportShapeRectangle && viewport.width >= @hubWidgetXSmallMinWidth && viewport.width <= @hubWidgetXSmallMaxWidth && viewport.height >= @widgetMinSize && viewport.height <= @hubWidgetXSmallMaxHeight && (viewport.mode == @hubMode || viewport.mode == @tvMode)}",
+      "strings": {
+        "viewportProfile": "@hubWidgetXSmall"
+      }
+    },
+    {
+      "when": "${(!viewport.autoWidth && !viewport.autoHeight) && @viewportOrientation == @viewportOrientationPortrait && @viewportShape == @viewportShapeRectangle && viewport.width >= @hubWidgetMediumMinWidth && viewport.width <= @hubWidgetMediumMaxWidth && viewport.height >= @hubWidgetMediumMinHeight && viewport.height <= @widgetMaxHeight && (viewport.mode == @hubMode || viewport.mode == @tvMode)}",
+      "strings": {
+        "viewportProfile": "@hubWidgetMedium"
+      }
+    },
+    {
+      "when": "${(!viewport.autoWidth && !viewport.autoHeight) && @viewportShape == @viewportShapeRectangle && environment.widget.panel == 'favorite' && viewport.width >= @hubWidgetXLargeMinWidth && viewport.width <= @widgetMaxWidth && viewport.height >= @hubWidgetXLargeMinHeight && viewport.height <= @widgetMaxHeight && viewport.mode == @hubMode}",
+      "strings": {
+        "viewportProfile": "@hubWidgetXLarge"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @mobileBreakpointXSmall && viewport.width < @mobileBreakpointSmall && viewport.height >= @mobileBreakpointXSmall && viewport.height <= @mobileBreakpointXLarge && viewport.mode == @mobileMode}",
+      "strings": {
+        "viewportProfile": "@mobileXSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @mobileBreakpointSmall && viewport.width < @mobileBreakpointMedium && viewport.height >= @mobileBreakpointXSmall && viewport.height <= @mobileBreakpointXLarge && viewport.mode == @mobileMode}",
+      "strings": {
+        "viewportProfile": "@mobileSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @mobileBreakpointMedium && viewport.width < @mobileBreakpointLarge && viewport.height >= @mobileBreakpointXSmall && viewport.height <= @mobileBreakpointXLarge && viewport.mode == @mobileMode}",
+      "strings": {
+        "viewportProfile": "@mobileMedium"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @mobileBreakpointLarge && viewport.width <= @mobileBreakpointXLarge && viewport.height >= @mobileBreakpointXSmall && viewport.height <= @mobileBreakpointXLarge && viewport.mode == @mobileMode}",
+      "strings": {
+        "viewportProfile": "@mobileLarge"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && viewport.width == @tvFullscreenWidth && viewport.height == @tvFullscreenHeight && viewport.mode == @tvMode}",
+      "strings": {
+        "viewportProfile": "@tvLandscapeXLarge"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationLandscape && viewport.width == @tvOverlayLandscapeWidth && viewport.height == @tvOverlayLandscapeHeight && viewport.mode == @tvMode}",
+      "strings": {
+        "viewportProfile": "@tvLandscapeOverlay"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && @viewportOrientation == @viewportOrientationPortrait && viewport.width == @tvOverlayPortraitWidth && viewport.height == @tvOverlayPortraitHeight && viewport.mode == @tvMode}",
+      "strings": {
+        "viewportProfile": "@tvPortraitOverlay"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @autoBreakpointXXSmall && viewport.width < @autoBreakpointMedium && viewport.height >= @autoBreakpointXSmall && viewport.height < @autoBreakpointXLarge && viewport.mode == @autoMode}",
+      "strings": {
+        "viewportProfile": "@autoXSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @autoBreakpointMedium && viewport.width < @autoBreakpointLarge && viewport.height >= @autoBreakpointXSmall && viewport.height < @autoBreakpointXLarge && viewport.mode == @autoMode}",
+      "strings": {
+        "viewportProfile": "@autoSmall"
+      }
+    },
+    {
+      "when": "${@viewportShape == @viewportShapeRectangle && viewport.width >= @autoBreakpointLarge && viewport.width < @autoBreakpointXLarge && viewport.height >= @autoBreakpointXSmall && viewport.height < @autoBreakpointXLarge && viewport.mode == @autoMode}",
+      "strings": {
+        "viewportProfile": "@autoMedium"
+      }
+    },
+    {
+      "strings": {
+        "hubRound": "hub-round",
+        "hubLandscape": "hub-landscape",
+        "tvLandscape": "tv-landscape",
+        "tvPortrait": "tv-portrait"
+      }
+    },
+    {
+      "strings": {
+        "viewportProfileCategory": "@hubLandscape"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubRoundSmall}",
+      "strings": {
+        "viewportProfileCategory": "@hubRound"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubLandscapeXSmall || @viewportProfile == @hubLandscapeSmall || @viewportProfile == @hubLandscapeMedium || @viewportProfile == @hubLandscapeLarge}",
+      "strings": {
+        "viewportProfileCategory": "@hubLandscape"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @tvLandscapeOverlay || @viewportProfile == @tvLandscapeXLarge}",
+      "strings": {
+        "viewportProfileCategory": "@tvLandscape"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @tvPortraitOverlay}",
+      "strings": {
+        "viewportProfileCategory": "@tvPortrait"
+      }
+    },
+    {
+      "strings": {
+        "hub": "hub",
+        "mobile": "mobile",
+        "tv": "tv",
+        "auto": "auto",
+        "widget": "widget"
+      }
+    },
+    {
+      "when": "${@viewportProfileCategory == @hubRound || @viewportProfileCategory == @hubLandscape}",
+      "strings": {
+        "viewportProfileGroup": "@hub"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @mobileXSmall || @viewportProfile == @mobileSmall || @viewportProfile == @mobileMedium || @viewportProfile == @mobileLarge}",
+      "strings": {
+        "viewportProfileGroup": "@mobile"
+      }
+    },
+    {
+      "when": "${@viewportProfileCategory == @tvPortrait || @viewportProfileCategory == @tvLandscape}",
+      "strings": {
+        "viewportProfileGroup": "@tv"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @autoXSmall || @viewportProfile == @autoSmall || @viewportProfile == @autoMedium}",
+      "strings": {
+        "viewportProfileGroup": "@auto"
+      }
+    },
+    {
+      "when": "${@viewportProfile == @hubWidgetResizable || @viewportProfile == @hubWidgetXSmall || @viewportProfile == @hubWidgetMedium || @viewportProfile == @hubWidgetXLarge}",
+      "strings": {
+        "viewportProfileGroup": "@widget"
+      }
+    }
+  ]
+}

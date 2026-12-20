@@ -1,0 +1,2 @@
+KERNEL=="adfdspctrl", SECLABEL{smack}="System"
+KERNEL=="dsp_log", SECLABEL{smack}="System"

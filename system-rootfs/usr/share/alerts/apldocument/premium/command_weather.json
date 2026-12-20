@@ -1,0 +1,69 @@
+{
+  "commands": [{
+      "type": "Parallel",
+      "commands": [
+          {
+              "type": "SetValue",
+              "componentId": "weatherView",
+              "property": "display",
+              "value": "normal"
+          },
+          {
+              "type": "SetValue",
+              "componentId": "weatherView",
+              "property": "opacity",
+              "value": 0
+          },
+          {
+              "type": "SetValue",
+              "componentId": "weatherIconBox",
+              "property": "display",
+              "value": "normal"
+          },
+          {
+              "type": "SetValue",
+              "componentId": "weatherIcon",
+              "property": "iconName",
+              "value": "icon_placeholder"
+          },
+          {
+              "type": "SetValue",
+              "componentId": "weatherIcon",
+              "property": "display",
+              "value": "normal"
+          },
+          {
+              "type": "SetValue",
+              "componentId": "temperatureText",
+              "property": "text",
+              "value": "temperature_placeholder"
+          },
+          {
+              "type": "SetValue",
+              "componentId": "temperatureText",
+              "property": "accessibilityLabel",
+              "value": "temperature_placeholder"
+          },
+          {
+              "type": "AnimateItem",
+              "easing": "ease-in-out",
+              "duration": 1000,
+              "componentId": "weatherView",
+              "value": [{
+                      "property": "opacity",
+                      "to": 1
+                  },
+                  {
+                      "property": "transform",
+                      "from": [{
+                          "translateY": 20
+                      }],
+                      "to": [{
+                          "translateY": 0
+                      }]
+                  }
+              ]
+          }
+      ]
+  }]
+}

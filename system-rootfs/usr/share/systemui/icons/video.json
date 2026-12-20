@@ -1,0 +1,17 @@
+{
+    "type": "AVG",
+    "version": "1.0",
+    "description": "copied from https://arl.assets.apl-alexa.com/packages/alexa-icon/1.0.0/icons/ic_play_inline.json",
+    "width": 24,
+    "height":24,
+    "parameters":[
+        "fillColor"
+    ],
+    "items":[
+        {
+            "type":"path",
+            "fill":"${fillColor}",
+            "pathData": "M12 1C5.92 1 1 5.92 1 12 1 18.08 5.92 23 12 23 18.08 23 23 18.08 23 12 23 5.92 18.08 1 12 1z m6.48 11.96l-9 4.92C9.17 18.05 8.79 18.04 8.49 17.86 8.19 17.68 8 17.35 8 17V7C8 6.64 8.19 6.31 8.5 6.13 8.81 5.95 9.19 5.95 9.5 6.13l9 5.08C18.81 11.39 19 11.73 19 12.09 18.99 12.45 18.8 12.78 18.48 12.95z"
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+ACTION=="add", SUBSYSTEM=="drm", KERNEL=="card0", TAG+="systemd", ENV{SYSTEMD_WANTS}+="weston@graphic.service"
+ACTION=="add", SUBSYSTEM=="misc", KERNEL=="mali0", GROUP="graphic", MODE="0660"
+ACTION=="add", SUBSYSTEM=="devfreq", KERNEL=="13040000.mali", ATTR{governor}="performance"
+ACTION=="add", KERNEL=="ion", OWNER="graphic", GROUP="graphic", MODE="0660"
+ACTION=="add", KERNEL=="card[0-1]*", NAME="dri/%k", OWNER="graphic", GROUP="graphic", MODE="0660"
+ACTION=="add", KERNEL=="tty*", SUBSYSTEM=="tty", OWNER="tty", GROUP="tty", MODE="0660"

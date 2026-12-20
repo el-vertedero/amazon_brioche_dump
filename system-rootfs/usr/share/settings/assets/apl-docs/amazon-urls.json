@@ -1,0 +1,33 @@
+{
+  "type": "APL",
+  "version": "2023.2",
+  "resources": {
+    "description": "Map of Amazon URLs for Locale strings",
+    "strings": {
+      "A2VIGQ35RCS4UG_AmazonURL": "Amazon.ae",
+      "A39IBJ37TRP1C6_AmazonURL": "Amazon.com.au",
+      "AMEN7PMS3EDWL_AmazonURL": "Amazon.com.be",
+      "A2Q3Y263D00KWC_AmazonURL": "Amazon.com.br",
+      "A2EUQ1WTGCTBG2_AmazonURL": "Amazon.ca",
+      "A2WDZJZ5TCRMLH_AmazonURL": "Amazon.com",
+      "A1ZXRLSQW2V54D_AmazonURL": "Amazon.com",
+      "A1PA6795UKMFR9_AmazonURL": "Amazon.de",
+      "A1RKKUPIHCS9HS_AmazonURL": "Amazon.es",
+      "A13V1IB3VIYZZH_AmazonURL": "Amazon.fr",
+      "A28R8C7NBKEWEA_AmazonURL": "Amazon.com",
+      "A21TJRUUN4KGV_AmazonURL": "Amazon.in",
+      "APJ6JRA9NG5V4_AmazonURL": "Amazon.it",
+      "A1VC38T7YXB528_AmazonURL": "Amazon.co.jp",
+      "A1AM78C64UM0Y8_AmazonURL": "Amazon.com.mx",
+      "A1805IZSGTT6HS_AmazonURL": "Amazon.nl",
+      "A1C3SOZRARQ6R3_AmazonURL": "Amazon.pl",
+      "A17E79C6D8DWNP_AmazonURL": "Amazon.sa",
+      "A2NODRKZP88ZB9_AmazonURL": "Amazon.se",
+      "A19VAU5U5O7RUS_AmazonURL": "Amazon.com",
+      "A33AVAJ2PDY3EV_AmazonURL": "Amazon.com",
+      "A1F83G8C2ARO7P_AmazonURL": "Amazon.co.uk",
+      "ATVPDKIKX0DER_AmazonURL": "Amazon.com",
+      "AE08WJ6YKNBMC_AmazonURL": "Amazon.com"
+    }
+  }
+}

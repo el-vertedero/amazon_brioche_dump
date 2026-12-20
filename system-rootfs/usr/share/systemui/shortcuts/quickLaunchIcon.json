@@ -1,0 +1,174 @@
+{
+    "type": "APL",
+    "version": "1.7",
+    "import": [
+        {
+            "name": "systray-icon-button",
+            "version": "1.0.0",
+            "source": "file:///usr/share/systemui/systray-icon-button.json"
+        },
+        {
+            "name": "alexa-layouts",
+            "version": "1.2.0",
+            "source": "file:///usr/share/setup/assets/packages/alexa-layouts.json"
+        }
+    ],
+    "layouts": {
+        "quickLaunchIcon": {
+            "description": "Quick launch icons for Statusbar",
+            "parameters": [
+                {
+                    "name": "iconName",
+                    "description": "If local, name of the icon file. If from one design, name of the one design icon",
+                    "type": "string"
+                },
+                {
+                    "name": "counterMetricName",
+                    "description": "Metric Name for the icon",
+                    "type": "string"
+                },
+                {
+                    "name": "interactionLabel",
+                    "description": "Interaction Label for the icon to emit Touch UPL timepoint",
+                    "type": "string"
+                },
+                {
+                    "name": "theme",
+                    "description": "Colors will be swiched depending on the specified theme (light/dark). Defaults to dark theme.",
+                    "type": "string",
+                    "default": "dark"
+                },
+                {
+                    "name": "customContainedTheme",
+                    "description": "Will override frame contained theme",
+                    "type": "string",
+                    "default": "${@commonCustomContainedTheme ?? null}"
+                },
+                {
+                    "name": "customIconTheme",
+                    "description": "Will override Icon theme",
+                    "type": "string"
+                },
+                {
+                    "name": "localIcon",
+                    "type": "boolean",
+                    "description": "Whether to use local icon resource",
+                    "default": true
+                },
+                {
+                    "name": "launchUrl",
+                    "description": "Local application's URL",
+                    "type": "string",
+                    "default": null
+                },
+                {
+                    "name": "skillEvent",
+                    "description": "AVS event",
+                    "type": "object",
+                    "default": null
+                },
+                {
+                    "name": "iconRole",
+                    "description": "Role of the icon which helps the screen reader to identy the usageHint",
+                    "type": "string",
+                    "default": "button"
+                },
+                {
+                    "name": "iconSelected",
+                    "description": "state of icon switch, indicates if the icon is checked or not",
+                    "type": "boolean",
+                    "default": false
+                },
+                {
+                    "name": "btnText",
+                    "type": "string"
+                },
+                {
+                    "name": "packageUri",
+                    "type": "string"
+                },
+                {
+                    "name": "iconDisabled",
+                    "type": "boolean",
+                    "default": false
+                },
+                {
+                    "name": "primaryAction",
+                    "type": "any",
+                    "default": {
+                        "type": "Sequential",
+                        "sequencer": "MAIN",
+                        "commands": [
+                            {
+                                "when": "${counterMetricName}",
+                                "type": "MetricsRecorder:RecordCounterMetrics",
+                                "metricName": "${counterMetricName}",
+                                "metricSourceName": "INGRESS_COUNTER"
+                            },
+                            {
+                                "when": "${packageUri}",
+                                "type": "Navigation:LocalRender",
+                                "packageUri": "${packageUri}",
+                                "event": "${skillEvent}",
+                                "token": "${counterMetricName}",
+                                "touchUplData": {
+                                    "activityName": "SystemUIActivity",
+                                    "interactionLabel": "${interactionLabel}",
+                                    "epochInMillis": "${utcTime}"
+                                }
+                            },
+                            {
+                                "when": "${launchUrl}",
+                                "type": "Navigation:LaunchApplication",
+                                "launchURI": "${launchUrl}"
+                            },
+                            {
+                                "when": "${!packageUri && skillEvent}",
+                                "type": "Navigation:SendEvent",
+                                "event": "${skillEvent}",
+                                "touchUplData": {
+                                    "activityName": "SystemUIActivity",
+                                    "interactionLabel": "${interactionLabel}",
+                                    "epochInMillis": "${utcTime}"
+                                }
+                            },
+                            {
+                                "when": "${(skillEvent || launchUrl || packageUri)}",
+                                "type": "Finish"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "items": [
+                {
+                    "type": "Container",
+                    "width": "@buttonAndTextContainerWidth",
+                    "minHeight": "@buttonAndTextContainerHeight",
+                    "direction": "column",
+                    "layoutDirection": "inherit",
+                    "alignItems": "center",
+                    "spacing": "@iconSpacing",
+                    "opacity": "${iconDisabled ? @opacityHalf : @opacityFull}",
+                    "items": [
+                        {
+                            "type": "SystrayIconButton",
+                            "buttonSize": "@buttonSize",
+                            "btnText": "${btnText}",
+                            "localIcon": "${localIcon}",
+                            "iconName": "${iconName}",
+                            "iconRole": "${iconRole}",
+                            "iconSelected": "${iconSelected}",
+                            "accessibilityLabel": "${btnText}",
+                            "theme": "${theme}",
+                            "customContainedTheme": "${customContainedTheme}",
+                            "customIconTheme": "${customIconTheme}",
+                            "primaryAction": "${primaryAction}",
+                            "iconDisabled": "${iconDisabled}"
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

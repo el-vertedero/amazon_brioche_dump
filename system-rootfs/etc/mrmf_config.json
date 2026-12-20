@@ -1,0 +1,42 @@
+{
+    "minPoolSize": 2,
+    "maxPoolSize": 6,
+    "prewarmThreshold": 1,
+    "prewarmIncrement": 1,
+    "workerLifecyclePhase": "2b",
+    "useSharedTransformPool": false,
+    "allocationTimeoutMs": 5000,
+    "maxSecureSessions": 1,
+    "maxThroughput": 500000000,
+    "maxTotalSessions": 6,
+    "allowBackgroundAllocation": false,
+    "enableProactiveReclamation": false,
+    "enableFairShareAllocation": false,
+    "enableAgeBasedPriorityPenalty": false,
+    "policyAlgorithm": "priority",
+    "highPriorityApps": [],
+    "unifiedPooling": true,
+    "appPriorityFactor": 10000,
+    "appStateFactor": 1000,
+    "audioFocusFactor": 100,
+    "playbackStateFactor": 10,
+    "priorityValues": {
+        "high": 10,
+        "medium": 8,
+        "low": 5
+    },
+    "stateValues": {
+        "foreground": 10,
+        "background": 5
+    },
+    "audioFocusValues": {
+        "hasFocus": 10,
+        "noFocus": 5
+    },
+    "playbackValues": {
+        "playing": 10,
+        "paused": 5,
+        "created": 2
+    },
+    "foregroundAppLimit": 2
+}

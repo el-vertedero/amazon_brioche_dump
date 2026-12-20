@@ -1,0 +1,532 @@
+{
+    "schemaVersion": 1,
+    "bundle_dependencies": {
+        "index.amzn__app-storage-management-lib-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__keplerscript-arcus-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__kepler-amazon-device-messaging-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__asset-resolver-lib-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__kepler-camera-system-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__kepler-compatibility-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__keplercrypto-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__device-config-lib-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__kepler-device-messaging-internal-0.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__kepler-file-system-0.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__kepler-graphics-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__kepler-identifiers-0.hermes.bundle": {
+            "dependencies": []
+        },
+        "amzn__kepler-media-controls.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__keplermediadescriptor-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__keplerscript-netmgr-lib-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__notification-manager-lib-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__kepler-player-client-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__kepler-player-server-2.hermes.bundle",
+                "amzn__kepler-media-controls.hermes.bundle"
+            ]
+        },
+        "index.amzn__kepler-player-server-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__kepler-media-account-login-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__keplerscript-audio-lib-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__kepler-media-content-launcher-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__keplerscript-usermanager-lib-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__kepler-system-info-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__vega-target-navigator-provider-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__keplerscript-native-ui-components-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__message-router-lib-0.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__kepler-metrics-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-w3cmedia-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__keplermediadescriptor-1.hermes.bundle",
+                "amzn__kepler-media-controls.hermes.bundle"
+            ]
+        },
+        "index.amzn__sarasds-client-kepler-turbomodule-0.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__storage-stats-lib-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__security-manager-lib-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__i18n-preferences-lib-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__package-installer-lib-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__event-manager-lib-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__resource-manager-lib-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amazon-devices__keplerscript-kepleri18n-lib-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__otaturbomodule-0.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__keplerscript-epg-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-kepler-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-kepler-4.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-async-storage__async-storage-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__keplerscript-camera-lib-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-cookies__cookies-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-device-info-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__shopify__flash-list-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-gesture-handler-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-native-gesture-handler-4.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-4.hermes.bundle",
+                "index.amzn__react-native-worklets-1.hermes.bundle",
+                "index.amzn__react-native-reanimated-4.hermes.bundle"
+            ]
+        },
+        "index.amzn__headless-task-manager-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-linear-gradient-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-localize-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__lottie-react-native-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__lottie-react-native-3.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__maptm-1.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-masked-view__masked-view-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-navigation__react-native-tab-view-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-navigation__drawer-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-2.hermes.bundle",
+                "index.amzn__react-navigation__routers-2.hermes.bundle",
+                "index.amzn__react-navigation__core-2.hermes.bundle",
+                "index.amzn__react-navigation__native-2.hermes.bundle",
+                "index.amzn__keplerscript-react-native-reanimated-2.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-2.hermes.bundle",
+                "index.amzn__react-native-screens-2.hermes.bundle",
+                "index.amzn__react-navigation__elements-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__core-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__stack-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-2.hermes.bundle",
+                "index.amzn__react-navigation__routers-2.hermes.bundle",
+                "index.amzn__react-navigation__core-2.hermes.bundle",
+                "index.amzn__react-navigation__native-2.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-2.hermes.bundle",
+                "index.amzn__react-native-screens-2.hermes.bundle",
+                "index.amzn__react-navigation__elements-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__elements-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-2.hermes.bundle",
+                "index.amzn__react-navigation__core-2.hermes.bundle",
+                "index.amzn__react-navigation__native-2.hermes.bundle",
+                "index.amzn__react-native-kepler-2.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__devtools-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-navigation__material-bottom-tabs-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-2.hermes.bundle",
+                "index.amzn__react-navigation__core-2.hermes.bundle",
+                "index.amzn__react-navigation__native-2.hermes.bundle",
+                "index.amzn__react-native-kepler-2.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-2.hermes.bundle",
+                "index.amzn__react-navigation__elements-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__routers-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-navigation__material-top-tabs-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__react-native-tab-view-2.hermes.bundle",
+                "index.amzn__react-navigation__routers-2.hermes.bundle",
+                "index.amzn__react-navigation__core-2.hermes.bundle",
+                "index.amzn__react-navigation__native-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__keplerscript-react-native-reanimated-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__bottom-tabs-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-2.hermes.bundle",
+                "index.amzn__react-navigation__core-2.hermes.bundle",
+                "index.amzn__react-navigation__native-2.hermes.bundle",
+                "index.amzn__react-native-kepler-2.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-2.hermes.bundle",
+                "index.amzn__react-native-screens-2.hermes.bundle",
+                "index.amzn__react-navigation__elements-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__native-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-2.hermes.bundle",
+                "index.amzn__react-navigation__core-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__native-stack-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-2.hermes.bundle",
+                "index.amzn__react-navigation__core-2.hermes.bundle",
+                "index.amzn__react-navigation__native-2.hermes.bundle",
+                "index.amzn__react-native-kepler-2.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-2.hermes.bundle",
+                "index.amzn__react-native-screens-2.hermes.bundle",
+                "index.amzn__react-navigation__elements-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__react-native-tab-view-7.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-7.hermes.bundle",
+                "index.amzn__react-navigation__core-7.hermes.bundle",
+                "index.amzn__react-navigation__native-7.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__drawer-7.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-2.hermes.bundle",
+                "index.amzn__react-navigation__routers-7.hermes.bundle",
+                "index.amzn__react-navigation__core-7.hermes.bundle",
+                "index.amzn__react-navigation__native-7.hermes.bundle",
+                "index.amzn__react-native-reanimated-2.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-2.hermes.bundle",
+                "index.amzn__react-native-gesture-handler-2.hermes.bundle",
+                "index.amzn__react-native-screens-2.hermes.bundle",
+                "index.amzn__react-navigation__elements-7.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__core-7.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-7.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__stack-7.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-2.hermes.bundle",
+                "index.amzn__react-navigation__routers-7.hermes.bundle",
+                "index.amzn__react-navigation__core-7.hermes.bundle",
+                "index.amzn__react-navigation__native-7.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-2.hermes.bundle",
+                "index.amzn__react-native-screens-2.hermes.bundle",
+                "index.amzn__react-navigation__elements-7.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__elements-7.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-7.hermes.bundle",
+                "index.amzn__react-navigation__core-7.hermes.bundle",
+                "index.amzn__react-navigation__native-7.hermes.bundle",
+                "index.amzn__react-native-kepler-2.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__devtools-7.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-navigation__material-bottom-tabs-7.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-7.hermes.bundle",
+                "index.amzn__react-navigation__core-7.hermes.bundle",
+                "index.amzn__react-navigation__native-7.hermes.bundle",
+                "index.amzn__react-native-kepler-2.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-2.hermes.bundle",
+                "index.amzn__react-navigation__elements-7.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__routers-7.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-navigation__material-top-tabs-7.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-7.hermes.bundle",
+                "index.amzn__react-navigation__core-7.hermes.bundle",
+                "index.amzn__react-navigation__native-7.hermes.bundle",
+                "index.amzn__react-navigation__react-native-tab-view-7.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__bottom-tabs-7.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-7.hermes.bundle",
+                "index.amzn__react-navigation__core-7.hermes.bundle",
+                "index.amzn__react-navigation__native-7.hermes.bundle",
+                "index.amzn__react-native-kepler-2.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-2.hermes.bundle",
+                "index.amzn__react-native-screens-2.hermes.bundle",
+                "index.amzn__react-navigation__elements-7.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__native-7.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-7.hermes.bundle",
+                "index.amzn__react-navigation__core-7.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__native-stack-7.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-7.hermes.bundle",
+                "index.amzn__react-navigation__core-7.hermes.bundle",
+                "index.amzn__react-navigation__native-7.hermes.bundle",
+                "index.amzn__react-native-kepler-2.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-2.hermes.bundle",
+                "index.amzn__react-native-screens-2.hermes.bundle",
+                "index.amzn__react-navigation__elements-7.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__react-native-tab-view-8.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-drawer-layout-8.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-4.hermes.bundle",
+                "index.amzn__react-native-worklets-1.hermes.bundle",
+                "index.amzn__react-native-reanimated-4.hermes.bundle",
+                "index.amzn__react-native-gesture-handler-4.hermes.bundle",
+                "index.amzn__react-native-screens-3.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__drawer-8.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-8.hermes.bundle",
+                "index.amzn__react-navigation__core-8.hermes.bundle",
+                "index.amzn__react-navigation__native-8.hermes.bundle",
+                "index.amzn__react-native-kepler-4.hermes.bundle",
+                "index.amzn__react-native-worklets-1.hermes.bundle",
+                "index.amzn__react-native-reanimated-4.hermes.bundle",
+                "index.amzn__react-native-gesture-handler-4.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-8.hermes.bundle",
+                "index.amzn__react-native-screens-3.hermes.bundle",
+                "index.amzn__react-navigation__elements-8.hermes.bundle",
+                "index.amzn__react-native-drawer-layout-8.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__core-8.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-8.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__stack-8.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-8.hermes.bundle",
+                "index.amzn__react-navigation__core-8.hermes.bundle",
+                "index.amzn__react-navigation__native-8.hermes.bundle",
+                "index.amzn__react-native-kepler-4.hermes.bundle",
+                "index.amzn__react-native-worklets-1.hermes.bundle",
+                "index.amzn__react-native-reanimated-4.hermes.bundle",
+                "index.amzn__react-native-gesture-handler-4.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-8.hermes.bundle",
+                "index.amzn__react-native-screens-3.hermes.bundle",
+                "index.amzn__react-navigation__elements-8.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__elements-8.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-8.hermes.bundle",
+                "index.amzn__react-navigation__core-8.hermes.bundle",
+                "index.amzn__react-navigation__native-8.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-8.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__devtools-8.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-navigation__routers-8.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-navigation__material-top-tabs-8.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-8.hermes.bundle",
+                "index.amzn__react-navigation__core-8.hermes.bundle",
+                "index.amzn__react-navigation__native-8.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-8.hermes.bundle",
+                "index.amzn__react-navigation__elements-8.hermes.bundle",
+                "index.amzn__react-navigation__react-native-tab-view-8.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__bottom-tabs-8.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-8.hermes.bundle",
+                "index.amzn__react-navigation__core-8.hermes.bundle",
+                "index.amzn__react-navigation__native-8.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-8.hermes.bundle",
+                "index.amzn__react-native-screens-3.hermes.bundle",
+                "index.amzn__react-navigation__elements-8.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-native-safe-area-context-8.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-navigation__native-8.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-8.hermes.bundle",
+                "index.amzn__react-navigation__core-8.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-navigation__native-stack-8.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-navigation__routers-8.hermes.bundle",
+                "index.amzn__react-navigation__core-8.hermes.bundle",
+                "index.amzn__react-navigation__native-8.hermes.bundle",
+                "index.amzn__react-native-safe-area-context-8.hermes.bundle",
+                "index.amzn__react-native-screens-3.hermes.bundle",
+                "index.amzn__react-navigation__elements-8.hermes.bundle"
+            ]
+        },
+        "index.amzn__shopify__react-native-performance-lists-profiler-1.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__shopify__react-native-performance-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-native-reanimated-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-native-worklets-1.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-4.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-native-reanimated-4.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-4.hermes.bundle",
+                "index.amzn__react-native-worklets-1.hermes.bundle"
+            ]
+        },
+        "index.amzn__rive-react-native-9.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-svg-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-svg-3.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-safe-area-context-2.hermes.bundle": {
+            "dependencies": [
+                "index.amzn__react-native-kepler-2.hermes.bundle"
+            ]
+        },
+        "index.amzn__react-native-screens-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-screens-3.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__react-native-vector-icons-2.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__webview-3.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__webview-4.hermes.bundle": {
+            "dependencies": []
+        },
+        "index.amzn__ui-remote-component-2.hermes.bundle": {
+            "dependencies": []
+        }
+    }
+}

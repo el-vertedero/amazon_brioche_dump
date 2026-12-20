@@ -1,0 +1,11 @@
+# This service is deprecated. IM functionality has moved to ActivityAggregator.
+# This unit file is retained as a stub for recipe compatibility until the
+# idle-manager-service recipe is removed (APPFWK-17550).
+
+[Unit]
+Description=Idle Manager (deprecated stub)
+
+[Service]
+Type=oneshot
+ExecStart=/bin/true
+RemainAfterExit=no

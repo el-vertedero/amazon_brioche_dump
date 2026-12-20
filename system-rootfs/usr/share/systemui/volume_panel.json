@@ -1,0 +1,960 @@
+{
+  "type": "APL",
+  "version": "2023.3",
+  "theme": "dark",
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "source": "file:///usr/share/systemui/alexa-layouts.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "settings-resources",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-resources.json"
+    }
+  ],
+  "graphics": {
+    "VolumeArcGraphic": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 480,
+      "height": 480,
+      "parameters": [
+        {
+          "name": "progressPercent",
+          "type": "number",
+          "default": 60
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "description": "Arc track",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M108.2 82.96 C131.94 63.06 159.86 48.79 189.87 41.22 C219.89 33.65 251.24 32.98 281.55 39.25 C311.86 45.53 338.29 58.39 371.77 82.96",
+              "stroke": "#213148",
+              "strokeWidth": 10,
+              "strokeLineCap": "round",
+              "fill": "none",
+              "pathLength": 100,
+              "strokeDashArray": [
+                0,
+                "${progressPercent + 8}",
+                100
+              ],
+              "strokeDashOffset": 0
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "description": "Arc progress",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M108.2 82.96 C131.94 63.06 159.86 48.79 189.87 41.22 C219.89 33.65 251.24 32.98 281.55 39.25 C311.86 45.53 338.29 58.39 371.77 82.96",
+              "stroke": "#88A9FC",
+              "strokeWidth": 10,
+              "strokeLineCap": "round",
+              "fill": "none",
+              "pathLength": 100,
+              "strokeDashArray": [
+                "${Math.max(0, progressPercent - 8)}",
+                100
+              ],
+              "strokeDashOffset": 0
+            }
+          ]
+        }
+      ]
+    },
+    "VolumeLowIcon": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 26,
+      "height": 26,
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M18.1318 22.3992L10.6651 17.0659H6.39844V8.53255H10.6651L18.1318 3.19922V22.3992ZM11.3484 10.6659H8.53177V14.9326H11.3484L15.9984 18.2534V7.34401L11.3484 10.6659Z",
+          "fill": "#C6D4FB"
+        }
+      ]
+    },
+    "VolumeHighIcon": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 24,
+      "height": 23,
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M14.9326 22.3992L7.46589 17.0659H3.19922V8.53255H7.46589L14.9326 3.19922V22.3992ZM8.70547 10.269L8.14922 10.6659H5.33255V14.9326H8.14922L8.70547 15.3294L12.7992 18.2534V7.34401L8.70547 10.269ZM20.2492 5.16849C22.2331 7.10547 23.4669 9.80805 23.4669 12.7997C23.4669 15.7462 22.27 18.4119 20.3386 20.3422L18.8315 18.8352C20.3768 17.2908 21.3335 15.157 21.3336 12.7997C21.3336 10.4425 20.3767 8.30869 18.8315 6.76432L20.3388 5.25807L20.2492 5.16849ZM20.3386 20.3422L20.3388 20.3424L20.289 20.3915L20.3386 20.3422ZM19.2003 12.7966C19.2001 11.0297 18.4831 9.43069 17.3253 8.27266L15.8169 9.78099C16.5887 10.553 17.0668 11.6188 17.0669 12.7966C17.0669 13.9746 16.5888 15.0412 15.8169 15.8133L17.3253 17.3216C18.4832 16.1635 19.2003 14.5637 19.2003 12.7966Z",
+          "fill": "#C6D4FB",
+          "fillRule": "evenodd"
+        }
+      ]
+    },
+    "AlexaSliderVolumeLow": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor",
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of the icon. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+          "type": "string",
+          "default": "${environment.layoutDirection ? environment.layoutDirection : 'LTR'}"
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "scaleX": "${ (layoutDirection == 'RTL') ? -1 : 1 }",
+          "translateX": "${ (layoutDirection == 'RTL') ? 24 : 0 }",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M16.6 8.15C16.14 8.45 16 9.07 16.3 9.53 17.25 11.04 17.24 12.96 16.29 14.47 16.1 14.77 16.09 15.16 16.26 15.47 16.42 15.79 16.75 15.99 17.11 16 17.46 16.01 17.8 15.83 17.99 15.53 19.35 13.37 19.35 10.63 17.99 8.47 17.85 8.24 17.63 8.08 17.37 8.02 17.11 7.96 16.84 8.01 16.61 8.15z",
+              "fill": "${fillColor}",
+              "fillOpacity": 0.5
+            },
+            {
+              "type": "path",
+              "pathData": "M14.6 4.08C14.34 3.94 14.02 3.97 13.8 4.16L9 8H7C5.9 8 5 8.9 5 10v4c0 1.1 0.9 2 2 2h2l4.8 3.84C14.03 20.02 14.34 20.05 14.6 19.91 14.85 19.76 15.01 19.49 15 19.2V4.8C15.01 4.51 14.85 4.24 14.6 4.09z",
+              "fill": "${fillColor}"
+            }
+          ]
+        }
+      ]
+    },
+    "AlexaSliderVolumeMedium": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor",
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of the icon. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+          "type": "string",
+          "default": "${environment.layoutDirection ? environment.layoutDirection : 'LTR'}"
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "scaleX": "${ (layoutDirection == 'RTL') ? -1 : 1 }",
+          "translateX": "${ (layoutDirection == 'RTL') ? 24 : 0 }",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M21 12C21 14.03 20.33 16.01 19.08 17.61 18.87 17.92 18.51 18.08 18.14 18.04 17.77 18 17.45 17.76 17.32 17.41 17.19 17.06 17.25 16.67 17.5 16.39 19.52 13.81 19.52 10.19 17.5 7.61 17.25 7.33 17.19 6.94 17.32 6.59 17.45 6.24 17.77 6 18.14 5.96 18.51 5.92 18.87 6.08 19.08 6.39 20.33 7.99 21 9.97 21 12z m-6.4-3.85C14.14 8.45 14 9.07 14.3 9.53 15.25 11.04 15.24 12.96 14.29 14.47 14.1 14.77 14.09 15.16 14.26 15.47 14.42 15.79 14.75 15.99 15.11 16 15.46 16.01 15.8 15.83 15.99 15.53 17.35 13.37 17.35 10.63 15.99 8.47 15.85 8.24 15.63 8.08 15.37 8.02 15.11 7.96 14.84 8.01 14.61 8.15z",
+              "fill": "${fillColor}",
+              "fillOpacity": 0.5
+            },
+            {
+              "type": "path",
+              "pathData": "M12.6 4.08C12.34 3.94 12.02 3.97 11.8 4.16L7 8H5C3.9 8 3 8.9 3 10v4c0 1.1 0.9 2 2 2h2l4.8 3.84C12.03 20.02 12.34 20.05 12.6 19.91 12.85 19.76 13.01 19.49 13 19.2V4.8C13.01 4.51 12.85 4.24 12.6 4.09z",
+              "fill": "${fillColor}"
+            }
+          ]
+        }
+      ]
+    },
+    "AlexaSliderVolumeHigh": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor",
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of the icon. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+          "type": "string",
+          "default": "${environment.layoutDirection ? environment.layoutDirection : 'LTR'}"
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "scaleX": "${ (layoutDirection == 'RTL') ? -1 : 1 }",
+          "translateX": "${ (layoutDirection == 'RTL') ? 24 : 0 }",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M19 12C19 14.03 18.33 16.01 17.08 17.61 16.87 17.92 16.51 18.08 16.14 18.04 15.77 18 15.45 17.76 15.32 17.41 15.19 17.06 15.25 16.67 15.5 16.39 17.52 13.81 17.52 10.19 15.5 7.61 15.25 7.33 15.19 6.94 15.32 6.59 15.45 6.24 15.77 6 16.14 5.96 16.51 5.92 16.87 6.08 17.08 6.39 18.33 7.99 19 9.97 19 12z m1.12-7.65C19.76 3.93 19.13 3.88 18.71 4.24 18.29 4.6 18.24 5.23 18.6 5.65 20.15 7.4 21.01 9.66 21.02 12c0 2.3-0.84 4.5-2.42 6.35C18.24 18.77 18.29 19.4 18.71 19.76 19.13 20.12 19.76 20.07 20.12 19.65c1.9-2.22 2.9-4.86 2.9-7.65 0-2.8-1-5.44-2.9-7.65z m-7.51 3.8C12.38 8.29 12.22 8.51 12.16 8.77 12.1 9.03 12.15 9.3 12.29 9.53 13.24 11.04 13.24 12.96 12.29 14.47 12.1 14.77 12.09 15.16 12.26 15.47 12.42 15.79 12.75 15.99 13.11 16 13.46 16.01 13.8 15.83 13.99 15.53 15.35 13.37 15.35 10.63 13.99 8.47 13.85 8.24 13.63 8.08 13.37 8.02 13.11 7.96 12.84 8.01 12.61 8.15z",
+              "fill": "${fillColor}",
+              "fillOpacity": 0.5
+            },
+            {
+              "type": "path",
+              "pathData": "M10.6 4.08C10.34 3.94 10.02 3.97 9.8 4.16L5 8H3C1.9 8 1 8.9 1 10v4c0 1.1 0.9 2 2 2h2l4.8 3.84C10.03 20.02 10.34 20.05 10.6 19.91 10.85 19.76 11.01 19.49 11 19.2V4.8C11.01 4.51 10.85 4.24 10.6 4.09z",
+              "fill": "${fillColor}"
+            }
+          ]
+        }
+      ]
+    },
+    "AlexaSliderVolumeOffSmall": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "fillColor",
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of the icon. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+          "type": "string",
+          "default": "${environment.layoutDirection ? environment.layoutDirection : 'LTR'}"
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "scaleX": "${ (layoutDirection == 'RTL') ? -1 : 1 }",
+          "translateX": "${ (layoutDirection == 'RTL') ? 24 : 0 }",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M16.6 4.08C16.34 3.94 16.02 3.97 15.8 4.16L11 8H9C7.9 8 7 8.9 7 10v4c0 1.1 0.9 2 2 2h2l4.8 3.84C16.03 20.02 16.34 20.05 16.6 19.91 16.85 19.76 17.01 19.49 17 19.2V4.8C17.01 4.51 16.85 4.24 16.6 4.09z",
+              "fill": "${fillColor}"
+            }
+          ]
+        }
+      ]
+    },
+    "OverlayGradient": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 480,
+      "height": 480,
+      "resources": [
+        {
+          "gradients": {
+            "topToBottomFade": {
+              "type": "linear",
+              "colorRange": [
+                "#000000F2",
+                "#00000080",
+                "#0000004D"
+              ],
+              "inputRange": [
+                0,
+                0.5,
+                1.0
+              ],
+              "units": "userSpace",
+              "x1": 240,
+              "y1": 0,
+              "x2": 240,
+              "y2": 480
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M0 0 L480 0 L480 480 L0 480 Z",
+          "fill": "@topToBottomFade"
+        }
+      ]
+    },
+    "VolumeRightIcon": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 26,
+      "height": 26,
+      "parameters": [
+        {
+          "name": "volumeLevel",
+          "type": "number",
+          "default": 50
+        }
+      ],
+      "items": [
+        {
+          "type": "path",
+          "description": "Speaker body - always visible",
+          "pathData": "M14.9326 22.3992L7.46589 17.0659H3.19922V8.53255H7.46589L14.9326 3.19922V22.3992ZM8.70547 10.269L8.14922 10.6659H5.33255V14.9326H8.14922L8.70547 15.3294L12.7992 18.2534V7.34401L8.70547 10.269Z",
+          "fill": "#C6D4FB",
+          "fillRule": "evenodd"
+        },
+        {
+          "type": "path",
+          "description": "Single wave - visible when volume > 0",
+          "pathData": "M19.2003 12.7966C19.2001 11.0297 18.4831 9.43069 17.3253 8.27266L15.8169 9.78099C16.5887 10.553 17.0668 11.6188 17.0669 12.7966C17.0669 13.9746 16.5888 15.0412 15.8169 15.8133L17.3253 17.3216C18.4832 16.1635 19.2003 14.5637 19.2003 12.7966Z",
+          "fill": "#C6D4FB",
+          "fillOpacity": "${volumeLevel > 0 ? 1 : 0}"
+        },
+        {
+          "type": "path",
+          "description": "Double wave - visible when volume > 50",
+          "pathData": "M20.2492 5.16849C22.2331 7.10547 23.4669 9.80805 23.4669 12.7997C23.4669 15.7462 22.27 18.4119 20.3386 20.3422L18.8315 18.8352C20.3768 17.2908 21.3335 15.157 21.3336 12.7997C21.3336 10.4425 20.3767 8.30869 18.8315 6.76432L20.3388 5.25807L20.2492 5.16849ZM20.3386 20.3422L20.3388 20.3424L20.289 20.3915L20.3386 20.3422Z",
+          "fill": "#C6D4FB",
+          "fillOpacity": "${volumeLevel > 50 ? 1 : 0}"
+        }
+      ]
+    }
+  },
+  "environment": {
+    "layoutDirection": "${environment.lang == 'ar-SA' ? 'RTL' : 'LTR'}"
+  },
+  "extensions": [
+    {
+      "name": "Settings",
+      "uri": "aplext:settings:10"
+    },
+    {
+      "name": "MetricsRecorder",
+      "uri": "aplext:metricsRecorder:10"
+    }
+  ],
+  "onMount": [
+    {
+      "type": "MetricsRecorder:RecordCounterMetrics",
+      "metricName": "VOLUMEBAR_LAUNCH_COUNT",
+      "metricSourceName": "PANEL_COUNTER"
+    }
+  ],
+  "settings": {
+    "Settings": {
+      "loadSettings": [
+        "mediaVolume",
+        "ttsVolume",
+        "speakerMute"
+      ],
+      "settingsListName": "Settings"
+    }
+  },
+  "Settings:OnSettingsChanged": [
+    {
+      "type": "SendEvent",
+      "sequencer": "TimeoutResetSequencer",
+      "arguments": [
+        "resetTimeout"
+      ]
+    }
+  ],
+  "mainTemplate": {
+    "items": [
+      {
+        "type": "Container",
+        "height": "100%",
+        "width": "100%",
+        "bind": [
+          {
+            "name": "currentVolume",
+            "type": "number",
+            "value": "${Settings.speakerMute ? 0 : Settings.mediaVolume}"
+          },
+          {
+            "name": "v",
+            "type": "number",
+            "value": "${currentVolume / 10}"
+          },
+          {
+            "name": "idx",
+            "type": "number",
+            "value": "${Math.floor(Math.min(Math.max(v, 0), 9.99))}"
+          },
+          {
+            "name": "frac",
+            "type": "number",
+            "value": "${v - idx}"
+          },
+          {
+            "name": "thumbX",
+            "type": "number",
+            "value": "${(idx == 0 ? 108.2 + frac * (131.3 - 108.2) : (idx == 1 ? 131.3 + frac * (156.8 - 131.3) : (idx == 2 ? 156.8 + frac * (183.6 - 156.8) : (idx == 3 ? 183.6 + frac * (211.6 - 183.6) : (idx == 4 ? 211.6 + frac * (240.0 - 211.6) : (idx == 5 ? 240.0 + frac * (268.5 - 240.0) : (idx == 6 ? 268.5 + frac * (296.4 - 268.5) : (idx == 7 ? 296.4 + frac * (323.3 - 296.4) : (idx == 8 ? 323.3 + frac * (348.2 - 323.3) : 348.2 + frac * (371.8 - 348.2)))))))))) - 10}"
+          },
+          {
+            "name": "thumbY",
+            "type": "number",
+            "value": "${(idx == 0 ? 83.0 + frac * (66.2 - 83.0) : (idx == 1 ? 66.2 + frac * (52.7 - 66.2) : (idx == 2 ? 52.7 + frac * (42.9 - 52.7) : (idx == 3 ? 42.9 + frac * (37.0 - 42.9) : (idx == 4 ? 37.0 + frac * (35.0 - 37.0) : (idx == 5 ? 35.0 + frac * (37.0 - 35.0) : (idx == 6 ? 37.0 + frac * (42.9 - 37.0) : (idx == 7 ? 42.9 + frac * (53.2 - 42.9) : (idx == 8 ? 53.2 + frac * (66.9 - 53.2) : 66.9 + frac * (83.0 - 66.9)))))))))) - 10}"
+          }
+        ],
+        "items": [
+          {
+            "description": "Background overlay - tap to dismiss",
+            "type": "TouchWrapper",
+            "position": "absolute",
+            "height": "100%",
+            "width": "100%",
+            "onPress": [
+              {
+                "type": "Finish"
+              }
+            ],
+            "items": [
+              {
+                "type": "VectorGraphic",
+                "width": "100%",
+                "height": "100%",
+                "source": "OverlayGradient"
+              }
+            ]
+          },
+          {
+            "description": "Arc graphic",
+            "type": "VectorGraphic",
+            "source": "VolumeArcGraphic",
+            "position": "absolute",
+            "width": "100%",
+            "height": "100%",
+            "progressPercent": "${currentVolume}"
+          },
+          {
+            "description": "Volume low icon - left",
+            "type": "VectorGraphic",
+            "source": "VolumeLowIcon",
+            "position": "absolute",
+            "width": "26dp",
+            "height": "26dp",
+            "left": "78dp",
+            "top": "95dp"
+          },
+          {
+            "description": "Volume right icon - animated based on volume",
+            "type": "VectorGraphic",
+            "source": "VolumeRightIcon",
+            "position": "absolute",
+            "width": "26dp",
+            "height": "26dp",
+            "right": "70dp",
+            "top": "91dp",
+            "volumeLevel": "${currentVolume}"
+          },
+          {
+            "description": "Thumb dot - positioned from bezier lookup",
+            "type": "Frame",
+            "position": "absolute",
+            "borderRadius": "10dp",
+            "width": "20dp",
+            "height": "20dp",
+            "backgroundColor": "#C6D4FB",
+            "left": "${thumbX}dp",
+            "top": "${thumbY}dp"
+          },
+          {
+            "description": "Touch slider for volume control (transparent overlay)",
+            "type": "Container",
+            "position": "absolute",
+            "left": "50dp",
+            "top": "45dp",
+            "width": "380dp",
+            "height": "70dp",
+            "opacity": 0.001,
+            "bind": [
+              {
+                "name": "SliderThumbposition",
+                "value": 0
+              }
+            ],
+            "items": [
+              {
+                "type": "AlexaSlider",
+                "id": "VolumeArcTouchSlider",
+                "progressValue": "${Settings.speakerMute ? 0 : Settings.mediaVolume}",
+                "totalValue": 100,
+                "sliderType": "default",
+                "thumbDisplayedAllStates": true,
+                "positionPropertyName": "SliderThumbposition",
+                "metadataDisplayed": false,
+                "progressFillColor": "transparent",
+                "onMoveCommand": {
+                  "type": "Parallel",
+                  "sequencer": "VolumeUpdateSequencer",
+                  "commands": [
+                    {
+                      "type": "Settings:Set",
+                      "name": "mediaVolume",
+                      "value": "${Math.round(SliderThumbposition)}"
+                    },
+                    {
+                      "type": "SendEvent",
+                      "sequencer": "TimeoutResetSequencer",
+                      "arguments": [
+                        "resetTimeout"
+                      ]
+                    }
+                  ]
+                },
+                "onUpCommand": {
+                  "type": "Parallel",
+                  "sequencer": "MAIN",
+                  "commands": [
+                    {
+                      "type": "Settings:Set",
+                      "name": "mediaVolume",
+                      "value": "${Math.round(SliderThumbposition)}"
+                    },
+                    {
+                      "type": "Settings:Set",
+                      "name": "ttsVolume",
+                      "value": "${Math.round(SliderThumbposition)}"
+                    },
+                    {
+                      "type": "SendEvent",
+                      "sequencer": "TimeoutResetSequencer",
+                      "arguments": [
+                        "resetTimeout"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "description": "Tap to dismiss - bottom area",
+            "type": "TouchWrapper",
+            "position": "absolute",
+            "left": "0dp",
+            "top": "150dp",
+            "width": "100%",
+            "height": "330dp",
+            "onPress": [
+              {
+                "type": "Finish"
+              }
+            ],
+            "items": []
+          }
+        ],
+        "when": "${@viewportProfile == @hubRoundSmall}"
+      },
+      {
+        "type": "Container",
+        "height": "100%",
+        "width": "100%",
+        "alignItems": "center",
+        "items": [
+          {
+            "type": "AlexaBackground",
+            "backgroundColor": "@volume-panel-transparent-screen-color",
+            "opacity": "@volume-panel-transparent-screen-opacity"
+          },
+          {
+            "wrap": "noWrap",
+            "grow": 1,
+            "type": "Container",
+            "height": "@volume-panel-transparent-screen-height",
+            "width": "@volume-panel-transparent-screen-width",
+            "item": {
+              "type": "TouchWrapper",
+              "height": "100%",
+              "width": "100%",
+              "items": [],
+              "onPress": [
+                {
+                  "type": "Finish"
+                }
+              ]
+            }
+          },
+          {
+            "type": "Frame",
+            "borderRadius": "@volume-panel-screen-border-radius",
+            "backgroundColor": "@volume-panel-screen-color",
+            "height": "@volume-panel-panel-screen-height",
+            "width": "@volume-panel-panel-screen-width",
+            "items": [
+              {
+                "type": "Container",
+                "grow": 1,
+                "height": "100%",
+                "width": "100%",
+                "paddingTop": "@volume-panel-screen-top-padding",
+                "bind": [
+                  {
+                    "name": "isMediaVolumeZero",
+                    "type": "boolean",
+                    "value": "${Settings.speakerMute || (Settings.mediaVolume == 0) }"
+                  }
+                ],
+                "items": [
+                  {
+                    "type": "SettingsSlider",
+                    "grow": 1,
+                    "width": "100%",
+                    "display": "${Settings.mediaVolume != -1 ? 'normal' : 'none'}",
+                    "id": "MediaVolumeSlider",
+                    "hideDivider": true,
+                    "setting": "mediaVolume",
+                    "setSettings": [
+                      "ttsVolume"
+                    ],
+                    "iconLeftGraphicSource": "${isMediaVolumeZero ? 'AlexaSliderVolumeOffSmall' : 'AlexaSliderVolumeLow'}",
+                    "iconRightGraphicSource": "AlexaSliderVolumeHigh",
+                    "progressOverride": "${Settings.speakerMute ? 0 : Settings.mediaVolume}",
+                    "useProgressOverride": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "wrap": "noWrap",
+            "grow": 1,
+            "type": "Container",
+            "height": "@volume-panel-transparent-screen-height",
+            "width": "@volume-panel-transparent-screen-width",
+            "item": {
+              "type": "TouchWrapper",
+              "height": "100%",
+              "width": "100%",
+              "items": [],
+              "onPress": [
+                {
+                  "type": "Finish"
+                }
+              ]
+            }
+          }
+        ],
+        "when": "${@viewportProfile != @hubRoundSmall}"
+      }
+    ]
+  },
+  "layouts": {
+    "SettingsText": {
+      "item": {
+        "type": "Text",
+        "color": "@defaultTextColor"
+      }
+    },
+    "SettingsDivider": {
+      "item": {
+        "type": "AlexaDivider",
+        "theme": "@currentTheme"
+      }
+    },
+    "SettingsSlider": {
+      "description": "Settings specific slider to bind with live data from Settings extension",
+      "parameters": [
+        {
+          "name": "setting",
+          "description": "Name of the setting to bind slider to",
+          "type": "string"
+        },
+        {
+          "name": "setSettings",
+          "description": "Array of names of the settings to set when slider is changed",
+          "type": "string[]",
+          "default": []
+        },
+        {
+          "name": "id",
+          "description": "Unique id to assign to slider",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "description": "Title shown above the slider.",
+          "type": "string"
+        },
+        {
+          "name": "iconRightGraphicSource",
+          "description": "The URL or direct reference to a vector graphic to the right icon. Default is AlexaSliderVolume.",
+          "default": "AlexaSliderVolume",
+          "type": "string"
+        },
+        {
+          "name": "iconLeftGraphicSource",
+          "description": "The URL or direct reference to a vector graphic to the left icon. Default is AlexaSliderVolumeOff.",
+          "default": "AlexaSliderVolumeOff",
+          "type": "string"
+        },
+        {
+          "name": "totalSliderValue",
+          "description": "The total value of AlexaSlider",
+          "default": "100",
+          "type": "number"
+        },
+        {
+          "name": "progressFillColor",
+          "description": "Color that indicate progress of a determinate progress bar. Default is #FAFAFA for dark mode and #1E2222 for light mode.",
+          "type": "color",
+          "default": "@colorComponent"
+        },
+        {
+          "name": "sliderType",
+          "description": "Slider type between default, icon, or text.",
+          "type": "string",
+          "default": "icon"
+        },
+        {
+          "name": "addToOffset",
+          "description": "offset provided is added during the display and substracted back when saving the setting.",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "displayHeader",
+          "description": "Toggle header presentation. Default is false.",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "headerPosition",
+          "description": "Header position for default slider type. Options are above_right, above_left, and below_left. Default is above_left.",
+          "type": "string",
+          "default": "above_left"
+        },
+        {
+          "name": "headerText",
+          "description": "Header Text for the slider",
+          "type": "string"
+        },
+        {
+          "name": "useProgressOverride",
+          "description": "Boolean to indicate if slider progress value should be set from progressOverride",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "progressOverride",
+          "description": "Value representing the override for slider progress",
+          "type": "number"
+        },
+        {
+          "name": "metadataDisplayed",
+          "description": "Value representing the override for metadata displayed on slider or not",
+          "default": true
+        },
+        {
+          "name": "hideDivider",
+          "description": "hides divider at the end when set true",
+          "default": true
+        },
+        {
+          "name": "theme",
+          "default": "@currentTheme"
+        },
+        {
+          "name": "sliderAccessibilityLabel",
+          "default": ""
+        },
+        {
+          "name": "sliderSize",
+          "default": "small"
+        }
+      ],
+      "items": {
+        "type": "Container",
+        "paddingLeft": "@marginHorizontal",
+        "paddingRight": "@marginHorizontal",
+        "bind": [
+          {
+            "name": "Thumbposition",
+            "value": 0
+          },
+          {
+            "name": "handlerName",
+            "value": "none"
+          },
+          {
+            "name": "offset",
+            "type": "number",
+            "value": "${useProgressOverride ? progressOverride : Settings[setting]}"
+          },
+          {
+            "name": "isSliderOnDragged",
+            "type": "boolean",
+            "value": false
+          },
+          {
+            "name": "halfProgressBarHeight",
+            "value": "${@progressBarHeight / 2}"
+          },
+          {
+            "name": "halfRippleSize",
+            "value": "${@sliderRippleSize / 2}"
+          },
+          {
+            "name": "metadataVerticalMargin",
+            "value": "${halfRippleSize + halfProgressBarHeight + @sliderMetadataVerticalPadding}"
+          },
+          {
+            "name": "sliderProgress",
+            "value": "${offset + addToOffset}"
+          },
+          {
+            "name": "sliderLastTimeChanged",
+            "value": -10000
+          },
+          {
+            "name": "liveDataDelay",
+            "value": 1000
+          },
+          {
+            "name": "liveDataWaitTimeElapsed",
+            "value": "${(sliderLastTimeChanged + liveDataDelay) < elapsedTime}"
+          },
+          {
+            "name": "sliderProgressEqualsOffset",
+            "value": "${(Math.round(sliderProgress) == (offset + addToOffset))}"
+          },
+          {
+            "name": "showSliderValue",
+            "value": "${liveDataWaitTimeElapsed ? sliderProgressEqualsOffset : true}"
+          },
+          {
+            "name": "displayProgress",
+            "value": "${showSliderValue ? sliderProgress : (offset + addToOffset)}"
+          },
+          {
+            "name": "sliderIconSizeVal",
+            "value": "@sliderIconSize${sliderSize}"
+          }
+        ],
+        "items": [
+          {
+            "when": "${title}",
+            "type": "SettingsText",
+            "text": "${title}",
+            "style": "textStyleTitle",
+            "lineHeight": "@subHeadingLineHeight",
+            "paddingBottom": "@sliderTitlePaddingBottom",
+            "paddingTop": "@sliderTitlePaddingTop"
+          },
+          {
+            "type": "AlexaSlider",
+            "accessibilityLabel": "${sliderAccessibilityLabel}",
+            "theme": "${theme}",
+            "id": "${id}",
+            "progressValue": "${isSliderOnDragged ? Thumbposition : displayProgress}",
+            "totalValue": "${totalSliderValue}",
+            "sliderType": "${sliderType}",
+            "sliderSize": "${sliderSize}",
+            "iconLeftGraphicSource": "${iconLeftGraphicSource}",
+            "iconRightGraphicSource": "${iconRightGraphicSource}",
+            "positionPropertyName": "Thumbposition",
+            "thumbDisplayedAllStates": true,
+            "progressFillColor": "${progressFillColor}",
+            "metadataDisplayed": "${metadataDisplayed}",
+            "useLiveData": true,
+            "onMoveCommand": {
+              "type": "SendEvent",
+              "sequencer": "TimeoutResetSequencer",
+              "arguments": [
+                "resetTimeout"
+              ]
+            },
+            "onUpCommand": {
+              "type": "Parallel",
+              "sequencer": "MAIN",
+              "commands": [
+                {
+                  "type": "Settings:Set",
+                  "name": "${setting}",
+                  "value": "${Math.round(Thumbposition - addToOffset)}"
+                },
+                {
+                  "type": "Settings:SetMulti",
+                  "keys": "${setSettings}",
+                  "value": "${Math.round(Thumbposition - addToOffset)}"
+                },
+                {
+                  "type": "SetValue",
+                  "property": "sliderProgress",
+                  "value": "${Thumbposition}"
+                },
+                {
+                  "type": "SetValue",
+                  "property": "sliderLastTimeChanged",
+                  "value": "${elapsedTime}"
+                }
+              ]
+            }
+          },
+          {
+            "when": "${displayHeader}",
+            "type": "Container",
+            "width": "100%",
+            "height": "100%",
+            "position": "absolute",
+            "direction": "row",
+            "paddingLeft": "${sliderType == 'icon' ? (sliderIconSizeVal + @sliderIconSpacing) : (sliderType == 'text' ? (@sliderTextWidth + @sliderTextSpacing) : (@sliderRippleSize / 2))}",
+            "paddingRight": "${sliderType == 'icon' ? (sliderIconSizeVal + @sliderIconSpacing) : (sliderType == 'text' ? (@sliderTextWidth + @sliderTextSpacing) : (@sliderRippleSize / 2))}",
+            "top": "${headerPosition == 'below_left' ? metadataVerticalMargin : 0}",
+            "bottom": "${headerPosition != 'below_left' ? metadataVerticalMargin : 0}",
+            "layoutDirection": "LTR",
+            "items": [
+              {
+                "when": "${headerPosition == 'above_left' || headerPosition == 'below_left'}",
+                "type": "SettingsText",
+                "style": "textStyleMetadata",
+                "textAlign": "left",
+                "text": "${headerText}",
+                "fontWeight": "@fontWeightMedium",
+                "opacity": "@opacitySecondary",
+                "width": "50%"
+              },
+              {
+                "when": "${headerPosition == 'above_right'}",
+                "type": "SettingsText",
+                "style": "textStyleMetadata",
+                "textAlign": "right",
+                "text": "${headerText}",
+                "fontWeight": "@fontWeightMedium",
+                "opacity": "@opacitySecondary",
+                "width": "100%"
+              }
+            ]
+          },
+          {
+            "display": "${hideDivider ? 'none' : 'normal'}",
+            "type": "SettingsDivider",
+            "theme": "${theme}",
+            "paddingTop": "@sliderDividerPaddingTop"
+          }
+        ]
+      }
+    }
+  },
+  "resources": [
+    {
+      "description": "Dimensions for Volume Panel",
+      "dimensions": {
+        "volume-panel-transparent-screen-height": "30%",
+        "volume-panel-transparent-screen-width": "100%",
+        "volume-panel-panel-screen-height": "40%",
+        "volume-panel-panel-screen-width": "100%"
+      }
+    },
+    {
+      "description": "Dimension definitions for volume panel hubRoundSmall",
+      "when": "${@viewportProfile == @hubRoundSmall}",
+      "dimensions": {
+        "volume-panel-panel-screen-height": "104dp",
+        "volume-panel-panel-screen-width": "379dp"
+      }
+    },
+    {
+      "description": "Definitions for colors",
+      "colors": {
+        "volume-panel-transparent-screen-color": "#000000",
+        "volume-panel-screen-color": "#1E2222"
+      }
+    },
+    {
+      "description": "Definitions for numbers",
+      "numbers": {
+        "volume-panel-transparent-screen-opacity": 0.6,
+        "volume-panel-screen-border-radius": 20,
+        "volume-panel-screen-top-padding": 8
+      }
+    }
+  ]
+}

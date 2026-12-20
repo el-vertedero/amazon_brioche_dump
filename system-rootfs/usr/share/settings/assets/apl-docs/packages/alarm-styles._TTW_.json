@@ -1,0 +1,427 @@
+{
+  "type": "APL",
+  "version": "1.4",
+  "description": "This package contains styles for Alarms pages.",
+  "resources": [
+    {
+      "description": "Define dimensions",
+      "dimensions": {
+        "listItemMarginLeft": "@marginHorizontal",
+        "listItemMarginRight": "@marginHorizontal",
+        "listItemPaddingTopVoiceForward": "@spacing2XSmall",
+        "listItemPaddingBottomVoiceForward": "@spacingSmall",
+        "listItemOrdinalRightPadding": "@spacingMedium",
+        "listItemFontSizeVoiceForward": "@fontSize2XLarge",
+        "listItemTextMaxWidth": "100%",
+        "listItemFocusBorderRadius": "0",
+        "listItemFontStyleVoiceForward": "textStyleDisplay4",
+        "addAlarmScrollViewHeight": "100%",
+        "dayOfWeekTextWidth": "140dp",
+        "progressTextPaddingTop": "60vh",
+        "progressTextPaddingLeft": 40,
+        "progressDotSize": "15dp",
+        "addAlarmButtonPaddingTop": "@spacingMedium",
+        "addAlarmButtonPaddingLeft": "50vw",
+        "addAlarmOnNoAlarmsButtonPaddingLeft": "60vw",
+        "cancelAlarmButtonPaddingLeft": "50vw",
+        "sequencePaddingTop": "@spacingXLarge",
+        "noAlarmLabelPaddingTop": "25vh",
+        "errorTextPaddingTop": "40vh",
+        "errorTextPaddingLeft": "@marginHorizontal",
+        "okButtonPaddingTop": "25vh",
+        "okButtonPaddingLeft": "1vw",
+        "alarmsListSequencePaddingBottom": "10vh",
+        "ringingAnimationDuration": 1000,
+        "ringingAnimationRepeatCount": 10000,
+        "listItemWidth": "100vw",
+        "callOutAlarmPaddingLeft": "@listItemMarginLeft",
+        "callOutAlarmContainerWidth": "400dp",
+        "callOutAlarmIconImageHeight": "30dp",
+        "callOutAlarmIconImageWidth": "30dp",
+        "daysSelectorCheckboxMarginRight": "5vw",
+        "daysSelectorCheckboxMarginTop": "1vh",
+        "doneButtonPaddingBottom": "5vh",
+        "doneButtonPaddingTop": "5vh",
+        "sequencePaddingBottom": "5vh",
+        "overlayTextHintWidth": "400dp",
+        "AlarmRecurrenceDaysSelectorPageButtonMarginLeft": "6.5vw",
+        "AlarmLandingPageButtonsMarginLeft": "5vw",
+        "AlarmsListSequenceMarginLeft": "7vw",
+        "NoAlarmHintTextPaddingLeftRTLLayout": "40vw",
+        "NoAlarmHintTextPaddingLeftWithoutRTLLayout": "6vw",
+        "AlexaCheckboxMarginLeft": "5vw",
+        "AlexaProgressDotsMarginRight": "90vw"
+      },
+      "numbers": {
+        "addAlarmScrollItemSpacing": 37,
+        "addAlarmScrollTextFontSize": 20,
+        "listSizeForHintText": 1,
+        "itemPickerMiddleBoxWidth": 1,
+        "simplePickerItemVerticalOffset": 40,
+        "addAlarmScrollyOffset": 10
+      },
+      "strings": {
+        "listItemFontStyleVoiceForward": "textStyleDisplay4",
+        "secondaryTextFontStyle": "textStyleCallout",
+        "alarmsListSequenceDirection": "vertical",
+        "setAlarmImageIcon": "https://m.media-amazon.com/images/G/01/alexa/hho/alarms/apl-assets/images/ic_alarm_36dp.png",
+        "cancelAlarmImageIcon": "https://m.media-amazon.com/images/G/01/alexa/hho/alarms/apl-assets/images/ic_alarm_off_36dp.png",
+        "callOutAlarmDetailTextStyle": "textStyleBody",
+        "errorPrimaryTextStyle": "textStyleCallout",
+        "errorSecondaryTextStyle": "textStyleCalloutAlt",
+        "baseUrl": "https://m.media-amazon.com/images/G/01/alexa/hho/alarms/apl-assets/images",
+        "alarmsBackgroundColor": "#305775",
+        "theiaMorningBackgroundColor": "#9E734F",
+        "theiaEveningBackgroundColor": "#806879",
+        "daySelectorCheckboxSelectedColor": "@colorComponent",
+        "addAlarmButtonAlignment": "end"
+      }
+    },
+    {
+      "description": "Define dimensions",
+      "when": "${@viewportProfile != @hubRoundSmall}",
+      "strings": {
+        "listItemFontStyleVoiceForward": "textStyleDisplay5"
+      }
+    },
+    {
+      "description": "Resouces for hubRoundSmall viewport",
+      "when": "${@viewportProfileCategory == @hubRound}",
+      "strings": {
+        "backgroundImageUrl": "${@baseUrl}/hubRoundSmall.png",
+        "listItemFontStyleVoiceForward": "textStyleDisplay6"
+      },
+      "numbers": {
+        "addAlarmScrollItemSpacing": 48,
+        "addAlarmScrollTextFontSize": 24,
+        "simplePickerItemVerticalOffset": 35
+      },
+      "dimensions": {
+        "addAlarmScrollViewHeight": "70%",
+        "addAlarmButtonPaddingLeft": "28vw",
+        "addAlarmOnNoAlarmsButtonPaddingLeft": "28vw",
+        "addAlarmButtonPaddingTop": "@spacingLarge",
+        "okButtonPaddingTop": "20vh",
+        "dayOfWeekTextWidth": "24vw",
+        "pickerPaddingTop": "18vh",
+        "goBackContainerPaddingTop": "7vh",
+        "recurrencePaddingTop": "14vh",
+        "listNoAlarmsTextPaddingTop": "22vh",
+        "listNoAlarmsTextLeftPadding": "14vw",
+        "daysSelectorCheckboxMarginRight": "10vw",
+        "daysSelectorCheckboxMarginTop": "1vh",
+        "doneButtonPaddingBottom": "6vh",
+        "sequencePaddingBottom": "10vh"
+      }
+    },
+    {
+      "description": "Resouces for hubLandscapeSmall viewport",
+      "when": "${@viewportProfile == @hubLandscapeSmall}",
+      "strings": {
+        "backgroundImageUrl": "${@baseUrl}/hubLandscapeSmall.png",
+        "backgroundImageUrl_theia": "${Time.hours(localTime) < 12 ? '${@baseUrl}/theia/small/bg_alarms_am.png' : '${@baseUrl}/theia/small/bg_alarms_pm.png'}",
+        "theiaBackgroundColor": "${Time.hours(localTime) < 12 ? '${@theiaMorningBackgroundColor}' : '${@theiaEveningBackgroundColor}'}",
+        "listItemFontStyleVoiceForward": "textStyleDisplay6"
+      },
+      "numbers": {
+        "addAlarmScrollItemSpacing": 58,
+        "addAlarmScrollTextFontSize": 39,
+        "listSizeForHintText": 1
+      },
+      "dimensions": {
+        "dayOfWeekTextWidth": "20vw",
+        "listNoAlarmsTextPaddingTop": "25vh",
+        "listNoAlarmsTextLeftPadding": "25vw",
+        "doneButtonPaddingBottom": "10vh"
+      }
+    },
+    {
+      "description": "Resouces for hubLandscapeMedium viewport",
+      "when": "${@viewportProfile == @hubLandscapeMedium}",
+      "strings": {
+        "backgroundImageUrl": "${@baseUrl}/hubLandscapeMedium.png",
+        "backgroundImageUrl_theia": "${Time.hours(localTime) < 12 ? '${@baseUrl}/theia/medium/bg_alarms_am.png' : '${@baseUrl}/theia/medium/bg_alarms_pm.png'}",
+        "theiaBackgroundColor": "${Time.hours(localTime) < 12 ? '${@theiaMorningBackgroundColor}' : '${@theiaEveningBackgroundColor}'}",
+        "noAlarmTextStyle": "textStyleDisplay4"
+      },
+      "numbers": {
+        "addAlarmScrollItemSpacing": 70,
+        "addAlarmScrollTextFontSize": 40,
+        "listSizeForHintText": 1,
+        "simplePickerItemVerticalOffset": 45
+      },
+      "dimensions": {
+        "addAlarmOnNoAlarmsButtonPaddingLeft": "62vw",
+        "okButtonPaddingTop": "30vh",
+        "dayOfWeekTextWidth": "20vw",
+        "listNoAlarmsTextPaddingTop": "25vh",
+        "listNoAlarmsTextLeftPadding": "12vw"
+      }
+    },
+    {
+      "description": "Resouces for hubLandscapeLarge viewport",
+      "when": "${@viewportProfile == @hubLandscapeLarge}",
+      "strings": {
+        "listItemFontStyleVoiceForward": "textStyleDisplay4",
+        "backgroundImageUrl": "${@baseUrl}/hubLandscapeLarge.png",
+        "backgroundImageUrl_theia": "${Time.hours(localTime) < 12 ? '${@baseUrl}/theia/large/bg_alarms_am.png' : '${@baseUrl}/theia/large/bg_alarms_pm.png'}",
+        "theiaBackgroundColor": "${Time.hours(localTime) < 12 ? '${@theiaMorningBackgroundColor}' : '${@theiaEveningBackgroundColor}'}",
+        "noAlarmTextStyle": "textStyleDisplay3"
+      },
+      "numbers": {
+        "addAlarmScrollItemSpacing": 80,
+        "addAlarmScrollTextFontSize": 45,
+        "listSizeForHintText": 1,
+        "simplePickerItemVerticalOffset": 50
+      },
+      "dimensions": {
+        "listItemPaddingTopVoiceForward": "@spacingMedium",
+        "addAlarmButtonPaddingLeft": "57vw",
+        "addAlarmOnNoAlarmsButtonPaddingLeft": "67vw",
+        "okButtonPaddingTop": "35vh",
+        "dayOfWeekTextWidth": "20vw",
+        "sequencePaddingTop": "15vh",
+        "listNoAlarmsTextPaddingTop": "25vh",
+        "listNoAlarmsTextLeftPadding": "15vw",
+        "noAlarmLabelPaddingTop": "30vh",
+        "addAlarmLandingPaddingTop": "0vh",
+        "daysSelectorCheckboxMarginTop": "5vh"
+      }
+    },
+    {
+      "description": "Resouces for hubLandscapeXLarge viewport",
+      "when": "${@viewportProfile == @hubLandscapeXLarge}",
+      "strings": {
+        "listItemFontStyleVoiceForward": "textStyleDisplay4",
+        "backgroundImageUrl": "${@baseUrl}/hubLandscapeLarge.png",
+        "backgroundImageUrl_theia": "${Time.hours(localTime) < 12 ? '${@baseUrl}/theia/large/bg_alarms_am.png' : '${@baseUrl}/theia/large/bg_alarms_pm.png'}",
+        "theiaBackgroundColor": "${Time.hours(localTime) < 12 ? '${@theiaMorningBackgroundColor}' : '${@theiaEveningBackgroundColor}'}",
+        "noAlarmTextStyle": "textStyleDisplay3",
+        "addAlarmButtonAlignment": "center"
+      },
+      "numbers": {
+        "addAlarmScrollItemSpacing": 100,
+        "addAlarmScrollTextFontSize": 64,
+        "listSizeForHintText": 2,
+        "simplePickerItemVerticalOffset": 70,
+        "addAlarmScrollyOffset": 20
+      },
+      "dimensions": {
+        "listItemPaddingTopVoiceForward": "@spacingMedium",
+        "addAlarmButtonPaddingLeft": "57vw",
+        "addAlarmOnNoAlarmsButtonPaddingLeft": "67vw",
+        "okButtonPaddingTop": "35vh",
+        "dayOfWeekTextWidth": "20vw",
+        "sequencePaddingTop": "15vh",
+        "listNoAlarmsTextPaddingTop": "35vh",
+        "listNoAlarmsTextLeftPadding": "25vw",
+        "noAlarmLabelPaddingTop": "35vh",
+        "addAlarmLandingPaddingTop": "30vh",
+        "daysSelectorCheckboxMarginTop": "5vh",
+        "recurrenceDaysTextItemPaddingTop": "15px",
+        "pickerPaddingTop": "12vh"
+      }
+    },
+    {
+      "description": "Resouces for hubPortraitMedium viewport",
+      "when": "${@viewportProfile == @hubPortraitMedium}",
+      "strings": {
+        "listItemFontStyleVoiceForward": "textStyleDisplay4",
+        "backgroundImageUrl": "${@baseUrl}/hubLandscapeLarge.png",
+        "backgroundImageUrl_theia": "${Time.hours(localTime) < 12 ? '${@baseUrl}/theia/large/bg_alarms_am.png' : '${@baseUrl}/theia/large/bg_alarms_pm.png'}",
+        "theiaBackgroundColor": "${Time.hours(localTime) < 12 ? '${@theiaMorningBackgroundColor}' : '${@theiaEveningBackgroundColor}'}",
+        "noAlarmTextStyle": "textStyleDisplay4",
+        "addAlarmButtonAlignment": "center"
+      },
+      "numbers": {
+        "addAlarmScrollItemSpacing": 100,
+        "addAlarmScrollTextFontSize": 64,
+        "listSizeForHintText": 5,
+        "simplePickerItemVerticalOffset": 70,
+        "addAlarmScrollyOffset": 20
+      },
+      "dimensions": {
+        "listItemPaddingTopVoiceForward": "@spacingMedium",
+        "addAlarmButtonPaddingLeft": "57vw",
+        "addAlarmOnNoAlarmsButtonPaddingLeft": "67vw",
+        "okButtonPaddingTop": "35vh",
+        "dayOfWeekTextWidth": "20vw",
+        "sequencePaddingTop": "15vh",
+        "listNoAlarmsTextPaddingTop": "42vh",
+        "listNoAlarmsTextLeftPadding": "15vw",
+        "noAlarmLabelPaddingTop": "42vh",
+        "addAlarmLandingPaddingTop": "61vh",
+        "daysSelectorCheckboxMarginTop": "2vh",
+        "recurrenceDaysTextItemPaddingTop": "15px",
+        "pickerPaddingTop": "28vh"
+      }
+    },
+    {
+      "description": "Resouces for tvLandscapeXLarge viewport",
+      "when": "${@viewportProfile == @tvLandscapeXLarge}",
+      "strings": {
+        "backgroundImageUrl": "${@baseUrl}/hubLandscapeLarge.png"
+      },
+      "dimensions": {
+        "sequencePaddingTop": "24vh",
+        "listNoAlarmsTextPaddingTop": "32vh",
+        "listNoAlarmsTextLeftPadding": "25vw",
+        "noAlarmLabelPaddingTop": "45vh",
+        "daysSelectorCheckboxMarginRight": "4vw",
+        "daysSelectorCheckboxMarginTop": "0.5vh"
+      }
+    },
+    {
+      "description": "Resources for TVLandscape overlay viewport",
+      "when": "${@viewportProfile == @tvPortraitOverlay || @viewportProfile == @tvLandscapeOverlay}",
+      "strings": {
+        "alarmsListSequenceDirection": "horizontal",
+        "noAlarmTextStyle": "textStyleDisplay4",
+        "noAlarmLabelPaddingTop": "5vh"
+      },
+      "dimensions": {
+        "sequencePaddingTop": "0vh",
+        "listNoAlarmsTextLeftPadding": "25vw"
+      }
+    }
+  ],
+  "styles": {
+    "AlarmTouchWrapper": {
+      "values": [
+        {
+          "when": "${state.pressed}",
+          "color": "@colorText",
+          "backgroundColor": "${@viewportProfileGroup == @tv ? 'rgba(#DADADA, .4)' : 'rgba(#EBEDED, .5)'}"
+        }
+      ]
+    }
+  },
+  "graphics": {
+    "gradientBackground": {
+      "type": "AVG",
+      "version": "1.2",
+      "height": 100,
+      "width": 100,
+      "scaleTypeWidth": "stretch",
+      "scaleTypeHeight": "stretch",
+      "resources": {
+        "gradients": {
+          "grayGradient": {
+            "inputRange": [
+              0,
+              1
+            ],
+            "colorRange": [
+              "#2B3A4D",
+              "#0B0F13"
+            ],
+            "type": "radial",
+            "units": "boundingBox",
+            "centerX": 1,
+            "centerY": 0,
+            "radius": 1.6
+          }
+        }
+      },
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+          "fill": "@grayGradient",
+          "fillTransform": "scale(0.5)"
+        }
+      ]
+    },
+    "morningTheiaGradientBackground": {
+      "type": "AVG",
+      "version": "1.2",
+      "height": 100,
+      "width": 100,
+      "scaleTypeWidth": "stretch",
+      "scaleTypeHeight": "stretch",
+      "resources": {
+        "gradients": {
+          "yellowGradient": {
+            "inputRange": [
+              0,
+              1
+            ],
+            "colorRange": [
+              "#504054",
+              "#A77D54"
+            ],
+            "type": "linear",
+            "units": "boundingBox"
+          }
+        }
+      },
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+          "fill": "@yellowGradient",
+          "fillTransform": "scale(0.6)"
+        }
+      ]
+    },
+    "eveningTheiaGradientBackground": {
+      "type": "AVG",
+      "version": "1.2",
+      "height": 100,
+      "width": 100,
+      "scaleTypeWidth": "stretch",
+      "scaleTypeHeight": "stretch",
+      "resources": {
+        "gradients": {
+          "purpleGradient": {
+            "inputRange": [
+              0,
+              1
+            ],
+            "colorRange": [
+              "#4C546D",
+              "#836374"
+            ],
+            "type": "linear",
+            "units": "boundingBox"
+          }
+        }
+      },
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+          "fill": "@purpleGradient",
+          "fillTransform": "scale(0.6)"
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "AlarmsBackground": {
+      "description": "Background component used across all Alarms pages",
+      "parameters": [
+        "alarmsData"
+      ],
+      "item": [
+        {
+          "when": "${alarmsData.showTheiaBackground && (@viewportProfile == @hubLandscapeSmall || @viewportProfile == @hubLandscapeMedium || @viewportProfile == @hubLandscapeLarge || @viewportProfile == @hubLandscapeXLarge || @viewportProfile == @hubPortraitMedium)}",
+          "type": "VectorGraphic",
+          "source": "eveningTheiaGradientBackground",
+          "width": "100%",
+          "height": "100%",
+          "scale": "fill",
+          "position": "absolute"
+        },
+        {
+          "type": "VectorGraphic",
+          "source": "gradientBackground",
+          "width": "100%",
+          "height": "100%",
+          "scale": "fill",
+          "position": "absolute"
+        }
+      ]
+    }
+  }
+}

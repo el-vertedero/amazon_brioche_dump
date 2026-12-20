@@ -1,0 +1,21 @@
+{
+    "type": "AVG",
+    "version": "1.0",
+    "description": "Volume mute icon with X mark - speaker body + cross (hypnos static mode)",
+    "width": 36,
+    "height": 36,
+    "items": [
+        {
+            "type": "path",
+            "description": "Speaker body (shifted left to make room for X)",
+            "pathData": "M21.888 6.1275C21.729 6.042 21.558 6 21.3855 6C21.147 6 20.91 6.081 20.712 6.24L13.5 12H10.5C8.8425 12 7.5 13.3425 7.5 15V21C7.5 22.6575 8.8425 24 10.5 24H13.5L20.712 29.76C20.91 29.919 21.147 30 21.3855 30C21.5565 30 21.729 29.958 21.888 29.8725C22.269 29.67 22.5 29.2545 22.5 28.8V7.2C22.5 6.7455 22.269 6.33 21.888 6.1275Z",
+            "fillOpacity": 1.0
+        },
+        {
+            "type": "path",
+            "description": "X mark",
+            "pathData": "M26.59 14L29.5 16.91L32.41 14L34 15.59L31.09 18.5L34 21.41L32.41 23L29.5 20.09L26.59 23L25 21.41L27.91 18.5L25 15.59Z",
+            "fillOpacity": 0.5
+        }
+    ]
+}

@@ -1,0 +1,64 @@
+{
+    "type": "APL",
+    "version": "1.9",
+    "resources": [
+      {
+        "description": "OOBE color palette",
+        "colors": {
+          "defaultSetupBackgroundColor": "#163954"
+        }
+      },
+      {
+        "description": "OOBE theme",
+        "strings": {
+            "defaultSetupTheme": "dark"
+        }
+      },
+      {
+        "description": "default OOBE theme(i.e light theme)",
+        "colors": {
+            "defaultTextColor": "@colorGray100",
+            "defaultTextSecondaryColor": "#000000",
+            "defaultTextLinkColor": "#66DFFF",
+            "defaultIconFillColor": "#FAFAFA",
+            "defaultIconFillBgColor": "#000000",
+            "defaultDividerColorOnFocus": "#00C9FF",
+            "defaultDividerColorOnBlur": "#FFFFFF"
+        }
+      },
+      {
+        "description": "resource definitions",
+        "dimensions": {
+          "defaultButtonBottomDim": "24dp",
+          "defaultScrollViewHeight": "368dp",
+          "defaultSetupDialogPaddingTop": "90dp",
+          "privacyScreenContentPaddingTop": "64dp",
+          "deviceNameDescriptionPaddingTop": "20dp",
+          "deviceNameDescriptionPaddingBottom": "58dp",
+          "skipAddressSelectionContentPaddingTop": "20dp",
+          "termsOfUseContentPaddingTop": "10vh",
+          "termsOfUsePrimaryTextSize": "48dp",
+          "termsOfUseSecondaryTextPaddingTop": "20dp",
+          "initiateOTAPrimaryTextSize": "48dp",
+          "otaErrorContentPaddingTop": "10vh",
+          "otaNetworkErrorContentPaddingTop": "90dp",
+          "registrationErrorContentPaddingTop": "90dp",
+          "mfaDescriptionPaddingTop": "0dp",
+          "mfaContinueButtonPaddingTop": "70dp",
+          "cblScreenPaddingTop": "0dp",
+          "addressNotFoundOkButtonBottomDim": "15dp",
+          "otaSlowNetworkErrorContentPaddingTop": "50dp"
+        }
+      },
+      {
+        "strings": {
+            "cblDescriptionFontWeight": "100"
+        }
+      }
+    ],
+    "styles": {
+      "SetupDialogPrimaryTextStyle": {
+        "extend": "dialogPrimaryText"
+      }
+    }
+}

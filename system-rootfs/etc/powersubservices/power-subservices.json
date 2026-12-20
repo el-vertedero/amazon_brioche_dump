@@ -1,0 +1,86 @@
+{
+    "compatible": "power_subservices_config",
+    "version": 1.0,
+    "subservice": {
+        "NetworkPowerSaving": {
+            "module": "/usr/lib/libNetworkPowerSavingService.so",
+            "libversion": 1.0,
+            "default": "acquire_normal",
+            "actions" : {
+                "acquire_normal": [
+                    {
+                        "key": "",
+                        "value": "",
+                        "events": ["event://com.amazon.ecs/useractivity/detected"],
+                        "event_type": ["ACE_EVENT"]
+                    }
+                ],
+                "acquire_powersave": [
+                    {
+                        "key": "",
+                        "value": "",
+                        "events": ["event://com.amazon.ecs/useractivity/notdetected"],
+                        "event_type": ["ACE_EVENT"]
+                    }
+                ]
+            }
+        },
+        "DayModeDimming": {
+            "module": "/usr/lib/libPowerDayModeDimmingService.so",
+            "libversion": 1.0,
+            "default": "dmd_normal",
+            "actions" : {
+                "idle_start": [
+                    {
+                        "key": "",
+                        "value": "",
+                        "events": ["event://com.amazon.idle/state/idle/screensaver"],
+                        "event_type": ["ACE_EVENT"]
+                    }
+                ],
+                "idle_end": [
+                    {
+                        "key": "",
+                        "value": "",
+                        "events": ["event://com.amazon.idle/state/not_idle"],
+                        "event_type": ["ACE_EVENT"]
+                    }
+                ],
+                "nightmode_start": [
+                    {
+                        "key": "",
+                        "value": "",
+                        "events": ["event://com.amazon.ecs/nightmode/started"],
+                        "event_type": ["ACE_EVENT"]
+                    }
+                ],
+                "nightmode_end": [
+                    {
+                        "key": "",
+                        "value": "",
+                        "events": ["event://com.amazon.ecs/nightmode/ended"],
+                        "event_type": ["ACE_EVENT"]
+                    }
+                ],
+                "set_dmd_mode": [
+                    {
+                        "key": "",
+                        "value": "",
+                        "events": ["event://com.amazon.devconf/system/power-day-mode-dim/status"],
+                        "event_type": ["ACE_EVENT"]
+                    }
+                ]
+            }
+        },
+        "Metrics": {
+            "module": "/usr/lib/libPowerMetricsService.so",
+            "libversion": 1.0,
+            "default": ""
+        },
+        "ResidencyMetrics": {
+            "module": "/usr/lib/libPowerResidencyMetricsService.so",
+            "libversion": 1.0,
+            "default": ""
+        }
+    }
+}

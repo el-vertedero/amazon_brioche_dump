@@ -1,0 +1,458 @@
+{
+  "type": "APL",
+  "version": "2024.1",
+  "theme": "dark",
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "version": "1.2.0",
+      "source": "file:///usr/share/setup/assets/packages/alexa-layouts.json"
+    },
+    {
+      "name": "short-cuts",
+      "version": "1.0.0",
+      "source": "file:///usr/share/systemui/shortcuts/short-cuts.json"
+    },
+    {
+      "name": "quickLaunchIcon",
+      "version": "1.0.0",
+      "source": "file:///usr/share/systemui/shortcuts/quickLaunchIcon.json"
+    }
+  ],
+  "environment": {
+    "layoutDirection": "${environment.lang == 'ar-SA' ? 'RTL' : 'LTR'}"
+  },
+  "extensions": [
+    {
+      "name": "Navigation",
+      "uri": "aplext:navigation:10"
+    },
+    {
+      "name": "Settings",
+      "uri": "aplext:settings:10"
+    },
+    {
+      "name": "MetricsRecorder",
+      "uri": "aplext:metricsRecorder:10"
+    }
+  ],
+  "settings": {
+    "Settings": {
+      "loadSettings": [
+        "DoNotDisturb",
+        "Alexa.AccountManager.deviceOpMode",
+        "Alexa.ScreenController.screenControllerPolicy"
+      ],
+      "settingsListName": "Settings"
+    }
+  },
+  "resources": [
+    {
+      "description": "Dimension definitions for StatusBar hubLandscapeXSmall",
+      "dimensions": {
+        "maxWidth": "100%",
+        "maxHeight": "100%",
+        "halfWidth": "50%",
+        "halfHeight": "50%",
+        "statusBarContainerLeftMargin": "10dp",
+        "statusBarContainerRightMargin": "10dp",
+        "statusBarContainerTopMargin": "16dp",
+        "statusBarContainerBottomMargin": "16dp",
+        "statusBarRowHeight": "104dp",
+        "statusBarRowWidth": "100%",
+        "buttonAndTextContainerWidth": "72dp",
+        "buttonAndTextContainerHeight": "72dp",
+        "buttonTextContainerWidth": "0dp",
+        "buttonTextContainerHeight": "0dp",
+        "buttonTextContainerTopMargin": "0dp",
+        "buttonTextFontSize": "0dp",
+        "iconSpacing": "4dp",
+        "buttonSize": "72dp",
+        "sysTrayRadius": 20,
+        "opacityHalf": "0.5",
+        "opacityFull": "1",
+        "zeroDimen": "0dp",
+        "closeCaratHeight": "24dp",
+        "closeCaratWidth": "44dp"
+      }
+    },
+    {
+      "description": "Dimension definitions for StatusBar hubRoundSmall",
+      "when": "${@viewportProfile == @hubRoundSmall}",
+      "dimensions": {
+        "statusBarRowHeight": "134dp",
+        "statusBarContainerTopMargin": "46dp"
+      }
+    },
+    {
+      "description": "Public resource definitions for background colors",
+      "colors": {
+        "backgroundColor": "#1E2222",
+        "closeCaratColor": "#FFFFFF"
+      }
+    },
+    {
+      "description": "Public resource definitions for numbers",
+      "numbers": {
+        "buttonTextMaxLines": 0,
+        "maxBackgroundOpactiy": 0.6,
+        "minBackgroundOpacity": 0,
+        "closeCaratOpacity": 0.8,
+        "swipeToCloseThreshold": 0.35,
+        "swipeToFadeOutBackgroundColorThreshold": 0.30,
+        "entryAnimationDuration": 150,
+        "exitAnimationDuration": 350,
+        "backgroundOpacityFadeMultiplier": 2,
+        "systrayOpacityFadeMultiplier": 3.5
+      }
+    },
+    {
+      "description": "Public resource definitions for numbers",
+      "strings": {
+        "closeCaratFileLocation": "file:///usr/share/systemui/icons/close_carat.json"
+      }
+    }
+  ],
+  "commands": {
+    "PanelSlideIn": {
+      "commands": [
+        {
+          "type": "AnimateItem",
+          "componentId": "systemTrayPanel",
+          "easing": "path(0.25, 0.5, 0.75, 1)",
+          "duration": "@entryAnimationDuration",
+          "value": [
+            {
+              "property": "opacity",
+              "from": 0,
+              "to": 1
+            },
+            {
+              "property": "transform",
+              "from": [
+                {
+                  "translateY": "${-@statusBarRowHeight}"
+                }
+              ],
+              "to": [
+                {
+                  "translateY": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PanelSlideOut": {
+      "commands": [
+        {
+          "type": "AnimateItem",
+          "componentId": "systemTrayPanel",
+          "easing": "path(0.25, 0.5, 0.75, 1)",
+          "duration": "@exitAnimationDuration",
+          "value": [
+            {
+              "property": "opacity",
+              "from": 1,
+              "to": 0
+            },
+            {
+              "property": "transform",
+              "from": [
+                {
+                  "translateY": 0
+                }
+              ],
+              "to": [
+                {
+                  "translateY": "${-@statusBarRowHeight}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Finish"
+        }
+      ]
+    },
+    "BackgroundFadeIn": {
+      "commands": [
+        {
+          "type": "AnimateItem",
+          "componentId": "panelBackground",
+          "easing": "path(0.25, 0.5, 0.75, 1)",
+          "duration": "@entryAnimationDuration",
+          "value": [
+            {
+              "property": "opacity",
+              "from": "@minBackgroundOpacity",
+              "to": "@maxBackgroundOpactiy"
+            }
+          ]
+        }
+      ]
+    },
+    "BackgroundFadeOut": {
+      "commands": [
+        {
+          "type": "AnimateItem",
+          "componentId": "panelBackground",
+          "easing": "path(0.25, 0.5, 0.75, 1)",
+          "duration": "@exitAnimationDuration",
+          "value": [
+            {
+              "property": "opacity",
+              "from": "@maxBackgroundOpactiy",
+              "to": "@minBackgroundOpacity"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mainTemplate": {
+    "parameters": [
+      "strings"
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "items": [
+          {
+            "type": "AlexaBackground",
+            "backgroundColor": "@backgroundColor",
+            "opacity": "@minBackgroundOpacity",
+            "id": "panelBackground",
+            "onMount": [
+              {
+                "type": "Parallel",
+                "commands": [
+                  {
+                    "type": "PanelSlideIn"
+                  },
+                  {
+                    "type": "BackgroundFadeIn"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "TouchWrapper",
+            "id": "systemTray",
+            "height": "@maxHeight",
+            "width": "@maxWidth",
+            "bind": [
+              {
+                "name": "swipePercent",
+                "value": "0",
+                "type": "number"
+              },
+              {
+                "name": "finishFlowTriggered",
+                "type": "boolean",
+                "value": false
+              },
+              {
+                "name": "isFreeTimeModeActive",
+                "type": "boolean",
+                "value": "${Settings['Alexa.AccountManager.deviceOpMode'] == 'CHILD_DIRECTED'}"
+              },
+              {
+                "name": "screenControllerPolicyData",
+                "type": "any",
+                "value": "${Settings['Alexa.ScreenController.screenControllerPolicy']}"
+              },
+              {
+                "name": "isScreenControllerPolicyDefaultDisallowed",
+                "type": "boolean",
+                "value": "${screenControllerPolicyData.default == 'disallowed' ? true : false}"
+              },
+              {
+                "name": "isScreenControllerPolicyDefaultReadOnly",
+                "type": "boolean",
+                "value": "${screenControllerPolicyData.default == 'readOnly' ? true : false}"
+              },
+              {
+                "name": "isSettingsDisallowedForASP",
+                "type": "boolean",
+                "value": "${((Array.indexOf(screenControllerPolicyData.disallowed, 'SETTINGS') != -1) || ((Array.indexOf(screenControllerPolicyData.readAndWrite, 'SETTINGS') == -1) && (Array.indexOf(screenControllerPolicyData.readOnly, 'SETTINGS') == -1) && isScreenControllerPolicyDefaultDisallowed)) ? true : false}"
+              },
+              {
+                "name": "isSettingsReadOnlyForASP",
+                "type": "boolean",
+                "value": "${((Array.indexOf(screenControllerPolicyData.readOnly, 'SETTINGS') != -1) || ((Array.indexOf(screenControllerPolicyData.readAndWrite, 'SETTINGS') == -1) && isScreenControllerPolicyDefaultReadOnly)) ? true : false}"
+              },
+              {
+                "name": "isDNDDisallowedForASP",
+                "type": "boolean",
+                "value": "${((Array.indexOf(screenControllerPolicyData.disallowed, 'DO_NOT_DISTURB') != -1) || ((Array.indexOf(screenControllerPolicyData.readAndWrite, 'DO_NOT_DISTURB') == -1) && (Array.indexOf(screenControllerPolicyData.readOnly, 'DO_NOT_DISTURB') == -1) && isScreenControllerPolicyDefaultDisallowed)) ? true : false}"
+              },
+              {
+                "name": "isDNDReadOnlyForASP",
+                "type": "boolean",
+                "value": "${((Array.indexOf(screenControllerPolicyData.readOnly, 'DO_NOT_DISTURB') != -1) || ((Array.indexOf(screenControllerPolicyData.readAndWrite, 'DO_NOT_DISTURB') == -1) && isScreenControllerPolicyDefaultReadOnly)) ? true : false}"
+              },
+              {
+                "name": "isBrightnessDisallowedForASP",
+                "type": "boolean",
+                "value": "${((Array.indexOf(screenControllerPolicyData.disallowed, 'BRIGHTNESS') != -1) || ((Array.indexOf(screenControllerPolicyData.readAndWrite, 'BRIGHTNESS') == -1) && (Array.indexOf(screenControllerPolicyData.readOnly, 'BRIGHTNESS') == -1) && isScreenControllerPolicyDefaultDisallowed)) ? true : false}"
+              },
+              {
+                "name": "isBrightnessReadOnlyForASP",
+                "type": "boolean",
+                "value": "${((Array.indexOf(screenControllerPolicyData.readOnly, 'BRIGHTNESS') != -1) || ((Array.indexOf(screenControllerPolicyData.readAndWrite, 'BRIGHTNESS') == -1) && isScreenControllerPolicyDefaultReadOnly)) ? true : false}"
+              }
+            ],
+            "items": [
+              {
+                "type": "Container",
+                "wrap": "noWrap",
+                "id": "systemTrayPanel",
+                "opacity": 0,
+                "items": [
+                  {
+                    "type": "Frame",
+                    "width": "@statusBarRowWidth",
+                    "height": "@statusBarRowHeight",
+                    "paddingStart": "@statusBarContainerLeftMargin",
+                    "paddingEnd": "@statusBarContainerRightMargin",
+                    "paddingTop": "@statusBarContainerTopMargin",
+                    "paddingBottom": "@statusBarContainerBottomMargin",
+                    "backgroundColor": "@backgroundColor",
+                    "borderRadius": "@sysTrayRadius",
+                    "items": [
+                      {
+                        "type": "Container",
+                        "width": "@statusBarRowWidth",
+                        "alignItems": "center",
+                        "items": [
+                          {
+                            "layoutDirection": "inherit",
+                            "type": "Container",
+                            "direction": "row",
+                            "alignItems": "center",
+                            "justifyContent": "start",
+                            "items": [
+                              {
+                                "type": "home"
+                              },
+                              {
+                                "type": "brightness",
+                                "display": "${isBrightnessDisallowedForASP ? 'none': 'normal'}",
+                                "iconDisabled": "${isBrightnessReadOnlyForASP}"
+                              },
+                              {
+                                "display": "${((Settings.DoNotDisturb == 1) && !isFreeTimeModeActive && !isDNDDisallowedForASP) ? 'normal': 'none'}",
+                                "iconDisabled": "${isDNDReadOnlyForASP}",
+                                "type": "dnd_on"
+                              },
+                              {
+                                "display": "${((Settings.DoNotDisturb == 0) && !isFreeTimeModeActive && !isDNDDisallowedForASP) ? 'normal': 'none'}",
+                                "iconDisabled": "${isDNDReadOnlyForASP}",
+                                "type": "dnd_off"
+                              },
+                              {
+                                "type": "settings",
+                                "display": "${isSettingsDisallowedForASP ? 'none' : 'normal'}",
+                                "iconDisabled": "${isSettingsReadOnlyForASP}"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Container",
+                    "wrap": "noWrap",
+                    "grow": 1,
+                    "item": {
+                      "items": [],
+                      "type": "TouchWrapper",
+                      "height": "@maxHeight",
+                      "onPress": [
+                        {
+                          "when": "${!finishFlowTriggered}",
+                          "sequencer": "panelSlideSequencer",
+                          "type": "Parallel",
+                          "commands": [
+                            {
+                              "type": "PanelSlideOut"
+                            },
+                            {
+                              "type": "BackgroundFadeOut"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "SetValue",
+                          "componentId": "systemTray",
+                          "property": "finishFlowTriggered",
+                          "value": true
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "gestures": [
+              {
+                "type": "SwipeAway",
+                "direction": "up",
+                "items": {
+                  "type": "Container",
+                  "componentId": "ScrimView",
+                  "wrap": "noWrap",
+                  "grow": 1,
+                  "item": {
+                    "items": []
+                  }
+                },
+                "onSwipeMove": [
+                  {
+                    "type": "SetValue",
+                    "componentId": "systemTray",
+                    "sequencer": "panelSlideSequencer",
+                    "property": "swipePercent",
+                    "value": "${event.position}"
+                  },
+                  {
+                    "type": "SetValue",
+                    "componentId": "panelBackground",
+                    "sequencer": "panelBackgroundSequencer",
+                    "property": "opacity",
+                    "description": "If the background Opacity of the panel is altered then this logic has to be revisted",
+                    "value": "${swipePercent >= @swipeToFadeOutBackgroundColorThreshold ? @minBackgroundOpacity : Math.abs(@maxBackgroundOpactiy - (swipePercent * @backgroundOpacityFadeMultiplier))}"
+                  },
+                  {
+                    "type": "SetValue",
+                    "componentId": "systemTrayPanel",
+                    "sequencer": "systemTrayPanelSequencer",
+                    "property": "opacity",
+                    "description": "systrayOpacityFadeMultiplier has been decided based on the veritical size of SysTray. If the size changes then this multiplier has to be revisited",
+                    "value": "${1 - (swipePercent * @systrayOpacityFadeMultiplier)}"
+                  },
+                  {
+                    "when": "${swipePercent >= @swipeToCloseThreshold}",
+                    "sequencer": "panelSlideSequencer",
+                    "description": "If the height of the panel is altered then this slide out threshold has to be revisted",
+                    "type": "Finish"
+                  }
+                ],
+                "onSwipeDone": [
+                  {
+                    "type": "Finish"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

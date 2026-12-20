@@ -1,0 +1,1671 @@
+{
+  "type": "APL",
+  "version": "1.5",
+  "description": "This package contains all pages' and components' layouts for Add Alarm. Being package, it'll be cached on device after first request.",
+  "import": [
+    {
+      "name": "settings-layouts",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-layouts/1.0.0/package.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "alarms-scroller-package",
+      "version": "1.1",
+      "source": "file:///usr/share/settings/assets/apl-docs/packages/ScrollPicker._CB1198675309_.json"
+    },
+    {
+      "name": "simple-picker-package",
+      "version": "1.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/packages/SimplePicker._TTW_.json"
+    },
+    {
+      "name": "alarm-styles",
+      "version": "1.2.3",
+      "source": "file:///usr/share/settings/assets/apl-docs/packages/alarm-styles._TTW_.json"
+    }
+  ],
+  "resources": [
+    {
+      "numbers": {
+        "millisInHour": "${60*60*1000}",
+        "updateAlarmDataInterval": 2000,
+        "updateAlarmDataAttempts": 5
+      }
+    },
+    {
+      "description": "Index of pages in the list of pages",
+      "numbers": {
+        "AddAlarmLandingPageIndex": 1,
+        "AddAlarmRecurrencePageIndex": 2,
+        "AddAlarmProgressPageIndex": 0,
+        "AddAlarmRecurrenceDaySelectorPageIndex": 3
+      }
+    },
+    {
+      "description": "Ordinal for recurring patterns",
+      "numbers": {
+        "EverydayOrdinal": 2,
+        "WeekendOrdinal": 3,
+        "WeekdayOrdinal": 4,
+        "SelectDaysOrdinal": 5
+      }
+    }
+  ],
+  "layouts": {
+    "AddAlarmLandingPage": {
+      "id": "AddAlarmLandingPage",
+      "parameters": [
+        "addAlarmData",
+        "timePrimitives",
+        "mins",
+        "hours",
+        "days",
+        "recurrences",
+        "allRecurrences",
+        "labels"
+      ],
+      "item": {
+        "type": "Container",
+        "id": "AddAlarmLandingPageContainer",
+        "bind": [
+          {
+            "name": "hour",
+            "value": "${addAlarmData.curHour}",
+            "type": "number"
+          },
+          {
+            "name": "min",
+            "value": "${addAlarmData.curMin}"
+          },
+          {
+            "name": "period",
+            "value": "${addAlarmData.curPeriod}"
+          },
+          {
+            "name": "month",
+            "value": "${addAlarmData.curMonth}",
+            "type": "number"
+          },
+          {
+            "name": "day",
+            "value": "${addAlarmData.curDay}"
+          },
+          {
+            "name": "year",
+            "value": "${addAlarmData.curYear}"
+          },
+          {
+            "name": "recurrence",
+            "value": "${addAlarmData.curRecurrence}"
+          },
+          {
+            "name": "userSelectedDateOrRecurrence",
+            "value": "${addAlarmData.userSelectedDateOrRecurrence}"
+          },
+          {
+            "name": "multiRecurrence",
+            "value": "${addAlarmData.multiRecurrence}"
+          },
+          {
+            "name": "recurrenceDays",
+            "value": "${addAlarmData.recurrenceDays}"
+          },
+          {
+            "name": "day_1",
+            "value": "${addAlarmData.recurrenceDays[0]}"
+          },
+          {
+            "name": "day_2",
+            "value": "${addAlarmData.recurrenceDays[1]}"
+          },
+          {
+            "name": "day_3",
+            "value": "${addAlarmData.recurrenceDays[2]}"
+          },
+          {
+            "name": "day_4",
+            "value": "${addAlarmData.recurrenceDays[3]}"
+          },
+          {
+            "name": "day_5",
+            "value": "${addAlarmData.recurrenceDays[4]}"
+          },
+          {
+            "name": "day_6",
+            "value": "${addAlarmData.recurrenceDays[5]}"
+          },
+          {
+            "name": "day_7",
+            "value": "${addAlarmData.recurrenceDays[6]}"
+          },
+          {
+            "name": "formattedTime",
+            "value": "${addAlarmData.formattedTime}"
+          },
+          {
+            "name": "formattedDate",
+            "value": "${addAlarmData.formattedDate}"
+          },
+          {
+            "name": "triggerTime",
+            "value": "${addAlarmData.triggerTime}",
+            "type": "number"
+          },
+          {
+            "name": "timeToAlarm",
+            "value": "${triggerTime - utcTime}"
+          },
+          {
+            "name": "isValidTriggerTime",
+            "value": "${(timeToAlarm/(60*1000)) > 1}"
+          },
+          {
+            "name": "daysTillAlarmText",
+            "value": "${(timeToAlarm/(24*@millisInHour) < 1)? ' ' :  Time.format('DDD', timeToAlarm)+' '+labels.daysLabel+ ' '}"
+          },
+          {
+            "name": "hoursTillAlarmText",
+            "value": "${(timeToAlarm/(@millisInHour) < 1)? ' ': Time.format('H', timeToAlarm)+' '+labels.hoursLabel+' '}"
+          },
+          {
+            "name": "minsTillAlarmText",
+            "value": "${Time.format('mm', timeToAlarm)}"
+          },
+          {
+            "name": "dayHourMinsText",
+            "value": "${daysTillAlarmText + hoursTillAlarmText + minsTillAlarmText +' '+labels.minsLabel}"
+          },
+          {
+            "name": "timeToAlarmLocalizedText",
+            "value": "${(addAlarmData.locale != 'ja_JP')? (' • '+labels.timeToAlarmPrefixLabel+' ' +dayHourMinsText) : (' • '+ dayHourMinsText +' ' + labels.timeToAlarmPrefixLabel)}"
+          },
+          {
+            "name": "timeToAlarmText",
+            "value": "${(@viewportProfile != @hubRoundSmall)? timeToAlarmLocalizedText : ''}"
+          },
+          {
+            "name": "alarmInTimeText",
+            "value": "${isValidTriggerTime ? timeToAlarmText: (' • '+labels.alarmInPastLabel)}"
+          }
+        ],
+        "items": [
+          {
+            "type": "AlarmsBackground",
+            "alarmsData": "${addAlarmData}"
+          },
+          {
+            "type": "SettingsHeader",
+            "headerTitle": "${(addAlarmData.alarmId && labels.editAlarmPageTitle)? labels.editAlarmPageTitle : labels.addAlarmPageTitle}",
+            "headerAttributionPrimacy": false,
+            "headerBackButton": true,
+            "headerBackButtonCommand": {
+              "type": "Back:GoBack"
+            }
+          },
+          {
+            "type": "Container",
+            "height": "100%",
+            "width": "100%",
+            "direction": "column",
+            "items": [
+              {
+                "type": "ScrollView",
+                "height": "@addAlarmScrollViewHeight",
+                "items": [
+                  {
+                    "type": "Container",
+                    "items": [
+                      {
+                        "type": "AlarmLandingPageItem",
+                        "itemLabel": "${labels.timeLabel}",
+                        "itemValue": "${formattedTime + alarmInTimeText}",
+                        "id": "AlarmDetailTime",
+                        "showDivider": true,
+                        "renderPage": "ADD_ALARM_TIME_PICKER_V3",
+                        "onClickHandler": [
+                          {
+                            "type": "showValueSelectorPage",
+                            "renderPage": "ADD_ALARM_TIME_PICKER_V3"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "AlarmLandingPageItem",
+                        "itemLabel": "${labels.dateLabel}",
+                        "itemValue": "${formattedDate}",
+                        "id": "AlarmDetailDate",
+                        "showDivider": true,
+                        "renderPage": "ADD_ALARM_DATE_PICKER_V3",
+                        "opacity": "${recurrence != 0? 0.5: 1}",
+                        "onClickHandler": [
+                          {
+                            "type": "showValueSelectorPage",
+                            "renderPage": "ADD_ALARM_DATE_PICKER_V3"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "AlarmLandingPageItem",
+                        "onClickPageIndex": "@AddAlarmRecurrencePageIndex",
+                        "itemLabel": "${labels.recurrenceLabel}",
+                        "itemValue": "${multiRecurrence ? multiRecurrence : labels[allRecurrences[recurrence]]}",
+                        "id": "AlarmDetailRecurrence",
+                        "showAddAlarmsButtons": "${@viewportProfile == @hubLandscapeSmall}",
+                        "showDivider": false,
+                        "onClickHandler": [
+                          {
+                            "type": "SetPage",
+                            "componentId": "AddAlarmPager",
+                            "value": "@AddAlarmRecurrencePageIndex"
+                          },
+                          {
+                            "type": "updateAlarmDataOnAnotherComponent",
+                            "targetComponentId": "RecurrencePickerPageContainer"
+                          }
+                        ]
+                      },
+                      {
+                        "when": "${@viewportProfile != @hubLandscapeSmall}",
+                        "type": "AlarmLandingPageButtons",
+                        "left": "${(environment.aplVersion >= '1.7' && payload.alarmsData.locale == 'ar_SA')? '@AlarmLandingPageButtonsMarginLeft':''}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "AddAlarmTimePage": {
+      "id": "TimePickerPage",
+      "parameters": [
+        "addAlarmData",
+        "timePrimitives",
+        "mins",
+        "hours",
+        "hours24",
+        "days",
+        "labels"
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "bind": [
+            {
+              "name": "hour",
+              "value": "${addAlarmData.curHour}",
+              "type": "number"
+            },
+            {
+              "name": "min",
+              "value": "${addAlarmData.curMin}"
+            },
+            {
+              "name": "period",
+              "value": "${addAlarmData.curPeriod}"
+            },
+            {
+              "name": "month",
+              "value": "${addAlarmData.curMonth}",
+              "type": "number"
+            },
+            {
+              "name": "day",
+              "value": "${addAlarmData.curDay}"
+            },
+            {
+              "name": "year",
+              "value": "${addAlarmData.curYear}"
+            },
+            {
+              "name": "recurrence",
+              "value": "${addAlarmData.curRecurrence}"
+            },
+            {
+              "name": "userSelectedDateOrRecurrence",
+              "value": "${addAlarmData.userSelectedDateOrRecurrence}"
+            },
+            {
+              "name": "multiRecurrence",
+              "value": "${addAlarmData.multiRecurrence}"
+            },
+            {
+              "name": "recurrenceDays",
+              "value": "${addAlarmData.recurrenceDays}"
+            },
+            {
+              "name": "day_1",
+              "value": "${addAlarmData.recurrenceDays[0]}"
+            },
+            {
+              "name": "day_2",
+              "value": "${addAlarmData.recurrenceDays[1]}"
+            },
+            {
+              "name": "day_3",
+              "value": "${addAlarmData.recurrenceDays[2]}"
+            },
+            {
+              "name": "day_4",
+              "value": "${addAlarmData.recurrenceDays[3]}"
+            },
+            {
+              "name": "day_5",
+              "value": "${addAlarmData.recurrenceDays[4]}"
+            },
+            {
+              "name": "day_6",
+              "value": "${addAlarmData.recurrenceDays[5]}"
+            },
+            {
+              "name": "day_7",
+              "value": "${addAlarmData.recurrenceDays[6]}"
+            },
+            {
+              "name": "dataUpdated",
+              "value": false
+            },
+            {
+              "name": "updateCount",
+              "value": 0
+            }
+          ],
+          "handleTick": {
+            "minimumDelay": "@updateAlarmDataInterval",
+            "when": "${dataUpdated && updateCount < @updateAlarmDataAttempts}",
+            "commands": [
+              {
+                "type": "SetValue",
+                "property": "updateCount",
+                "value": "${updateCount + 1}"
+              },
+              {
+                "type": "updateAlarmDataOnAnotherPage",
+                "addAlarmDataSourceType": "TIME_PICKER"
+              }
+            ]
+          },
+          "direction": "column",
+          "items": [
+            {
+              "type": "AlarmsBackground",
+              "alarmsData": "${addAlarmData}"
+            },
+            {
+              "type": "AlarmsHeader",
+              "title": "${labels.timePageTitle}",
+              "goBackCommand": [
+                {
+                  "type": "Back:GoBack"
+                },
+                {
+                  "type": "updateAlarmDataOnAnotherPage",
+                  "addAlarmDataSourceType": "TIME_PICKER"
+                }
+              ]
+            },
+            {
+              "type": "Container",
+              "id": "TimePickerContainer",
+              "paddingTop": "@pickerPaddingTop",
+              "alignSelf": "center",
+              "alignItems": "center",
+              "direction": "row",
+              "items": [
+                {
+                  "type": "ItemPicker",
+                  "displayItems": "${addAlarmData.use24HourTimeFormat? hours24 : hours}",
+                  "displayItemsSize": "${addAlarmData.use24HourTimeFormat? hours24.length : hours.length}",
+                  "curItem": "${addAlarmData.curHour}",
+                  "itemSpacing": "@addAlarmScrollItemSpacing",
+                  "yOffset": "@addAlarmScrollyOffset",
+                  "visibleItemsSize": 6,
+                  "onChanged": [
+                    {
+                      "type": "SetValue",
+                      "property": "hour",
+                      "value": "${Item}"
+                    },
+                    {
+                      "type": "SetValue",
+                      "property": "dataUpdated",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "type": "ItemPicker",
+                  "displayItems": "${mins}",
+                  "displayItemsSize": 60,
+                  "curItem": "${addAlarmData.curMin}",
+                  "itemSpacing": "@addAlarmScrollItemSpacing",
+                  "yOffset": "@addAlarmScrollyOffset",
+                  "visibleItemsSize": 6,
+                  "onChanged": [
+                    {
+                      "type": "SetValue",
+                      "property": "min",
+                      "value": "${Item}"
+                    },
+                    {
+                      "type": "SetValue",
+                      "property": "dataUpdated",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "when": "${!addAlarmData.use24HourTimeFormat}",
+                  "type": "SimplePicker",
+                  "displayItems": "${timePrimitives.periods}",
+                  "curItem": "${addAlarmData.curPeriod}",
+                  "itemSpacing": "@addAlarmScrollItemSpacing",
+                  "onChanged": [
+                    {
+                      "type": "SetValue",
+                      "property": "period",
+                      "value": "${Item}"
+                    },
+                    {
+                      "type": "SetValue",
+                      "property": "dataUpdated",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "AlarmsDateTimePickerGoBack",
+              "goBackCommand": [
+                {
+                  "type": "Back:GoBack"
+                },
+                {
+                  "type": "updateAlarmDataOnAnotherPage",
+                  "addAlarmDataSourceType": "TIME_PICKER"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "AddAlarmDatePage": {
+      "id": "DatePickerPage",
+      "parameters": [
+        "addAlarmData",
+        "timePrimitives",
+        "mins",
+        "hours",
+        "days",
+        "monthNumberOfDays",
+        "labels"
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "bind": [
+            {
+              "name": "hour",
+              "value": "${addAlarmData.curHour}",
+              "type": "number"
+            },
+            {
+              "name": "min",
+              "value": "${addAlarmData.curMin}"
+            },
+            {
+              "name": "period",
+              "value": "${addAlarmData.curPeriod}"
+            },
+            {
+              "name": "month",
+              "value": "${addAlarmData.curMonth}",
+              "type": "number"
+            },
+            {
+              "name": "day",
+              "value": "${addAlarmData.curDay}"
+            },
+            {
+              "name": "year",
+              "value": "${addAlarmData.curYear}"
+            },
+            {
+              "name": "recurrence",
+              "value": "${addAlarmData.curRecurrence}"
+            },
+            {
+              "name": "userSelectedDateOrRecurrence",
+              "value": "${addAlarmData.userSelectedDateOrRecurrence}"
+            },
+            {
+              "name": "multiRecurrence",
+              "value": "${addAlarmData.multiRecurrence}"
+            },
+            {
+              "name": "recurrenceDays",
+              "value": "${addAlarmData.recurrenceDays}"
+            },
+            {
+              "name": "day_1",
+              "value": "${addAlarmData.recurrenceDays[0]}"
+            },
+            {
+              "name": "day_2",
+              "value": "${addAlarmData.recurrenceDays[1]}"
+            },
+            {
+              "name": "day_3",
+              "value": "${addAlarmData.recurrenceDays[2]}"
+            },
+            {
+              "name": "day_4",
+              "value": "${addAlarmData.recurrenceDays[3]}"
+            },
+            {
+              "name": "day_5",
+              "value": "${addAlarmData.recurrenceDays[4]}"
+            },
+            {
+              "name": "day_6",
+              "value": "${addAlarmData.recurrenceDays[5]}"
+            },
+            {
+              "name": "day_7",
+              "value": "${addAlarmData.recurrenceDays[6]}"
+            },
+            {
+              "name": "todaysEpoch",
+              "value": "${timePrimitives.startOfMonthTime[Time.year(localTime)+'/'+Time.month(localTime)] + (Time.date(localTime)-1)*24*@millisInHour}"
+            },
+            {
+              "name": "tomorrowsEpoch",
+              "value": "${todaysEpoch + 24*@millisInHour}"
+            },
+            {
+              "name": "SelectedMonthStartEpoch",
+              "value": "${timePrimitives.startOfMonthTime[timePrimitives.years[year]+'/'+month]}"
+            },
+            {
+              "name": "SelectedDateEpoch",
+              "value": "${SelectedMonthStartEpoch + (day*24*@millisInHour)}"
+            },
+            {
+              "name": "validCalculatedDay",
+              "value": "${(SelectedDateEpoch == todaysEpoch)?labels.todayLabel: (SelectedDateEpoch == tomorrowsEpoch)? labels.tomorrowLabel :(SelectedDateEpoch>localTime)? timePrimitives.daysOfWeek[Time.weekDay(SelectedDateEpoch)]:null}"
+            },
+            {
+              "name": "DaysSize",
+              "value": "${(addAlarmData.curMonth == 1 && Time.year(SelectedMonthStartEpoch)%4 == 0) ? 29 : monthNumberOfDays[''+addAlarmData.curMonth]}"
+            },
+            {
+              "name": "dataUpdated",
+              "value": false
+            },
+            {
+              "name": "updateCount",
+              "value": 0
+            }
+          ],
+          "handleTick": {
+            "minimumDelay": "@updateAlarmDataInterval",
+            "when": "${dataUpdated && updateCount < @updateAlarmDataAttempts}",
+            "commands": [
+              {
+                "type": "SetValue",
+                "property": "updateCount",
+                "value": "${updateCount + 1}"
+              },
+              {
+                "when": "${validCalculatedDay && day <= (monthNumberOfDays[''+month]-1)}",
+                "type": "updateAlarmDataOnAnotherPage",
+                "addAlarmDataSourceType": "DATE_PICKER"
+              }
+            ]
+          },
+          "direction": "column",
+          "items": [
+            {
+              "type": "AlarmsBackground",
+              "alarmsData": "${addAlarmData}"
+            },
+            {
+              "type": "AlarmsHeader",
+              "title": "${labels.datePageTitle}",
+              "goBackCommand": [
+                {
+                  "type": "Back:GoBack"
+                },
+                {
+                  "when": "${validCalculatedDay && day <= (monthNumberOfDays[''+month]-1)}",
+                  "type": "updateAlarmDataOnAnotherPage",
+                  "addAlarmDataSourceType": "DATE_PICKER"
+                }
+              ]
+            },
+            {
+              "type": "Container",
+              "paddingTop": "@pickerPaddingTop",
+              "id": "DatePickerContainer",
+              "alignSelf": "center",
+              "alignItems": "center",
+              "direction": "row",
+              "items": [
+                {
+                  "type": "SettingsText",
+                  "text": "${validCalculatedDay?validCalculatedDay:labels.invalidDayLabel}",
+                  "fontSize": "@addAlarmScrollTextFontSize",
+                  "color": "white",
+                  "width": "@dayOfWeekTextWidth",
+                  "textAlign": "center"
+                },
+                {
+                  "type": "ItemPicker",
+                  "displayItems": "${timePrimitives.months}",
+                  "displayItemsSize": "${timePrimitives.months.length}",
+                  "curItem": "${addAlarmData.curMonth}",
+                  "itemSpacing": "@addAlarmScrollItemSpacing",
+                  "visibleItemsSize": 6,
+                  "onChanged": [
+                    {
+                      "type": "SetValue",
+                      "property": "month",
+                      "value": "${Item}"
+                    },
+                    {
+                      "type": "setDaysSize"
+                    },
+                    {
+                      "when": "${DaysSize <= day}",
+                      "componentId": "ItemDayPicker",
+                      "type": "SetValue",
+                      "property": "curItem",
+                      "value": 1
+                    },
+                    {
+                      "when": "${DaysSize <= day}",
+                      "componentId": "ItemDayPicker",
+                      "type": "SetValue",
+                      "property": "InFling",
+                      "value": true
+                    },
+                    {
+                      "type": "SetValue",
+                      "property": "dataUpdated",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "type": "ItemPicker",
+                  "id": "ItemDayPicker",
+                  "displayItems": "${days}",
+                  "displayItemsSize": "${DaysSize}",
+                  "curItem": "${addAlarmData.curDay}",
+                  "itemSpacing": "@addAlarmScrollItemSpacing",
+                  "visibleItemsSize": 6,
+                  "onChanged": [
+                    {
+                      "type": "SetValue",
+                      "property": "day",
+                      "value": "${Item}"
+                    },
+                    {
+                      "type": "SetValue",
+                      "property": "dataUpdated",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "type": "ItemPicker",
+                  "displayItems": "${timePrimitives.years}",
+                  "displayItemsSize": "${timePrimitives.years.length}",
+                  "curItem": "${addAlarmData.curYear}",
+                  "itemSpacing": "@addAlarmScrollItemSpacing",
+                  "visibleItemsSize": 2,
+                  "onChanged": [
+                    {
+                      "type": "SetValue",
+                      "property": "year",
+                      "value": "${Item}"
+                    },
+                    {
+                      "type": "setDaysSize"
+                    },
+                    {
+                      "when": "${DaysSize <= day}",
+                      "componentId": "ItemDayPicker",
+                      "type": "SetValue",
+                      "property": "InFling",
+                      "value": true
+                    },
+                    {
+                      "type": "setDateIfValid"
+                    },
+                    {
+                      "type": "SetValue",
+                      "property": "dataUpdated",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "AlarmsDateTimePickerGoBack",
+              "goBackCommand": [
+                {
+                  "type": "Back:GoBack"
+                },
+                {
+                  "when": "${validCalculatedDay}",
+                  "type": "updateAlarmDataOnAnotherPage",
+                  "addAlarmDataSourceType": "DATE_PICKER"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "AddAlarmRecurrencePage": {
+      "id": "RecurrencePickerPage",
+      "parameters": [
+        "addAlarmData",
+        "timePrimitives",
+        "recurrences",
+        "labels"
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "id": "RecurrencePickerPageContainer",
+          "bind": [
+            {
+              "name": "hour",
+              "value": "${addAlarmData.curHour}",
+              "type": "number"
+            },
+            {
+              "name": "min",
+              "value": "${addAlarmData.curMin}"
+            },
+            {
+              "name": "period",
+              "value": "${addAlarmData.curPeriod}"
+            },
+            {
+              "name": "month",
+              "value": "${addAlarmData.curMonth}",
+              "type": "number"
+            },
+            {
+              "name": "day",
+              "value": "${addAlarmData.curDay}"
+            },
+            {
+              "name": "year",
+              "value": "${addAlarmData.curYear}"
+            },
+            {
+              "name": "userSelectedDateOrRecurrence",
+              "value": "${addAlarmData.userSelectedDateOrRecurrence}"
+            },
+            {
+              "name": "recurrence",
+              "value": "${addAlarmData.curRecurrence}"
+            },
+            {
+              "name": "multiRecurrence",
+              "value": "${addAlarmData.multiRecurrence}"
+            },
+            {
+              "name": "recurrenceDays",
+              "value": "${addAlarmData.recurrenceDays}"
+            },
+            {
+              "name": "day_1",
+              "value": "${addAlarmData.recurrenceDays[0]}"
+            },
+            {
+              "name": "day_2",
+              "value": "${addAlarmData.recurrenceDays[1]}"
+            },
+            {
+              "name": "day_3",
+              "value": "${addAlarmData.recurrenceDays[2]}"
+            },
+            {
+              "name": "day_4",
+              "value": "${addAlarmData.recurrenceDays[3]}"
+            },
+            {
+              "name": "day_5",
+              "value": "${addAlarmData.recurrenceDays[4]}"
+            },
+            {
+              "name": "day_6",
+              "value": "${addAlarmData.recurrenceDays[5]}"
+            },
+            {
+              "name": "day_7",
+              "value": "${addAlarmData.recurrenceDays[6]}"
+            }
+          ],
+          "items": [
+            {
+              "type": "AlarmsBackground",
+              "alarmsData": "${addAlarmData}"
+            },
+            {
+              "type": "AlarmsHeader",
+              "title": "${labels.repeatPageTitle}",
+              "goBackCommand": [
+                {
+                  "type": "goToAlarmDetailPage"
+                }
+              ]
+            },
+            {
+              "type": "Sequence",
+              "id": "RecurrenceSequence",
+              "paddingTop": "@recurrencePaddingTop",
+              "paddingBottom": "@sequencePaddingBottom",
+              "grow": 1,
+              "shrink": 1,
+              "scrollDirection": "vertical",
+              "data": "${recurrences}",
+              "numbered": true,
+              "items": [
+                {
+                  "type": "Container",
+                  "items": [
+                    {
+                      "type": "AlexaTextListItem",
+                      "paddingTop": "@recurrenceDaysTextItemPaddingTop",
+                      "primaryText": "${labels[data] + ((addAlarmData.featureOnlyInApp && ordinal == 5) ? (' ' + labels.featureOnlyInAppLabel) : '')}",
+                      "hideOrdinal": true,
+                      "primaryAction": [
+                        {
+                          "when": "${ordinal != @SelectDaysOrdinal}",
+                          "type": "selectSingleRecurrence"
+                        },
+                        {
+                          "when": "${ordinal == @SelectDaysOrdinal && addAlarmData.showSelectDays}",
+                          "type": "SetPage",
+                          "componentId": "AddAlarmPager",
+                          "value": "@AddAlarmRecurrenceDaySelectorPageIndex"
+                        },
+                        {
+                          "when": "${ordinal == @SelectDaysOrdinal && addAlarmData.showSelectDays}",
+                          "type": "updateAlarmDataOnAnotherComponent",
+                          "targetComponentId": "RecurrenceDaysSelectorPageContainer"
+                        },
+                        {
+                          "when": "${ordinal == @SelectDaysOrdinal && addAlarmData.showSelectDays}",
+                          "type": "refreshRecurrenceDaysCheckBoxValue"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "AddAlarmRecurrenceDaySelectorPage": {
+      "id": "RecurrenceDaySelectorPage",
+      "parameters": [
+        "addAlarmData",
+        "timePrimitives",
+        "weekdays",
+        "labels"
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "id": "RecurrenceDaysSelectorPageContainer",
+          "bind": [
+            {
+              "name": "hour",
+              "value": "${addAlarmData.curHour}",
+              "type": "number"
+            },
+            {
+              "name": "min",
+              "value": "${addAlarmData.curMin}"
+            },
+            {
+              "name": "period",
+              "value": "${addAlarmData.curPeriod}"
+            },
+            {
+              "name": "month",
+              "value": "${addAlarmData.curMonth}",
+              "type": "number"
+            },
+            {
+              "name": "day",
+              "value": "${addAlarmData.curDay}"
+            },
+            {
+              "name": "year",
+              "value": "${addAlarmData.curYear}"
+            },
+            {
+              "name": "recurrence",
+              "value": "${addAlarmData.curRecurrence}"
+            },
+            {
+              "name": "userSelectedDateOrRecurrence",
+              "value": "${addAlarmData.userSelectedDateOrRecurrence}"
+            },
+            {
+              "name": "multiRecurrence",
+              "value": "${addAlarmData.multiRecurrence}"
+            },
+            {
+              "name": "recurrenceDays",
+              "value": "${addAlarmData.recurrenceDays}"
+            },
+            {
+              "name": "day_1",
+              "value": "${addAlarmData.recurrenceDays[0]}"
+            },
+            {
+              "name": "day_2",
+              "value": "${addAlarmData.recurrenceDays[1]}"
+            },
+            {
+              "name": "day_3",
+              "value": "${addAlarmData.recurrenceDays[2]}"
+            },
+            {
+              "name": "day_4",
+              "value": "${addAlarmData.recurrenceDays[3]}"
+            },
+            {
+              "name": "day_5",
+              "value": "${addAlarmData.recurrenceDays[4]}"
+            },
+            {
+              "name": "day_6",
+              "value": "${addAlarmData.recurrenceDays[5]}"
+            },
+            {
+              "name": "day_7",
+              "value": "${addAlarmData.recurrenceDays[6]}"
+            }
+          ],
+          "items": [
+            {
+              "type": "AlarmsBackground",
+              "alarmsData": "${addAlarmData}"
+            },
+            {
+              "type": "AlarmsHeader",
+              "title": "${labels.selectDaysPageTitle}",
+              "goBackCommand": [
+                {
+                  "type": "SetPage",
+                  "componentId": "AddAlarmPager",
+                  "value": "@AddAlarmRecurrencePageIndex"
+                }
+              ]
+            },
+            {
+              "type": "Sequence",
+              "id": "RecurrenceDaysSelectorSequence",
+              "numbered": true,
+              "paddingTop": "@recurrencePaddingTop",
+              "grow": 1,
+              "shrink": 1,
+              "scrollDirection": "vertical",
+              "data": "${timePrimitives.daysOfWeekFullName}",
+              "items": [
+                {
+                  "type": "Container",
+                  "direction": "row",
+                  "item": [
+                    {
+                      "type": "AlexaTextListItem",
+                      "primaryText": "${data}",
+                      "hideOrdinal": true
+                    },
+                    {
+                      "when": "${(payload.alarmsData.locale != 'ar_SA')}",
+                      "type": "SettingsCheckbox",
+                      "id": "checkbox_${ordinal}",
+                      "checked": "${recurrenceDays[ordinal - 1]}",
+                      "position": "absolute",
+                      "right": "@daysSelectorCheckboxMarginRight",
+                      "top": "@daysSelectorCheckboxMarginTop",
+                      "selectedColor": "@colorComponent",
+                      "primaryAction": [
+                        {
+                          "type": "SetValue",
+                          "property": "day_${ordinal}",
+                          "value": "${event.source.checked}"
+                        }
+                      ]
+                    },
+                    {
+                      "when": "${(environment.aplVersion >= '1.7' && payload.alarmsData.locale == 'ar_SA')}",
+                      "type": "SettingsCheckbox",
+                      "id": "checkbox_${ordinal}",
+                      "checked": "${recurrenceDays[ordinal - 1]}",
+                      "position": "absolute",
+                      "left": "${(environment.aplVersion >= '1.7' && payload.alarmsData.locale == 'ar_SA')? '@AlexaCheckboxMarginLeft':''}",
+                      "top": "@daysSelectorCheckboxMarginTop",
+                      "selectedColor": "@colorComponent",
+                      "primaryAction": [
+                        {
+                          "type": "SetValue",
+                          "property": "day_${ordinal}",
+                          "value": "${event.source.checked}"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "AlarmRecurrenceDaysSelectorPageButton",
+              "left": "${(environment.aplVersion >= '1.7' && payload.alarmsData.locale == 'ar_SA')? '@AlarmRecurrenceDaysSelectorPageButtonMarginLeft':''}"
+            }
+          ]
+        }
+      ]
+    },
+    "AddAlarmCreationProgressPage": {
+      "id": "CreationProgressPage",
+      "parameters": [
+        "addAlarmData",
+        "timePrimitives",
+        "labels"
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "height": "100%",
+          "width": "100%",
+          "items": [
+            {
+              "type": "AlarmsBackground",
+              "alarmsData": "${addAlarmData}"
+            },
+            {
+              "type": "Container",
+              "paddingLeft": "@progressTextPaddingLeft",
+              "paddingTop": "@progressTextPaddingTop",
+              "direction": "column",
+              "items": [
+                {
+                  "type": "SettingsProgressDots",
+                  "dotSize": "@progressDotSize",
+                  "right": "${(environment.aplVersion >= '1.7' && payload.alarmsData.locale == 'ar_SA')? '@AlexaProgressDotsMarginRight':''}"
+                },
+                {
+                  "type": "SettingsText",
+                  "text": "${labels.progressLabel}",
+                  "style": "textStyleDisplay4",
+                  "textAlign": "left"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "AlarmLandingPageItem": {
+      "parameters": [
+        "onClickPageIndex",
+        "itemLabel",
+        "itemValue",
+        "showAddAlarmsButtons",
+        "showDivider",
+        "renderPage",
+        "onClickHandler"
+      ],
+      "items": [
+        {
+          "type": "TouchWrapper",
+          "onPress": [
+            "${onClickHandler}"
+          ],
+          "items": [
+            {
+              "type": "Frame",
+              "style": "AlarmTouchWrapper",
+              "inheritParentState": true,
+              "items": [
+                {
+                  "type": "Container",
+                  "width": "100%",
+                  "paddingLeft": "${@listItemMarginLeft}",
+                  "paddingRight": "${@listItemMarginLeft}",
+                  "inheritParentState": true,
+                  "items": [
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "paddingTop": "@listItemPaddingTopVoiceForward",
+                      "paddingBottom": "@listItemPaddingBottomVoiceForward",
+                      "inheritParentState": true,
+                      "items": [
+                        {
+                          "type": "Container",
+                          "grow": 1,
+                          "shrink": 1,
+                          "width": "@listItemTextMaxWidth",
+                          "paddingTop": "${(touchForward ? @listItemOrdinalContainerHeightTouchForward : @listItemOrdinalContainerHeightVoiceForward) >= @ordinalDiameter ? '0' : (@ordinalDiameter - (touchForward ? @listItemOrdinalContainerHeightTouchForward : @listItemOrdinalContainerHeightVoiceForward))/2}",
+                          "inheritParentState": true,
+                          "items": [
+                            {
+                              "type": "SettingsText",
+                              "style": "@listItemFontStyleVoiceForward",
+                              "inheritParentState": true,
+                              "textAlign": "${(environment.aplVersion >= '1.7' && payload.alarmsData.locale == 'ar_SA')?'right':'left'}",
+                              "maxLines": 4,
+                              "text": "${itemLabel}",
+                              "accessibilityLabel": "${itemLabel}",
+                              "maxWidth": "@listItemTextMaxWidth"
+                            },
+                            {
+                              "type": "SettingsText",
+                              "inheritParentState": true,
+                              "text": "${itemValue}",
+                              "accessibilityLabel": "${itemValue}",
+                              "textAlign": "${(environment.aplVersion >= '1.7' && payload.alarmsData.locale == 'ar_SA')? 'right':'left'}",
+                              "style": "@secondaryTextFontStyle",
+                              "maxLines": 1,
+                              "maxWidth": "@listItemTextMaxWidth"
+                            }
+                          ]
+                        },
+                        {
+                          "when": "${showAddAlarmsButtons}",
+                          "type": "AlarmLandingPageButtons"
+                        }
+                      ]
+                    },
+                    {
+                      "when": "${showDivider}",
+                      "type": "SettingsDivider"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "AlarmLandingPageButtons": {
+      "parameter": [],
+      "items": [
+        {
+          "type": "Container",
+          "when": "${@viewportProfileCategory == @hubRound}",
+          "paddingTop": "@spacingMedium",
+          "direction": "column",
+          "items": [
+            {
+              "type": "AlarmLandingPageSaveButton"
+            },
+            {
+              "type": "AlarmLandingPageDismissButton",
+              "paddingTop": "@spacing2XSmall"
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "when": "${@viewportProfileCategory != @hubRound}",
+          "paddingRight": "${@viewportProfile == @hubLandscapeSmall? '': @listItemMarginRight}",
+          "paddingLeft": "${@viewportProfile == @hubLandscapeXLarge || @viewportProfile == @hubPortraitMedium ? @listItemMarginLeft : ''}",
+          "paddingTop": "@addAlarmLandingPaddingTop",
+          "alignSelf": "@addAlarmButtonAlignment",
+          "direction": "row",
+          "items": [
+            {
+              "type": "AlarmLandingPageDismissButton"
+            },
+            {
+              "type": "AlarmLandingPageSaveButton"
+            }
+          ]
+        }
+      ]
+    },
+    "AlarmLandingPageDismissButton": {
+      "items": [
+        {
+          "type": "SettingsButton",
+          "buttonText": "${labels.dismissAddAlarmButtonLabel}",
+          "accessibilityLabel": "${labels.dismissAddAlarmButtonLabel + ' ' + labels.buttonAccessibilityLabel}",
+          "id": "AlexaButton_Cancel_Alarm",
+          "buttonStyle": "contained",
+          "alignSelf": "center",
+          "primaryAction": [
+            {
+              "type": "Back:GoBack"
+            }
+          ]
+        }
+      ]
+    },
+    "AlarmLandingPageSaveButton": {
+      "items": [
+        {
+          "type": "SettingsButton",
+          "buttonText": "${labels.submitButtonLabel}",
+          "accessibilityLabel": "${labels.submitButtonLabel + ' ' + labels.buttonAccessibilityLabel}",
+          "id": "AlexaButton_Submit_Alarm",
+          "buttonStyle": "contained",
+          "alignSelf": "center",
+          "opacity": "${!isValidTriggerTime? 0.5: 1}",
+          "primaryAction": [
+            {
+              "when": "${isValidTriggerTime}",
+              "type": "SetPage",
+              "componentId": "AddAlarmPager",
+              "value": "@AddAlarmProgressPageIndex"
+            },
+            {
+              "when": "${isValidTriggerTime}",
+              "type": "SendEvent",
+              "arguments": [
+                "SAVE_ALARM",
+                "{\"alarmId\" : \"${addAlarmData.alarmId}\", \"customerId\" : \"${addAlarmData.customerId}\", \"zoneId\" : \"${addAlarmData.zoneId}\", \"curHour\" : \"${hour}\", \"curMin\" : \"${min}\", \"curPeriod\" : \"${period}\", \"curMonth\" : \"${month}\", \"curDay\" : \"${day}\", \"curYear\" : \"${year}\", \"curRecurrence\" : \"${recurrence}\", \"use24HourTimeFormat\" : \"${addAlarmData.use24HourTimeFormat}\", \"showSelectDays\": \"${addAlarmData.showSelectDays}\", \"featureOnlyInApp\": \"${addAlarmData.featureOnlyInApp}\", \"multiRecurrence\": \"${multiRecurrence}\", \"recurrenceDays\": [${day_1},${day_2},${day_3},${day_4},${day_5},${day_6},${day_7}]}"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "AlarmsHeader": {
+      "description": "Common Header for all pages",
+      "parameters": [
+        "alarm",
+        "title",
+        "goBackCommand"
+      ],
+      "item": {
+        "type": "Container",
+        "items": [
+          {
+            "when": "${@viewportProfileCategory != @hubRound}",
+            "layoutDirection": "${(environment.aplVersion >= '1.7' && payload.alarmsData.locale == 'ar_SA')? 'RTL':''}",
+            "lang": "${(environment.aplVersion >= '1.7' && payload.alarmsData.locale == 'ar_SA')? 'ar-SA':''}",
+            "type": "SettingsHeader",
+            "headerBackButton": true,
+            "headerBackButtonAccessibilityLabel": "back",
+            "headerTitle": "${title}",
+            "headerDivider": false,
+            "headerAttributionPrimacy": false,
+            "headerBackButtonCommand": [
+              "${goBackCommand}"
+            ]
+          }
+        ]
+      }
+    },
+    "AlarmsDateTimePickerGoBack": {
+      "parameters": [
+        "goBackCommand"
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "when": "${@viewportProfileCategory == @hubRound}",
+          "paddingTop": "@goBackContainerPaddingTop",
+          "direction": "column",
+          "items": [
+            {
+              "type": "SettingsButton",
+              "buttonText": "${labels.backButtonLabel}",
+              "buttonStyle": "contained",
+              "alignSelf": "center",
+              "primaryAction": [
+                "${goBackCommand}"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "AlarmRecurrenceDaysSelectorPageButton": {
+      "items": [
+        {
+          "type": "SettingsButton",
+          "buttonText": "${labels.doneButtonLabel}",
+          "accessibilityLabel": "${labels.doneButtonLabel + ' ' + labels.buttonAccessibilityLabel}",
+          "id": "AlexaButton_Done_Alarm",
+          "buttonStyle": "contained",
+          "paddingRight": "${@viewportProfileCategory == @hubRound ? '' : @listItemMarginRight}",
+          "paddingBottom": "@doneButtonPaddingBottom",
+          "paddingTop": "@doneButtonPaddingTop",
+          "alignSelf": "${@viewportProfileCategory == @hubRound?'center':'end'}",
+          "primaryAction": [
+            {
+              "type": "doneSelectMultipleDays"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "commands": {
+    "goToAlarmDetailPage": {
+      "description": "This will take to Alarm Detail Page from any other page",
+      "commands": [
+        {
+          "type": "SetPage",
+          "componentId": "AddAlarmPager",
+          "value": "@AddAlarmLandingPageIndex"
+        }
+      ]
+    },
+    "setDaysSize": {
+      "description": "This will set number of days in a month for days scroller",
+      "commands": [
+        {
+          "type": "SetValue",
+          "property": "DaysSize",
+          "value": "${(month == 1 && Time.year(SelectedMonthStartEpoch)%4 == 0) ? 29 : monthNumberOfDays[''+month]}"
+        }
+      ]
+    },
+    "updateAlarmDataOnAnotherPage": {
+      "parameters": [
+        "addAlarmDataSourceType"
+      ],
+      "description": "This will send AlarmData to event handler via remote call to reflect data on another page",
+      "commands": [
+        {
+          "type": "SendEvent",
+          "sequencer": "SendEventSequencer",
+          "arguments": [
+            "UPDATE_ALARM_DATA_ON_PAGE",
+            "{\"alarmId\" : \"${addAlarmData.alarmId}\", \"customerId\" : \"${addAlarmData.customerId}\", \"zoneId\" : \"${addAlarmData.zoneId}\", \"userSelectedDateOrRecurrence\" : \"${userSelectedDateOrRecurrence}\",  \"curHour\" : \"${hour}\", \"curMin\" : \"${min}\", \"curPeriod\" : \"${period}\", \"curMonth\" : \"${month}\", \"curDay\" : \"${day}\", \"curYear\" : \"${year}\", \"curRecurrence\" : \"${recurrence}\", \"use24HourTimeFormat\" : \"${addAlarmData.use24HourTimeFormat}\", \"showSelectDays\": \"${addAlarmData.showSelectDays}\", \"featureOnlyInApp\": \"${addAlarmData.featureOnlyInApp}\", \"multiRecurrence\": \"${multiRecurrence}\", \"recurrenceDays\": [${day_1},${day_2},${day_3},${day_4},${day_5},${day_6},${day_7}]}",
+            "${addAlarmDataSourceType}"
+          ]
+        }
+      ]
+    },
+    "updateAlarmDataOnAnotherComponent": {
+      "description": "This will send AlarmData to another component locally to reflect data on another page",
+      "parameters": [
+        "targetComponentId"
+      ],
+      "commands": [
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "hour",
+          "value": "${hour}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "min",
+          "value": "${min}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "period",
+          "value": "${period}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "month",
+          "value": "${month}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "day",
+          "value": "${day}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "year",
+          "value": "${year}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "recurrence",
+          "value": "${recurrence}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "userSelectedDateOrRecurrence",
+          "value": "${userSelectedDateOrRecurrence}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "multiRecurrence",
+          "value": "${multiRecurrence}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "recurrenceDays",
+          "value": "${recurrenceDays}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "day_1",
+          "value": "${day_1}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "day_2",
+          "value": "${day_2}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "day_3",
+          "value": "${day_3}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "day_4",
+          "value": "${day_4}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "day_5",
+          "value": "${day_5}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "day_6",
+          "value": "${day_6}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "${targetComponentId}",
+          "property": "day_7",
+          "value": "${day_7}"
+        }
+      ]
+    },
+    "showValueSelectorPage": {
+      "description": "This will send to show a particular value selector page",
+      "commands": [
+        {
+          "type": "SendEvent",
+          "arguments": [
+            "SHOW_VALUE_SELECTOR_PAGE",
+            "{\"pageType\" : \"${renderPage}\", \"addAlarmsData\": {\"alarmId\" : \"${addAlarmData.alarmId}\", \"customerId\" : \"${addAlarmData.customerId}\", \"zoneId\" : \"${addAlarmData.zoneId}\", \"userSelectedDateOrRecurrence\" : \"${userSelectedDateOrRecurrence}\", \"curHour\" : \"${hour}\", \"curMin\" : \"${min}\", \"curPeriod\" : \"${period}\", \"curMonth\" : \"${month}\", \"curDay\" : \"${day}\", \"curYear\" : \"${year}\", \"curRecurrence\" : \"${recurrence}\", \"use24HourTimeFormat\" : \"${addAlarmData.use24HourTimeFormat}\", \"showSelectDays\": \"${addAlarmData.showSelectDays}\", \"featureOnlyInApp\": \"${addAlarmData.featureOnlyInApp}\", \"locale\": \"${addAlarmData.locale}\", \"multiRecurrence\": \"${multiRecurrence}\", \"recurrenceDays\": [${day_1},${day_2},${day_3},${day_4},${day_5},${day_6},${day_7}]}}"
+          ]
+        }
+      ]
+    },
+    "selectSingleRecurrence": {
+      "description": "This will update recurrence value and take to add alarm page when a recurrence pattern gets selected",
+      "type": "Parallel",
+      "commands": [
+        {
+          "type": "SetValue",
+          "property": "recurrence",
+          "value": "${ordinal-1}"
+        },
+        {
+          "type": "SetValue",
+          "property": "multiRecurrence",
+          "value": null
+        },
+        {
+          "type": "SetValue",
+          "property": "recurrenceDays",
+          "value": "${recurrenceDays}"
+        },
+        {
+          "type": "SetValue",
+          "property": "day_1",
+          "value": "${(ordinal == @EverydayOrdinal || ordinal == @WeekdayOrdinal) ? true : false}"
+        },
+        {
+          "type": "SetValue",
+          "property": "day_2",
+          "value": "${(ordinal == @EverydayOrdinal || ordinal == @WeekdayOrdinal) ? true : false}"
+        },
+        {
+          "type": "SetValue",
+          "property": "day_3",
+          "value": "${(ordinal == @EverydayOrdinal || ordinal == @WeekdayOrdinal) ? true : false}"
+        },
+        {
+          "type": "SetValue",
+          "property": "day_4",
+          "value": "${(ordinal == @EverydayOrdinal || ordinal == @WeekdayOrdinal) ? true : false}"
+        },
+        {
+          "type": "SetValue",
+          "property": "day_5",
+          "value": "${(ordinal == @EverydayOrdinal || ordinal == @WeekdayOrdinal) ? true : false}"
+        },
+        {
+          "type": "SetValue",
+          "property": "day_6",
+          "value": "${(ordinal == @EverydayOrdinal || ordinal == @WeekendOrdinal) ? true : false}"
+        },
+        {
+          "type": "SetValue",
+          "property": "day_7",
+          "value": "${(ordinal == @EverydayOrdinal || ordinal == @WeekendOrdinal) ? true : false}"
+        },
+        {
+          "type": "updateAlarmDataOnAnotherComponent",
+          "targetComponentId": "AddAlarmLandingPageContainer"
+        },
+        {
+          "type": "updateAlarmDataOnAnotherPage",
+          "addAlarmDataSourceType": "RECURRENCE_PICKER"
+        },
+        {
+          "type": "goToAlarmDetailPage"
+        }
+      ]
+    },
+    "doneSelectMultipleDays": {
+      "description": "This will update recurrence value and take to add alarm page when done with selecting days",
+      "type": "Parallel",
+      "commands": [
+        {
+          "type": "SetValue",
+          "property": "recurrence",
+          "value": "12"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "AddAlarmLandingPageContainer",
+          "property": "recurrence",
+          "value": "12"
+        },
+        {
+          "type": "updateAlarmDataOnAnotherComponent",
+          "targetComponentId": "AddAlarmLandingPageContainer"
+        },
+        {
+          "type": "updateAlarmDataOnAnotherPage",
+          "addAlarmDataSourceType": "RECURRENCE_PICKER"
+        },
+        {
+          "type": "goToAlarmDetailPage"
+        }
+      ]
+    },
+    "refreshRecurrenceDaysCheckBoxValue": {
+      "type": "Parallel",
+      "description": "Refresh check box status with updated recurrence days",
+      "commands": [
+        {
+          "type": "SetValue",
+          "componentId": "checkbox_1",
+          "property": "checked",
+          "value": "${recurrenceDays[0]}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "checkbox_2",
+          "property": "checked",
+          "value": "${recurrenceDays[1]}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "checkbox_3",
+          "property": "checked",
+          "value": "${recurrenceDays[2]}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "checkbox_4",
+          "property": "checked",
+          "value": "${recurrenceDays[3]}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "checkbox_5",
+          "property": "checked",
+          "value": "${recurrenceDays[4]}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "checkbox_6",
+          "property": "checked",
+          "value": "${recurrenceDays[5]}"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "checkbox_7",
+          "property": "checked",
+          "value": "${recurrenceDays[6]}"
+        }
+      ]
+    }
+  }
+}

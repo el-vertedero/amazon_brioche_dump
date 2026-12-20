@@ -1,0 +1,19 @@
+{
+    "version": 1,
+    "combo_directives": [
+        {
+            "directiveId": "notification_panel_swipe",
+            "event": {
+                "intent_uri": "orpheus://com.amazon.systemui.statusbar",
+                "stopOnFail": true
+            }
+        },
+        {
+            "directiveId": "conversation_swipe_launcher",
+            "event": {
+                "intent_uri": "orpheus://com.amazon.conversation.swipe_launcher",
+                "stopOnFail": true
+            }
+        }
+    ]
+}

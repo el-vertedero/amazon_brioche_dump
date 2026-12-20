@@ -1,0 +1,9 @@
+KERNEL=="binder", SECLABEL{smack}="*"
+KERNEL=="hwbinder", SECLABEL{smack}="*"
+KERNEL=="mt_xgpt", SECLABEL{smack}="*"
+KERNEL=="mtk_mdp", SECLABEL{smack}="*"
+KERNEL=="vcu*", SECLABEL{smack}="*"
+KERNEL=="camera-mem", SECLABEL{smack}="System"
+KERNEL=="kd_camera_hw", SECLABEL{smack}="System"
+KERNEL=="seninf", SECLABEL{smack}="System"
+

@@ -1,0 +1,389 @@
+{
+    "type": "APL",
+    "version": "1.9",
+    "environment": {
+        "allowOpenURL": true
+    },
+    "resources": [
+        {
+            "description": "Dimension definitions for volume panel default",
+            "dimensions": {
+                "translucentScreenHeight": "336dp",
+                "singleVolumePanelBottomContainerHeight": "168dp",
+                "singleVolumePanelWidth": "800dp",
+                "singleVolumePanelHeight": "144dp",
+                "singleVolumePanelBorderRadius": "90dp",
+                "singleVolumePanelContentTopPadding": "16dp",
+                "singleVolumePanelContentStartPadding": "60dp",
+                "singleVolumePanelEndpointFontSize": "28dp",
+                "singleVolumePanelVolumeIconSliderPaddingTop": "18dp",
+                "singleVolumePanelSpeakerIconFrameSize": "36dp",
+                "singleVolumePanelSpeakerIconSize": "36dp",
+                "singleVolumePanelSliderContainerHeight": "120dp",
+                "singleVolumePanelSliderContainerEndPadding": "100dp",
+                "singleVolumePanelSliderContainerBottom": "18dp",
+                "singleVolumePanelSliderContainerWidthSingleton": "860dp",
+                "singleVolumePanelSliderContainerWidthGroup": "790dp",
+                "singleVolumePanelGroupPanelIngressButtonPaddingStart": "692dp",
+                "singleVolumePanelGroupPanelIngressButtonPaddingTop": "36dp",
+                "singleVolumePanelGroupPanelIngressButtonFrameSize": "72dp",
+                "singleVolumePanelGroupPanelIngressButtonIconSize": "36dp",
+                "singleVolumePanelGroupPanelIngressButtonIconPadding": "18dp"
+            }
+        },
+        {
+            "description": "Dimension definitions for volume panel hubLandscapeSmall",
+            "when": "${@viewportProfile == @hubLandscapeSmall}",
+            "dimensions": {
+                "translucentScreenHeight": "336dp",
+                "singleVolumePanelWidth": "800dp",
+                "singleVolumePanelSliderContainerWidthSingleton": "860dp",
+                "singleVolumePanelSliderContainerWidthGroup": "790dp",
+                "singleVolumePanelGroupPanelIngressButtonPaddingStart": "692dp"
+            }
+        },
+        {
+            "description": "Dimension definitions for volume panel hubLandscapeMedium",
+            "when": "${@viewportProfile == @hubLandscapeMedium}",
+            "dimensions": {
+                "translucentScreenHeight": "432dp",
+                "singleVolumePanelWidth": "800dp",
+                "singleVolumePanelSliderContainerWidthSingleton": "860dp",
+                "singleVolumePanelSliderContainerWidthGroup": "790dp",
+                "singleVolumePanelGroupPanelIngressButtonPaddingStart": "692dp"
+            }
+        },
+        {
+            "description": "Dimension definitions for volume panel hubLandscapeLarge",
+            "when": "${@viewportProfile == @hubLandscapeLarge}",
+            "dimensions": {
+                "translucentScreenHeight": "656dp",
+                "singleVolumePanelWidth": "1120dp",
+                "singleVolumePanelSliderContainerWidthSingleton": "1180dp",
+                "singleVolumePanelSliderContainerWidthGroup": "1110dp",
+                "singleVolumePanelGroupPanelIngressButtonPaddingStart": "1012dp"
+            }
+        },
+        {
+            "description": "Dimension definitions for volume panel hubLandscapeXLarge",
+            "when": "${@viewportProfile == @hubLandscapeXLarge}",
+            "dimensions": {
+                "translucentScreenHeight": "1080dp",
+                "singleVolumePanelWidth": "1760dp",
+                "singleVolumePanelSliderContainerWidthSingleton": "1820dp",
+                "singleVolumePanelSliderContainerWidthGroup": "1750dp",
+                "singleVolumePanelGroupPanelIngressButtonPaddingStart": "1652dp"
+            }
+        },
+        {
+            "description": "Public resource definitions for background colors",
+            "colors": {
+                "volumePanelBackgroundColor": "#31353D",
+                "volumeIconColour": "white",
+                "groupVolumePanelIngressButtonColour": "rgba(white,.3)"
+            }
+        }
+    ],
+    "graphics": {
+        "groupVolumeIcon": {
+            "type": "AVG",
+            "version": "1.0",
+            "width": "36dp",
+            "height": "36dp",
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M31.5 10.5H13.5C11.8425 10.5 10.5 11.8425 10.5 13.5V31.5C10.5 33.1575 11.8425 34.5 13.5 34.5H31.5C33.1575 34.5 34.5 33.1575 34.5 31.5V13.5C34.5 11.8425 33.1575 10.5 31.5 10.5ZM24 29.2455C24 29.529 23.8005 29.7885 23.5245 29.916C23.4105 29.97 23.2845 29.9955 23.1615 29.9955C22.989 29.9955 22.8165 29.9445 22.674 29.8455L18.5625 27H15C14.172 27 13.5 26.328 13.5 25.5V19.5C13.5 18.672 14.172 18 15 18H18.5625L22.6755 15.1545C22.818 15.0555 22.9905 15.0045 23.163 15.0045C23.2875 15.0045 23.412 15.0315 23.526 15.084C23.8005 15.21 24 15.4695 24 15.7545V29.2455ZM27.351 26.6955C27.204 26.8935 26.976 27 26.748 27C26.592 27 26.436 26.952 26.301 26.853C25.968 26.604 25.8975 26.1345 26.145 25.8C26.706 25.041 27.0015 24.159 27.0015 23.247C27.0015 22.338 26.7075 21.4575 26.1495 20.6985C25.9035 20.3655 25.974 19.893 26.307 19.647C26.6385 19.4025 27.111 19.47 27.3555 19.806C28.1055 20.8245 28.5015 22.0155 28.5015 23.2485C28.5015 24.483 28.1025 25.674 27.351 26.6955ZM29.844 28.197C29.6985 28.395 29.472 28.5 29.244 28.5C29.0895 28.5 28.9335 28.452 28.7985 28.3515C28.467 28.1055 28.3965 27.6345 28.644 27.3015C29.532 26.1 30.0015 24.696 30.0015 23.2455C30.0015 21.7995 29.535 20.3985 28.6485 19.1955C28.404 18.8625 28.473 18.3915 28.806 18.1455C29.136 17.8995 29.604 17.97 29.8515 18.3045C30.927 19.767 31.497 21.4755 31.497 23.2455C31.497 25.0215 30.9255 26.733 29.844 28.197Z",
+                    "fill": "white"
+                },
+                {
+                    "type": "path",
+                    "pathData": "M9 25.5H4.5C2.8425 25.5 1.5 24.1575 1.5 22.5V4.5C1.5 2.8425 2.8425 1.5 4.5 1.5H22.5C24.1575 1.5 25.5 2.8425 25.5 4.5V9H13.5C11.019 9 9 11.019 9 13.5V25.5Z",
+                    "fill": "white",
+                    "fillOpacity": 0.5
+                }
+            ]
+        },
+        "volumeIconLevelMute": {
+            "type": "AVG",
+            "description": "Icon to show next to the volume slider bar when device muted",
+            "version": "1.0",
+            "width": "36dp",
+            "height": "36dp",
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M24.888 6.1275C24.729 6.042 24.558 6 24.3855 6C24.147 6 23.91 6.081 23.712 6.24L16.5 12H13.5C11.8425 12 10.5 13.3425 10.5 15V21C10.5 22.6575 11.8425 24 13.5 24H16.5L23.712 29.76C23.91 29.919 24.147 30 24.3855 30C24.5565 30 24.729 29.958 24.888 29.8725C25.269 29.67 25.5 29.2545 25.5 28.8V7.2C25.5 6.7455 25.269 6.33 24.888 6.1275Z",
+                    "fill": "white"
+                }
+            ]
+        },
+        "volumeIconLevel1": {
+            "type": "AVG",
+            "description": "Icon to show next to the volume slider bar when device volume in range [1, 33)",
+            "version": "1.0",
+            "width": "36dp",
+            "height": "36dp",
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M24.9091 12.2311C24.2086 12.6721 23.9971 13.5976 24.4381 14.2981C25.1251 15.3931 25.4896 16.6711 25.4896 17.9971C25.4896 19.3246 25.1251 20.6056 24.4336 21.7006C23.9926 22.4026 24.2026 23.3266 24.9031 23.7676C25.1521 23.9251 25.4296 24.0001 25.7026 24.0001C26.2006 24.0001 26.6881 23.7526 26.9731 23.2996C27.9661 21.7246 28.4911 19.8916 28.4911 17.9971C28.4911 16.1071 27.9676 14.2756 26.9791 12.7021C26.5366 12.0016 25.6126 11.7871 24.9091 12.2311Z",
+                    "fill": "white",
+                    "fillOpacity": 0.5
+                },
+                {
+                    "type": "path",
+                    "pathData": "M21.888 6.1275C21.729 6.042 21.558 6 21.3855 6C21.147 6 20.91 6.081 20.712 6.24L13.5 12H10.5C8.8425 12 7.5 13.3425 7.5 15V21C7.5 22.6575 8.8425 24 10.5 24H13.5L20.712 29.76C20.91 29.919 21.147 30 21.3855 30C21.5565 30 21.729 29.958 21.888 29.8725C22.269 29.67 22.5 29.2545 22.5 28.8V7.2C22.5 6.7455 22.269 6.33 21.888 6.1275Z",
+                    "fill": "white"
+                }
+            ]
+        },
+        "volumeIconLevel2": {
+            "type": "AVG",
+            "description": "Icon to show next to the volume slider bar when device volume in range [33, 67)",
+            "version": "1.0",
+            "width": "36dp",
+            "height": "36dp",
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M31.5001 17.9998C31.5001 21.0658 30.5026 23.9758 28.6156 26.4178C28.3216 26.7988 27.8776 26.9998 27.4276 26.9998C27.1081 26.9998 26.7841 26.8978 26.5126 26.6863C25.8571 26.1808 25.7356 25.2403 26.2426 24.5848C27.7186 22.6723 28.5001 20.3968 28.5001 17.9998C28.5001 15.6028 27.7186 13.3258 26.2426 11.4148C25.7356 10.7593 25.8571 9.81731 26.5126 9.31181C27.1696 8.80481 28.1116 8.92781 28.6156 9.58181C30.5026 12.0238 31.5001 14.9338 31.5001 17.9998ZM21.9091 12.2308C21.2086 12.6718 20.9971 13.5973 21.4381 14.2978C22.1251 15.3928 22.4896 16.6708 22.4896 17.9968C22.4896 19.3243 22.1251 20.6053 21.4336 21.7003C20.9926 22.4023 21.2026 23.3263 21.9031 23.7673C22.1521 23.9248 22.4296 23.9998 22.7026 23.9998C23.2006 23.9998 23.6881 23.7523 23.9731 23.2993C24.9661 21.7243 25.4911 19.8913 25.4911 17.9968C25.4911 16.1068 24.9676 14.2753 23.9791 12.7018C23.5366 12.0013 22.6126 11.7868 21.9091 12.2308Z",
+                    "fill": "white",
+                    "fillOpacity": 0.5
+                },
+                {
+                    "type": "path",
+                    "pathData": "M18.888 6.1275C18.729 6.042 18.558 6 18.3855 6C18.147 6 17.91 6.081 17.712 6.24L10.5 12H7.5C5.8425 12 4.5 13.3425 4.5 15V21C4.5 22.6575 5.8425 24 7.5 24H10.5L17.712 29.76C17.91 29.919 18.147 30 18.3855 30C18.5565 30 18.729 29.958 18.888 29.8725C19.269 29.67 19.5 29.2545 19.5 28.8V7.2C19.5 6.7455 19.269 6.33 18.888 6.1275Z",
+                    "fill": "white"
+                }
+            ]
+        },
+        "volumeIconLevel3": {
+            "type": "AVG",
+            "description": "Icon to show next to the volume slider bar when device volume in range [67, 100]",
+            "version": "1.0",
+            "width": "36dp",
+            "height": "36dp",
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M28.5001 18.0001C28.5001 21.0661 27.5026 23.9761 25.6156 26.4181C25.3216 26.7991 24.8776 27.0001 24.4276 27.0001C24.1081 27.0001 23.7841 26.8981 23.5126 26.6866C22.8571 26.1811 22.7356 25.2406 23.2426 24.5851C24.7186 22.6726 25.5001 20.3971 25.5001 18.0001C25.5001 15.6031 24.7186 13.3261 23.2426 11.4151C22.7356 10.7596 22.8571 9.81755 23.5126 9.31205C24.1696 8.80505 25.1116 8.92805 25.6156 9.58205C27.5026 12.0241 28.5001 14.9341 28.5001 18.0001ZM30.1741 6.52055C29.6326 5.89355 28.6861 5.82305 28.0591 6.36005C27.4306 6.90005 27.3586 7.84805 27.8986 8.47655C30.2776 11.2471 31.5361 14.5396 31.5361 17.9986C31.5361 21.4546 30.2776 24.7471 27.8986 27.5206C27.3601 28.1491 27.4306 29.0956 28.0591 29.6371C28.3426 29.8816 28.6891 30.0001 29.0356 30.0001C29.4571 30.0001 29.8771 29.8231 30.1741 29.4766C33.0271 26.1526 34.5346 22.1836 34.5346 18.0001C34.5346 13.8136 33.0271 9.84455 30.1741 6.52055ZM18.9091 12.2311C18.2086 12.6721 17.9971 13.5976 18.4381 14.2981C19.1251 15.3931 19.4896 16.6711 19.4896 17.9971C19.4896 19.3246 19.1251 20.6056 18.4336 21.7006C17.9926 22.4026 18.2026 23.3266 18.9031 23.7676C19.1521 23.9251 19.4296 24.0001 19.7026 24.0001C20.2006 24.0001 20.6881 23.7526 20.9731 23.2996C21.9661 21.7246 22.4911 19.8916 22.4911 17.9971C22.4911 16.1071 21.9676 14.2756 20.9791 12.7021C20.5366 12.0016 19.6126 11.7871 18.9091 12.2311Z",
+                    "fill": "white",
+                    "fillOpacity": 0.5
+                },
+                {
+                    "type": "path",
+                    "pathData": "M15.888 6.1275C15.729 6.042 15.558 6 15.3855 6C15.147 6 14.91 6.081 14.712 6.24L7.5 12H4.5C2.8425 12 1.5 13.3425 1.5 15V21C1.5 22.6575 2.8425 24 4.5 24H7.5L14.712 29.76C14.91 29.919 15.1485 30 15.3855 30C15.5565 30 15.729 29.958 15.888 29.8725C16.269 29.67 16.5 29.2545 16.5 28.8V7.2C16.5 6.7455 16.269 6.33 15.888 6.1275Z",
+                    "fill": "white"
+                }
+            ]
+        }
+    },
+    "layouts": {
+        "SingleVolumePanel": {
+            "description": "",
+            "items": [
+                {
+                    "type": "Container",
+                    "width": "100%",
+                    "height": "100%",
+                    "items": [
+                        {
+                            "type": "Frame",
+                            "description": "clicking on the frame in empty space closes the panel",
+                            "height": "@translucentScreenHeight",
+                            "width": "100%",
+                            "items": [
+                                {
+                                    "type": "TouchWrapper",
+                                    "height": "100%",
+                                    "width": "100%",
+                                    "accessibilityLabel": "${strings.media_volume_label}",
+                                    "onPress": [
+                                        {
+                                            "type": "Finish"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Frame",
+                            "description": "Frame for single volume panel",
+                            "height": "@singleVolumePanelBottomContainerHeight",
+                            "width": "100%",
+                            "items": [
+                                {
+                                    "type": "Container",
+                                    "description": "container for placing the single volume panel in the center",
+                                    "display": "normal",
+                                    "width": "100%",
+                                    "height": "100%",
+                                    "alignItems": "center",
+                                    "items": [
+                                        {
+                                            "type": "Container",
+                                            "description": "container for setting the height and width of single volume panel",
+                                            "width": "@singleVolumePanelWidth",
+                                            "height": "@singleVolumePanelHeight",
+                                            "bind":[
+                                                {
+                                                    "name": "showGroupPanelIngressButton",
+                                                    "value": "${localClusterPlaybackState != null && localClusterPlaybackState['activeGroupVolume']}"
+                                                },
+                                                {
+                                                    "name": "volumePanelTitle",
+                                                    "description": "When playing in cluster, cluster name info will be included in the volume panel title; otherwise, title will be current device name",
+                                                    "value": "${localClusterPlaybackState == null ? '${strings.current_device_text}' : (localClusterPlaybackState['activeGroupVolume']) ? '${localClusterPlaybackState['activeClusterName']} (${strings.current_device_text})' : '${localClusterPlaybackState['localDeviceName']}'}"
+                                                }
+                                            ],
+                                            "items": [
+                                                {
+                                                    "type": "Frame",
+                                                    "height": "100%",
+                                                    "width": "100%",
+                                                    "borderRadius": "@singleVolumePanelBorderRadius",
+                                                    "backgroundColor": "@volumePanelBackgroundColor",
+                                                    "items": [
+                                                        {
+                                                            "type": "Container",
+                                                            "width": "100%",
+                                                            "height": "100%",
+                                                            "paddingTop": "@singleVolumePanelContentTopPadding",
+                                                            "paddingStart": "@singleVolumePanelContentStartPadding",
+                                                            "direction": "column",
+                                                            "items": [
+                                                                {
+                                                                    "type": "Text",
+                                                                    "accessibilityLabel": "${volumePanelTitle}",
+                                                                    "description": "Device or cluster name shown as volume panel title",
+                                                                    "text": "${volumePanelTitle}",
+                                                                    "fontSize": "@singleVolumePanelEndpointFontSize"
+                                                                },
+                                                                {
+                                                                    "type": "Container",
+                                                                    "paddingTop": "@singleVolumePanelVolumeIconSliderPaddingTop",
+                                                                    "width": "100%",
+                                                                    "direction": "row",
+                                                                    "items": [
+                                                                        {
+                                                                            "type": "Frame",
+                                                                            "width": "@singleVolumePanelSpeakerIconFrameSize",
+                                                                            "height": "@singleVolumePanelSpeakerIconFrameSize",
+                                                                            "items": [
+                                                                                {
+                                                                                    "type": "VectorGraphic",
+                                                                                    "accessibilityLabel": "${strings.volume_icon}",
+                                                                                    "source": "${Settings.mediaVolume == 0 ? 'volumeIconLevelMute' : (Settings.mediaVolume < 33 ? 'volumeIconLevel1' : (Settings.mediaVolume < 67 ? 'volumeIconLevel2' : 'volumeIconLevel3'))}",
+                                                                                    "width": "@singleVolumePanelSpeakerIconSize",
+                                                                                    "height": "@singleVolumePanelSpeakerIconSize",
+                                                                                    "scale": "best-fill"
+                                                                                }
+                                                                            ]
+                                                                        },
+                                                                        {
+                                                                            "type": "Container",
+                                                                            "description": "when current device is playing in a cluster, set the slider width more compact to fill in the Group Volume Panel ingress button",
+                                                                            "width": "${showGroupPanelIngressButton ? '@singleVolumePanelSliderContainerWidthGroup' : '@singleVolumePanelSliderContainerWidthSingleton' }",
+                                                                            "height": "@singleVolumePanelSliderContainerHeight",
+                                                                            "end": "@singleVolumePanelSliderContainerEndPadding",
+                                                                            "bottom": "@singleVolumePanelSliderContainerBottom",
+                                                                            "items": [
+                                                                                {
+                                                                                    "type": "SettingsSlider",
+                                                                                    "sliderAccessibilityLabel": "${strings.slider_label} ${Settings.mediaVolume}",
+                                                                                    "display": "${Settings.mediaVolume != -1 ? 'normal' : 'none'}",
+                                                                                    "width": "100%",
+                                                                                    "height": "@singleVolumePanelSliderContainerHeight",
+                                                                                    "theme": "dark",
+                                                                                    "id": "VolumeSlider",
+                                                                                    "setting": "mediaVolume",
+                                                                                    "setSettings": [
+                                                                                        "ttsVolume"
+                                                                                    ],
+                                                                                    "totalSliderValue": 100,
+                                                                                    "sliderSize": "medium",
+                                                                                    "iconLeftGraphicSource": "none",
+                                                                                    "iconRightGraphicSource": "none",
+                                                                                    "progressOverride": "${Settings.speakerMute ? 0 : Settings.mediaVolume}",
+                                                                                    "useProgressOverride": true,
+                                                                                    "metadataDisplayed": false
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "Container",
+                                                    "paddingStart": "@singleVolumePanelGroupPanelIngressButtonPaddingStart",
+                                                    "paddingTop": "@singleVolumePanelGroupPanelIngressButtonPaddingTop",
+                                                    "position": "absolute",
+                                                    "description": "when current device is playing in a cluster, enable the ingress button for group volume panel.",
+                                                    "display": "${showGroupPanelIngressButton ? 'normal' : 'none'}",
+                                                    "items": [
+                                                        {
+                                                            "type": "TouchWrapper",
+                                                            "accessibilityLabel": "${strings.group_volume_button}",
+                                                            "onPress": [
+                                                                {
+                                                                    "type": "Parallel",
+                                                                    "sequencer": "MetadataSequencer",
+                                                                    "commands": [
+                                                                        {
+                                                                               "type": "Navigation:LocalRender",
+                                                                               "packageUri": "orpheus://com.amazon.arol.lr?package=package://amzn1.ask.skill.c22b56dd-a1a5-4a46-b0db-d97adaa4ba80_live/GroupVolume/presentations/groupVolume.tpl&panelToOpen=\"groupVolumePanel\"&sanitizedTaskSessionId=\"\"&ingress=\"systemui\"",
+                                                                               "event": null,
+                                                                               "token": ""
+                                                                        },
+                                                                        {
+                                                                            "type": "sendMetricEvent",
+                                                                            "name": "SYS_UI_GVC_BUTTON_CLICK",
+                                                                            "metadata": "${panelToOpen}"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ],
+                                                            "items": [
+                                                                {
+                                                                    "type": "Frame",
+                                                                    "height": "@singleVolumePanelGroupPanelIngressButtonFrameSize",
+                                                                    "width": "@singleVolumePanelGroupPanelIngressButtonFrameSize",
+                                                                    "borderRadius": "@singleVolumePanelGroupPanelIngressButtonFrameSize",
+                                                                    "backgroundColor": "@groupVolumePanelIngressButtonColour",
+                                                                    "items": [
+                                                                        {
+                                                                            "type": "Container",
+                                                                            "paddingStart": "@singleVolumePanelGroupPanelIngressButtonIconPadding",
+                                                                            "paddingTop": "@singleVolumePanelGroupPanelIngressButtonIconPadding",
+                                                                            "items": [
+                                                                                {
+                                                                                    "type": "VectorGraphic",
+                                                                                    "source": "groupVolumeIcon",
+                                                                                    "width": "@singleVolumePanelGroupPanelIngressButtonIconSize",
+                                                                                    "height": "@singleVolumePanelGroupPanelIngressButtonIconSize",
+                                                                                    "scale": "best-fill"
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

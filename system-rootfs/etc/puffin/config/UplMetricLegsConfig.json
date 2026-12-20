@@ -1,0 +1,392 @@
+{
+    "MetaData": [ 
+        {
+            "DataName": "InteractionLabel",
+            "DataType": "STRING"
+        },
+        {
+            "DataName": "DomainName",
+            "DataType": "STRING"
+        },
+        {
+            "DataName": "isLR",
+            "DataType": "STRING"
+        }
+    ],
+    "MetricLegs": {
+        "VisualMetricLegs": {
+            "MandatoryMetricLegs": [
+                {
+                    "MetricName": "UserPerceivedLatency.Visual",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "END_OF_UTTERANCE"
+                        },
+                        {
+                            "MetricEventName": "INTERACTION_START"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "RENDER_COMPLETE"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "PARSE_COMPLETE"
+                        },
+                        {
+                            "MetricEventName": "RENDER_START"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "RENDER_COMPLETE"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing.RenderStartToRenderComplete",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "RENDER_START"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "RENDER_COMPLETE"
+                        }
+                    ]
+                }
+            ],
+            "OptionalMetricLegs": [
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DevicePreProcessing",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "AUDIO_BUFFER_DELAY_START"
+                        },
+                        {
+                            "MetricEventName": "INTERACTION_START"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "AUDIO_BUFFER_DELAY_END"
+                        },
+                        {
+                            "MetricEventName": "EVENT_REQUEST"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DevicePreProcessing.AudioBufferDelay",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "AUDIO_BUFFER_DELAY_START"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "AUDIO_BUFFER_DELAY_END"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.ServerProcessing",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "EVENT_REQUEST"
+                        },
+                        {
+                            "MetricEventName": "END_OF_UTTERANCE_ADJUSTED"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "PARSE_COMPLETE"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.ServerProcessing.AudioToVisualParseComplete",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "TTS_STARTED"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "PARSE_COMPLETE"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.ServerProcessing.UtteranceEndToStopCapture",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "END_OF_UTTERANCE_ADJUSTED"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "STOP_CAPTURE"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.ServerProcessing.StopCaptureToParseComplete",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "STOP_CAPTURE"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "PARSE_COMPLETE"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing.ParseCompleteToRenderStart",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "PARSE_COMPLETE"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "RENDER_START"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing.ParseCompleteToAppLaunch",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "PARSE_COMPLETE"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "APP_LAUNCH"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing.AppLaunchToDispatch",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "APP_LAUNCH"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "DISPATCH"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing.DispatchToCAReady",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "DISPATCH"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "CA_READY"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing.CAReadyToRenderStart",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "CA_READY"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "RENDER_START"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing.RenderStartToAppForeground",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "RENDER_START"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "LEGACY_FOREGROUND"
+                        },
+                        {
+                            "MetricEventName": "APP_FOREGROUND"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing.AppForegroundToContentReady",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "LEGACY_FOREGROUND"
+                        },
+                        {
+                            "MetricEventName": "APP_FOREGROUND"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "LEGACY_CONTENT_READY"
+                        },
+                        {
+                            "MetricEventName": "CONTENT_READY"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing.AppForegroundToResourceRequested",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "LEGACY_FOREGROUND"
+                        },
+                        {
+                            "MetricEventName": "APP_FOREGROUND"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "RESOURCE_REQ"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing.ResourceRequestedToResourceReqComplete",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "RESOURCE_REQ"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "RESOURCE_REQ_COMPLETE"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing.ResourceReqCompleteToContentReady",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "RESOURCE_REQ_COMPLETE"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "LEGACY_CONTENT_READY"
+                        },
+                        {
+                            "MetricEventName": "CONTENT_READY"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing.ContentReadyToWindowReady",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "LEGACY_CONTENT_READY"
+                        },
+                        {
+                            "MetricEventName": "CONTENT_READY"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "LEGACY_WINDOW_READY"
+                        },
+                        {
+                            "MetricEventName": "WINDOW_READY"
+                        }
+                    ]
+                },
+                {
+                    "MetricName": "UserPerceivedLatency.Visual.DeviceProcessing.WindowReadyToRenderComplete",
+                    "Startpoints": [
+                        {
+                            "MetricEventName": "LEGACY_WINDOW_READY"
+                        },
+                        {
+                            "MetricEventName": "WINDOW_READY"
+                        }
+                    ],
+                    "Endpoints":
+                    [
+                        {
+                            "MetricEventName": "RENDER_COMPLETE"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "AdditionalRequiredMetricEvents": [
+        {
+            "MetricEventName": "AUDIO_BUFFER_DELAY"
+        },
+        {
+            "MetricEventName": "START_OF_UTTERANCE"
+        },
+        {
+            "MetricEventName": "WW_DURATION"
+        },
+        {
+            "MetricEventName": "END_OF_SPEECH_OFFSET"
+        },
+        {
+            "MetricEventName": "DIRECTIVE_DISPATCHED_HANDLE"   
+        },
+        {
+            "MetricEventName": "DIRECTIVE_DISPATCHED_IMMEDIATE"
+        },
+        {
+            "MetricEventName": "HANDLE_DIRECTIVE_SENT"
+        },
+        {
+            "MetricEventName": "RENDER_DOCUMENT_TIME_TAKEN"
+        },
+        {
+            "MetricEventName": "RENDER_DOCUMENT_START"
+        },
+        {
+            "MetricEventName": "RENDER_DOCUMENT_TIME_TAKEN_AUDIOPLAYER"
+        },
+        {
+            "MetricEventName": "RENDER_DOCUMENT_START_AUDIOPLAYER"
+        }
+    ]
+}

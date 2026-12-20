@@ -1,0 +1,9 @@
+{
+    "timedOut" : false,
+    "ToBeLocalizedStrings" : {
+        "networkError": "Network Error",
+        "timeout": "Setup Timeout",
+        "restart": "Restart"
+    }
+
+}

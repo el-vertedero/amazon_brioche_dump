@@ -1,0 +1,72 @@
+{
+    "applicationId" : "com.amazon.smarthomemapviewapp.main",
+    "eca-version" : "0.1",
+    "externalCapabilityConfigurations" : [
+        {
+            "hostName" : "com.amazon.smarthomemapviewapp",
+            "agentName" : "com.amazon.smarthomemapviewapp.eca-task",
+            "alexaNamespace" : "Alexa.Mobile.Push",
+            "launchUri" : "orpheus://com.amazon.smarthomemapviewapp.eca-task",
+            "launchFlags" : "MANIFEST",
+            "directiveHandlerConfiguration" : [
+                {
+                    "directiveRoutingRule" : {
+                        "endpointId" : null,
+                        "instance" : null,
+                        "namespace" : "Alexa.Mobile.Push",
+                        "name" : "*"
+                    },
+                    "blockingPolicy" : {
+                        "mediums" : "AUDIO_AND_VISUAL",
+                        "isBlocking" : true
+                    }
+                }
+            ],
+            "capabilityConfigurations" : [
+                {
+                    "interface": "Alexa.Mobile.Push",
+                    "type": "AlexaInterface",
+                    "version": "1.0",
+                    "configurations": null
+                }
+            ]
+        },
+        {
+            "hostName" : "com.amazon.smarthomemapviewapp",
+            "agentName" : "com.amazon.smarthomemapviewapp.eca-task",
+            "alexaNamespace" : "Alexa.Camera.LiveViewController",
+            "launchUri" : "orpheus://com.amazon.smarthomemapviewapp.eca-task",
+            "launchFlags" : "MANIFEST",
+            "directiveHandlerConfiguration" : [
+                {
+                    "directiveRoutingRule" : {
+                        "endpointId" : null,
+                        "instance" : null,
+                        "namespace" : "Alexa.Camera.LiveViewController",
+                        "name" : "*"
+                    },
+                    "blockingPolicy" : {
+                        "mediums" : "NONE",
+                        "isBlocking" : false
+                    }
+                }
+            ],
+            "capabilityConfigurations" : [
+                {
+                    "interface": "Alexa.Camera.LiveViewController",
+                    "type": "AlexaInterface",
+                    "version": "2.2",
+                    "configurations": {
+                       "supportedTalkModes": ["PRESS_AND_HOLD", "PRESS"],
+                       "supportedDisplayModes": ["FULL_SCREEN"],
+                       "supportedFeatures": [
+                            {
+                                "name": "AUTO_LIVE_VIEW"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

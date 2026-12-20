@@ -1,0 +1,132 @@
+{
+  "type": "APL",
+  "version": "2023.3",
+  "theme": "dark",
+  "export": [
+    {
+      "name": "SettingsConfirmedScreen",
+      "description": "A Confirmed Screen will be displayed"
+    }
+  ],
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "source": "file:///usr/share/setup/assets/packages/alexa-layouts.json",
+      "version": "1.4.0"
+    }
+  ],
+  "resources": [
+    {
+      "description": "Dimensions for Confirmed Screen for hubLandscapeXSmall",
+      "dimensions": {
+        "confirmedScreen-iconHeight": "66dp",
+        "confirmedScreen-iconWidth": "66dp",
+        "confirmedScreen-TopPadding": "27dp"
+      }
+    },
+    {
+      "description": "Strings for Confirmed Screen for hubLandscapeXSmall",
+      "strings": {
+        "confirmedScreen-justifyContent": "start"
+      }
+    }
+  ],
+  "styles": {},
+  "graphics": {
+    "ConfirmedIcon": {
+      "type": "AVG",
+      "version": "1.0",
+      "width": 24,
+      "height": 24,
+      "parameters": [
+        "backgroundColor"
+      ],
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M12 1C5.92 1 1 5.92 1 12 1 18.08 5.92 23 12 23 18.08 23 23 18.08 23 12 23 5.92 18.08 1 12 1z m5.7 8.7l-7 7C10.31 17.08 9.69 17.08 9.3 16.7l-3-3C5.99 13.47 5.84 13.07 5.92 12.69 6.01 12.3 6.3 12.01 6.69 11.92 7.07 11.84 7.47 11.99 7.7 12.3l2.3 2.29 6.3-6.3C16.55 8.01 16.93 7.89 17.3 7.98 17.66 8.07 17.94 8.35 18.03 8.72 18.11 9.08 17.99 9.47 17.7 9.71z",
+          "fill": "${backgroundColor}"
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "SettingsConfirmedScreen": {
+      "parameters": [
+        {
+          "name": "confirmationMessage",
+          "description": "Message that needs to shown when loading screen is displayed",
+          "type": "string",
+          "default": "Loading"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "default": "confirmedScreen"
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "default": "normal"
+        },
+        {
+          "name": "iconScale",
+          "description": "Scale setting for the icon. Options are none, fill, best-fit, best-fill. Default to best-fit",
+          "type": "string",
+          "default": "best-fit"
+        },
+        {
+          "name": "iconAlignment",
+          "description": "Alignment setting for the Confirmed Icon. Options are bottom, bottom-left, bottom-right, center, left, right, top, top-left, top-right. Default to top",
+          "type": "string",
+          "default": "top"
+        },
+        {
+          "name": "iconParameters",
+          "description": "Image Parameters",
+          "type": "any",
+          "default": {
+            "backgroundColor": "#00CC62"
+          }
+        },
+        {
+          "name": "textStyle",
+          "description": "Style of the Confirmation Message",
+          "type": "string",
+          "default": "textStyleDisplay6"
+        }
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "shrink": 1,
+          "grow": 1,
+          "id": "${id}",
+          "display": "${display}",
+          "justifyContent": "@confirmedScreen-justifyContent",
+          "alignItems": "center",
+          "items": [
+            {
+              "type": "SettingsBackground"
+            },
+            {
+              "type": "VectorGraphic",
+              "scale": "${iconScale}",
+              "width": "@confirmedScreen-iconWidth",
+              "height": "@confirmedScreen-iconHeight",
+              "source": "ConfirmedIcon",
+              "align": "${iconAlignment}",
+              "parameters": "${iconParameters}"
+            },
+            {
+              "type": "SettingsText",
+              "text": "${confirmationMessage}",
+              "style": "${textStyle}",
+              "paddingTop": "@confirmedScreen-TopPadding"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

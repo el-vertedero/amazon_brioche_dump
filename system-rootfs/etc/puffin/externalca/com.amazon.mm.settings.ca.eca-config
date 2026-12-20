@@ -1,0 +1,343 @@
+{
+    "applicationId" : "com.amazon.mm.settings",
+    "externalCapabilityConfigurations" : [
+        {
+            "hostName" : "settings",
+            "agentName" : "settings",
+            "alexaNamespace" : "Alexa.Identity.Enrollment",
+            "launchUri" : "orpheus://com.amazon.mm.settings.ca",
+            "directiveHandlerConfiguration" : [],
+            "capabilityConfigurations" : [
+                {
+                    "type": "AlexaInterface",
+                    "interface": "Alexa.Identity.Enrollment",
+                    "version": "2.1",
+                    "configurations": {
+                        "activities": [
+                            "AUTH_CHALLENGE"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "hostName" : "settings",
+            "agentName" : "settings",
+            "alexaNamespace" : "Alexa.ChildDirected",
+            "launchUri" : "orpheus://com.amazon.mm.settings.ca",
+            "directiveHandlerConfiguration" : [
+                {
+                    "directiveRoutingRule" : {
+                        "endpointId" : null,
+                        "instance" : null,
+                        "namespace" : "Alexa.ChildDirected",
+                        "name" : "*"
+                    },
+                    "blockingPolicy" : {
+                        "mediums" : "VISUAL",
+                        "isBlocking" : false
+                    }
+                }
+            ],
+            "capabilityConfigurations" : [
+                {
+                    "interface": "Alexa.ChildDirected",
+                    "type": "AlexaInterface",
+                    "version": "0.1"
+                }
+            ]
+        },
+        {
+            "hostName" : "settings",
+            "agentName" : "settings",
+            "alexaNamespace" : "Alexa.AccountManager",
+            "launchUri" : "orpheus://com.amazon.mm.settings.ca",
+            "directiveHandlerConfiguration" : [
+                {
+                    "directiveRoutingRule" : {
+                        "endpointId" : null,
+                        "instance" : null,
+                        "namespace" : "Alexa.AccountManager",
+                        "name" : "*"
+                    },
+                    "blockingPolicy" : {
+                        "mediums" : "VISUAL",
+                        "isBlocking" : false
+                    }
+                }
+            ],
+            "capabilityConfigurations" : [
+                {
+                    "interface": "Alexa.AccountManager",
+                    "type": "AlexaInterface",
+                    "version": "0.1"
+                }
+            ]
+        },
+        {
+            "hostName" : "settings",
+            "agentName" : "settings",
+            "alexaNamespace" : "Alexa.Accessibility.TapToAlexa",
+            "launchUri" : "orpheus://com.amazon.mm.settings.ca",
+            "directiveHandlerConfiguration" : [
+                {
+                    "directiveRoutingRule" : {
+                        "endpointId" : null,
+                        "instance" : null,
+                        "namespace" : "Alexa.Accessibility.TapToAlexa",
+                        "name" : "*"
+                    },
+                    "blockingPolicy" : {
+                        "mediums" : "VISUAL",
+                        "isBlocking" : false
+                    }
+                }
+            ],
+            "capabilityConfigurations" : [
+                {
+                    "interface": "Alexa.Accessibility.TapToAlexa",
+                    "type": "AlexaInterface",
+                    "version": "1.0"
+                }
+            ]
+        },
+        {
+            "hostName" : "settings",
+            "agentName" : "settings",
+            "alexaNamespace" : "Accessibility.ScreenReader",
+            "launchUri" : "orpheus://com.amazon.mm.settings.ca",
+            "directiveHandlerConfiguration" : [
+                {
+                    "directiveRoutingRule" : {
+                        "endpointId" : null,
+                        "instance" : null,
+                        "namespace" : "Accessibility.ScreenReader",
+                        "name" : "*"
+                    },
+                    "blockingPolicy" : {
+                        "mediums" : "VISUAL",
+                        "isBlocking" : false
+                    }
+                }
+            ],
+            "capabilityConfigurations" : [
+                {
+                    "interface": "Accessibility.ScreenReader",
+                    "type": "AlexaInterface",
+                    "version": "1.0"
+                }
+            ]
+        },
+        {
+            "hostName" : "settings",
+            "agentName" : "settings",
+            "alexaNamespace" : "Accessibility.Display.Magnifier",
+            "launchUri" : "orpheus://com.amazon.mm.settings.ca",
+            "directiveHandlerConfiguration" : [
+                {
+                    "directiveRoutingRule" : {
+                        "endpointId" : null,
+                        "instance" : null,
+                        "namespace" : "Accessibility.Display.Magnifier",
+                        "name" : "*"
+                    },
+                    "blockingPolicy" : {
+                        "mediums" : "VISUAL",
+                        "isBlocking" : false
+                    }
+                }
+            ],
+            "capabilityConfigurations" : [
+                {
+                    "interface": "Accessibility.Display.Magnifier",
+                    "type": "AlexaInterface",
+                    "version": "1.0"
+                }
+            ]
+        },
+        {
+            "hostName" : "settings",
+            "agentName" : "settings",
+            "alexaNamespace" : "Accessibility.Display.ColorInversion",
+            "launchUri" : "orpheus://com.amazon.mm.settings.ca",
+            "directiveHandlerConfiguration" : [
+                {
+                    "directiveRoutingRule" : {
+                        "endpointId" : null,
+                        "instance" : null,
+                        "namespace" : "Accessibility.Display.ColorInversion",
+                        "name" : "*"
+                    },
+                    "blockingPolicy" : {
+                        "mediums" : "VISUAL",
+                        "isBlocking" : false
+                    }
+                }
+            ],
+            "capabilityConfigurations" : [
+                {
+                    "interface": "Accessibility.Display.ColorInversion",
+                    "type": "AlexaInterface",
+                    "version": "1.0"
+                }
+            ]
+        },
+        {
+            "hostName" : "settings",
+            "agentName" : "settings",
+            "alexaNamespace" : "Accessibility.Captions.ClosedCaptions",
+            "launchUri" : "orpheus://com.amazon.mm.settings.ca",
+            "directiveHandlerConfiguration" : [
+                {
+                    "directiveRoutingRule" : {
+                        "endpointId" : null,
+                        "instance" : null,
+                        "namespace" : "Accessibility.Captions.ClosedCaptions",
+                        "name" : "*"
+                    },
+                    "blockingPolicy" : {
+                        "mediums" : "VISUAL",
+                        "isBlocking" : false
+                    }
+                }
+            ],
+            "capabilityConfigurations" : [
+                {
+                    "interface": "Accessibility.Captions.ClosedCaptions",
+                    "type": "AlexaInterface",
+                    "version": "1.0"
+                }
+            ]
+        },
+        {
+            "hostName" : "settings",
+            "agentName" : "settings",
+            "alexaNamespace" : "Accessibility.Captions.AlexaCaptions",
+            "launchUri" : "orpheus://com.amazon.mm.settings.ca",
+            "directiveHandlerConfiguration" : [
+                {
+                    "directiveRoutingRule" : {
+                        "endpointId" : null,
+                        "instance" : null,
+                        "namespace" : "Accessibility.Captions.AlexaCaptions",
+                        "name" : "*"
+                    },
+                    "blockingPolicy" : {
+                        "mediums" : "VISUAL",
+                        "isBlocking" : false
+                    }
+                }
+            ],
+            "capabilityConfigurations" : [
+                {
+                    "interface": "Accessibility.Captions.AlexaCaptions",
+                    "type": "AlexaInterface",
+                    "version": "1.0"
+                }
+            ]
+        },
+        {
+            "hostName" : "settings",
+            "agentName" : "settings",
+            "alexaNamespace" : "Alexa.ScreenController",
+            "launchUri" : "orpheus://com.amazon.mm.settings.ca",
+            "directiveHandlerConfiguration" : [
+                {
+                    "directiveRoutingRule" : {
+                        "endpointId" : null,
+                        "instance" : null,
+                        "namespace" : "Alexa.ScreenController",
+                        "name" : "*"
+                    },
+                    "blockingPolicy" : {
+                        "mediums" : "VISUAL",
+                        "isBlocking" : false
+                    }
+                }
+            ],
+            "capabilityConfigurations" : [
+                {
+                    "interface": "Alexa.ScreenController",
+                    "type": "AlexaInterface",
+                    "version": "1.0"
+                }
+            ]
+        },
+        {
+            "hostName" : "settings",
+            "agentName" : "settings",
+            "alexaNamespace" : "Alexa.Skill.Connections",
+            "launchUri" : "orpheus://com.amazon.mm.settings.ca",
+            "directiveHandlerConfiguration" : [],
+            "capabilityConfigurations" : [
+                {
+                    "interface": "Alexa.Skill.Connections",
+                    "type": "AlexaInterface",
+                    "version": "1.0"
+                }
+            ]
+        }
+    ],
+    "settings" : [
+        {
+            "namespace" : "Alexa.Accessibility.TapToAlexa",
+            "name" : "enablement",
+            "eventChangedName" : "EnablementChanged",
+            "eventReportName" : "EnablementReport",
+            "default" : "DISABLED"
+        },
+        {
+            "namespace" : "Accessibility.ScreenReader",
+            "name" : "enablement",
+            "eventChangedName" : "EnablementChanged",
+            "eventReportName" : "EnablementReport",
+            "default" : "DISABLED"
+        },
+        {
+            "namespace" : "Accessibility.Display.Magnifier",
+            "name" : "enablement",
+            "eventChangedName" : "EnablementChanged",
+            "eventReportName" : "EnablementReport",
+            "default" : "DISABLED"
+        },
+        {
+            "namespace" : "Accessibility.Display.ColorInversion",
+            "name" : "enablement",
+            "eventChangedName" : "EnablementChanged",
+            "eventReportName" : "EnablementReport",
+            "default" : "DISABLED"
+        },
+        {
+            "namespace" : "Accessibility.Captions.ClosedCaptions",
+            "name" : "enablement",
+            "eventChangedName" : "EnablementChanged",
+            "eventReportName" : "EnablementReport",
+            "default" : "DISABLED"
+        },
+        {
+            "namespace" : "Accessibility.Captions.AlexaCaptions",
+            "name" : "enablement",
+            "eventChangedName" : "EnablementChanged",
+            "eventReportName" : "EnablementReport",
+            "default" : "DISABLED"
+        },
+        {
+            "namespace" : "Alexa.AccountManager",
+            "name" : "deviceOpMode",
+            "eventChangedName" : "DeviceOpModeChanged",
+            "eventReportName" : "DeviceOpModeReport"
+        },
+        {
+            "namespace" : "Alexa.AccountManager",
+            "name" : "activeAccount",
+            "eventChangedName" : "ActiveAccountChanged",
+            "eventReportName" : "ActiveAccountReport"
+        },
+        {
+            "namespace" : "Alexa.ChildDirected",
+            "name" : "lockMode",
+            "eventChangedName" : "LockModeChanged",
+            "eventReportName" : "LockModeReport"
+        }
+    ]
+}

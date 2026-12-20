@@ -1,0 +1,285 @@
+{
+  "type": "APL",
+  "version": "2022.2",
+  "theme": "dark",
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "source": "file:///usr/share/setup/assets/packages/alexa-layouts.json",
+      "version": "1.2.0"
+    }
+  ],
+  "environment": {
+    "layoutDirection": "${environment.lang == 'ar-SA' ? 'RTL' : 'LTR'}"
+  },
+  "extensions": [
+    {
+      "name": "Settings",
+      "uri": "aplext:settings:10"
+    },
+    {
+      "name": "MetricsRecorder",     
+      "uri": "aplext:metricsRecorder:10"
+    }
+  ],
+  "settings": {
+    "Settings": {
+      "loadSettings": [
+        "cameraShutter"
+      ],
+      "settingsListName": "Settings"
+    }
+  },
+  "onMount": [
+    {
+      "type": "MetricsRecorder:RecordCounterMetrics",
+      "metricName": "CAMERASHUTTER_LAUNCH_COUNT",
+      "metricSourceName": "PANEL_COUNTER"
+    }
+],
+"resources": [
+  {
+    "description": "Dimensions for Camera Banner",
+    "dimensions": {
+      "parentContainerWidth": "960dp",
+      "parentContainerHeight": "168dp",
+      "bannerWidth": "912dp",
+      "bannerHeight": "120dp",
+      "bannerLeftMargin": "24dp",
+      "bannerTopMargin": "24dp",
+      "bannerRadius": "16dp",
+      "bannerPadding": "24dp",
+      "childContainerWidth": "864dp",
+      "childContainerHeight": "72dp",
+      "iconSize": "24dp",
+      "iconWidth": "72dp",
+      "iconHeight": "72dp",
+      "iconLeftMargin": "3dp",
+      "textContainerWidth": "746dp",
+      "textContainerHeight": "48dp",
+      "opacity": "0.5",
+      "fontSize": "38dp",
+      "textLeftMargin": "35dp"
+    },
+    "color": {
+      "textColor": "#1E2222",
+      "iconFillColor": "#000000",
+      "bannerBackgroundColor": "#F0F1EF",
+      "darkThemeTextColor": "#FAFAFA",
+      "darkThemeIconFillColor": "#FAFAFA",
+      "darkThemeBannerBackgroundColor": "#1E2222",
+      "bannerShadow": "0px 16px 32px rgba(0, 0, 0, 0.5)"
+    },
+    "string": {
+      "textFontFamily": "amazon-ember",
+      "textFontWeight": "500"
+    }
+  }
+],
+  "graphics": {
+    "icCamera": {
+      "type": "AVG",
+      "width": "@iconSize",
+      "height": "@iconSize",
+      "version": "1.2",
+      "parameters": [
+        {
+          "name": "RAEnabled",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "items": [
+        {
+          "type": "path",
+          "fill": "${RAEnabled ? @darkThemeIconFillColor : @iconFillColor}",
+          "pathData": "M21,7h-1c-0.63,0-1.222-0.296-1.6-0.8L18.25,6h-0.007l-1.828-2.414C16.039,3.211,15.53,3,15,3H9 C8.47,3,7.961,3.211,7.586,3.586L5.757,6H5.75L5.6,6.2C5.222,6.704,4.63,7,4,7H3C1.895,7,1,7.895,1,9v10c0,1.105,0.895,2,2,2h18 c1.105,0,2-0.895,2-2V9C23,7.895,22.105,7,21,7z M12,18c-2.761,0-5-2.239-5-5s2.239-5,5-5s5,2.239,5,5S14.761,18,12,18z"
+        },
+        {
+          "type": "group",
+          "items": [
+            {
+              "type": "path",
+              "fill": "${RAEnabled ? @darkThemeIconFillColor : @iconFillColor}",
+              "pathData": "M 12 9 C 14.2091389993 9 16 10.7908610007 16 13 C 16 15.2091389993 14.2091389993 17 12 17 C 9.79086100068 17 8 15.2091389993 8 13 C 8 10.7908610007 9.79086100068 9 12 9 Z"
+            }
+          ],
+          "opacity": "@opacity"
+        }
+      ]
+    },
+    "icCameraOff": {
+      "type": "AVG",
+      "width": "@iconSize",
+      "height": "@iconSize",
+      "version": "1.2",
+      "parameters": [
+        {
+          "name": "RAEnabled",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "items": [
+        {
+          "type": "group",
+          "items": [
+            {
+              "type": "path",
+              "fill": "${RAEnabled ? @darkThemeIconFillColor : @iconFillColor}",
+              "pathData": "M15.58,11.248C15.841,11.779,16,12.369,16,13c0,2.209-1.791,4-4,4c-0.631,0-1.221-0.159-1.752-0.42 L15.58,11.248z M12.156,9.016C12.103,9.014,12.053,9,12,9c-2.209,0-4,1.791-4,4c0,0.053,0.014,0.103,0.016,0.156L12.156,9.016z"
+            }
+          ],
+          "opacity": "@opacity"
+        },
+        {
+          "type": "path",
+          "fill": "${RAEnabled ? @darkThemeIconFillColor : @iconFillColor}",
+          "pathData": "M3,22c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l18-18c0.391-0.391,1.023-0.391,1.414,0 s0.391,1.023,0,1.414l-18,18C3.512,21.902,3.256,22,3,22z M21,7h-1c-0.052,0-0.102-0.014-0.154-0.018l-3.532,3.532 C16.739,11.249,17,12.09,17,13c0,2.761-2.239,5-5,5c-0.91,0-1.751-0.261-2.486-0.686L5.828,21H21c1.105,0,2-0.895,2-2V9 C23,7.895,22.105,7,21,7z M1.586,19.586l5.531-5.531C7.043,13.715,7,13.363,7,13c0-2.761,2.239-5,5-5 c0.363,0,0.715,0.043,1.055,0.116l3.864-3.864l-0.505-0.667C16.039,3.211,15.53,3,15,3H9C8.47,3,7.961,3.211,7.586,3.586L5.757,6 H5.75L5.6,6.2C5.222,6.704,4.63,7,4,7H3C1.895,7,1,7.895,1,9v10c0,0.366,0.105,0.704,0.277,0.999 C1.363,19.851,1.462,19.71,1.586,19.586z"
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "iconBanner": {
+      "description": "Icon with text banner",
+      "parameters": [
+        {
+          "name": "avgSource",
+          "type": "string"
+        },
+        {
+          "name": "bannerText",
+          "type": "string"
+        },
+        {
+          "name": "RAEnabled",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "items": [
+            {
+              "wrap": "noWrap",
+              "grow": 1,
+              "type": "Container",
+              "item": {
+                "items": [
+                  {
+                    "type": "Container",
+                    "width": "@parentContainerWidth",
+                    "height": "@parentContainerHeight",
+                    "items": [
+                      {
+                        "type": "Frame",
+                        "height": "@bannerHeight",
+                        "width": "@bannerWidth",
+                        "left": "@bannerLeftMargin",
+                        "right": "@bannerLeftMargin",
+                        "top": "@bannerTopMargin",
+                        "padding": "@bannerPadding",
+                        "borderRadius": "@bannerRadius",
+                        "shadowColor": "@bannerShadow",
+                        "backgroundColor": "${RAEnabled ? @darkThemeBannerBackgroundColor : @bannerBackgroundColor}",
+                        "items": [
+                          {
+                            "type": "Container",
+                            "direction": "column",
+                            "width": "@childContainerWidth",
+                            "height": "@childContainerHeight",
+                            "items": [
+                              {
+                                "type": "Container",
+                                "direction": "row",
+                                "wrap": "noWrap",
+                                "alignItems": "center",
+                                "justifyContent": "start",
+                                "items": [
+                                  {
+                                    "type": "VectorGraphic",
+                                    "source": "${avgSource}",
+                                    "width": "@iconWidth",
+                                    "height": "@iconHeight",
+                                    "left": "@iconLeftMargin",
+                                    "right": "@iconLeftMargin",
+                                    "scale": "best-fit",
+                                    "RAEnabled": "${RAEnabled}"
+                                  },
+                                  {
+                                    "type": "Text",
+                                    "width": "@textContainerWidth",
+                                    "height": "@textContainerHeight",
+                                    "fontSize": "@fontSize",
+                                    "fontWeight": "@textFontWeight",
+                                    "fontFamily": "@textFontFamily",
+                                    "text": "${bannerText}",
+                                    "accessibilityLabel": "${bannerText}",
+                                    "role": "text",
+                                    "color": "${RAEnabled ? @darkThemeTextColor : @textColor}",
+                                    "left": "@textLeftMargin",
+                                    "right": "@textLeftMargin"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "type": "TouchWrapper",
+                "height": "100vw",
+                "onPress": [
+                  {
+                    "type": "Finish"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mainTemplate": {
+    "parameters": [
+      "strings"
+    ],
+    "bind": [
+      {
+        "name": "cameraShutterState",
+        "value": "${Settings.cameraShutter}"
+      },
+      {
+        "name": "isRAEnabled",
+        "value": "{environment.isDeviceEntitled}",
+        "type": "boolean"
+      }
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "items": [
+          {
+            "type": "iconBanner",
+            "display": "${cameraShutterState == 'enabled' ? 'normal' : 'none'}",
+            "avgSource": "icCamera",
+            "bannerText": "${strings.camera_on_text}",
+            "RAEnabled": "${isRAEnabled}"
+          },
+          {
+            "type": "iconBanner",
+            "display": "${cameraShutterState == 'disabled' ? 'normal' : 'none'}",
+            "avgSource": "icCameraOff",
+            "bannerText": "${strings.camera_off_text}",
+            "RAEnabled": "${isRAEnabled}"
+          }
+        ]
+      }
+    ]
+  }
+}

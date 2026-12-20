@@ -1,0 +1,68 @@
+{
+  "type": "APL",
+  "version": "1.8",
+  "settings": {},
+  "theme": "dark",
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "source": "file:///usr/share/setup/assets/packages/alexa-layouts.json",
+      "version": "1.5.0"
+    }
+  ],
+  "resources": [
+    {
+      "dimensions": {
+        "scrollBarWidth": "4dp",
+        "scrollBarHeight": "125dp"
+      }
+    }
+  ],
+  "onMount": [],
+  "commands": {},
+  "layouts": {
+    "ScrollBar": {
+      "parameters": [
+        {
+          "name": "scrollPosition",
+          "default": 0
+        },
+        {
+          "name": "combinedHeight",
+          "description": "Summation of heights of all child components",
+          "type": "number"
+        },
+        {
+          "name": "listHeight",
+          "description": "Viewport height of scrollable list",
+          "type": "number"
+        }
+      ],
+      "item": {
+        "type": "Container",
+        "height": "100%",
+        "width": "@scrollBarWidth",
+        "display": "${scrollPosition > 0 ? 'visible':'none'}",
+        "items": [
+          {
+            "type": "Frame",
+            "position": "absolute",
+            "width": "100%",
+            "height": "@scrollBarHeight",
+            "borderRadius": "${@scrollBarWidth/2}",
+            "backgroundColor": "grey",
+            "top": "${scrollPosition * listHeight * (listHeight - @scrollBarHeight)/(combinedHeight-listHeight)}"
+          }
+        ]
+      }
+    }
+  },
+  "export": {
+    "layouts": [
+      {
+        "name": "ScrollBar",
+        "description": "Generic scrollBar to show for scrollable lists."
+      }
+    ]
+  }
+}

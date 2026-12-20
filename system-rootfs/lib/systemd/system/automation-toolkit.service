@@ -1,0 +1,38 @@
+[Unit]
+Description=Start Automation Toolkit Service
+After=ucc.service weston@graphic.service
+Wants=ucc.service
+PartOf=ucc.service
+
+[Service]
+Type=exec
+DynamicUser=yes
+PrivateTmp=no
+SupplementaryGroups=input graphic devmode aipc
+ReadWritePaths=/var/lib/data/ace/aipc/
+# /run/devmode/automation-toolkit/ is created by tmpfiles.d (root:devmode 0770).
+# The server gets write access via ReadWritePaths.
+# /tmp/ is needed so the DynamicUser can stat() the legacy gate file.
+ReadWritePaths=/run/devmode/automation-toolkit/ /tmp/
+ExecStartPre=+/bin/sh -c 'touch /run/devmode/automation-toolkit/automation-toolkit.enable'
+ExecStart=/usr/bin/automationToolkitServer 8383
+ExecStop=+/bin/sh -c 'rm -f /run/devmode/automation-toolkit/automation-toolkit.enable; rm -f /tmp/automation-toolkit.enable'
+Restart=on-failure
+SmackProcessLabel=System
+
+# Fortifying the service
+# PrivateNetwork=true        # Exposed due to VTrace.
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_INET AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+ProtectKernelLogs=true 
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

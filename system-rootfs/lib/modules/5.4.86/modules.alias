@@ -1,0 +1,19 @@
+# Aliases extracted from modules themselves.
+alias sdio:c*v037Ad7902* wlan_mt7902_sdio
+alias of:N*T*Cgpio-privacyC* amzn_privacy
+alias of:N*T*Cgpio-privacy amzn_privacy
+alias of:N*T*Camazon,adf-snd-pcmC* adf_sound_card
+alias of:N*T*Camazon,adf-snd-pcm adf_sound_card
+alias net-pf-16-proto-16-family-nl80211 cfg80211
+alias of:N*T*Camzn,cpld46256C* amzn_cpld
+alias of:N*T*Camzn,cpld46256 amzn_cpld
+alias of:N*T*Camzn,cpld46095C* amzn_cpld
+alias of:N*T*Camzn,cpld46095 amzn_cpld
+alias of:N*T*Camzn,cpld45165C* amzn_cpld
+alias of:N*T*Camzn,cpld45165 amzn_cpld
+alias of:N*T*Camzn,cpld45575C* amzn_cpld
+alias of:N*T*Camzn,cpld45575 amzn_cpld
+alias i2c:cpld46256 amzn_cpld
+alias i2c:cpld46095 amzn_cpld
+alias i2c:cpld45165 amzn_cpld
+alias i2c:cpld45575 amzn_cpld

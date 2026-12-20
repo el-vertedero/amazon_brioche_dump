@@ -1,0 +1,233 @@
+{
+  "VideoDecoder": [{
+      "mime-type": "video/avc",
+      "name": "video.decoder.hw.h264",
+      "profile-level": [{
+        "profile-id": 8,
+        "level-id": 14
+      }, {
+        "profile-id": 2,
+        "level-id": 14
+      }, {
+        "profile-id": 4,
+        "level-id": 14
+      }],
+      "color-range": "LIMITED",
+      "color-primaries": [1],
+      "color-matrix": [1],
+      "color-transfer": [1],
+      "plugin": "v4l2mtkvpudec",
+      "feature": ["hardware-backed", "dynamic-resolution", "low-latency", "decrypt", "secure", "buffer-alloc-on-output"],
+      "resolution": [64, 64, 1920, 1080],
+      "video-max-framerate": 60,
+      "video-bitrate": [1, 160000],
+      "color-format": ["NV12", "9999"],
+      "video-secure-buffer-to-keep":4,
+      "video-min-buffers-v4l2":0,
+      "video-max-buffers-client":4,
+      "transform-uuid":4100,
+      "max-dpb":10,
+      "need-color-converter":true
+    },
+    {
+      "mime-type": "video/hevc",
+      "name": "video.decoder.hw.hevc",
+      "profile-level": [{
+        "profile-id": 101,
+        "level-id": 108
+      }, {
+        "profile-id": 102,
+        "level-id": 110
+      }],
+      "color-range": "LIMITED",
+      "color-primaries": [1],
+      "color-matrix": [1],
+      "color-transfer": [1],
+      "plugin": "v4l2mtkvpudec",
+      "feature": ["hardware-backed", "dynamic-resolution", "low-latency", "decrypt", "secure", "buffer-alloc-on-output"],
+      "resolution": [64, 64, 1920, 1080],
+      "video-max-framerate": 60,
+      "video-bitrate": [1, 160000],
+      "color-format": ["NV12", "9999"],
+      "video-secure-buffer-to-keep":4,
+      "video-min-buffers-v4l2":0,
+      "video-max-buffers-client":4,
+      "transform-uuid":4100,
+      "max-dpb":10,
+      "need-color-converter":true
+    },
+    {
+      "mime-type": "video/vp9",
+      "name": "video.decoder.hw.vp9",
+      "profile-level": [{
+        "profile-id": 301,
+        "level-id": 300
+      }, {
+        "profile-id": 303,
+        "level-id": 300
+      }],
+      "color-range": "LIMITED",
+      "color-primaries": [1],
+      "color-matrix": [1],
+      "color-transfer": [1],
+      "plugin": "v4l2mtkvpudec",
+      "feature": ["hardware-backed", "dynamic-resolution", "low-latency", "decrypt", "secure", "buffer-alloc-on-output"],
+      "resolution": [64, 64, 1920, 1080],
+      "video-max-framerate": 60,
+      "video-bitrate": [1, 40000],
+      "color-format": ["NV12", "9999"],
+      "video-secure-buffer-to-keep":4,
+      "video-min-buffers-v4l2":0,
+      "video-max-buffers-client":4,
+      "transform-uuid":4100,
+      "max-dpb":10,
+      "need-color-converter":true
+    },
+    {
+      "mime-type": "video/vp8",
+      "name": "video.decoder.hw.vp8",
+      "profile-level": [{
+        "profile-id": 600,
+        "level-id": 600
+      }],
+      "color-range": "LIMITED",
+      "color-primaries": [1],
+      "color-matrix": [1],
+      "color-transfer": [1],
+      "plugin": "v4l2mtkvpudec",
+      "feature": ["hardware-backed", "dynamic-resolution", "low-latency", "decrypt", "secure", "buffer-alloc-on-output"],
+      "resolution": [64, 64, 1920, 1080],
+      "video-max-framerate": 60,
+      "video-bitrate": [1, 60000],
+      "color-format": ["NV12", "9999"],
+      "video-secure-buffer-to-keep":4,
+      "video-min-buffers-v4l2":0,
+      "video-max-buffers-client":4,
+      "transform-uuid":4100,
+      "max-dpb":0,
+      "need-color-converter":true
+    },
+    {
+      "mime-type": "video/mpeg4",
+      "name": "video.decoder.hw.mpeg4",
+      "profile-level": [{
+        "profile-id": 416,
+        "level-id": 409
+      }, {
+        "profile-id": 401,
+        "level-id": 410
+      }],
+      "color-range": "LIMITED",
+      "color-primaries": [1],
+      "color-matrix": [1],
+      "color-transfer": [1],
+      "plugin": "v4l2mtkvpudec",
+      "feature": ["hardware-backed", "dynamic-resolution", "buffer-alloc-on-output"],
+      "resolution": [64, 64, 1920, 1080],
+      "video-max-framerate": 60,
+      "video-bitrate": [1, 60000],
+      "color-format": ["NV12", "9999"],
+      "video-secure-buffer-to-keep":4,
+      "video-min-buffers-v4l2":0,
+      "video-max-buffers-client":4,
+      "transform-uuid": 4100,
+      "max-dpb":0,
+      "need-color-converter":true
+    },
+    {
+      "mime-type": "video/mpeg2",
+      "name": "video.decoder.hw.mpeg2",
+      "profile-level": [{
+        "profile-id": 502,
+        "level-id": 504
+      }],
+      "color-range": "LIMITED",
+      "color-primaries": [1],
+      "color-matrix": [1],
+      "color-transfer": [1],
+      "plugin": "v4l2mtkvpudec",
+      "feature": ["hardware-backed", "dynamic-resolution", "buffer-alloc-on-output"],
+      "resolution": [64, 64, 1920, 1080],
+      "video-max-framerate": 60,
+      "video-bitrate": [1, 60000],
+      "color-format": ["NV12", "9999"],
+      "video-secure-buffer-to-keep":4,
+      "video-min-buffers-v4l2":0,
+      "video-max-buffers-client":4,
+      "transform-uuid": 4100,
+      "max-dpb":0,
+      "need-color-converter":true
+    },
+    {
+      "mime-type": "video/h263",
+      "name": "video.decoder.hw.h263",
+      "profile-level": [{
+        "profile-id": 201,
+        "level-id": 200
+      }],
+      "color-range": "LIMITED",
+      "color-primaries": [1],
+      "color-matrix": [1],
+      "color-transfer": [1],
+      "plugin": "v4l2mtkvpudec",
+      "feature": ["hardware-backed", "dynamic-resolution", "buffer-alloc-on-output"],
+      "resolution": [16, 16, 1920, 1080],
+      "video-max-framerate": 60,
+      "video-bitrate": [1, 60000],
+      "color-format": ["NV12", "9999"],
+      "video-secure-buffer-to-keep":4,
+      "video-min-buffers-v4l2":0,
+      "video-max-buffers-client":4,
+      "max-dpb":0,
+      "need-color-converter":true
+    }
+  ],
+  "AudioDecoder": [{
+      "mime-type": "audio/aac",
+      "name": "audio.decoder.sw.aac",
+      "plugin": "avdec_aac",
+      "feature": ["decrypt", "framed-input"],
+      "channel-count": [1, 8],
+      "sample-rate": [8000, 96000],
+      "sample-format": ["S16LE"]
+    },
+    {
+      "mime-type": "audio/opus",
+      "name": "audio.decoder.sw.opus",
+      "plugin": "avdec_opus",
+      "feature": ["framed-input"],
+      "channel-count": [1, 256],
+      "sample-rate": [1, 2147483647],
+      "sample-format": ["U8", "S16LE", "S32LE", "F32LE", "F64LE"]
+    },
+    {
+      "mime-type": "audio/mpeg",
+      "name": "audio.decoder.sw.mp3",
+      "plugin": "avdec_mp3",
+      "feature": ["framed-input"],
+      "channel-count": [1, 256],
+      "sample-rate": [1, 2147483647],
+      "sample-format": ["S16LE"]
+    },
+    {
+      "mime-type": "audio/vorbis",
+      "name": "audio.decoder.sw.vorbis",
+      "plugin": "vorbisdec",
+      "feature": ["framed-input"],
+      "channel-count": [1, 256],
+      "sample-rate": [1, 2147483647],
+      "sample-format": ["F32LE"]
+    }
+  ],
+  "VideoEncoder": [{
+      "mime-type": "video/avc",
+      "name": "video.encoder.hw.h264",
+      "plugin": "v4l2h264enc",
+      "feature": ["hardware-backed"],
+      "resolution": [64, 64, 1920, 1080],
+      "color-format": ["NV12", "YV12"],
+      "transform-uuid": 4107,
+      "need-color-converter":true
+    }
+  ]
+}

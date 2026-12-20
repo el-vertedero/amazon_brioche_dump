@@ -1,0 +1,32 @@
+[Unit]
+Description=Start BrightnessController
+After=kepler-light.service kvs_util.service datastore.service
+Wants=kepler-light.service kvs_util.service datastore.service service-registrar.service
+PartOf=service-registrar.service
+
+[Service]
+ExecStart=/usr/bin/BrightnessController
+Restart=always
+SmackProcessLabel=System
+PrivateDevices=true
+
+SupplementaryGroups=aipc kvstore
+User=system
+Group=system
+
+# Grant write permission to the power app directory for setting SmartBrightness
+RuntimeDirectory=mdpd
+RuntimeDirectoryMode=0770
+
+#Enable AIPC/IPCN Access
+DeviceAllow=/dev/binder rw
+BindPaths=-/dev/binder
+
+# Make AIPC and KVS visible
+ReadWritePaths=/var/lib/data/ace/aipc/ /var/lib/data/ace/kvstorage/ -/dev/binder/
+
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

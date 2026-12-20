@@ -1,0 +1,312 @@
+{
+    "hal-name": "Audio Primary Hal",
+    "sound-card": "MTK-Card",
+    "playback": {
+        "stream-id": "p0",
+        "amp-path": "/sys/bus/i2c/drivers/TAS5815m/9-0054/name",
+        "primary-amp-name": "tas5815m",
+        "secondary-amp-name": "aw85806",
+        "speaker": {
+            "pcm-name": "UNKNOWN",
+            "sample-rate": 48000,
+            "channels": 4,
+            "bits": 32,
+            "period-size-ms": 16,
+            "period-count": 2,
+            "ring-buf-count": 3,
+            "card-id": 0,
+            "device-id": 1
+        },
+        "echocanceller": {
+            "pcm-name": "UNKNOWN",
+            "sample-rate": 96000,
+            "channels": 2,
+            "bits": 32,
+            "period-size-ms": 16,
+            "period-count": 6,
+            "ring-buf-count": 9,
+            "card-id": 0,
+            "device-id": 5
+        },
+        "common-paths": {
+            "pre-open-settings": {
+                "I2S1_HD_Mux": "1",
+                "I2S1_Out_Mux": "1",
+                "HW_SRC_1_IN_CH1 DL12_CH3": "1",
+                "HW_SRC_1_IN_CH2 DL12_CH4": "1",
+                "HW_SRC_2_IN_CH1 DL12_CH1": "1",
+                "HW_SRC_2_IN_CH2 DL12_CH2": "1",
+                "HW_CM1_CH1 TDM_IN_CH1": "1",
+                "HW_CM1_CH2 TDM_IN_CH2": "1",
+                "HW_CM1_CH3 TDM_IN_CH3": "1",
+                "HW_CM1_CH4 TDM_IN_CH4": "1",
+                "HW_CM1_CH5 HW_SRC1_OUT_CH1": "1",
+                "HW_CM1_CH6 HW_SRC1_OUT_CH2": "1",
+                "HW_CM1_CH7 HW_SRC2_OUT_CH1": "1",
+                "HW_CM1_CH8 HW_SRC2_OUT_CH2": "1",
+                "HW_CM1_CH9 DL5_CH1": "1",
+                "HW_CM1_CH10 DL5_CH2": "1",
+                "HW_CM1_CH11 DL3_CH1": "1",
+                "I2S1_CH1 DL3_CH1": "1",
+                "I2S1_CH2 SRC_1_OUT_CH1": "1",
+                "DSP_DL3 PCM_OUT": "1",
+                "BE_DL3 PCM_OUT": "1",
+                "MT8169_XA_PLAYBACK_Enable": "1"
+            },
+            "post-open-settings": {},
+            "pre-start-settings": {},
+            "post-start-settings": {},
+            "pre-pause-settings": {},
+            "post-pause-settings": {},
+            "pre-resume-settings": {},
+            "post-resume-settings": {}
+        },
+        "ti-paths": {
+            "pre-open-settings": {
+                "Reset TAS5815M": "1",
+                "TAS5815m Master Playback Volume A": "110",
+                "TAS5815m Digital Ch1 Volume A": "207",
+                "TAS5815m Digital Ch2 Volume A": "207",
+                "TAS5815m Analog Volume A": "11"
+            },
+            "post-open-settings": {},
+            "pre-start-settings": {},
+            "post-start-settings": {},
+            "pre-pause-settings": {},
+            "post-pause-settings": {},
+            "pre-resume-settings": {},
+            "post-resume-settings": {}
+        },
+        "maxim-paths": {
+            "pre-open-settings": {
+                "aw_dev_0_analog": "10",
+                "aw_dev_0_volume": "0",
+                "aw_dev_0_digital_gain_left": "0",
+                "aw_dev_0_digital_gain_right": "0",
+                "aw_dev_left_0_volume": "0",
+                "aw_dev_right_0_volume": "0",
+                "I2S1_CH1 DL3_CH1": "1",
+                "I2S1_Out_Mux": "1",
+                "I2S1_HD_Mux": "1",
+                "MT8169_XA_PLAYBACK_Enable": "1"
+            },
+            "post-open-settings": {},
+            "pre-start-settings": {},
+            "post-start-settings": {},
+            "pre-pause-settings": {},
+            "post-pause-settings": {},
+            "pre-resume-settings": {},
+            "post-resume-settings": {}
+        },
+        "speaker-paths": {
+            "pre-open-settings": {},
+            "post-open-settings": {},
+            "pre-start-settings": {},
+            "post-start-settings": {},
+            "pre-pause-settings": {},
+            "post-pause-settings": {},
+            "pre-resume-settings": {},
+            "post-resume-settings": {}
+        },
+        "echocanceller-paths": {
+            "pre-open-settings": {},
+            "post-open-settings": {},
+            "pre-start-settings": {
+                "Hostless_DL5 Ctl Switch": "1"
+            },
+            "post-start-settings": {},
+            "pre-pause-settings": {},
+            "post-pause-settings": {
+                "Hostless_DL5 Ctl Switch": "0"
+            },
+            "pre-resume-settings": {
+                "Hostless_DL5 Ctl Switch": "1"
+            },
+            "post-resume-settings": {}
+        }
+    },
+    "capture": {
+        "stream-id": "c0",
+        "pcm-name": "DSP_ASR_STREAM",
+        "mic-path": "/sys/bus/i2c/drivers/tlv320adc5140/1-004c/name",
+        "read-delay-in-ms": 200,
+        "asr": {
+            "pcm-name": "DSP_ASR_STREAM",
+            "sample-rate": 16000,
+            "channels": 2,
+            "transform-channels": [1,2],
+            "bits": 16,
+            "period-size-ms": 16,
+            "period-count": 128,
+            "ring-buf-count": 192
+        },
+        "voip": {
+            "pcm-name": "DSP_VOIP_STREAM",
+            "sample-rate": 16000,
+            "channels": 1,
+            "bits": 16,
+            "period-size-ms": 16,
+            "period-count": 4,
+            "ring-buf-count": 6
+        },
+        "loopback": {
+            "pcm-name": "DSP_SWW_STREAM",
+            "sample-rate": 16000,
+            "channels": 1,
+            "bits": 16,
+            "period-size-ms": 16,
+            "period-count": 4,
+            "ring-buf-count": 6
+        },
+        "uspd": {
+            "pcm-name": "DSP_USBB_STREAM",
+            "sample-rate": 2000,
+            "channels": 8,
+            "bits": 32,
+            "period-size-ms": 16,
+            "period-count": 4,
+            "ring-buf-count": 6
+        },
+        "tap": {
+            "pcm-name": "DSP_TAP_STREAM",
+            "sample-rate": 16000,
+            "channels": 4,
+            "bits": 32,
+            "period-size-ms": 16,
+            "period-count": 4,
+            "ring-buf-count": 6
+        },
+        "sensors": {
+            "pcm-name": "DSP_MMSF_STREAM",
+            "sample-rate": 16000,
+            "channels": 16,
+            "bits": 32,
+            "period-size-ms": 16,
+            "period-count": 8,
+            "ring-buf-count": 12
+        },
+        "common-paths": {
+            "pre-open-settings": {
+                "VA_IN Mux": "UL5",
+                "VA_IN_IO Mux": "UL5_IO",
+                "UL5_IN_MUX": "0",
+                "TDM_In_Mux": "0",
+                "TDM_HD_Mux": "1",
+                "HW_CM1_CH1 TDM_IN_CH1": "1",
+                "HW_CM1_CH2 TDM_IN_CH2": "1",
+                "HW_CM1_CH3 TDM_IN_CH3": "1",
+                "HW_CM1_CH4 TDM_IN_CH4": "1",
+                "HW_CM1_CH9 DL5_CH1": "1",
+                "HW_CM1_CH10 DL5_CH2": "1",
+                "MT8169_GSRC1_PLAYBACK_Enable": "1",
+                "MT8169_GSRC1_CAPTURE_Enable": "1",
+                "MT8169_GSRC2_CAPTURE_Enable": "1",
+                "MT8169_XA_CAPTURE_Enable": "1"
+            },
+            "post-open-settings": {},
+            "pre-start-settings": {},
+            "post-start-settings": {},
+            "pre-pause-settings": {},
+            "post-pause-settings": {},
+            "pre-resume-settings": {},
+            "post-resume-settings": {}
+        },
+        "ti-paths": {
+            "pre-open-settings": {
+                "ADC Reset A": "1",
+                "Ch1 Slot Offset A": "0",
+                "Ch2 Slot Offset A": "1",
+                "Ch3 Slot Offset A": "2",
+                "Ch4 Slot Offset A": "3",
+                "Ch1 Gain A": "18",
+                "Ch2 Gain A": "18",
+                "Ch3 Gain A": "18",
+                "Ch4 Gain A": "18",
+                "Ch1 Digital Capture Vol A": "201",
+                "Ch2 Digital Capture Vol A": "201",
+                "Ch3 Digital Capture Vol A": "201",
+                "Ch4 Digital Capture Vol A": "201",
+                "Ch1 DRE Enable A": "0",
+                "Ch2 DRE Enable A": "0",
+                "Ch3 DRE Enable A": "0",
+                "Ch4 DRE Enable A": "0",
+                "MT8169_XA_CAPTURE_Enable": "1"
+            },
+            "post-open-settings": {},
+            "pre-start-settings": {},
+            "post-start-settings": {},
+            "pre-pause-settings": {},
+            "post-pause-settings": {},
+            "pre-resume-settings": {},
+            "post-resume-settings": {}
+        },
+        "ak-paths": {
+            "pre-open-settings": {
+                "ES7210_PGA1_setting": "4",
+                "ES7210_PGA2_setting": "4",
+                "ES7210_PGA3_setting": "4",
+                "ES7210_PGA4_setting": "4",
+                "ES7243_PGA1_setting": "2",
+                "ES7243_PGA2_setting": "2",
+                "ES7210_ADC1_DIRECT_GAIN": "191",
+                "ES7210_ADC2_DIRECT_GAIN": "191",
+                "ES7210_ADC3_DIRECT_GAIN": "191",
+                "ES7210_ADC4_DIRECT_GAIN": "191",
+                "ES7243_0_volume": "191"
+            },
+            "post-open-settings": {},
+            "pre-start-settings": {},
+            "post-start-settings": {},
+            "pre-pause-settings": {},
+            "post-pause-settings": {},
+            "pre-resume-settings": {},
+            "post-resume-settings": {}
+        }
+    },
+    "params-to-kcontrol": {
+        "SetSpeakerMode": {
+            "common-paths": {
+            }
+        },
+        "SetUltrasoundMode": {
+            "common-paths": {
+                "TAS5815m FR Ch1 Mute A": "1"
+            }
+        },
+        "DacMappings": {
+            "ti-paths": {
+                "TAS5815M": {
+                    "TAS5815m Master Playback Volume A": "",
+                    "TAS5815m Analog Volume A": ""
+                },
+                "TAS5802": {
+                    "TAS5815m Master Playback Volume A": "",
+                    "TAS5815m Analog Volume A": ""
+                }
+            },
+            "maxim-paths": {
+                "AW85806": {
+                    "aw_dev_0_volume": "",
+                    "aw_dev_0_analog": ""
+                },
+                "AW85805S": {
+                    "aw_dev_left_0_volume": "",
+                    "aw_dev_0_analog": ""
+                }
+            }
+        },
+        "DACReset": {
+            "maxim-paths": {
+                "Reset aw85806": ""
+            },
+            "ti-paths": {
+                "TAS5815m FR Reset A": ""
+            }
+        },
+        "Timestamp": {
+            "common-paths": {
+                "DL12 Timestamp": ""
+            }
+        }
+    }
+}

@@ -1,0 +1,19 @@
+#
+# Copyright (c) 2026 Amazon.com, Inc. or its affiliates.  All rights reserved.
+# PROPRIETARY/CONFIDENTIAL.  USE IS SUBJECT TO LICENSE TERMS.
+#
+
+[[module]]
+id = "/com.amazon.kepler.media_transform@IMediaFactory"
+includes-omnikit-components = [
+    ["/com.amazon.kepler.media_transform", "libKeplerMedia.so"],
+]
+uses-services = [
+    "com.amazon.kepler.media_resource_manager",
+    "com.amazon.media.mediatransform.*",
+    "com.amazon.mediabuffer.service",
+    "com.amazon.mediametrics.service"
+]
+uses-modules = [
+    "/com.amazon.kepler.media_resource_manager@IMediaResourceManager"
+]

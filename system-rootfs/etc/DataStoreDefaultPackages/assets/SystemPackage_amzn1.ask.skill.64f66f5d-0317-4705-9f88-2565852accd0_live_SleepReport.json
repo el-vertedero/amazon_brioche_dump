@@ -1,0 +1,2937 @@
+{
+  "uri": "package://amzn1.ask.skill.64f66f5d-0317-4705-9f88-2565852accd0_live/SleepReport",
+  "manifest": {
+    "type": "APL_PACKAGE",
+    "id": "SleepReport",
+    "version": "3.1.0",
+    "extensions": {
+      "granted": [
+        {
+          "uri": "alexaext:datastore:10"
+        }
+      ],
+      "autoInitialized": []
+    },
+    "presentationDefinitions": [
+      {
+        "url": "presentations/default.tpl",
+        "widgetId": "SleepReport"
+      }
+    ],
+    "publishingInformation": null
+  },
+  "resources": [
+    {
+      "type": "INLINE",
+      "path": "presentations/default.tpl",
+      "content": {
+        "type": "APL_PRESENTATION",
+        "documentUrl": "documents/document.json"
+      }
+    },
+    {
+      "type": "INLINE",
+      "path": "documents/document.json",
+      "content": {
+        "type": "APL",
+        "version": "2024.3",
+        "theme": "dark",
+        "extensions": [
+          {
+            "name": "DataStore",
+            "uri": "alexaext:datastore:10"
+          }
+        ],
+        "settings": {
+          "idleTimeout": 20000,
+          "DataStore": {
+            "dataBindings": [
+              {
+                "region": "amzn1.ask.skill.64f66f5d-0317-4705-9f88-2565852accd0_live",
+                "namespace": "brioche",
+                "key": "healthData",
+                "dataBindingName": "sleepDataStore",
+                "dataType": "OBJECT",
+                "initialize": "onRegister"
+              }
+            ]
+          }
+        },
+        "onMount": [
+          {
+            "type": "Sequential",
+            "commands": [
+              {
+                "type": "SetValue",
+                "componentId": "sleepPagerRoot",
+                "property": "autoPlaying",
+                "value": 1
+              },
+              {
+                "type": "Idle",
+                "delay": 2000
+              },
+              {
+                "type": "SetPage",
+                "componentId": "sleepPager",
+                "position": "absolute",
+                "value": 1,
+                "transitionDuration": 600
+              },
+              {
+                "type": "AnimateSleepRing"
+              },
+              {
+                "type": "Idle",
+                "delay": 2000
+              },
+              {
+                "type": "SetPage",
+                "componentId": "sleepPager",
+                "position": "absolute",
+                "value": 2,
+                "transitionDuration": 600
+              },
+              {
+                "type": "AnimateBarChart"
+              },
+              {
+                "type": "SetValue",
+                "componentId": "sleepPagerRoot",
+                "property": "autoPlaying",
+                "value": 0
+              }
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "colors": {
+              "bgColor": "#000000",
+              "textPrimary": "#faf9fb",
+              "textSecondary": "#faf9fbCC",
+              "barColor1": "#E8D5C0",
+              "barColor2": "#C89BB8",
+              "barColor3": "#8B7EC8",
+              "barColor4": "#4A3B8F",
+              "dotActive": "#FFFFFF",
+              "dotInactive": "#FFFFFF44"
+            },
+            "dimensions": {
+              "dialogSize": "480dp",
+              "titleTop": "50dp",
+              "bottomTextTop": "370dp",
+              "orbDiameter": "200dp",
+              "ringDiameter": "280dp",
+              "zzFontSize": "40dp",
+              "chartAreaTop": "150dp",
+              "chartAreaHeight": "180dp",
+              "barWidth": "22dp",
+              "barSpacing": "16dp",
+              "dayLabelsTop": "333dp",
+              "tickRightOffset": "400dp",
+              "tickMarkRight": "382dp",
+              "tick10hTop": "150dp",
+              "tick5hTop": "240dp",
+              "dotSize": "8dp",
+              "dotBottom": "30dp"
+            }
+          }
+        ],
+        "graphics": {
+          "sleepOrb": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 200,
+            "height": 200,
+            "parameters": [
+              {
+                "name": "base",
+                "type": "color",
+                "default": "#213148"
+              },
+              {
+                "name": "maskedColor",
+                "type": "color",
+                "default": "#598CFF"
+              },
+              {
+                "name": "maskOpacity",
+                "type": "number",
+                "default": 0
+              }
+            ],
+            "items": [
+              {
+                "type": "path",
+                "pathData": "M100,0 A100,100 0 1 1 100,200 A100,100 0 1 1 100,0 Z",
+                "fill": {
+                  "type": "linear",
+                  "colorRange": [
+                    "${base}",
+                    "${maskedColor}"
+                  ],
+                  "inputRange": [
+                    "${maskOpacity}",
+                    1
+                  ],
+                  "x1": 0.5,
+                  "y1": 0,
+                  "x2": 0.5,
+                  "y2": 1
+                }
+              }
+            ]
+          },
+          "barGradient": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 22,
+            "height": 180,
+            "parameters": [
+              {
+                "name": "barHeight",
+                "type": "number",
+                "default": 180
+              },
+              {
+                "name": "color1",
+                "type": "color",
+                "default": "@barColor1"
+              },
+              {
+                "name": "color2",
+                "type": "color",
+                "default": "@barColor2"
+              },
+              {
+                "name": "color3",
+                "type": "color",
+                "default": "@barColor3"
+              },
+              {
+                "name": "color4",
+                "type": "color",
+                "default": "@barColor4"
+              }
+            ],
+            "items": [
+              {
+                "type": "path",
+                "pathData": "M0,${180 - barHeight + 11} C0,${180 - barHeight + 4.9} 4.9,${180 - barHeight} 11,${180 - barHeight} C17.1,${180 - barHeight} 22,${180 - barHeight + 4.9} 22,${180 - barHeight + 11} L22,${180 - 11} C22,${180 - 4.9} 17.1,180 11,180 C4.9,180 0,${180 - 4.9} 0,${180 - 11} Z",
+                "fill": {
+                  "type": "linear",
+                  "colorRange": [
+                    "${color1}",
+                    "${color2}",
+                    "${color3}",
+                    "${color4}"
+                  ],
+                  "inputRange": [
+                    0,
+                    0.33,
+                    0.66,
+                    1
+                  ],
+                  "x1": 0.5,
+                  "y1": 0,
+                  "x2": 0.5,
+                  "y2": 1
+                }
+              }
+            ]
+          },
+          "sleepRingFrame": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 384,
+            "height": 384,
+            "description": "Sleep ring STATIC frame (exact Figma paths): title, 12am/6am, ticks, base track, zz, alarm. Bright sleep segments + center/range are data-driven, layered at page level.",
+            "items": [
+              {
+                "type": "text",
+                "description": "top label",
+                "text": "${topLabel}",
+                "x": 192,
+                "y": 116,
+                "textAnchor": "middle",
+                "fontFamily": "Alexa Sans Display",
+                "fontSize": 14,
+                "fontWeight": "400",
+                "fill": "#D9D9D9",
+                "fillOpacity": 0.5
+              },
+              {
+                "type": "text",
+                "description": "bottom label",
+                "text": "${botLabel}",
+                "x": 192,
+                "y": 278,
+                "textAnchor": "middle",
+                "fontFamily": "Alexa Sans Display",
+                "fontSize": 14,
+                "fontWeight": "400",
+                "fill": "#D9D9D9",
+                "fillOpacity": 0.5
+              },
+              {
+                "type": "group",
+                "description": "tick dots",
+                "opacity": 0.6,
+                "items": [
+                  {
+                    "type": "path",
+                    "pathData": "M233.00,120.99 m-2,0 a2,2,0,1,1,4,0 a2,2,0,1,1,-4,0 Z",
+                    "fill": "#D9D9D999"
+                  },
+                  {
+                    "type": "path",
+                    "pathData": "M263.01,151.00 m-2,0 a2,2,0,1,1,4,0 a2,2,0,1,1,-4,0 Z",
+                    "fill": "#D9D9D999"
+                  },
+                  {
+                    "type": "path",
+                    "pathData": "M274.00,192.00 m-2,0 a2,2,0,1,1,4,0 a2,2,0,1,1,-4,0 Z",
+                    "fill": "#D9D9D999"
+                  },
+                  {
+                    "type": "path",
+                    "pathData": "M263.01,233.00 m-2,0 a2,2,0,1,1,4,0 a2,2,0,1,1,-4,0 Z",
+                    "fill": "#D9D9D999"
+                  },
+                  {
+                    "type": "path",
+                    "pathData": "M233.00,263.01 m-2,0 a2,2,0,1,1,4,0 a2,2,0,1,1,-4,0 Z",
+                    "fill": "#D9D9D999"
+                  },
+                  {
+                    "type": "path",
+                    "pathData": "M151.00,263.01 m-2,0 a2,2,0,1,1,4,0 a2,2,0,1,1,-4,0 Z",
+                    "fill": "#D9D9D999"
+                  },
+                  {
+                    "type": "path",
+                    "pathData": "M120.99,233.00 m-2,0 a2,2,0,1,1,4,0 a2,2,0,1,1,-4,0 Z",
+                    "fill": "#D9D9D999"
+                  },
+                  {
+                    "type": "path",
+                    "pathData": "M110.00,192.00 m-2,0 a2,2,0,1,1,4,0 a2,2,0,1,1,-4,0 Z",
+                    "fill": "#D9D9D999"
+                  },
+                  {
+                    "type": "path",
+                    "pathData": "M120.99,151.00 m-2,0 a2,2,0,1,1,4,0 a2,2,0,1,1,-4,0 Z",
+                    "fill": "#D9D9D999"
+                  },
+                  {
+                    "type": "path",
+                    "pathData": "M151.00,120.99 m-2,0 a2,2,0,1,1,4,0 a2,2,0,1,1,-4,0 Z",
+                    "fill": "#D9D9D999"
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "name": "topLabel",
+                "type": "string",
+                "default": "12 am"
+              },
+              {
+                "name": "botLabel",
+                "type": "string",
+                "default": "6 am"
+              }
+            ]
+          },
+          "sleepIcons": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 384,
+            "height": 384,
+            "description": "zz at sleep-start, alarm at sleep-end, positioned by data (translate glyph center to band point). Drawn above segments.",
+            "parameters": [
+              {
+                "name": "zzOp",
+                "default": 0
+              },
+              {
+                "name": "alOp",
+                "default": 0
+              },
+              {
+                "name": "zzFrac",
+                "default": 0
+              },
+              {
+                "name": "alFrac",
+                "default": 0
+              }
+            ],
+            "items": [
+              {
+                "type": "group",
+                "transform": "translate(${192+120*Math.cos(zzFrac*6.2831853-1.5707963) - 139} ${192+120*Math.sin(zzFrac*6.2831853-1.5707963) - 85})",
+                "items": [
+                  {
+                    "type": "path",
+                    "description": "zz big",
+                    "pathData": "M139.611 82.5947L133.555 90.185H139.99V92.2144H130.75V90.2011L136.806 82.6117H130.915V80.5824H139.611V82.5947Z",
+                    "fill": "#213148"
+                  },
+                  {
+                    "type": "path",
+                    "description": "zz small",
+                    "pathData": "M146.883 78.9173L143.132 83.3279H147.147V85.0001H140.833V83.3279L144.573 78.9173H140.933V77.2451H146.883V78.9173Z",
+                    "fill": "#213148"
+                  }
+                ],
+                "opacity": "${zzOp}"
+              },
+              {
+                "type": "group",
+                "transform": "translate(${192+120*Math.cos(alFrac*6.2831853-1.5707963) - 163} ${192+120*Math.sin(alFrac*6.2831853-1.5707963) - 309})",
+                "items": [
+                  {
+                    "type": "path",
+                    "description": "alarm icon",
+                    "pathData": "M154.963 304.318C155.767 302.924 156.924 301.767 158.318 300.963L157.401 299.375C155.729 300.34 154.34 301.729 153.375 303.401L154.963 304.318ZM167.488 300.963C168.881 301.767 170.038 302.924 170.843 304.318L172.431 303.401C171.465 301.729 170.077 300.34 168.404 299.375L167.488 300.963ZM156.975 311.357C156.652 310.578 156.486 309.744 156.486 308.901C156.486 308.058 156.652 307.224 156.975 306.445C157.297 305.667 157.77 304.96 158.366 304.364C158.961 303.768 159.669 303.295 160.447 302.973C161.226 302.65 162.06 302.484 162.903 302.484C163.745 302.484 164.58 302.65 165.358 302.973C166.137 303.295 166.844 303.768 167.44 304.364C168.036 304.96 168.509 305.667 168.831 306.445C169.154 307.224 169.319 308.058 169.319 308.901C169.319 309.744 169.154 310.578 168.831 311.357C168.509 312.135 168.036 312.842 167.44 313.438C166.844 314.034 166.137 314.507 165.358 314.829C164.58 315.152 163.745 315.318 162.903 315.318C162.06 315.318 161.226 315.152 160.447 314.829C159.669 314.507 158.961 314.034 158.366 313.438C157.77 312.842 157.297 312.135 156.975 311.357ZM154.653 308.901C154.653 309.984 154.866 311.057 155.281 312.058C155.633 312.908 156.124 313.692 156.733 314.378L154.653 317.151L156.119 318.251L158.101 315.609C158.611 315.975 159.163 316.282 159.746 316.523C160.747 316.938 161.819 317.151 162.903 317.151C163.986 317.151 165.059 316.938 166.06 316.523C166.643 316.282 167.194 315.975 167.705 315.609L169.686 318.251L171.153 317.151L169.073 314.378C169.682 313.692 170.173 312.908 170.525 312.058C170.939 311.057 171.153 309.984 171.153 308.901C171.153 307.818 170.939 306.745 170.525 305.744C170.11 304.743 169.503 303.833 168.736 303.067C167.97 302.301 167.061 301.694 166.06 301.279C165.059 300.864 163.986 300.651 162.903 300.651C161.819 300.651 160.747 300.864 159.746 301.279C158.745 301.694 157.835 302.301 157.069 303.067C156.303 303.833 155.695 304.743 155.281 305.744C154.866 306.745 154.653 307.818 154.653 308.901ZM165.653 309.818C165.171 309.818 164.695 309.723 164.25 309.539C163.805 309.354 163.401 309.084 163.06 308.744C162.72 308.403 162.45 307.999 162.265 307.554C162.081 307.109 161.986 306.633 161.986 306.151H160.153C160.153 306.873 160.295 307.588 160.571 308.256C160.848 308.923 161.253 309.529 161.764 310.04C162.274 310.551 162.881 310.956 163.548 311.232C164.215 311.509 164.931 311.651 165.653 311.651V309.818Z",
+                    "fill": "#272F3A"
+                  }
+                ],
+                "opacity": "${alOp}"
+              }
+            ]
+          },
+          "drawArc": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 384,
+            "height": 384,
+            "parameters": [
+              {
+                "name": "segs"
+              },
+              {
+                "name": "dialMin",
+                "default": 720
+              },
+              {
+                "name": "offBase",
+                "default": 100
+              },
+              {
+                "name": "offSeg",
+                "default": 200
+              },
+              {
+                "name": "sweepMin",
+                "default": 510
+              },
+              {
+                "name": "startMin0",
+                "default": 1365
+              },
+              {
+                "name": "segInset",
+                "default": 19
+              },
+              {
+                "name": "isNight",
+                "default": 1
+              },
+              {
+                "name": "isDay",
+                "default": 0
+              },
+              {
+                "name": "is24h",
+                "default": 0
+              }
+            ],
+            "items": [
+              {
+                "type": "path",
+                "fill": "transparent",
+                "stroke": "#272F3A",
+                "strokeWidth": 51,
+                "strokeLineCap": "round",
+                "pathLength": 100,
+                "strokeDashArray": [
+                  100,
+                  400
+                ],
+                "strokeDashOffset": "${offBase}",
+                "pathData": "M${192+120*Math.cos(bF*6.2831853-1.5707963)},${192+120*Math.sin(bF*6.2831853-1.5707963)} A120,120 0 ${(wF-bF)>0.5?1:0} 1 ${192+120*Math.cos(wF*6.2831853-1.5707963)},${192+120*Math.sin(wF*6.2831853-1.5707963)}",
+                "bind": [
+                  {
+                    "name": "bF",
+                    "value": "${startMin0/dialMin}"
+                  },
+                  {
+                    "name": "wF",
+                    "value": "${(startMin0+sweepMin)/dialMin}"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "data": "${segs}",
+                "items": [
+                  {
+                    "type": "path",
+                    "when": "${(data.sleepState=='Sleep'||data.sleepState=='SLEEP'||data.sleepState=='REM'||data.sleepState=='Deep'||data.sleepState=='Light') && isNight==1 && is24h==0}",
+                    "bind": [
+                      {
+                        "name": "sMinRaw",
+                        "value": "${Math.floor(String.slice(data.startTime, 11, 13)) * 60 + Math.floor(String.slice(data.startTime, 14, 16))}"
+                      },
+                      {
+                        "name": "sMin",
+                        "value": "${sMinRaw < startMin0 ? sMinRaw + 1440 : sMinRaw}"
+                      },
+                      {
+                        "name": "eMinRaw",
+                        "value": "${Math.floor(String.slice(data.endTime, 11, 13)) * 60 + Math.floor(String.slice(data.endTime, 14, 16))}"
+                      },
+                      {
+                        "name": "eMin",
+                        "value": "${(eMinRaw < startMin0 && eMinRaw > 0) ? eMinRaw + 1440 : eMinRaw}"
+                      },
+                      {
+                        "name": "a0",
+                        "value": "${(sMin+segInset)/dialMin}"
+                      },
+                      {
+                        "name": "a1",
+                        "value": "${Math.max(a0, (eMin-segInset)/dialMin)}"
+                      },
+                      {
+                        "name": "p",
+                        "value": "${(sMin - startMin0) / sweepMin}"
+                      }
+                    ],
+                    "fill": "transparent",
+                    "stroke": {
+                      "type": "linear",
+                      "units": "userSpace",
+                      "colorRange": [
+                        "#5D6BEE",
+                        "#5D6BEE",
+                        "#F09F95",
+                        "#F7D7C5"
+                      ],
+                      "inputRange": [
+                        0,
+                        0.24,
+                        0.64,
+                        1
+                      ],
+                      "x1": 336.501,
+                      "y1": 192,
+                      "x2": 48.0005,
+                      "y2": 192
+                    },
+                    "strokeWidth": 40,
+                    "strokeLineCap": "round",
+                    "pathLength": 100,
+                    "strokeDashArray": [
+                      100,
+                      400
+                    ],
+                    "strokeDashOffset": "${Math.max(0, offSeg - (1-p)*100)}",
+                    "pathData": "M${192+120*Math.cos(a0*6.2831853-1.5707963)},${192+120*Math.sin(a0*6.2831853-1.5707963)} A120,120 0 ${(a1-a0)>0.5?1:0} 1 ${192+120*Math.cos(a1*6.2831853-1.5707963)},${192+120*Math.sin(a1*6.2831853-1.5707963)}"
+                  },
+                  {
+                    "type": "path",
+                    "when": "${(data.sleepState=='Sleep'||data.sleepState=='SLEEP'||data.sleepState=='REM'||data.sleepState=='Deep'||data.sleepState=='Light') && isDay==1 && is24h==0}",
+                    "bind": [
+                      {
+                        "name": "sMinRaw",
+                        "value": "${Math.floor(String.slice(data.startTime, 11, 13)) * 60 + Math.floor(String.slice(data.startTime, 14, 16))}"
+                      },
+                      {
+                        "name": "sMin",
+                        "value": "${sMinRaw < startMin0 ? sMinRaw + 1440 : sMinRaw}"
+                      },
+                      {
+                        "name": "eMinRaw",
+                        "value": "${Math.floor(String.slice(data.endTime, 11, 13)) * 60 + Math.floor(String.slice(data.endTime, 14, 16))}"
+                      },
+                      {
+                        "name": "eMin",
+                        "value": "${(eMinRaw < startMin0 && eMinRaw > 0) ? eMinRaw + 1440 : eMinRaw}"
+                      },
+                      {
+                        "name": "a0",
+                        "value": "${(sMin+segInset)/dialMin}"
+                      },
+                      {
+                        "name": "a1",
+                        "value": "${Math.max(a0, (eMin-segInset)/dialMin)}"
+                      },
+                      {
+                        "name": "p",
+                        "value": "${(sMin - startMin0) / sweepMin}"
+                      }
+                    ],
+                    "fill": "transparent",
+                    "stroke": {
+                      "type": "linear",
+                      "units": "userSpace",
+                      "colorRange": [
+                        "#EC9B91",
+                        "#F7D7C5",
+                        "#F399F3",
+                        "#F399F3",
+                        "#7979E2"
+                      ],
+                      "inputRange": [
+                        0,
+                        0.4,
+                        0.64,
+                        0.8,
+                        0.88
+                      ],
+                      "x1": 336.501,
+                      "y1": 192,
+                      "x2": 48.0005,
+                      "y2": 192
+                    },
+                    "strokeWidth": 40,
+                    "strokeLineCap": "round",
+                    "pathLength": 100,
+                    "strokeDashArray": [
+                      100,
+                      400
+                    ],
+                    "strokeDashOffset": "${Math.max(0, offSeg - (1-p)*100)}",
+                    "pathData": "M${192+120*Math.cos(a0*6.2831853-1.5707963)},${192+120*Math.sin(a0*6.2831853-1.5707963)} A120,120 0 ${(a1-a0)>0.5?1:0} 1 ${192+120*Math.cos(a1*6.2831853-1.5707963)},${192+120*Math.sin(a1*6.2831853-1.5707963)}"
+                  },
+                  {
+                    "type": "path",
+                    "when": "${(data.sleepState=='Sleep'||data.sleepState=='SLEEP'||data.sleepState=='REM'||data.sleepState=='Deep'||data.sleepState=='Light') && is24h==1}",
+                    "bind": [
+                      {
+                        "name": "sMinRaw",
+                        "value": "${Math.floor(String.slice(data.startTime, 11, 13)) * 60 + Math.floor(String.slice(data.startTime, 14, 16))}"
+                      },
+                      {
+                        "name": "sMin",
+                        "value": "${sMinRaw < startMin0 ? sMinRaw + 1440 : sMinRaw}"
+                      },
+                      {
+                        "name": "eMinRaw",
+                        "value": "${Math.floor(String.slice(data.endTime, 11, 13)) * 60 + Math.floor(String.slice(data.endTime, 14, 16))}"
+                      },
+                      {
+                        "name": "eMin",
+                        "value": "${(eMinRaw < startMin0 && eMinRaw > 0) ? eMinRaw + 1440 : eMinRaw}"
+                      },
+                      {
+                        "name": "a0",
+                        "value": "${(sMin+segInset)/dialMin}"
+                      },
+                      {
+                        "name": "a1",
+                        "value": "${Math.max(a0, (eMin-segInset)/dialMin)}"
+                      },
+                      {
+                        "name": "p",
+                        "value": "${(sMin - startMin0) / sweepMin}"
+                      }
+                    ],
+                    "fill": "transparent",
+                    "stroke": {
+                      "type": "linear",
+                      "units": "userSpace",
+                      "colorRange": [
+                        "#5D6BEE",
+                        "#7979E2",
+                        "#F399F3",
+                        "#F7D7C5",
+                        "#EC9B91"
+                      ],
+                      "inputRange": [
+                        0,
+                        0.15,
+                        0.4,
+                        0.64,
+                        0.96
+                      ],
+                      "x1": 191.75,
+                      "y1": 47.7499,
+                      "x2": 191.75,
+                      "y2": 336.25
+                    },
+                    "strokeWidth": 40,
+                    "strokeLineCap": "round",
+                    "pathLength": 100,
+                    "strokeDashArray": [
+                      100,
+                      400
+                    ],
+                    "strokeDashOffset": "${Math.max(0, offSeg - (1-p)*100)}",
+                    "pathData": "M${192+120*Math.cos(a0*6.2831853-1.5707963)},${192+120*Math.sin(a0*6.2831853-1.5707963)} A120,120 0 ${(a1-a0)>0.5?1:0} 1 ${192+120*Math.cos(a1*6.2831853-1.5707963)},${192+120*Math.sin(a1*6.2831853-1.5707963)}"
+                  }
+                ]
+              }
+            ]
+          },
+          "CurvedTextArc": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": "${viewportWidth}",
+            "height": "${viewportHeight}",
+            "parameters": [
+              {
+                "name": "viewportWidth",
+                "type": "number",
+                "default": 480
+              },
+              {
+                "name": "viewportHeight",
+                "type": "number",
+                "default": 480
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "default": ""
+              },
+              {
+                "name": "textPath",
+                "type": "string",
+                "default": "M 40 240 A 200 200 0 0 1 440 240"
+              },
+              {
+                "name": "startOffset",
+                "type": "number",
+                "default": 0
+              },
+              {
+                "name": "perpendicularOffset",
+                "type": "number",
+                "default": 0
+              },
+              {
+                "name": "textAnchor",
+                "type": "string",
+                "default": "middle"
+              },
+              {
+                "name": "fontFamily",
+                "type": "string",
+                "default": "Amazon Ember"
+              },
+              {
+                "name": "fontSize",
+                "type": "number",
+                "default": 24
+              },
+              {
+                "name": "fontWeight",
+                "type": "string",
+                "default": "normal"
+              },
+              {
+                "name": "fontStyle",
+                "type": "string",
+                "default": "normal"
+              },
+              {
+                "name": "letterSpacing",
+                "type": "number",
+                "default": 0
+              },
+              {
+                "name": "fill",
+                "type": "color",
+                "default": "#FFFFFFFF"
+              },
+              {
+                "name": "fillOpacity",
+                "type": "number",
+                "default": 1
+              },
+              {
+                "name": "stroke",
+                "type": "color",
+                "default": "transparent"
+              },
+              {
+                "name": "strokeWidth",
+                "type": "number",
+                "default": 0
+              },
+              {
+                "name": "strokeOpacity",
+                "type": "number",
+                "default": 1
+              }
+            ],
+            "items": [
+              {
+                "type": "text",
+                "text": "${text}",
+                "textPath": "${textPath}",
+                "startOffset": "${startOffset}",
+                "perpendicularOffset": "${perpendicularOffset}",
+                "textAnchor": "${textAnchor}",
+                "fontFamily": "${fontFamily}",
+                "fontSize": "${fontSize}",
+                "fontWeight": "${fontWeight}",
+                "fontStyle": "${fontStyle}",
+                "letterSpacing": "${letterSpacing}",
+                "fill": "${fill}",
+                "fillOpacity": "${fillOpacity}",
+                "stroke": "${stroke}",
+                "strokeWidth": "${strokeWidth}",
+                "strokeOpacity": "${strokeOpacity}"
+              }
+            ]
+          }
+        },
+        "layouts": {
+          "CurvedText": {
+            "parameters": [
+              {
+                "name": "graphicId",
+                "type": "string",
+                "default": ""
+              },
+              {
+                "name": "width",
+                "type": "number",
+                "default": 480
+              },
+              {
+                "name": "height",
+                "type": "number",
+                "default": 480
+              },
+              {
+                "name": "position",
+                "type": "string",
+                "default": "absolute"
+              },
+              {
+                "name": "align",
+                "type": "string",
+                "default": "center"
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "default": ""
+              },
+              {
+                "name": "textPath",
+                "type": "string",
+                "default": "M 40 240 A 200 200 0 0 1 440 240"
+              },
+              {
+                "name": "startOffset",
+                "type": "number",
+                "default": 0
+              },
+              {
+                "name": "perpendicularOffset",
+                "type": "number",
+                "default": 0
+              },
+              {
+                "name": "textAnchor",
+                "type": "string",
+                "default": "middle"
+              },
+              {
+                "name": "fontFamily",
+                "type": "string",
+                "default": "Amazon Ember"
+              },
+              {
+                "name": "fontSize",
+                "type": "number",
+                "default": 24
+              },
+              {
+                "name": "fontWeight",
+                "type": "string",
+                "default": "normal"
+              },
+              {
+                "name": "fontStyle",
+                "type": "string",
+                "default": "normal"
+              },
+              {
+                "name": "letterSpacing",
+                "type": "number",
+                "default": 0
+              },
+              {
+                "name": "fill",
+                "type": "color",
+                "default": "#FFFFFFFF"
+              },
+              {
+                "name": "fillOpacity",
+                "type": "number",
+                "default": 1
+              },
+              {
+                "name": "stroke",
+                "type": "color",
+                "default": "transparent"
+              },
+              {
+                "name": "strokeWidth",
+                "type": "number",
+                "default": 0
+              },
+              {
+                "name": "strokeOpacity",
+                "type": "number",
+                "default": 1
+              },
+              {
+                "name": "accessibilityLabel",
+                "type": "string",
+                "default": ""
+              },
+              {
+                "name": "role",
+                "type": "string",
+                "default": "text"
+              }
+            ],
+            "items": [
+              {
+                "type": "VectorGraphic",
+                "id": "${graphicId}",
+                "source": "CurvedTextArc",
+                "width": "${width}",
+                "height": "${height}",
+                "position": "${position}",
+                "align": "${align}",
+                "scale": "best-fit",
+                "accessibilityLabel": "${accessibilityLabel == '' ? text : accessibilityLabel}",
+                "role": "${role}",
+                "viewportWidth": "${width}",
+                "viewportHeight": "${height}",
+                "text": "${text}",
+                "textPath": "${textPath}",
+                "startOffset": "${startOffset}",
+                "perpendicularOffset": "${perpendicularOffset}",
+                "textAnchor": "${textAnchor}",
+                "fontFamily": "${fontFamily}",
+                "fontSize": "${fontSize}",
+                "fontWeight": "${fontWeight}",
+                "fontStyle": "${fontStyle}",
+                "letterSpacing": "${letterSpacing}",
+                "fill": "${fill}",
+                "fillOpacity": "${fillOpacity}",
+                "stroke": "${stroke}",
+                "strokeWidth": "${strokeWidth}",
+                "strokeOpacity": "${strokeOpacity}"
+              }
+            ]
+          }
+        },
+        "commands": {
+          "AnimateSleepRing": {
+            "description": "Page 2 sleep ring draw + count-up + icons + range animations",
+            "commands": [
+              {
+                "type": "Parallel",
+                "commands": [
+                  {
+                    "type": "Parallel",
+                    "commands": [
+                      {
+                        "type": "AnimateItem",
+                        "componentId": "drawVG",
+                        "duration": 1444,
+                        "delay": 50,
+                        "easing": "cubic-bezier(0.4, 0.0, 0.0, 1.0)",
+                        "value": [
+                          {
+                            "property": "offBase",
+                            "from": 100,
+                            "to": 0
+                          }
+                        ]
+                      },
+                      {
+                        "type": "AnimateItem",
+                        "componentId": "drawVG",
+                        "duration": 1294,
+                        "delay": 200,
+                        "easing": "linear",
+                        "value": [
+                          {
+                            "property": "offSeg",
+                            "from": 200,
+                            "to": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Parallel",
+                    "commands": [
+                      {
+                        "type": "Sequential",
+                        "commands": [
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "0h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 1 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 2 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 3 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 4 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 5 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 6 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 7 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 8 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 9 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 10 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 11 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 12 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 13 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 14 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 15 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 16 / 17)}h "
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.round((Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)) * 17 / 17)}h "
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerH",
+                            "property": "text",
+                            "value": "${Math.floor((sleepDataStore.sleepDurationMinutes||0)/60)}h "
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Sequential",
+                        "commands": [
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "0m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 1 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 2 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 3 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 4 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 5 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 6 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 7 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 8 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 9 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 10 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 11 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 12 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 13 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 14 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 15 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 16 / 17)}m"
+                          },
+                          {
+                            "type": "Idle",
+                            "delay": 80
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round(((sleepDataStore.sleepDurationMinutes||0)%60) * 17 / 17)}m"
+                          },
+                          {
+                            "type": "SetValue",
+                            "componentId": "centerM",
+                            "property": "text",
+                            "value": "${Math.round((sleepDataStore.sleepDurationMinutes||0)%60)}m"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "iconsVG",
+                    "duration": 200,
+                    "delay": 577,
+                    "easing": "linear",
+                    "value": [
+                      {
+                        "property": "zzOp",
+                        "from": 0,
+                        "to": 1
+                      }
+                    ]
+                  },
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "iconsVG",
+                    "duration": 200,
+                    "delay": 1083,
+                    "easing": "linear",
+                    "value": [
+                      {
+                        "property": "alOp",
+                        "from": 0,
+                        "to": 1
+                      }
+                    ]
+                  },
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "rangeWrap",
+                    "duration": 770,
+                    "delay": 794,
+                    "easing": "cubic-bezier(0.17, 0.84, 0.44, 1.0)",
+                    "value": [
+                      {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                      },
+                      {
+                        "property": "transform",
+                        "from": [
+                          {
+                            "translateX": 38
+                          }
+                        ],
+                        "to": [
+                          {
+                            "translateX": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "AnimateBarChart": {
+            "description": "Page 3 bar chart stagger + average text fade-in",
+            "commands": [
+              {
+                "type": "Parallel",
+                "commands": [
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "bar0",
+                    "duration": 700,
+                    "delay": 50,
+                    "easing": "cubic-bezier(0.33,1.43,0.67,1.12)",
+                    "value": [
+                      {
+                        "property": "transform",
+                        "from": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ],
+                        "to": [
+                          {
+                            "translateY": 0
+                          },
+                          {
+                            "scaleY": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "bar1",
+                    "duration": 700,
+                    "delay": 100,
+                    "easing": "cubic-bezier(0.33,1.03,0.67,1.16)",
+                    "value": [
+                      {
+                        "property": "transform",
+                        "from": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ],
+                        "to": [
+                          {
+                            "translateY": 0
+                          },
+                          {
+                            "scaleY": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "bar2",
+                    "duration": 700,
+                    "delay": 150,
+                    "easing": "cubic-bezier(0.33,1.29,0.67,1.13)",
+                    "value": [
+                      {
+                        "property": "transform",
+                        "from": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ],
+                        "to": [
+                          {
+                            "translateY": 0
+                          },
+                          {
+                            "scaleY": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "bar3",
+                    "duration": 700,
+                    "delay": 200,
+                    "easing": "cubic-bezier(0.33,0.93,0.67,1.17)",
+                    "value": [
+                      {
+                        "property": "transform",
+                        "from": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ],
+                        "to": [
+                          {
+                            "translateY": 0
+                          },
+                          {
+                            "scaleY": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "bar4",
+                    "duration": 700,
+                    "delay": 300,
+                    "easing": "cubic-bezier(0.33,1.57,0.67,1.10)",
+                    "value": [
+                      {
+                        "property": "transform",
+                        "from": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ],
+                        "to": [
+                          {
+                            "translateY": 0
+                          },
+                          {
+                            "scaleY": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "bar5",
+                    "duration": 700,
+                    "delay": 500,
+                    "easing": "cubic-bezier(0.33,1.21,0.67,1.14)",
+                    "value": [
+                      {
+                        "property": "transform",
+                        "from": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ],
+                        "to": [
+                          {
+                            "translateY": 0
+                          },
+                          {
+                            "scaleY": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "bar6",
+                    "duration": 700,
+                    "delay": 700,
+                    "easing": "cubic-bezier(0.33,1.24,0.67,1.14)",
+                    "value": [
+                      {
+                        "property": "transform",
+                        "from": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ],
+                        "to": [
+                          {
+                            "translateY": 0
+                          },
+                          {
+                            "scaleY": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "trendAvgText",
+                    "duration": 250,
+                    "easing": "linear",
+                    "value": [
+                      {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "mainTemplate": {
+          "parameters": [
+            "templateData"
+          ],
+          "items": [
+            {
+              "type": "Frame",
+              "width": "100vw",
+              "height": "100vh",
+              "backgroundColor": "@bgColor",
+              "item": {
+                "type": "Container",
+                "id": "sleepPagerRoot",
+                "width": "100%",
+                "height": "100%",
+                "bind": [
+                  {
+                    "name": "i18nConstants",
+                    "value": {
+                      "default": {
+                        "constant_sleep_overview": "Sleep Overview",
+                        "constant_sleep_duration": "Sleep Duration",
+                        "constant_seven_day_trend": "7 Day Trend",
+                        "constant_no_data": "No data",
+                        "constant_average": "average",
+                        "constant_sleep_quality_optimal": "Optimal",
+                        "constant_sleep_quality_good": "Good",
+                        "constant_sleep_quality_fair": "Fair",
+                        "constant_sleep_quality_Restless": "Restless",
+                        "constant_a11y_page_1_of_3": "page 1 of 3",
+                        "constant_a11y_page_2_of_3": "page 2 of 3",
+                        "constant_a11y_page_3_of_3": "page 3 of 3",
+                        "constant_a11y_hours": "hours",
+                        "constant_a11y_minutes": "minutes",
+                        "constant_a11y_seven_day_trend_intro": "7 day sleep trend.",
+                        "constant_a11y_no_trend_data": "No 7 day sleep trend data"
+                      },
+                      "en-US": {
+                        "constant_sleep_overview": "Sleep Overview",
+                        "constant_sleep_duration": "Sleep Duration",
+                        "constant_seven_day_trend": "7 Day Trend",
+                        "constant_no_data": "No data",
+                        "constant_average": "average",
+                        "constant_sleep_quality_optimal": "Optimal",
+                        "constant_sleep_quality_good": "Good",
+                        "constant_sleep_quality_fair": "Fair",
+                        "constant_sleep_quality_Restless": "Restless",
+                        "constant_a11y_page_1_of_3": "page 1 of 3",
+                        "constant_a11y_page_2_of_3": "page 2 of 3",
+                        "constant_a11y_page_3_of_3": "page 3 of 3",
+                        "constant_a11y_hours": "hours",
+                        "constant_a11y_minutes": "minutes",
+                        "constant_a11y_seven_day_trend_intro": "7 day sleep trend.",
+                        "constant_a11y_no_trend_data": "No 7 day sleep trend data"
+                      }
+                    }
+                  },
+                  {
+                    "name": "str",
+                    "value": "${i18nConstants[environment.lang] != null ? i18nConstants[environment.lang] : i18nConstants['default']}"
+                  },
+                  {
+                    "name": "currentPage",
+                    "value": 0,
+                    "type": "number"
+                  },
+                  {
+                    "name": "autoPlaying",
+                    "value": 0,
+                    "type": "number"
+                  }
+                ],
+                "items": [
+                  {
+                    "type": "Pager",
+                    "id": "sleepPager",
+                    "width": "100%",
+                    "height": "100%",
+                    "navigation": "normal",
+                    "onPageChanged": [
+                      {
+                        "type": "SetValue",
+                        "componentId": "sleepPagerRoot",
+                        "property": "currentPage",
+                        "value": "${event.source.value}"
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "sleepOrbGraphic",
+                        "property": "opacity",
+                        "value": 0
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "sleepOrbGraphic",
+                        "property": "transform",
+                        "value": [
+                          {
+                            "rotate": -360
+                          }
+                        ]
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "sleepQualityLabel",
+                        "property": "opacity",
+                        "value": 0
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "drawVG",
+                        "property": "offBase",
+                        "value": 100
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "drawVG",
+                        "property": "offSeg",
+                        "value": 200
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "iconsVG",
+                        "property": "zzOp",
+                        "value": 0
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "iconsVG",
+                        "property": "alOp",
+                        "value": 0
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "centerH",
+                        "property": "text",
+                        "value": "0h "
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "centerM",
+                        "property": "text",
+                        "value": "0m"
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "rangeWrap",
+                        "property": "opacity",
+                        "value": 0
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "rangeWrap",
+                        "property": "transform",
+                        "value": [
+                          {
+                            "translateX": 38
+                          }
+                        ]
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "bar0",
+                        "property": "transform",
+                        "value": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ]
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "bar1",
+                        "property": "transform",
+                        "value": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ]
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "bar2",
+                        "property": "transform",
+                        "value": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ]
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "bar3",
+                        "property": "transform",
+                        "value": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ]
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "bar4",
+                        "property": "transform",
+                        "value": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ]
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "bar5",
+                        "property": "transform",
+                        "value": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ]
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "bar6",
+                        "property": "transform",
+                        "value": [
+                          {
+                            "translateY": 90
+                          },
+                          {
+                            "scaleY": 0
+                          }
+                        ]
+                      },
+                      {
+                        "type": "SetValue",
+                        "componentId": "trendAvgText",
+                        "property": "opacity",
+                        "value": 0
+                      },
+                      {
+                        "when": "${event.source.value == 0}",
+                        "type": "Sequential",
+                        "commands": [
+                          {
+                            "type": "Parallel",
+                            "commands": [
+                              {
+                                "type": "AnimateItem",
+                                "componentId": "sleepOrbGraphic",
+                                "duration": 1000,
+                                "easing": "linear",
+                                "value": [
+                                  {
+                                    "property": "opacity",
+                                    "from": 0,
+                                    "to": 1
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "AnimateItem",
+                                "componentId": "sleepOrbGraphic",
+                                "duration": 1200,
+                                "easing": "cubic-bezier(0.55,0.00,0.06,1.00)",
+                                "value": [
+                                  {
+                                    "property": "transform",
+                                    "from": [
+                                      {
+                                        "rotate": -360
+                                      }
+                                    ],
+                                    "to": [
+                                      {
+                                        "rotate": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "AnimateItem",
+                                "componentId": "sleepQualityLabel",
+                                "duration": 500,
+                                "delay": 250,
+                                "easing": "linear",
+                                "value": [
+                                  {
+                                    "property": "opacity",
+                                    "from": 0,
+                                    "to": 1
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "when": "${event.source.value == 1 && autoPlaying == 0}",
+                        "type": "Sequential",
+                        "commands": [
+                          {
+                            "type": "AnimateSleepRing"
+                          }
+                        ]
+                      },
+                      {
+                        "when": "${event.source.value == 2 && autoPlaying == 0}",
+                        "type": "Sequential",
+                        "commands": [
+                          {
+                            "type": "AnimateBarChart"
+                          }
+                        ]
+                      }
+                    ],
+                    "items": [
+                      {
+                        "description": "Page 1: Sleep Quality",
+                        "type": "Container",
+                        "width": "100%",
+                        "height": "100%",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "accessibilityLabel": "${str.constant_sleep_overview + ', ' + str.constant_a11y_page_1_of_3}",
+                        "bind": [
+                          {
+                            "name": "sq",
+                            "value": "${sleepDataStore.sleepQuality || ''}"
+                          },
+                          {
+                            "name": "hasData",
+                            "value": "${sq != ''}"
+                          },
+                          {
+                            "name": "isOptimal",
+                            "value": "${sq == 'Optimal' || sq == 'optimal'}"
+                          },
+                          {
+                            "name": "isGood",
+                            "value": "${sq == 'Good' || sq == 'good'}"
+                          },
+                          {
+                            "name": "isFair",
+                            "value": "${sq == 'Fair' || sq == 'fair'}"
+                          },
+                          {
+                            "name": "isRestless",
+                            "value": "${sq == 'Restless' || sq == 'restless'}"
+                          },
+                          {
+                            "name": "qualityLabel",
+                            "value": "${!hasData ? str.constant_no_data : isOptimal ? str.constant_sleep_quality_optimal : isGood ? str.constant_sleep_quality_good : isFair ? str.constant_sleep_quality_fair : str.constant_sleep_quality_Restless}"
+                          },
+                          {
+                            "name": "orbMaskedColor",
+                            "value": "${isOptimal ? '#598CFF' : isGood ? '#59EDB4' : isFair ? '#FDCE4A' : isRestless ? '#FD8890' : '#333333'}"
+                          },
+                          {
+                            "name": "orbMaskOpacity",
+                            "value": "${isOptimal ? 0.0 : isGood ? 0.15 : isFair ? 0.3 : isRestless ? 0.65 : 0.0}"
+                          }
+                        ],
+                        "onMount": {
+                          "type": "Parallel",
+                          "commands": [
+                            {
+                              "type": "AnimateItem",
+                              "componentId": "sleepOrbGraphic",
+                              "duration": 1000,
+                              "easing": "linear",
+                              "value": [
+                                {
+                                  "property": "opacity",
+                                  "from": 0,
+                                  "to": 1
+                                }
+                              ]
+                            },
+                            {
+                              "type": "AnimateItem",
+                              "componentId": "sleepOrbGraphic",
+                              "duration": 5000,
+                              "easing": "cubic-bezier(0.55, 0.00, 0.06, 1.00)",
+                              "value": [
+                                {
+                                  "property": "transform",
+                                  "from": [
+                                    {
+                                      "rotate": -360
+                                    }
+                                  ],
+                                  "to": [
+                                    {
+                                      "rotate": 0
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "AnimateItem",
+                              "componentId": "sleepQualityLabel",
+                              "duration": 500,
+                              "delay": 250,
+                              "easing": "linear",
+                              "value": [
+                                {
+                                  "property": "opacity",
+                                  "from": 0,
+                                  "to": 1
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "items": [
+                          {
+                            "type": "CurvedText",
+                            "text": "${str.constant_sleep_overview}",
+                            "width": 480,
+                            "height": 480,
+                            "textPath": "M 100 88 A 240 240 0 0 1 380 88",
+                            "fill": "#FFFFFFFF",
+                            "fontSize": 20,
+                            "fontFamily": "amazon-ember-display",
+                            "position": "absolute",
+                            "align": "top",
+                            "role": "header"
+                          },
+                          {
+                            "type": "Container",
+                            "id": "sleepOrbContainer",
+                            "alignItems": "center",
+                            "justifyContent": "center",
+                            "width": "@orbDiameter",
+                            "height": "@orbDiameter",
+                            "items": [
+                              {
+                                "type": "VectorGraphic",
+                                "id": "sleepOrbGraphic",
+                                "source": "sleepOrb",
+                                "width": "@orbDiameter",
+                                "height": "@orbDiameter",
+                                "position": "absolute",
+                                "left": "0dp",
+                                "top": "0dp",
+                                "opacity": 0,
+                                "parameters": {
+                                  "base": "#213148",
+                                  "maskedColor": "${orbMaskedColor}",
+                                  "maskOpacity": "${orbMaskOpacity}"
+                                },
+                                "transform": [
+                                  {
+                                    "rotate": -360
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Container",
+                                "direction": "row",
+                                "alignItems": "end",
+                                "items": [
+                                  {
+                                    "type": "Text",
+                                    "text": "Z",
+                                    "fontSize": "@zzFontSize",
+                                    "fontWeight": "bold",
+                                    "color": "white"
+                                  },
+                                  {
+                                    "type": "Text",
+                                    "text": "z",
+                                    "fontSize": "22dp",
+                                    "fontWeight": "bold",
+                                    "color": "white",
+                                    "paddingBottom": "24dp"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Text",
+                            "id": "sleepQualityLabel",
+                            "text": "${qualityLabel}",
+                            "fontSize": "25dp",
+                            "fontFamily": "amazon-ember-display",
+                            "fontWeight": "normal",
+                            "color": "@textPrimary",
+                            "textAlign": "center",
+                            "position": "absolute",
+                            "top": "@bottomTextTop",
+                            "width": "100%",
+                            "opacity": 0
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Container",
+                        "width": "100%",
+                        "height": "100%",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "accessibilityLabel": "${str.constant_sleep_duration + ', ' + str.constant_a11y_page_2_of_3}",
+                        "bind": [
+                          {
+                            "name": "hasData",
+                            "value": "${sleepDataStore.sleepStartTime != null && sleepDataStore.sleepStartTime != ''}"
+                          },
+                          {
+                            "name": "durMin",
+                            "value": "${sleepDataStore.sleepDurationMinutes||0}"
+                          },
+                          {
+                            "name": "durH",
+                            "value": "${Math.floor(durMin/60)}"
+                          },
+                          {
+                            "name": "durM",
+                            "value": "${Math.round(durMin%60)}"
+                          },
+                          {
+                            "name": "startH",
+                            "value": "${Math.floor(String.slice(sleepDataStore.sleepStartTime, 11, 13))}"
+                          },
+                          {
+                            "name": "startM",
+                            "value": "${Math.floor(String.slice(sleepDataStore.sleepStartTime, 14, 16))}"
+                          },
+                          {
+                            "name": "endH",
+                            "value": "${Math.floor(String.slice(sleepDataStore.sleepEndTime, 11, 13))}"
+                          },
+                          {
+                            "name": "endM",
+                            "value": "${Math.floor(String.slice(sleepDataStore.sleepEndTime, 14, 16))}"
+                          },
+                          {
+                            "name": "sH",
+                            "value": "${startH}"
+                          },
+                          {
+                            "name": "sM",
+                            "value": "${startM}"
+                          },
+                          {
+                            "name": "eH",
+                            "value": "${endH}"
+                          },
+                          {
+                            "name": "eM",
+                            "value": "${endM}"
+                          },
+                          {
+                            "name": "sH12",
+                            "value": "${sH%12==0?12:sH%12}"
+                          },
+                          {
+                            "name": "eH12",
+                            "value": "${eH%12==0?12:eH%12}"
+                          },
+                          {
+                            "name": "sMM",
+                            "value": "${sM<10?'0'+sM:''+sM}"
+                          },
+                          {
+                            "name": "eMM",
+                            "value": "${eM<10?'0'+eM:''+eM}"
+                          },
+                          {
+                            "name": "sAP",
+                            "value": "${sH<12?'am':'pm'}"
+                          },
+                          {
+                            "name": "eAP",
+                            "value": "${eH<12?'am':'pm'}"
+                          },
+                          {
+                            "name": "startMin",
+                            "value": "${startH*60+startM}"
+                          },
+                          {
+                            "name": "endMin0",
+                            "value": "${endH*60+endM}"
+                          },
+                          {
+                            "name": "endMin",
+                            "value": "${endMin0 < startMin ? endMin0+1440 : endMin0}"
+                          },
+                          {
+                            "name": "rangeText",
+                            "value": "${sH12}:${sMM} ${sAP} – ${eH12}:${eMM} ${eAP}"
+                          },
+                          {
+                            "name": "bedX",
+                            "value": "${192 + 120*Math.cos(bedFrac*6.2831853 - 1.5707963)}"
+                          },
+                          {
+                            "name": "bedY",
+                            "value": "${192 + 120*Math.sin(bedFrac*6.2831853 - 1.5707963)}"
+                          },
+                          {
+                            "name": "wakeX",
+                            "value": "${192 + 120*Math.cos(wakeFrac*6.2831853 - 1.5707963)}"
+                          },
+                          {
+                            "name": "wakeY",
+                            "value": "${192 + 120*Math.sin(wakeFrac*6.2831853 - 1.5707963)}"
+                          },
+                          {
+                            "name": "sweepMin",
+                            "value": "${endMin - startMin}"
+                          },
+                          {
+                            "name": "is24h",
+                            "value": "${(sweepMin > 720) ? 1 : 0}"
+                          },
+                          {
+                            "name": "isNight",
+                            "value": "${(startH >= 18 || startH < 6) ? 1 : 0}"
+                          },
+                          {
+                            "name": "dialMin",
+                            "value": "${is24h ? 1440 : 720}"
+                          },
+                          {
+                            "name": "topLabel",
+                            "value": "${is24h==1 ? '12 am' : (isNight==1 ? '12 am' : '12 pm')}"
+                          },
+                          {
+                            "name": "botLabel",
+                            "value": "${is24h==1 ? '12 pm' : (isNight==1 ? '6 am' : '6 pm')}"
+                          },
+                          {
+                            "name": "bedFrac",
+                            "value": "${startMin/dialMin}"
+                          },
+                          {
+                            "name": "wakeFrac",
+                            "value": "${endMin/dialMin}"
+                          },
+                          {
+                            "name": "isDay",
+                            "value": "${(isNight == 0 && is24h == 0) ? 1 : 0}"
+                          },
+                          {
+                            "name": "segInset",
+                            "value": "${is24h ? 38 : 19}"
+                          },
+                          {
+                            "name": "firstSleepMin",
+                            "value": "${startMin}"
+                          },
+                          {
+                            "name": "lastSleepMin",
+                            "value": "${endMin}"
+                          },
+                          {
+                            "name": "bedFrac2",
+                            "value": "${((firstSleepMin+35) % 1440)/dialMin}"
+                          },
+                          {
+                            "name": "wakeFrac2",
+                            "value": "${((lastSleepMin-35) % 1440)/dialMin}"
+                          },
+                          {
+                            "name": "bedX2",
+                            "value": "${192 + 120*Math.cos(bedFrac2*6.2831853 - 1.5707963)}"
+                          },
+                          {
+                            "name": "bedY2",
+                            "value": "${192 + 120*Math.sin(bedFrac2*6.2831853 - 1.5707963)}"
+                          },
+                          {
+                            "name": "wakeX2",
+                            "value": "${192 + 120*Math.cos(wakeFrac2*6.2831853 - 1.5707963)}"
+                          },
+                          {
+                            "name": "wakeY2",
+                            "value": "${192 + 120*Math.sin(wakeFrac2*6.2831853 - 1.5707963)}"
+                          },
+                          {
+                            "name": "zzDX",
+                            "value": "${bedX2 - 139}"
+                          },
+                          {
+                            "name": "zzDY",
+                            "value": "${bedY2 - 85}"
+                          },
+                          {
+                            "name": "alDX",
+                            "value": "${wakeX2 - 163}"
+                          },
+                          {
+                            "name": "alDY",
+                            "value": "${wakeY2 - 309}"
+                          },
+                          {
+                            "name": "tAng",
+                            "value": [
+                              -17.393,
+                              -14.747,
+                              -12.387,
+                              -9.263,
+                              -6.139,
+                              -3.636,
+                              -0.846,
+                              2.565,
+                              5.211,
+                              7.762,
+                              10.313,
+                              12.196,
+                              14.556,
+                              17.68
+                            ]
+                          },
+                          {
+                            "name": "rAng",
+                            "value": [
+                              -25.823,
+                              -22.501,
+                              -19.89,
+                              -17.279,
+                              -13.958,
+                              -11.296,
+                              -8.634,
+                              -4.449,
+                              -0.925,
+                              1.762,
+                              4.449,
+                              7.111,
+                              9.722,
+                              12.333,
+                              15.655,
+                              18.317,
+                              20.877,
+                              24.96
+                            ]
+                          },
+                          {
+                            "name": "baseX0",
+                            "value": "${192 + 120*Math.cos(bedFrac*6.2831853 - 1.5707963)}"
+                          },
+                          {
+                            "name": "baseY0",
+                            "value": "${192 + 120*Math.sin(bedFrac*6.2831853 - 1.5707963)}"
+                          },
+                          {
+                            "name": "baseX1",
+                            "value": "${192 + 120*Math.cos(wakeFrac*6.2831853 - 1.5707963)}"
+                          },
+                          {
+                            "name": "baseY1",
+                            "value": "${192 + 120*Math.sin(wakeFrac*6.2831853 - 1.5707963)}"
+                          },
+                          {
+                            "name": "baseLg",
+                            "value": "${(endMin-startMin)/dialMin > 0.5 ? 1 : 0}"
+                          },
+                          {
+                            "name": "basePath",
+                            "value": "M${baseX0},${baseY0} A120,120 0 ${baseLg} 1 ${baseX1},${baseY1}"
+                          }
+                        ],
+                        "items": [
+                          {
+                            "type": "CurvedText",
+                            "text": "${str.constant_sleep_duration}",
+                            "width": 480,
+                            "height": 480,
+                            "textPath": "M 100 88 A 240 240 0 0 1 380 88",
+                            "fill": "#FFFFFFFF",
+                            "fontSize": 20,
+                            "fontFamily": "amazon-ember-display",
+                            "position": "absolute",
+                            "align": "top",
+                            "role": "header"
+                          },
+                          {
+                            "type": "Container",
+                            "width": "384dp",
+                            "height": "384dp",
+                            "alignItems": "center",
+                            "justifyContent": "center",
+                            "items": [
+                              {
+                                "type": "VectorGraphic",
+                                "source": "sleepRingFrame",
+                                "width": "384dp",
+                                "height": "384dp",
+                                "position": "absolute",
+                                "parameters": {
+                                  "topLabel": "${topLabel}",
+                                  "botLabel": "${botLabel}"
+                                }
+                              },
+                              {
+                                "type": "VectorGraphic",
+                                "id": "drawVG",
+                                "source": "drawArc",
+                                "width": "384dp",
+                                "height": "384dp",
+                                "position": "absolute",
+                                "parameters": {
+                                  "segs": "${sleepDataStore.sleepIntervals}",
+                                  "dialMin": "${dialMin}",
+                                  "offBase": 100,
+                                  "offSeg": 200,
+                                  "sweepMin": "${sweepMin}",
+                                  "startMin0": "${startMin}",
+                                  "segInset": "${segInset}",
+                                  "isNight": "${isNight}",
+                                  "isDay": "${isDay}",
+                                  "is24h": "${is24h}"
+                                },
+                                "when": "${hasData}"
+                              },
+                              {
+                                "type": "VectorGraphic",
+                                "source": "sleepIcons",
+                                "width": "384dp",
+                                "height": "384dp",
+                                "position": "absolute",
+                                "parameters": {
+                                  "zzOp": 0,
+                                  "alOp": 0,
+                                  "zzFrac": "${bedFrac2}",
+                                  "alFrac": "${wakeFrac2}"
+                                },
+                                "id": "iconsVG",
+                                "when": "${hasData}"
+                              },
+                              {
+                                "type": "Container",
+                                "id": "rangeWrap",
+                                "opacity": 0,
+                                "position": "absolute",
+                                "width": "100%",
+                                "top": "342dp",
+                                "alignItems": "center",
+                                "transform": [
+                                  {
+                                    "translateX": 38
+                                  }
+                                ],
+                                "items": [
+                                  {
+                                    "type": "Text",
+                                    "text": "${sH12}:${sMM} ${sAP} – ${eH12}:${eMM} ${eAP}",
+                                    "fontSize": "14dp",
+                                    "fontFamily": "Alexa Sans Display",
+                                    "color": "#FAF9FB",
+                                    "textAlign": "center"
+                                  }
+                                ],
+                                "when": "${hasData}"
+                              },
+                              {
+                                "type": "Container",
+                                "direction": "row",
+                                "alignItems": "center",
+                                "justifyContent": "center",
+                                "items": [
+                                  {
+                                    "type": "Text",
+                                    "id": "centerH",
+                                    "text": "0h ",
+                                    "fontSize": "24dp",
+                                    "fontFamily": "Alexa Sans Display",
+                                    "fontWeight": "400",
+                                    "color": "#FAF9FB"
+                                  },
+                                  {
+                                    "type": "Text",
+                                    "id": "centerM",
+                                    "text": "0m",
+                                    "fontSize": "24dp",
+                                    "fontFamily": "Alexa Sans Display",
+                                    "fontWeight": "400",
+                                    "color": "#FAF9FB",
+                                    "paddingLeft": "6dp"
+                                  }
+                                ],
+                                "when": "${hasData}"
+                              },
+                              {
+                                "type": "Text",
+                                "when": "${!hasData}",
+                                "text": "${str.constant_no_data}",
+                                "fontSize": "16dp",
+                                "fontFamily": "Alexa Sans Display",
+                                "fontWeight": "400",
+                                "color": "#9BA0A6",
+                                "textAlign": "center",
+                                "position": "absolute",
+                                "top": "200dp",
+                                "left": "0dp",
+                                "width": "384dp"
+                              }
+                            ],
+                            "transform": [
+                              {
+                                "scale": 1.12
+                              }
+                            ]
+                          }
+                        ],
+                        "paddingTop": "0dp",
+                        "paddingBottom": "30dp"
+                      },
+                      {
+                        "description": "Page 3: 7 Day Trend",
+                        "type": "Container",
+                        "width": "100%",
+                        "height": "100%",
+                        "alignItems": "center",
+                        "accessibilityLabel": "${str.constant_seven_day_trend + ', ' + str.constant_a11y_page_3_of_3}",
+                        "bind": [
+                          {
+                            "name": "days",
+                            "value": "${sleepDataStore.last7DaysSleepDuration}"
+                          },
+                          {
+                            "name": "avgMin",
+                            "value": "${sleepDataStore.last7DaysAverageSleepDurationMinutes}"
+                          },
+                          {
+                            "name": "avgH",
+                            "value": "${Math.floor((avgMin || 0) / 60)}"
+                          },
+                          {
+                            "name": "avgM",
+                            "value": "${Math.round((avgMin || 0) % 60)}"
+                          }
+                        ],
+                        "items": [
+                          {
+                            "type": "CurvedText",
+                            "text": "${str.constant_seven_day_trend}",
+                            "width": 480,
+                            "height": 480,
+                            "textPath": "M 100 88 A 240 240 0 0 1 380 88",
+                            "fill": "#FFFFFFFF",
+                            "fontSize": 20,
+                            "fontFamily": "amazon-ember-display",
+                            "position": "absolute",
+                            "align": "top",
+                            "role": "header"
+                          },
+                          {
+                            "type": "Container",
+                            "direction": "row",
+                            "alignItems": "end",
+                            "justifyContent": "center",
+                            "position": "absolute",
+                            "top": "@chartAreaTop",
+                            "height": "@chartAreaHeight",
+                            "width": "250dp",
+                            "role": "image",
+                            "accessibilityLabel": "${days.length >= 7 ? str.constant_a11y_seven_day_trend_intro + ' ' + days[0].dayOfWeek + ' ' + Math.floor((days[0].sleepDurationMinutes||0)/60) + ' ' + str.constant_a11y_hours + ' ' + Math.round((days[0].sleepDurationMinutes||0)%60) + ' ' + str.constant_a11y_minutes + ', ' + days[1].dayOfWeek + ' ' + Math.floor((days[1].sleepDurationMinutes||0)/60) + ' ' + str.constant_a11y_hours + ' ' + Math.round((days[1].sleepDurationMinutes||0)%60) + ' ' + str.constant_a11y_minutes + ', ' + days[2].dayOfWeek + ' ' + Math.floor((days[2].sleepDurationMinutes||0)/60) + ' ' + str.constant_a11y_hours + ' ' + Math.round((days[2].sleepDurationMinutes||0)%60) + ' ' + str.constant_a11y_minutes + ', ' + days[3].dayOfWeek + ' ' + Math.floor((days[3].sleepDurationMinutes||0)/60) + ' ' + str.constant_a11y_hours + ' ' + Math.round((days[3].sleepDurationMinutes||0)%60) + ' ' + str.constant_a11y_minutes + ', ' + days[4].dayOfWeek + ' ' + Math.floor((days[4].sleepDurationMinutes||0)/60) + ' ' + str.constant_a11y_hours + ' ' + Math.round((days[4].sleepDurationMinutes||0)%60) + ' ' + str.constant_a11y_minutes + ', ' + days[5].dayOfWeek + ' ' + Math.floor((days[5].sleepDurationMinutes||0)/60) + ' ' + str.constant_a11y_hours + ' ' + Math.round((days[5].sleepDurationMinutes||0)%60) + ' ' + str.constant_a11y_minutes + ', ' + days[6].dayOfWeek + ' ' + Math.floor((days[6].sleepDurationMinutes||0)/60) + ' ' + str.constant_a11y_hours + ' ' + Math.round((days[6].sleepDurationMinutes||0)%60) + ' ' + str.constant_a11y_minutes + '.' : str.constant_a11y_no_trend_data}",
+                            "items": [
+                              {
+                                "type": "VectorGraphic",
+                                "id": "bar0",
+                                "source": "barGradient",
+                                "width": "@barWidth",
+                                "height": "180dp",
+                                "scale": "none",
+                                "transform": [
+                                  {
+                                    "translateY": 90
+                                  },
+                                  {
+                                    "scaleY": 0
+                                  }
+                                ],
+                                "parameters": {
+                                  "barHeight": "${Math.min(Math.max((days[0].sleepDurationMinutes || 0) / 600 * 180, 11), 180)}"
+                                }
+                              },
+                              {
+                                "type": "VectorGraphic",
+                                "id": "bar1",
+                                "source": "barGradient",
+                                "width": "@barWidth",
+                                "height": "180dp",
+                                "scale": "none",
+                                "transform": [
+                                  {
+                                    "translateY": 90
+                                  },
+                                  {
+                                    "scaleY": 0
+                                  }
+                                ],
+                                "spacing": "@barSpacing",
+                                "parameters": {
+                                  "barHeight": "${Math.min(Math.max((days[1].sleepDurationMinutes || 0) / 600 * 180, 11), 180)}"
+                                }
+                              },
+                              {
+                                "type": "VectorGraphic",
+                                "id": "bar2",
+                                "source": "barGradient",
+                                "width": "@barWidth",
+                                "height": "180dp",
+                                "scale": "none",
+                                "transform": [
+                                  {
+                                    "translateY": 90
+                                  },
+                                  {
+                                    "scaleY": 0
+                                  }
+                                ],
+                                "spacing": "@barSpacing",
+                                "parameters": {
+                                  "barHeight": "${Math.min(Math.max((days[2].sleepDurationMinutes || 0) / 600 * 180, 11), 180)}"
+                                }
+                              },
+                              {
+                                "type": "VectorGraphic",
+                                "id": "bar3",
+                                "source": "barGradient",
+                                "width": "@barWidth",
+                                "height": "180dp",
+                                "scale": "none",
+                                "transform": [
+                                  {
+                                    "translateY": 90
+                                  },
+                                  {
+                                    "scaleY": 0
+                                  }
+                                ],
+                                "spacing": "@barSpacing",
+                                "parameters": {
+                                  "barHeight": "${Math.min(Math.max((days[3].sleepDurationMinutes || 0) / 600 * 180, 11), 180)}"
+                                }
+                              },
+                              {
+                                "type": "VectorGraphic",
+                                "id": "bar4",
+                                "source": "barGradient",
+                                "width": "@barWidth",
+                                "height": "180dp",
+                                "scale": "none",
+                                "transform": [
+                                  {
+                                    "translateY": 90
+                                  },
+                                  {
+                                    "scaleY": 0
+                                  }
+                                ],
+                                "spacing": "@barSpacing",
+                                "parameters": {
+                                  "barHeight": "${Math.min(Math.max((days[4].sleepDurationMinutes || 0) / 600 * 180, 11), 180)}"
+                                }
+                              },
+                              {
+                                "type": "VectorGraphic",
+                                "id": "bar5",
+                                "source": "barGradient",
+                                "width": "@barWidth",
+                                "height": "180dp",
+                                "scale": "none",
+                                "transform": [
+                                  {
+                                    "translateY": 90
+                                  },
+                                  {
+                                    "scaleY": 0
+                                  }
+                                ],
+                                "spacing": "@barSpacing",
+                                "parameters": {
+                                  "barHeight": "${Math.min(Math.max((days[5].sleepDurationMinutes || 0) / 600 * 180, 11), 180)}"
+                                }
+                              },
+                              {
+                                "type": "VectorGraphic",
+                                "id": "bar6",
+                                "source": "barGradient",
+                                "width": "@barWidth",
+                                "height": "180dp",
+                                "scale": "none",
+                                "transform": [
+                                  {
+                                    "translateY": 90
+                                  },
+                                  {
+                                    "scaleY": 0
+                                  }
+                                ],
+                                "spacing": "@barSpacing",
+                                "parameters": {
+                                  "barHeight": "${Math.min(Math.max((days[6].sleepDurationMinutes || 0) / 600 * 180, 11), 180)}"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Frame",
+                            "width": "6dp",
+                            "height": "3dp",
+                            "borderRadius": "2dp",
+                            "backgroundColor": "@textSecondary",
+                            "position": "absolute",
+                            "top": "157dp",
+                            "left": "@tickMarkRight"
+                          },
+                          {
+                            "type": "Text",
+                            "text": "10h",
+                            "fontSize": "14dp",
+                            "color": "@textSecondary",
+                            "position": "absolute",
+                            "top": "@tick10hTop",
+                            "left": "@tickRightOffset"
+                          },
+                          {
+                            "type": "Frame",
+                            "width": "6dp",
+                            "height": "3dp",
+                            "borderRadius": "2dp",
+                            "backgroundColor": "@textSecondary",
+                            "position": "absolute",
+                            "top": "247dp",
+                            "left": "@tickMarkRight"
+                          },
+                          {
+                            "type": "Text",
+                            "text": "5h",
+                            "fontSize": "14dp",
+                            "color": "@textSecondary",
+                            "position": "absolute",
+                            "top": "@tick5hTop",
+                            "left": "@tickRightOffset"
+                          },
+                          {
+                            "type": "Container",
+                            "direction": "row",
+                            "alignItems": "center",
+                            "justifyContent": "center",
+                            "position": "absolute",
+                            "top": "@dayLabelsTop",
+                            "width": "250dp",
+                            "items": [
+                              {
+                                "type": "Text",
+                                "text": "${String.slice(days[0].dayOfWeek || '', 0, 1)}",
+                                "fontSize": "14dp",
+                                "color": "@textSecondary",
+                                "textAlign": "center",
+                                "width": "@barWidth"
+                              },
+                              {
+                                "type": "Text",
+                                "text": "${String.slice(days[1].dayOfWeek || '', 0, 1)}",
+                                "fontSize": "14dp",
+                                "color": "@textSecondary",
+                                "textAlign": "center",
+                                "width": "@barWidth",
+                                "spacing": "@barSpacing"
+                              },
+                              {
+                                "type": "Text",
+                                "text": "${String.slice(days[2].dayOfWeek || '', 0, 1)}",
+                                "fontSize": "14dp",
+                                "color": "@textSecondary",
+                                "textAlign": "center",
+                                "width": "@barWidth",
+                                "spacing": "@barSpacing"
+                              },
+                              {
+                                "type": "Text",
+                                "text": "${String.slice(days[3].dayOfWeek || '', 0, 1)}",
+                                "fontSize": "14dp",
+                                "color": "@textSecondary",
+                                "textAlign": "center",
+                                "width": "@barWidth",
+                                "spacing": "@barSpacing"
+                              },
+                              {
+                                "type": "Text",
+                                "text": "${String.slice(days[4].dayOfWeek || '', 0, 1)}",
+                                "fontSize": "14dp",
+                                "color": "@textSecondary",
+                                "textAlign": "center",
+                                "width": "@barWidth",
+                                "spacing": "@barSpacing"
+                              },
+                              {
+                                "type": "Text",
+                                "text": "${String.slice(days[5].dayOfWeek || '', 0, 1)}",
+                                "fontSize": "14dp",
+                                "color": "@textSecondary",
+                                "textAlign": "center",
+                                "width": "@barWidth",
+                                "spacing": "@barSpacing"
+                              },
+                              {
+                                "type": "Text",
+                                "text": "${String.slice(days[6].dayOfWeek || '', 0, 1)}",
+                                "fontSize": "14dp",
+                                "color": "@textSecondary",
+                                "textAlign": "center",
+                                "width": "@barWidth",
+                                "spacing": "@barSpacing"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Text",
+                            "id": "trendAvgText",
+                            "text": "${avgH}h ${avgM}m ${str.constant_average}",
+                            "fontSize": "25dp",
+                            "fontFamily": "amazon-ember-display",
+                            "fontWeight": "normal",
+                            "color": "@textPrimary",
+                            "textAlign": "center",
+                            "position": "absolute",
+                            "top": "@bottomTextTop",
+                            "width": "100%",
+                            "opacity": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "description": "Pagination dots",
+                    "type": "Container",
+                    "direction": "row",
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "position": "absolute",
+                    "bottom": "@dotBottom",
+                    "width": "100%",
+                    "items": [
+                      {
+                        "type": "Frame",
+                        "width": "${currentPage == 0 ? '16dp' : '@dotSize'}",
+                        "height": "@dotSize",
+                        "borderRadius": "4dp",
+                        "backgroundColor": "${currentPage == 0 ? @dotActive : @dotInactive}",
+                        "spacing": "8dp"
+                      },
+                      {
+                        "type": "Frame",
+                        "width": "${currentPage == 1 ? '16dp' : '@dotSize'}",
+                        "height": "@dotSize",
+                        "borderRadius": "4dp",
+                        "backgroundColor": "${currentPage == 1 ? @dotActive : @dotInactive}",
+                        "spacing": "8dp"
+                      },
+                      {
+                        "type": "Frame",
+                        "width": "${currentPage == 2 ? '16dp' : '@dotSize'}",
+                        "height": "@dotSize",
+                        "borderRadius": "4dp",
+                        "backgroundColor": "${currentPage == 2 ? @dotActive : @dotInactive}",
+                        "spacing": "8dp"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

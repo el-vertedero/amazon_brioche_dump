@@ -1,0 +1,29 @@
+[Unit]
+Description=Start the smart touch logger
+Conflicts=shutdown.target
+
+[Service]
+ExecStartPre=-+/bin/chown system:system /proc/touch_noise
+ExecStart=/usr/bin/touchlogger
+Restart=on-failure
+
+# Set the Smack Process Label
+SmackProcessLabel=System
+DynamicUser=yes
+
+PrivateDevices=true
+DeviceAllow=char-input r
+BindPaths=/dev/input
+
+#Enable AIPC/IPCN Access
+DeviceAllow=/dev/binder rw
+BindPaths=-/dev/binder
+ReadWritePaths=-/dev/binder
+
+# Set Supplementary Groups
+SupplementaryGroups=input system aipc
+
+ReadWritePaths=/var/lib/data/ace/aipc
+
+[Install]
+WantedBy=multi-user.target

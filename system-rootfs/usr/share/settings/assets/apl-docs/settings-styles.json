@@ -1,0 +1,122 @@
+{
+  "type": "APL",
+  "version": "2023.2",
+  "graphics": {
+    "defaultGradientFooter": {
+      "type": "AVG",
+      "width": 960,
+      "height": 160,
+      "version": "1.2",
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M0 0H960V160H0z",
+          "fill": {
+            "type": "linear",
+            "colorRange": [
+              "rgba(#272D32, 0)",
+              "rgba(#272D32, .735)",
+              "rgba(#272D32, 1)"
+            ],
+            "inputRange": [
+              null,
+              0.292,
+              0.708
+            ],
+            "units": "userSpace",
+            "x1": 425,
+            "x2": 425,
+            "y1": 13.827,
+            "y2": 160
+          }
+        }
+      ]
+    },
+    "lightGradientFooter": {
+      "type": "AVG",
+      "width": 960,
+      "height": 160,
+      "version": "1.2",
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M0 0H960V160H0z",
+          "fill": {
+            "type": "linear",
+            "colorRange": [
+              "rgba(#D9D9D9, 0)",
+              "rgba(#D3DADE, .735)",
+              "rgba(#D1DBE0, 1)"
+            ],
+            "inputRange": [
+              null,
+              0.292,
+              0.708
+            ],
+            "units": "userSpace",
+            "x1": 425,
+            "x2": 425,
+            "y1": 13.827,
+            "y2": 160
+          }
+        }
+      ]
+    },
+    "hubLandscapeXSmallGradientFooter": {
+      "type": "AVG",
+      "width": 320,
+      "height": 32,
+      "version": "1.2",
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M0 0h320v32H0z",
+          "fill": {
+            "type": "linear",
+            "colorRange": [
+              "rgba(#000000, 0)",
+              "rgba(#000000, 1)"
+            ],
+            "inputRange": [
+              null,
+              1
+            ],
+            "units": "userSpace",
+            "x1": 160,
+            "x2": 160,
+            "y1": 0,
+            "y2": 32
+          }
+        }
+      ]
+    },
+    "hubLandscapeXSmallGradientHeader": {
+      "type": "AVG",
+      "width": 320,
+      "height": 32,
+      "version": "1.2",
+      "items": [
+        {
+          "type": "path",
+          "pathData": "M0 0h320v32H0z",
+          "fill": {
+            "type": "linear",
+            "colorRange": [
+              "rgba(#000000, 1)",
+              "rgba(#000000, 0)"
+            ],
+            "inputRange": [
+              null,
+              1
+            ],
+            "units": "userSpace",
+            "x1": 160,
+            "x2": 160,
+            "y1": 0,
+            "y2": 32
+          }
+        }
+      ]
+    }
+  }
+}

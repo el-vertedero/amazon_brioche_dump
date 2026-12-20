@@ -1,0 +1,179 @@
+{
+    "type": "APL",
+    "version": "2022.2",
+    "theme": "dark",
+    "import": [
+      {
+        "name": "alexa-layouts",
+        "source": "file:///usr/share/setup/assets/packages/alexa-layouts.json",
+        "version": "1.2.0"
+      }
+    ],
+    "environment": {
+      "layoutDirection": "${environment.lang == 'ar-SA' ? 'RTL' : 'LTR'}"
+    },
+    "extensions": [
+      {
+        "name": "Settings",
+        "uri": "aplext:settings:10"
+      }
+    ],
+    "settings": {
+      "Settings": {
+        "loadSettings": [
+          "isFirstTimeCameraClosedShutterShown"
+        ],
+        "settingsListName": "Settings"
+      }
+    },
+    "onMount":[
+      {
+          "type": "Settings:Set",
+          "name": "isFirstTimeCameraClosedShutterShown",
+          "value": "true"
+      }
+    ],
+    "resources": [
+      {
+        "description": "Dimensions for First Time Camera Cover Closed Shutter",
+        "dimensions": {
+          "bannerContainerWidth": "100%",
+          "bannerContainerHeight": "100%",
+          "headingFontSize": "53dp",
+          "headingContainerHeight": "64dp",
+          "headingContainerWidth": "832dp",
+          "headingTopMargin": "149dp",
+          "headingLeftMargin": "64dp",
+          "textContainerHeight": "105dp",
+          "textContainerWidth": "832dp",
+          "textFontSize": "28dp",
+          "textContainerTopMargin": "165dp",
+          "textContainerLeftMargin": "64dp",
+          "buttonTopMargin": "214dp",
+          "buttonLeftMargin": "712dp",
+          "buttonRadius": "100dp",
+          "buttonTextFontSize": "28dp"
+        },
+        "color": {
+          "textColor": "#FAFAFA"
+        },
+        "string": {
+          "textFontFamily": "amazon-ember",
+          "headingFontWeight": "700",
+          "textFontWeight": "400",
+          "textFontStyle": "normal"
+        }
+      }
+    ],
+    "graphics": {
+    },
+    "layouts": {
+      "firstTimeCameraClosedShutter": {
+        "description": "First Time Camera Cover Closed Shutter",
+        "parameters": [
+          {
+            "name": "CameraOffButtonText",
+            "type": "string"
+          },
+          {
+            "name": "CameraOffBannerText",
+            "type": "string"
+          },
+          {
+            "name": "CameraOffBannerTitle",
+            "type": "string"
+          }
+        ],
+        "items": [
+          {
+            "type": "Container",
+            "items": [
+              {
+                "type": "AlexaBackground",
+                "backgroundImageSource": "file:///usr/share/systemui/first_time_camera_background.png"
+              },
+              {
+                "type": "Container",
+                "width": "@bannerContainerWidth",
+                "height": "@bannerContainerHeight",
+                    "items": [
+                      {
+                        "type": "Container",
+                        "direction": "column",
+                        "width": "@bannerContainerWidth",
+                        "height": "@bannerContainerHeight",
+                        "items": [
+                          {
+                            "type": "Text",
+                            "text": "${CameraOffBannerTitle}",
+                            "height": "@headingContainerHeight",
+                            "width": "@headingContainerWidth",
+                            "fontSize": "@headingFontSize",
+                            "fontWeight": "@headingFontWeight",
+                            "fontFamily": "@textFontFamily",
+                            "fontStyle": "@textFontStyle",
+                            "color": "@textColor",
+                            "top": "@headingTopMargin",
+                            "left": "@headingLeftMargin",
+                            "right": "@headingLeftMargin"
+                          },
+                          {
+                            "type": "Text",
+                            "text": "${CameraOffBannerText}",
+                            "height": "@textContainerHeight",
+                            "width": "@textContainerWidth",
+                            "fontSize": "@textFontSize",
+                            "fontWeight": "@textFontWeight",
+                            "fontFamily": "@textFontFamily",
+                            "fontStyle": "@textFontStyle",
+                            "top": "@textContainerTopMargin",
+                            "left": "@textContainerLeftMargin",
+                            "right": "@textContainerLeftMargin",
+                            "color": "@textColor"
+                          },
+                          {
+                            "type": "AlexaButton",
+                            "buttonText": "${CameraOffButtonText}",
+                            "buttonStyle": "ingress",
+                            "touchForward": true,
+                            "borderRadius": "@buttonRadius",
+                            "backgroundColor": "#FFFFFF",
+                            "left": "@buttonLeftMargin",
+                            "right": "@buttonLeftMargin",
+                            "top": "@buttonTopMargin",
+                            "primaryAction": [
+                              {
+                                "type": "Finish"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+        ]
+      }
+    },
+    "mainTemplate": {
+        "parameters": [
+            "strings"
+          ],
+          "items": [
+            {
+              "type": "Container",
+              "width": "@bannerContainerWidth",
+              "height": "@bannerContainerHeight",
+              "items": [
+                {
+                  "type": "firstTimeCameraClosedShutter",
+                  "CameraOffButtonText": "${strings.camera_off_first_time_dialog_continue_button}",
+                  "CameraOffBannerTitle": "${strings.camera_off_first_time_dialog_title}",
+                  "CameraOffBannerText": "${strings.camera_off_first_time_dialog_summary}"
+                }
+              ]
+            }
+        ]
+    }
+  }

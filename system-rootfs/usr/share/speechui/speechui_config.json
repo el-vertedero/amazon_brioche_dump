@@ -1,0 +1,22 @@
+{
+    "version": "1.0",
+    "dynamic_surface": false,
+    "full_window_dimming": true,
+    "scrim": false,
+    "classic_window_height": 0,
+    "window_width": 0,
+    "remarkable_window_height":0,
+    "safe_zone_percent": 100.0,
+    "bar_height": 10.0,
+    "bar_offset": 0.0,
+    "beam_width": 0.3,
+    "pulse_width_start": 0.6,
+    "pulse_width_end": 0.6,
+    "duration_beam_scale": 200,
+    "beam_arclen_min": 51.0,
+    "beam_arclen_max": 102.0,
+    "persistent": true,
+    "idle_timeout_sec": -1,
+    "active_timeout_sec": -1,
+    "circular_animation": true
+}

@@ -1,0 +1,551 @@
+{
+  "type": "APL",
+  "version": "1.8",
+  "import": [
+    {
+      "name": "alexa-icon",
+      "source": "file:///usr/share/settings/assets/apl-docs/packages/alexa-icon.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "settings-resources",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-resources.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "alexa-layouts",
+      "source": "file:///usr/share/setup/assets/packages/alexa-layouts.json",
+      "version": "1.5.0"
+    }
+  ],
+  "resources": [
+    {
+      "description": "resource definitions for checkbox height dimensions",
+      "dimensions": {
+        "checkboxDefaultHeight": "75dp"
+      }
+    },
+    {
+      "description": "resource definitions for checkbox width dimensions",
+      "dimensions": {
+        "checkboxDefaultWidth": "75dp"
+      }
+    }
+  ],
+  "layouts": {
+    "CustomAlexaSwitch": {
+      "parameters": [
+        {
+          "name": "theme",
+          "description": "Colors will be swiched depending on the specified theme (light/dark).",
+          "type": "string",
+          "default": "@currentTheme"
+        },
+        {
+          "name": "primaryAction",
+          "description": "The command that is triggered when the switch is pressed.",
+          "type": "any"
+        },
+        {
+          "name": "accessibilityLabel",
+          "description": "Voice over will read this string when the user selects this component.",
+          "type": "string"
+        },
+        {
+          "name": "switchHeight",
+          "description": "Height of the switch",
+          "type": "dimension",
+          "default": "@switchDefaultHeight"
+        },
+        {
+          "name": "switchWidth",
+          "description": "Width of the switch.",
+          "type": "dimension",
+          "default": "@switchDefaultWidth"
+        },
+        {
+          "name": "activeColor",
+          "description": "Active color of the switch.",
+          "type": "color",
+          "default": "${theme != 'light' ? (@colorThemePrimary ? @colorThemePrimary : @colorAccent) : (@colorThemeSecondary ? @colorThemeSecondary : @lightThemeAccentColor)}"
+        },
+        {
+          "name": "entities",
+          "description": "Array of entity data bind to this layout",
+          "type": "any"
+        },
+        {
+          "name": "layoutDirection",
+          "description": "The layoutDirection of AlexaSwitch. It can be LTR or RTL. By default, it uses environment layoutDirection.",
+          "type": "string",
+          "default": "${environment.layoutDirection}"
+        },
+        {
+          "name": "disabled",
+          "default": false
+        },
+        {
+          "name": "thumbColor",
+          "type": "color",
+          "default": "${theme == 'dark' ? @switchThumbColorDarkTheme : @colorWhite}",
+          "description": "Color of the switch thumb (inner circle). Defaults to the theme-based thumb color; override to force a specific color."
+        }
+      ],
+      "item": {
+        "type": "VectorGraphic",
+        "width": "${switchWidth}",
+        "height": "${switchHeight}",
+        "scale": "best-fit",
+        "source": "SettingsSwitchAVG",
+        "style": "SettingsSwitchAVGStyle",
+        "role": "switch",
+        "disabled": "${disabled}",
+        "accessibilityLabel": "${accessibilityLabel}",
+        "entities": "${entities}",
+        "bind": [
+          {
+            "name": "fillColorOff",
+            "type": "color",
+            "value": "@colorControlBgOff"
+          },
+          {
+            "name": "highlightColorOff",
+            "type": "color",
+            "value": "${theme == 'dark' ? @colorGray500 : @colorGray600}"
+          },
+          {
+            "name": "isFocus",
+            "value": false
+          }
+        ],
+        "isFocus": "${isFocus}",
+        "fillColorOff": "${fillColorOff}",
+        "fillColorOn": "${activeColor}",
+        "highlightColorOff": "${highlightColorOff}",
+        "highlightColorOn": "${activeColor}",
+        "thumbColor": "${thumbColor}",
+        "layoutDirection": "${layoutDirection}",
+        "onPress": [
+          {
+            "type": "SetValue",
+            "property": "AlexaSwitch",
+            "value": "${!event.source.checked}"
+          },
+          "${primaryAction}"
+        ],
+        "onFocus": {
+          "type": "SetValue",
+          "property": "isFocus",
+          "value": true
+        },
+        "onBlur": {
+          "type": "SetValue",
+          "property": "isFocus",
+          "value": false
+        },
+        "onDown": {
+          "type": "SetValue",
+          "property": "isFocus",
+          "value": true
+        },
+        "onUp": {
+          "type": "SetValue",
+          "property": "isFocus",
+          "value": false
+        }
+      }
+    },
+    "CustomCheckBox": {
+      "parameters": [
+        {
+          "name": "theme",
+          "description": "Colors will be swiched depending on the specified theme (light/dark).",
+          "type": "string",
+          "default": "@currentTheme"
+        },
+        {
+          "name": "primaryAction",
+          "description": "The command that is triggered when the checkbox is selected.",
+          "type": "any"
+        },
+        {
+          "name": "accessibilityLabel",
+          "description": "Voice over will read this string when the user selects this component.",
+          "type": "string"
+        },
+        {
+          "name": "checkboxHeight",
+          "description": "Height of the checkbox",
+          "type": "dimension",
+          "default": "@checkboxDefaultHeight"
+        },
+        {
+          "name": "checkboxWidth",
+          "description": "Width of the checkbox",
+          "type": "dimension",
+          "default": "@checkboxDefaultWidth"
+        },
+        {
+          "name": "selectedColor",
+          "description": "Selected color of the checkbox",
+          "type": "color",
+          "default": "${theme != 'light' ? @colorAccent : @lightThemeAccentColor}"
+        }
+      ],
+      "item": {
+        "type": "VectorGraphic",
+        "role": "checkbox",
+        "width": "${checkboxWidth}",
+        "height": "${checkboxHeight}",
+        "scale": "best-fit",
+        "align": "center",
+        "accessibilityLabel": "${accessibilityLabel}",
+        "source": "AlexaCheckboxAVG",
+        "style": "AlexaCheckboxAVGStyle",
+        "bind": [
+          {
+            "name": "fillColorOff",
+            "type": "color",
+            "value": "${theme != 'light' ? @colorGray500 : @colorGray600}"
+          },
+          {
+            "name": "highlightColorOff",
+            "type": "color",
+            "value": "${theme != 'light' ? @colorGray500 : @colorGray600}"
+          },
+          {
+            "name": "selectorColor",
+            "type": "color",
+            "value": "${theme != 'light' ? @checkboxSelectorColorDarkTheme : @colorWhite}"
+          }
+        ],
+        "isFocus": "${isFocus}",
+        "fillColorOff": "${fillColorOff}",
+        "fillColorOn": "${selectedColor}",
+        "highlightColorOff": "${highlightColorOff}",
+        "highlightColorOn": "${selectedColor}",
+        "selectorColor": "${selectorColor}",
+        "onPress": [
+          "${primaryAction}"
+        ],
+        "onFocus": {
+          "type": "SetValue",
+          "property": "isFocus",
+          "value": true
+        },
+        "onBlur": {
+          "type": "SetValue",
+          "property": "isFocus",
+          "value": false
+        },
+        "onDown": {
+          "type": "SetValue",
+          "property": "isFocus",
+          "value": true
+        },
+        "onUp": {
+          "type": "SetValue",
+          "property": "isFocus",
+          "value": false
+        }
+      }
+    },
+    "AlexaCheckBoxItem": {
+      "parameters": [
+        {
+          "name": "primaryText",
+          "type": "string",
+          "default": "Primary Text"
+        },
+        {
+          "name": "secondaryText",
+          "type": "string",
+          "default": "Secondary Text"
+        },
+        {
+          "name": "checkboxId",
+          "type": "string",
+          "default": "defaultCheckBoxId"
+        },
+        {
+          "name": "checked",
+          "type": "boolean"
+        },
+        {
+          "name": "disabled",
+          "description": "If true, user cannot interact with the AlexaCheckBoxItem. It will be with faded opacity",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "isIndeterminate",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "checkboxHeight",
+          "type": "string",
+          "default": "@checkboxDefaultHeight"
+        },
+        {
+          "name": "checkboxWidth",
+          "type": "string",
+          "default": "@checkboxDefaultWidth"
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "default": "@currentTheme"
+        },
+        {
+          "name": "primaryAction",
+          "description": "Action to be performed on selecting / unselecting checkbox.",
+          "type": "any"
+        },
+        {
+          "name": "imageThumbnailSource",
+          "description": "URI for the image",
+          "type": "string"
+        },
+        {
+          "name": "hideSecondaryText",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "items": [
+        {
+          "when": "${@viewportProfile != @hubWidgetMedium}",
+          "type": "TouchWrapper",
+          "disabled": "${disabled}",
+          "opacity": "${disabled ? @opacityDisabled : 1}",
+          "onPress": "${primaryAction}",
+          "items": [
+            {
+              "type": "Frame",
+              "style": "onPressStyle",
+              "inheritParentState": true,
+              "layoutDirection": "${layoutDirection}",
+              "bind": [
+                {
+                  "name": "containerPaddingStart",
+                  "value": "${hideHorizontalMargin ? ((@viewportProfile != @tvLandscapeOverlay) ? 0 : '@listItemMarginLeft') : @listItemMarginLeft}"
+                },
+                {
+                  "name": "containerPaddingEnd",
+                  "value": "${hideHorizontalMargin ? ((@viewportProfile != @tvLandscapeOverlay) ? 0 : '@listItemMarginRight') : @listItemMarginLeft}"
+                }
+              ],
+              "items": [
+                {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "@listItemMaxHeight",
+                  "paddingStart": "${containerPaddingStart}",
+                  "paddingEnd": "${containerPaddingEnd}",
+                  "paddingLeft": "${containerPaddingStart}",
+                  "paddingRight": "${containerPaddingEnd}",
+                  "inheritParentState": true,
+                  "bind": [
+                    {
+                      "name": "aplVersion",
+                      "value": "${environment.aplVersion}",
+                      "type": "number"
+                    },
+                    {
+                      "name": "alignItemsPosition",
+                      "value": "${@viewportProfileCategory == @hubRound && textAlignmentCenter && hideOrdinal ? 'center': (aplVersion >= 1.7 ? 'start' : (layoutDirection != 'RTL' ? 'left' : 'right'))}"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "justifyContent": "start",
+                      "paddingTop": "${touchForward ? '@listItemPaddingTopTouchForward' : '@listItemPaddingTopVoiceForward'}",
+                      "paddingBottom": "${touchForward ? '@listItemPaddingBottomTouchForward' : '@listItemPaddingBottomVoiceForward'}",
+                      "inheritParentState": true,
+                      "items": [
+                        {
+                          "when": "${!hideOrdinal}",
+                          "type": "Container",
+                          "justifyContent": "${(imageThumbnailSource && @viewportProfile != @tvLandscapeOverlay) ? 'center' : 'start'}",
+                          "paddingTop": "${secondaryText && secondaryTextPosition == 'top' && (!imageThumbnailSource || @viewportProfile == @tvLandscapeOverlay) ? @listItemSecondaryTextContainerHeight : 0}",
+                          "inheritParentState": true,
+                          "item": {
+                            "type": "Container",
+                            "bind": [
+                              {
+                                "name": "OrdinalContainerPaddingEnd",
+                                "value": "${(imageThumbnailSource && @viewportProfile != @tvLandscapeOverlay) ? @listItemThumbnailLeftPadding : @listItemOrdinalRightPadding}"
+                              }
+                            ],
+                            "paddingEnd": "${OrdinalContainerPaddingEnd}",
+                            "paddingStart": "0",
+                            "paddingRight": "${OrdinalContainerPaddingEnd}",
+                            "alignItems": "center",
+                            "direction": "row",
+                            "inheritParentState": true,
+                            "role": "checkbox",
+                            "item": {
+                              "type": "Container",
+                              "width": "100%",
+                              "direction": "row",
+                              "inheritParentState": true,
+                              "items": [
+                                {
+                                  "type": "Container",
+                                  "grow": 1,
+                                  "shrink": 1,
+                                  "justifyContent": "${imageThumbnailSource ? 'center' : 'start'}",
+                                  "alignItems": "start",
+                                  "width": "80%",
+                                  "inheritParentState": true,
+                                  "items": [
+                                    {
+                                      "type": "Text",
+                                      "style": "${imageThumbnailSource ? @listItemPrimaryTextStyleWithImage : @listItemPrimaryTextStyleDefault}",
+                                      "inheritParentState": true,
+                                      "textAlign": "start",
+                                      "maxLines": 3,
+                                      "text": "${primaryText}",
+                                      "color": "${theme == 'light' ? '@colorTextReversed' : '@colorText'}",
+                                      "paddingTop": "${hideSecondaryText ? 20dp : 0dp}"
+                                    },
+                                    {
+                                      "display": "${hideSecondaryText ? 'none' : 'normal'}",
+                                      "type": "Text",
+                                      "inheritParentState": true,
+                                      "text": "${secondaryText}",
+                                      "color": "${theme == 'light' ? '@colorTextReversed' : '@colorText'}",
+                                      "textAlign": "start",
+                                      "style": "textStyleCallout",
+                                      "opacity": "@opacitySecondary",
+                                      "maxLines": 5
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "CustomCheckBox",
+                                  "alignItems": "center",
+                                  "checkboxId": "${checkboxId}_checkbox",
+                                  "checkboxHeight": "${checkboxHeight}",
+                                  "checkboxWidth": "${checkboxWidth}",
+                                  "checked": "${checked}",
+                                  "disabled": "${disabled}",
+                                  "isIndeterminate": "${isIndeterminate}",
+                                  "theme": "${theme}",
+                                  "primaryAction": "${primaryAction}"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "display": "${(!hideDivider && @viewportProfile != @tvLandscapeOverlay) ? 'normal' : 'none'}",
+                      "type": "AlexaDivider",
+                      "theme": "${theme}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "gestures": "${gestures}",
+          "bind": "${bind}"
+        }
+      ]
+    }
+  },
+  "export": {
+    "layouts": [
+      {
+        "name": "CustomCheckBox",
+        "description": "same contents of AlexaCheckBox, re-used because primary action will not get bound if wrapped in touch wrapper."
+      },
+      {
+        "name": "AlexaCheckBoxItem",
+        "description": "Similar to AlexaTextListItem with checkbox"
+      },
+      {
+        "name": "CustomAlexaSwitch",
+        "description": "Contents of AlexaCheckBox reused, primary action will not get bound if wrapped in touch wrapper."
+      }
+    ]
+  },
+  "graphics": {
+    "SettingsSwitchAVG": {
+      "type": "AVG",
+      "version": "1.1",
+      "width": 50,
+      "height": 30,
+      "description": "local copy of alexa-layouts' AlexaSwitchAVG, redrawn for a 50x30 viewport per design. Owned by settings assets so it deploys with SettingsLib instead of depending on the Setup app's alexa-layouts package. Track: full-bleed 50x30 capsule (r15); thumb r12.5 (25dp) inset 2.5dp from the track edge, matching the Figma design where the thumb nearly fills the track; focus halo r15; thumb travel 20 (width - height).",
+      "parameters": [
+        "fillColorOff",
+        "fillColorOn",
+        "thumbColor",
+        "highlightColorOff",
+        "highlightColorOn",
+        "isFocus",
+        "isChecked",
+        "layoutDirection"
+      ],
+      "items": [
+        {
+          "type": "group",
+          "translateX": "${isChecked ? (layoutDirection == 'RTL' ? 0 : 20) : (layoutDirection == 'RTL' ? 20 : 0)}",
+          "items": [
+            {
+              "type": "path",
+              "fillOpacity": "${isFocus ? 0.2 : 0}",
+              "fill": "${isChecked ? highlightColorOn : highlightColorOff}",
+              "pathData": "M30,15c0,8.284-6.716,15-15,15S0,23.284,0,15S6.716,0,15,0S30,6.716,30,15z"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "items": [
+            {
+              "type": "path",
+              "fill": "${isChecked ? fillColorOn : fillColorOff}",
+              "pathData": "M50,15c0,8.284-6.716,15-15,15H15C6.716,30,0,23.284,0,15S6.716,0,15,0h20C43.284,0,50,6.716,50,15z"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "translateX": "${isChecked ? (layoutDirection == 'RTL' ? 0 : 20) : (layoutDirection == 'RTL' ? 20 : 0)}",
+          "items": [
+            {
+              "type": "path",
+              "fill": "${thumbColor}",
+              "pathData": "M27.5,15c0,6.904-5.596,12.5-12.5,12.5S2.5,21.904,2.5,15S8.096,2.5,15,2.5S27.5,8.096,27.5,15z"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "styles": {
+    "SettingsSwitchAVGStyle": {
+      "description": "Local replica of alexa-layouts' AlexaSwitchAVGStyle for the SettingsSwitchAVG graphic: maps state.checked to the AVG's isChecked parameter and fades when disabled.",
+      "values": [
+        {
+          "opacity": 1,
+          "isChecked": false
+        },
+        {
+          "when": "${state.disabled}",
+          "opacity": "@opacityDisabled"
+        },
+        {
+          "when": "${state.checked}",
+          "isChecked": true
+        }
+      ]
+    }
+  }
+}

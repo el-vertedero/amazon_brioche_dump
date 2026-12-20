@@ -1,0 +1,227 @@
+{
+  "type": "APL",
+  "version": "2023.2",
+  "theme": "dark",
+  "export": [
+    {
+      "name": "SettingsProgressDotsScreen",
+      "description": "A Loading Screen will be displayed"
+    },
+    {
+      "name": "WebviewLoadingScreen",
+      "description": "A Loading Screen will be displayed before and after webview"
+    }
+  ],
+  "import": [
+    {
+      "name": "settings-layouts",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-layouts/1.0.0/package.json",
+      "version": "1.0.0"
+    },
+    {
+      "name": "settings-resources",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-resources.json"
+    }
+  ],
+  "styles": {
+    "defaultTextStyle": {
+      "extend": "textStyleDisplayBase",
+      "values": [
+        {
+          "fontSize": "48dp",
+          "fontWeight": "400",
+          "textAlign": "start",
+          "fontFamily": "Amazon Ember Display",
+          "fontStyle": "normal",
+          "color": "@colorText"
+        }
+      ]
+    }
+  },
+  "onMount": [],
+  "graphics": {},
+  "layouts": {
+    "SettingsProgressDotsScreen": {
+      "parameters": [
+        {
+          "name": "loadingMessage",
+          "description": "Message that needs to shown when loading screen is displayed",
+          "type": "string",
+          "default": "Loading"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "default": "loadingFiller"
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "default": "normal"
+        },
+        {
+          "name": "textStyle",
+          "type": "string",
+          "default": "defaultTextStyle"
+        }
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "shrink": 1,
+          "grow": 1,
+          "id": "${id}",
+          "display": "${display}",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "items": [
+            {
+              "type": "SettingsBackground"
+            },
+            {
+              "type": "SettingsProgressDots",
+              "dotSize": "@dotSize",
+              "spacing": "@spacingMedium",
+              "componentId": "SettingsProgressDots${id}"
+            },
+            {
+              "type": "SettingsText",
+              "text": "${loadingMessage}",
+              "style": "${textStyle}",
+              "textAlign": "center",
+              "paddingTop": "@loadingMessageTopPadding"
+            }
+          ]
+        }
+      ]
+    },
+    "WebviewLoadingScreen": {
+      "description": "Loading Screen to be shown before and after webview.",
+      "parameters": [
+        {
+          "name": "loadingMessage",
+          "description": "Message that needs to shown when loading screen is displayed",
+          "type": "string",
+          "default": "Loading"
+        }
+      ],
+      "items": [
+        {
+          "type": "SettingsProgressDotsScreen",
+          "id": "SettingsProgressDotsCommonScreen",
+          "loadingMessage": "${loadingMessage}"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "OnWebViewLaunchStarted": {
+      "commands": [
+        {
+          "when": "${!LoadingPageNumber}",
+          "type": "Sequential",
+          "commands": [
+            {
+              "type": "SetValue",
+              "componentId": "${ComponentToHideAndDisplay}",
+              "property": "display",
+              "value": "none"
+            },
+            {
+              "type": "SetValue",
+              "componentId": "${webviewLoadingScreenId}",
+              "property": "display",
+              "value": "normal"
+            }
+          ]
+        },
+        {
+          "when": "${LoadingPageNumber}",
+          "type": "Sequential",
+          "commands": [
+            {
+              "type": "SetValue",
+              "componentId": "${ComponentToHideAndDisplay}",
+              "property": "PageToHideAndDisplay",
+              "value": "${CurrentPage}"
+            },
+            {
+              "type": "SetPage",
+              "componentId": "${ComponentToHideAndDisplay}",
+              "position": "absolute",
+              "value": "${LoadingPageNumber}"
+            }
+          ]
+        }
+      ]
+    },
+    "OnWebViewClosed": {
+      "commands": [
+        {
+          "when": "${!LoadingPageNumber}",
+          "type": "Sequential",
+          "commands": [
+            {
+              "type": "SetValue",
+              "componentId": "${webviewLoadingScreenId}",
+              "property": "display",
+              "value": "none"
+            },
+            {
+              "type": "SetValue",
+              "componentId": "${ComponentToHideAndDisplay}",
+              "property": "display",
+              "value": "normal"
+            }
+          ]
+        },
+        {
+          "when": "${LoadingPageNumber}",
+          "type": "SetPage",
+          "componentId": "${ComponentToHideAndDisplay}",
+          "position": "absolute",
+          "value": "${PageToHideAndDisplay}"
+        }
+      ]
+    },
+    "alexaProgressDotLoadingLoop": {
+      "parameters": [
+        "componentId"
+      ],
+      "commands": [
+        {
+          "type": "Sequential",
+          "sequencer": "alexaProgressDotsSequencer${componentId}",
+          "commands": [
+            {
+              "type": "Parallel",
+              "commands": [
+                {
+                  "type": "alexaProgressDotLoadInOut",
+                  "componentId": "${componentId}-dot1"
+                },
+                {
+                  "type": "alexaProgressDotLoadInOut",
+                  "componentId": "${componentId}-dot2",
+                  "delay": "@animationDelay"
+                },
+                {
+                  "type": "alexaProgressDotLoadInOut",
+                  "componentId": "${componentId}-dot3",
+                  "delay": "${@animationDelay * 2}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "Navigation:OnWebViewLaunchStarted": {
+    "type": "OnWebViewLaunchStarted"
+  },
+  "Navigation:OnWebViewClosed": {
+    "type": "OnWebViewClosed"
+  }
+}

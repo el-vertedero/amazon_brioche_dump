@@ -1,0 +1,24 @@
+{
+    "sensors": {
+        "USRD": {
+            "tenant_id": "com.amazon.brioche",
+            "collection_mode": "SESSION_GATED",
+            "usf_sensor_name": "AUDIO-USRD",
+            "aggregation_duration_sec": 300,
+            "max_chunk_size_bytes": 1048576,
+            "upload_mechanism": "S3",
+            "s3_prefix": "usrd",
+            "s3_region": "us-east-1",
+            "s3_bucket": "sleep-raw-data-gamma",
+            "upload_timeout_sec": 30,
+            "max_retries": 3,
+            "overflow_policy": "drop_oldest",
+            "max_buffer_chunks": 6
+        }
+    },
+    "buffer_config": {
+        "chunk_size_bytes": 1048576,
+        "persistence_enabled": false,
+        "persistence_path": "/var/lib/uea/buffer"
+    }
+}

@@ -1,0 +1,42 @@
+[Unit]
+Description=Amazon PictureQuality Service
+
+[Service]
+ExecStartPre=+/bin/bash -c '\
+	chgrp graphic /sys/kernel/debug/dri/*/crtc-*/crc/data 2>/dev/null || true; \
+	chmod g+r /sys/kernel/debug/dri/*/crtc-*/crc/data 2>/dev/null || true;'
+
+#Use systemd managed directories
+#Creates /var/lib/myservice with correct permissions
+StateDirectory=amazonpq
+
+ExecStart=/usr/bin/amazonpq
+Restart=always
+SmackProcessLabel=System
+
+DynamicUser=yes
+SupplementaryGroups=aipc tty system display graphic video debugfs
+
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CPUQuota=3%
+
+PrivateDevices=true
+
+#Enable AIPC/IPCN Access
+DeviceAllow=/dev/binder rw
+BindPaths=-/dev/binder
+ReadWritePaths=-/dev/binder
+
+#Enable Access to /dri/card*
+DeviceAllow=/dev/dri/card0 rw
+BindPaths=-/dev/dri/card0
+ReadWritePaths=-/dev/dri/card0
+
+DeviceAllow=/dev/dri/card1 rw
+BindPaths=-/dev/dri/card1
+ReadWritePaths=-/dev/dri/card1
+
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,285 @@
+{
+    "type": "APL",
+    "version": "1.8",
+    "export": {
+        "layouts": [
+            {
+                "name": "NotificationLayout",
+                "description": "Notification banners to be shown on MM System Tray"
+            }
+        ]
+    },
+    "layouts": {
+        "NotificationLayout": {
+            "description": "Layout for notification panel",
+            "parameters": [
+                {
+                    "name": "showNotificationWithFullWidth",
+                    "type": "boolean"
+                },
+                {
+                    "name": "shouldShowAlexaUpsell",
+                    "type": "boolean"
+                },
+                {
+                    "name": "topText",
+                    "type": "string"
+                },
+                {
+                    "name": "middleText",
+                    "type": "string"
+                },
+                {
+                    "name": "bottomText",
+                    "type": "string"
+                },
+                {
+                    "name": "iconURL",
+                    "type": "string"
+                },
+                {
+                    "name": "timePlacement",
+                    "type": "string"
+                },
+                {
+                    "name": "timer",
+                    "type": "number",
+                    "default": 0
+                },
+                {
+                    "name": "launchUri",
+                    "type": "string"
+                },
+                {
+                    "name": "appId",
+                    "type": "number",
+                    "default": 0
+                },
+                {
+                    "name": "isButtonLayout",
+                    "type": "boolean",
+                    "default": false
+                },
+                {
+                    "name": "customIconName",
+                    "type": "string"
+                },
+                {
+                    "name": "customContainedTheme",
+                    "type": "string"
+                },
+                {
+                    "name": "customIconTheme",
+                    "type": "string"
+                },
+                {
+                    "name": "buttonText",
+                    "type": "string"
+                },
+                {
+                    "name": "backgroundColor",
+                    "type": "string"
+                },
+                {
+                    "name": "isActiveMediaDisallowedForASP",
+                    "type": "boolean"
+                }
+            ],
+            "items": [
+                {
+                    "type": "TouchWrapper",
+                    "items": {
+                        "type": "Container",
+                        "item": {
+                            "type": "Frame",
+                            "backgroundColor": "${backgroundColor}",
+                            "borderRadius": "@sysTrayRadius",
+                            "items": {
+                                "type": "Container",
+                                "direction": "row",
+                                "height": "@notificationContainerHeight",
+                                "width": "${showNotificationWithFullWidth ? (shouldShowAlexaUpsell ? '@notificationContainerWidth' : '@notificationContainerWidthKidsMode') : (shouldShowAlexaUpsell ? (isActiveMediaDisallowedForASP ? '@notificationContainerWidth' : '@notificationContainerWidthWith2Icons') : (isActiveMediaDisallowedForASP ? '@notificationContainerWidthKidsMode' : '@notificationContainerWidth'))}",
+                                "items": [
+                                    {
+                                        "type": "Container",
+                                        "top": "@notificationImageTopMargin",
+                                        "left": "@notificationImageLeftMargin",
+                                        "right": "@notificationImageLeftMargin",
+                                        "width": "@notificationImageSize",
+                                        "height": "@notificationImageSize",
+                                        "items": [
+                                            {
+                                                "type": "Image",
+                                                "display": "${iconURL ? 'normal' : 'none'}",
+                                                "source": "${iconURL}",
+                                                "scale": "best-fill",
+                                                "align": "center",
+                                                "height": "@notificationImageSize",
+                                                "width": "@notificationImageSize"
+                                            },
+                                            {
+                                                "type": "SystrayIconButton",
+                                                "display": "${customIconName && !iconURL ? 'normal' : 'none'}",
+                                                "buttonSize": "@notificationImageSize",
+                                                "customContainedTheme": "${customContainedTheme}",
+                                                "customIconTheme": "${customIconTheme}",
+                                                "iconName": "${customIconName}",
+                                                "isNotificationBannerIcon": true
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "Container",
+                                        "width": "${showNotificationWithFullWidth ? (shouldShowAlexaUpsell ? (!isButtonLayout ? '@notificationTextContainerWidth' : '@notificationTextContainerWithButtonWidth') : (!isButtonLayout ? '@notificationTextContainerWidthKidsMode' : '@notificationTextContainerWidthWithButtonKidsMode')) : (shouldShowAlexaUpsell && !isActiveMediaDisallowedForASP ? (!isButtonLayout ? '@notificationTextContainerWidthWith2Icons' : '@notificationTextContainerWithButtonWidthWith2Icons') : (!isButtonLayout ? '@notificationTextContainerWidth' : '@notificationTextContainerWithButtonWidth'))}",
+                                        "height": "@notificationTextContainerHeight",
+                                        "top": "@notificationTextContainerTopMargin",
+                                        "left": "@notificationTextContainerLeftMargin",
+                                        "right": "@notificationTextContainerLeftMargin",
+                                        "items": [
+                                            {
+                                                "type": "Text",
+                                                "display": "${(timer && timer != 0 && timePlacement == 'Top') ? 'normal': 'none'}",
+                                                "height": "@notificationTopTextContainerHeight",
+                                                "text": "${Time.format('hh:mm:ss', utcTime - timer)}",
+                                                "fontStyle": "normal",
+                                                "fontSize": "@bottomTextFontSize",
+                                                "opacity": "@opacityHalf",
+                                                "fontFamily": "@textFontFamily",
+                                                "fontWeight": "@textFontWeight",
+                                                "color": "@notificationTextColor"
+                                            },
+                                            {
+                                                "type": "Text",
+                                                "display": "${topText && !(timer && timer != 0 && timePlacement == 'Top') ? 'normal': 'none'}",
+                                                "height": "@notificationTopTextContainerHeight",
+                                                "fontStyle": "normal",
+                                                "fontSize": "@topTextFontSize",
+                                                "opacity": "@opacityHalf",
+                                                "text": "${String.toUpperCase(topText)}",
+                                                "accessibilityLabel": "${topText}",
+                                                "fontFamily": "@textFontFamily",
+                                                "fontWeight": "@textFontWeight",
+                                                "color": "@notificationTextColor"
+                                            },
+                                            {
+                                                "type": "Text",
+                                                "height": "${isButtonLayout || (!iconURL && customIconName) ?  @notificationTextContainerDoubleHeight : @notificationMiddleTextContainerHeight}",
+                                                "fontStyle": "normal",
+                                                "fontSize": "@middleTextFontSize",
+                                                "text": "${middleText}",
+                                                "accessibilityLabel": "${middleText}",
+                                                "fontFamily": "@textFontFamily",
+                                                "fontWeight": "@textFontWeight",
+                                                "color": "@notificationTextColor"
+                                            },
+                                            {
+                                                "type": "Text",
+                                                "bind": [
+                                                    {
+                                                        "name": "timerHour",
+                                                        "value": "${Time.hours(utcTime - timer)}"
+                                                    }
+                                                ],
+                                                "display": "${timer && timer != 0 && timePlacement == 'Bottom' ? 'normal': 'none'}",
+                                                "text": "${timerHour > 0 ? Time.format('hh:mm:ss', utcTime - timer) : Time.format('mm:ss', utcTime - timer)}",
+                                                "height": "@notificationMiddleTextContainerHeight",
+                                                "fontStyle": "normal",
+                                                "fontSize": "@bottomTextFontSize",
+                                                "opacity": "@opacityHalf",
+                                                "fontFamily": "@textFontFamily",
+                                                "fontWeight": "@textFontWeight",
+                                                "color": "@notificationTextColor"
+                                            },
+                                            {
+                                                "type": "Text",
+                                                "display": "${!isButtonLayout && bottomText && !(timer && timer != 0 && timePlacement == 'Bottom') ? 'normal': 'none'}",
+                                                "text": "${bottomText}",
+                                                "height": "@notificationMiddleTextContainerHeight",
+                                                "accessibilityLabel": "${bottomText}",
+                                                "fontStyle": "normal",
+                                                "fontSize": "@bottomTextFontSize",
+                                                "opacity": "@opacityHalf",
+                                                "fontFamily": "@textFontFamily",
+                                                "fontWeight": "@textFontWeight",
+                                                "color": "@notificationTextColor",
+                                                "maxLines": "@notificationBottomTextMaxLines"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "Container",
+                                        "display": "${isButtonLayout ? 'normal': 'none'}",
+                                        "left": "@notificationButtonLeftMargin",
+                                        "right": "@notificationButtonLeftMargin",
+                                        "justifyContent": "center",
+                                        "bind": [
+                                            {
+                                                "name": "buttonTextValue",
+                                                "value":"${(buttonText && (buttonText.length !=0)) ? buttonText : bottomText}"
+                                            }
+                                        ],
+                                        "items": [
+                                            {
+                                                "type": "AlexaButton",
+                                                "buttonText": "${String.toUpperCase(buttonTextValue)}",
+                                                "touchForward": true,
+                                                "buttonStyle": "ingress",
+                                                "width": "@notificationButtonWidth",
+                                                "primaryAction": [
+                                                    {
+                                                        "when": "${appId == -1 && launchUri}",
+                                                        "type": "Navigation:LaunchApplication",
+                                                        "launchURI": "${launchUri}"
+                                                    },
+                                                    {
+                                                        "when": "${appId != -1}",
+                                                        "type": "Navigation:TriggerApplication",
+                                                        "launchURI": "${launchUri}",
+                                                        "appId": "${appId}"
+                                                    },
+                                                    {
+                                                        "delay": "100",
+                                                        "type": "Finish"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "onPress": [
+                        {
+                            "when": "${!isButtonLayout}",
+                            "type": "Sequential",
+                            "sequencer": "MAIN",
+                            "commands": [
+                                {
+                                    "when": "${appId == -1 && launchUri}",
+                                    "type": "Navigation:LaunchApplication",
+                                    "launchURI": "${launchUri}"
+                                },
+                                {
+                                    "when": "${appId != -1}",
+                                    "type": "Navigation:TriggerApplication",
+                                    "launchURI": "${launchUri}",
+                                    "appId": "${appId}"
+                                },
+                                {
+                                    "delay": "100",
+                                    "type": "Finish"
+                                }
+                            ]
+                        },
+                        {
+                            "when": "${isButtonLayout}",
+                            "delay": "100",
+                            "type": "Finish"
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,176 @@
+{
+  "type": "APL",
+  "version": "1.9",
+  "settings": {},
+  "theme": "dark",
+  "import": [
+    {
+      "name": "oobe-layouts",
+      "version": "1.0.0",
+      "source": "file:///usr/share/setup/assets/packages/oobe-layouts.json"
+    }
+  ],
+  "environment": {
+    "layoutDirection": "${payload.ToBeLocalizedEnvironment.layoutDirection}",
+    "lang": "${payload.ToBeLocalizedEnvironment.language}",
+    "parameters": [
+      "payload"
+    ]
+  },
+  "resources": [],
+  "styles": {},
+  "onMount": [],
+  "graphics": {
+    "CircularProgressBar": {
+      "type": "AVG",
+      "version": "1.1",
+      "parameters": [
+        "progressBarColor",
+        "progressBarThickness",
+        "progressBarRadius"
+      ],
+      "width": "${progressBarRadius * 2.2}",
+      "height": "${progressBarRadius * 2.2}",
+      "items": [
+        {
+          "type": "group",
+          "translateX": "${progressBarRadius * 1.1}",
+          "translateY": "${progressBarRadius * 1.1}",
+          "items": [
+            {
+              "description": "Progress fill arc",
+              "type": "path",
+              "pathData": "M0,-${progressBarRadius} A${progressBarRadius},${progressBarRadius},0,1,1,-0.001,-${progressBarRadius}",
+              "stroke": "${progressBarColor}",
+              "strokeOpacity": 1,
+              "strokeWidth": "${progressBarThickness}",
+              "strokeLineCap": "round"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "commands": {},
+  "layouts": {},
+  "mainTemplate": {
+    "parameters": [
+      "payload"
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "width": "100%",
+        "height": "100%",
+        "alignItems": "center",
+        "onMount": [
+          {
+            "type": "AnimateItem",
+            "easing": "ease-in-out",
+            "duration": 600,
+            "value": [
+              {
+                "property": "opacity",
+                "from": 0,
+                "to": 1
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "retryButtonClicked",
+            "value": false
+          },
+          {
+            "name": "retryButtonClickedCount",
+            "value": 0
+          }
+        ],
+        "items": [
+          {
+            "type": "SetupBackground",
+            "backgroundColor": "#000"
+          },
+          {
+            "type": "VectorGraphic",
+            "source": "CircularProgressBar",
+            "position": "absolute",
+            "width": "100%",
+            "height": "100%",
+            "align": "center",
+            "progressBarColor": "#A77EF0",
+            "progressBarThickness": 12,
+            "progressBarRadius": 234
+          },
+          {
+            "type": "Container",
+            "width": "100%",
+            "alignItems": "center",
+            "direction": "row",
+            "items": [
+              {
+                "type": "Text",
+                "width": "100%",
+                "paddingTop": "226dp",
+                "text": "${payload.timedOut ? payload.ToBeLocalizedStrings.timeout : payload.ToBeLocalizedStrings.networkError}",
+                "alignSelf": "center",
+                "fontSize": "32dp",
+                "fontFamily": "Amazon Ember Display",
+                "fontStyle": "normal",
+                "lineHeight": "120%",
+                "color": "#fff",
+                "textAlign": "center"
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "width": "100%",
+            "bottom": 0,
+            "position": "absolute",
+            "alignItems": "center",
+            "items": [
+              {
+                "type": "AlexaButton",
+                "buttonText": "${payload.ToBeLocalizedStrings.restart}",
+                "touchForward": true,
+                "paddingBottom": "107dp",
+                "buttonStyle": "contained",
+                "alignSelf": "center",
+                "primaryAction": [
+                  {
+                    "type": "Sequential",
+                    "commands": [
+                      {
+                        "when": "${!retryButtonClicked || retryButtonClickedCount % 5 == 0}",
+                        "type": "SendEvent",
+                        "arguments": [
+                          {
+                            "event": "restartSetup"
+                          }
+                        ]
+                      },
+                      {
+                        "when": "${!retryButtonClicked}",
+                        "type": "SetValue",
+                        "property": "retryButtonClicked",
+                        "value": true
+                      },
+                      {
+                        "when": "${retryButtonClicked}",
+                        "type": "SetValue",
+                        "property": "retryButtonClickedCount",
+                        "value": "${retryButtonClickedCount + 1}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

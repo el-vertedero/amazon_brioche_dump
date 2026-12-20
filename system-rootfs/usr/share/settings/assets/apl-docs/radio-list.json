@@ -1,0 +1,65 @@
+{
+  "type": "APL",
+  "version": "2023.2",
+  "settings": {},
+  "theme": "dark",
+  "import": [
+    {
+      "name": "oobe-layouts",
+      "version": "1.0.0",
+      "source": "file:///usr/share/setup/assets/packages/oobe-layouts.json"
+    },
+    {
+      "name": "settings-resources",
+      "version": "1.0.0",
+      "source": "file:///usr/share/settings/assets/apl-docs/settings-resources.json"
+    },
+    {
+      "name": "settings-background",
+      "source": "file:////usr/share/settings/assets/apl-docs/settings-layouts/1.0.0/settings-background.json",
+      "version": "1.0.0"
+    }
+  ],
+  "mainTemplate": {
+    "parameters": [
+      "settings"
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "items": [
+          {
+            "type": "SettingsBackground"
+          },
+          {
+            "type": "SetupTextList",
+            "hideOrdinal": true,
+            "headerBackButton": true,
+            "touchForward": true,
+            "headerTitle": "${settings.header}",
+            "radioButtonList": true,
+            "secondaryTextStyle": "textStyleBodyAlt",
+            "listItems": "${settings.listItems}",
+            "width": "100%",
+            "currentSelectedRadioButtonId": "${settings.currentSelectedRadioButtonId}",
+            "headerBackButtonCommand": {
+              "type": "SendEvent",
+              "arguments": [
+                "goBack"
+              ]
+            },
+            "height": "100%",
+            "primaryAction": {
+              "type": "SendEvent",
+              "arguments": [
+                {
+                  "userSelection": "${settings.listItems[ordinal-1].identifier}"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

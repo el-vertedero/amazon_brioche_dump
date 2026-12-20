@@ -1,0 +1,739 @@
+{
+    "type": "APL",
+    "version": "2026.1",
+    "extensions": [
+        {
+            "name": "Alert",
+            "uri": "aplext:alert:10"
+        }
+    ],
+    "settings": {
+        "supportsResizing": true
+    },
+    "onConfigChange": [
+        {
+            "when": "${environment.colorTheme != event.colorTheme}",
+            "type": "Reinflate"
+        }
+    ],
+    "description": "Countdown animation played 10s before idle timer ring - Hub Round Small with curved header",
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts-2.0.0.json",
+            "version": "2.0.0-development"
+        },
+        {
+            "name": "alexa-color-theme-style",
+            "version": "1.0.0",
+            "source": "file:///usr/share/apl-runtime/assets/color-theme/color-theme-1.0.0.json"
+        }
+    ],
+    "resources": [
+        {
+            "strings": {
+                "motionCurveFade": "cubic-bezier(0.50, 0.00, 0.25, 1.00)",
+                "motionCurveEnter": "cubic-bezier(0.20, 0.60, 0.50, 1.00)",
+                "motionCurveExit": "cubic-bezier(0.50, 0.00, 0.80, 0.40)"
+            }
+        }
+    ],
+    "styles": {
+        "countdownTextRoundSmallStyle": {
+            "values": [
+                {
+                    "fontSize": "150dp",
+                    "color": "@colorTextPrimary",
+                    "fontWeight": "@fontWeightMedium",
+                    "fontFamily": "Alexa Sans Display"
+                }
+            ]
+        }
+    },
+    "graphics": {
+        "CurvedTextArc": {
+            "description": "AVG canvas backing the CurvedText layout -- see that layout's description for why this block is duplicated across the hubroundsmall templates. Update all copies together.",
+            "type": "AVG",
+            "version": "1.2",
+            "width": "${viewportWidth}",
+            "height": "${viewportHeight}",
+            "parameters": [
+                { "name": "viewportWidth", "type": "number", "default": 480 },
+                { "name": "viewportHeight", "type": "number", "default": 480 },
+                { "name": "text", "type": "string", "default": "" },
+                { "name": "textPath", "type": "string", "default": "M 40 240 A 200 200 0 0 1 440 240" },
+                { "name": "startOffset", "type": "number", "default": 0 },
+                { "name": "perpendicularOffset", "type": "number", "default": 0 },
+                { "name": "textAnchor", "type": "string", "default": "middle" },
+                { "name": "fontFamily", "type": "string", "default": "Amazon Ember" },
+                { "name": "fontSize", "type": "number", "default": 24 },
+                { "name": "fontWeight", "type": "string", "default": "normal" },
+                { "name": "fontStyle", "type": "string", "default": "normal" },
+                { "name": "letterSpacing", "type": "number", "default": 0 },
+                { "name": "fill", "type": "color", "default": "#FFFFFFFF" },
+                { "name": "fillOpacity", "type": "number", "default": 1 },
+                { "name": "stroke", "type": "color", "default": "transparent" },
+                { "name": "strokeWidth", "type": "number", "default": 0 },
+                { "name": "strokeOpacity", "type": "number", "default": 1 }
+            ],
+            "items": [
+                {
+                    "type": "text",
+                    "text": "${text}",
+                    "textPath": "${textPath}",
+                    "startOffset": "${startOffset}",
+                    "perpendicularOffset": "${perpendicularOffset}",
+                    "textAnchor": "${textAnchor}",
+                    "fontFamily": "${fontFamily}",
+                    "fontSize": "${fontSize}",
+                    "fontWeight": "${fontWeight}",
+                    "fontStyle": "${fontStyle}",
+                    "letterSpacing": "${letterSpacing}",
+                    "fill": "${fill}",
+                    "fillOpacity": "${fillOpacity}",
+                    "stroke": "${stroke}",
+                    "strokeWidth": "${strokeWidth}",
+                    "strokeOpacity": "${strokeOpacity}"
+                }
+            ]
+        },
+        "circular_countdown": {
+            "type": "AVG",
+            "version": "1.1",
+            "parameters": [
+                {
+                    "name": "progressValue",
+                    "type": "number"
+                },
+                {
+                    "name": "totalValue",
+                    "type": "number"
+                },
+                {
+                    "name": "progressFillColor",
+                    "default": "@colorPrimary"
+                },
+                {
+                    "name": "trackFillColor",
+                    "default": "@colorTertiary"
+                },
+                {
+                    "name": "trackStrokeOpacity",
+                    "default": 1
+                },
+                "circleRadius",
+                "countdownContainerSize",
+                "circularBarStroke"
+            ],
+            "width": "${countdownContainerSize}",
+            "height": "${countdownContainerSize}",
+            "items": [
+                {
+                    "type": "group",
+                    "translateY": "${countdownContainerSize/2}",
+                    "translateX": "${countdownContainerSize/2}",
+                    "bind": [
+                        {
+                            "name": "progressValueAngle",
+                            "value": "${(progressValue/totalValue) * 360 * (Math.PI/180)}"
+                        },
+                        {
+                            "name": "radialProgressStrokeOpacity",
+                            "type": "number",
+                            "value": "${progressValue <= 0 ? 0 : 1}"
+                        }
+                    ],
+                    "items": [
+                        {
+                            "description": "Circular track bar",
+                            "type": "path",
+                            "pathData": "M0,-${circleRadius} A${circleRadius},${circleRadius},0,1,1,${circleRadius * Math.sin((2*Math.PI) - 0.0001)},${-circleRadius * Math.cos((2*Math.PI) - 0.0001)}",
+                            "stroke": "${trackFillColor}",
+                            "strokeWidth": "${circularBarStroke}",
+                            "strokeOpacity": "${trackStrokeOpacity}",
+                            "strokeLineCap": "round"
+                        },
+                        {
+                            "description": "Radial progress fill",
+                            "type": "path",
+                            "pathData": "M0,-${circleRadius} A${circleRadius},${circleRadius},0,${progressValueAngle >= Math.PI ? 1 : 0},1,${circleRadius * Math.sin(progressValueAngle)},${-circleRadius * Math.cos(progressValueAngle)}",
+                            "stroke": "${progressFillColor}",
+                            "strokeWidth": "${circularBarStroke}",
+                            "strokeOpacity": "${radialProgressStrokeOpacity}",
+                            "strokeLineCap": "round"
+                        }
+                    ]
+                }
+            ]
+        },
+        "cancelButtonBg": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 100,
+            "height": 70,
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M50 70C57.069 70 64.0616 69.6735 70.964 69.0351C88.0986 67.4504 100 52.2078 100 35C100 15.67 84.33 0 65 0H35C15.67 0 0 15.67 0 35C0 52.2078 11.9013 67.4504 29.036 69.0351C35.9384 69.6735 42.931 70 50 70Z",
+                    "fill": "@colorTertiary"
+                }
+            ]
+        },
+        "cancelIconOutline": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 21.25,
+            "height": 21.25,
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M20.8733 1.914875L12.3515 10.4366L20.8733 18.9584L18.9584 20.8733L10.4366 12.3515L1.914875   20.8733L0 18.9584L8.52173 10.4366L0 1.914875L1.914875 0L10.4366 8.52173L18.9584 0L20.8733 1.914875Z",
+                    "fill": "@colorIcon"
+                }
+            ]
+        }
+    },
+    "layouts": {
+        "CurvedText": {
+            "description": "Native curved-text component (AVG text on a textPath), copied verbatim from CircularAPLUIDevKit/CurvedText/NativeCurvedText. DELIBERATELY DUPLICATED across the hubroundsmall templates (timer_list, alarm_list, timer_preringing): APL has no local include, so de-duplicating would mean either a hosted import package -- which adds a render-time fetch to a core alerts screen -- or merging a shared fragment at load time. Inlining was chosen to keep each document self-contained and dependency-free. WHEN EDITING: update all copies together and keep them identical to the DevKit source.",
+            "parameters": [
+                { "name": "graphicId", "type": "string", "default": "" },
+                { "name": "width", "type": "number", "default": 480 },
+                { "name": "height", "type": "number", "default": 480 },
+                { "name": "position", "type": "string", "default": "absolute" },
+                { "name": "align", "type": "string", "default": "center" },
+                { "name": "text", "type": "string", "default": "" },
+                { "name": "textPath", "type": "string", "default": "M 40 240 A 200 200 0 0 1 440 240" },
+                { "name": "startOffset", "type": "number", "default": 0 },
+                { "name": "perpendicularOffset", "type": "number", "default": 0 },
+                { "name": "textAnchor", "type": "string", "default": "middle" },
+                { "name": "fontFamily", "type": "string", "default": "Amazon Ember" },
+                { "name": "fontSize", "type": "number", "default": 24 },
+                { "name": "fontWeight", "type": "string", "default": "normal" },
+                { "name": "fontStyle", "type": "string", "default": "normal" },
+                { "name": "letterSpacing", "type": "number", "default": 0 },
+                { "name": "fill", "type": "color", "default": "#FFFFFFFF" },
+                { "name": "fillOpacity", "type": "number", "default": 1 },
+                { "name": "stroke", "type": "color", "default": "transparent" },
+                { "name": "strokeWidth", "type": "number", "default": 0 },
+                { "name": "strokeOpacity", "type": "number", "default": 1 },
+                { "name": "accessibilityLabel", "type": "string", "default": "" },
+                { "name": "role", "type": "string", "default": "text" }
+            ],
+            "items": [
+                {
+                    "type": "VectorGraphic",
+                    "id": "${graphicId}",
+                    "source": "CurvedTextArc",
+                    "width": "${width}",
+                    "height": "${height}",
+                    "position": "${position}",
+                    "align": "${align}",
+                    "scale": "best-fit",
+                    "accessibilityLabel": "${accessibilityLabel == '' ? text : accessibilityLabel}",
+                    "role": "${role}",
+                    "viewportWidth": "${width}",
+                    "viewportHeight": "${height}",
+                    "text": "${text}",
+                    "textPath": "${textPath}",
+                    "startOffset": "${startOffset}",
+                    "perpendicularOffset": "${perpendicularOffset}",
+                    "textAnchor": "${textAnchor}",
+                    "fontFamily": "${fontFamily}",
+                    "fontSize": "${fontSize}",
+                    "fontWeight": "${fontWeight}",
+                    "fontStyle": "${fontStyle}",
+                    "letterSpacing": "${letterSpacing}",
+                    "fill": "${fill}",
+                    "fillOpacity": "${fillOpacity}",
+                    "stroke": "${stroke}",
+                    "strokeWidth": "${strokeWidth}",
+                    "strokeOpacity": "${strokeOpacity}"
+                }
+            ]
+        },
+        "CircularCountdown": {
+            "type": "Container",
+            "parameters": [
+                "progressFillColor",
+                "trackFillColor",
+                "trackStrokeOpacity"
+            ],
+            "bind": [
+                {
+                    "name": "Time",
+                    "type": "number",
+                    "value": "${elapsedTime}"
+                },
+                {
+                    "name": "TotalCountdownValueInMs",
+                    "type": "integer",
+                    "value": 10000
+                },
+                {
+                    "name": "CountdownFillValue",
+                    "type": "integer",
+                    "value": "${Time > TotalCountdownValueInMs ? 0 : TotalCountdownValueInMs - Time}"
+                },
+                {
+                    "name": "countdownContainerSize",
+                    "type": "number",
+                    "value": "460dp"
+                },
+                {
+                    "name": "circularBarStroke",
+                    "type": "number",
+                    "value": "10dp"
+                },
+                {
+                    "name": "circleRadius",
+                    "type": "number",
+                    "value": "${(countdownContainerSize / 2) - (circularBarStroke / 2)}"
+                }
+            ],
+            "items": [
+                {
+                    "type": "Container",
+                    "width": "${countdownContainerSize}",
+                    "height": "${countdownContainerSize}",
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "items": [
+                        {
+                            "type": "VectorGraphic",
+                            "id": "circularCountdownTrack",
+                            "source": "circular_countdown",
+                            "opacity": 0,
+                            "progressValue": "${CountdownFillValue}",
+                            "totalValue": "${TotalCountdownValueInMs}",
+                            "progressFillColor": "${progressFillColor}",
+                            "trackFillColor": "${trackFillColor}",
+                            "trackStrokeOpacity": "${trackStrokeOpacity}",
+                            "countdownContainerSize": "${countdownContainerSize}",
+                            "circleRadius": "${circleRadius}",
+                            "circularBarStroke": "${circularBarStroke}"
+                        },
+                        {
+                            "type": "Text",
+                            "position": "absolute",
+                            "description": "Text component to display the countdown duration (time remaining)",
+                            "id": "countdownDurationText",
+                            "opacity": 0,
+                            "style": "countdownTextRoundSmallStyle",
+                            "text": "${CountdownValue}",
+                            "textAlignVertical": "center"
+                        }
+                    ]
+                }
+            ]
+        },
+        "CountdownTemplateRoundSmall": {
+            "parameters": [
+                {
+                    "name": "isNetworkConnected",
+                    "type": "boolean"
+                }
+            ],
+            "bind": [
+                {
+                    "name": "cancelButtonPaddingBottom",
+                    "type": "dimension",
+                    "value": "45dp"
+                },
+                {
+                    "name": "trackStrokeOpacity",
+                    "type": "number",
+                    "value": 1
+                },
+                {
+                    "name": "CountdownValue",
+                    "type": "integer",
+                    "value": 10
+                }
+            ],
+            "items": [
+                {
+                    "type": "Container",
+                    "id": "countdownContainerRoundSmall",
+                    "height": "100%",
+                    "width": "100%",
+                    "alignItems": "center",
+                    "items": [
+                        {
+                            "type": "AlexaBackground",
+                            "backgroundColor": "@colorBlack"
+                        },
+                        {
+                            "description": "Curved header — native AVG CurvedText (migrated off deprecated Rive). Shown only when the timer has a label.",
+                            "type": "CurvedText",
+                            "graphicId": "curvedHeaderText",
+                            "position": "absolute",
+                            "align": "center",
+                            "width": 480,
+                            "height": 480,
+                            "text": "${payload.timerPreRingingData.timerLabel}",
+                            "textPath": "M 80 139.4 A 189 189 0 0 1 400 139.4",
+                            "fill": "@colorTextPrimary",
+                            "fontFamily": "Alexa Sans Display, sans-serif",
+                            "fontSize": 17.5,
+                            "fontWeight": "@fontWeightRegular",
+                            "letterSpacing": 1.75,
+                            "opacity": "${String.length(payload.timerPreRingingData.timerLabel) > 0 ? 1 : 0}",
+                            "display": "${String.length(payload.timerPreRingingData.timerLabel) > 0 ? 'normal' : 'none'}",
+                            "accessibilityHidden": "yes"
+                        },
+                        {
+                            "type": "CircularCountdown",
+                            "position": "absolute",
+                            "width": "100%",
+                            "height": "100%",
+                            "alignItems": "center",
+                            "progressFillColor": "@colorFillAccent",
+                            "trackFillColor": "@colorTertiary",
+                            "trackStrokeOpacity": "${trackStrokeOpacity}"
+                        },
+                        {
+                            "when": "${isNetworkConnected}",
+                            "type": "TouchWrapper",
+                            "id": "cancelButton",
+                            "position": "absolute",
+                            "bottom": "${cancelButtonPaddingBottom}",
+                            "opacity": 0,
+                            "accessibilityLabel": "${payload.timerPreRingingData.stop}",
+                            "onPress": {
+                                "type": "cancelTimer"
+                            },
+                            "item": {
+                                "type": "Container",
+                                "alignItems": "center",
+                                "justifyContent": "center",
+                                "items": [
+                                    {
+                                        "type": "VectorGraphic",
+                                        "source": "cancelButtonBg"
+                                    },
+                                    {
+                                        "type": "VectorGraphic",
+                                        "source": "cancelIconOutline",
+                                        "position": "absolute"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "onMount": [
+                        {
+                            "type": "Sequential",
+                            "sequencer": "COUNTDOWN_ANIM",
+                            "description": "Entry animations and per-second tick animations for pre-ringing screen",
+                            "commands": [
+                                {
+                                    "type": "Parallel",
+                                    "description": "Entry animations for surrounding UIs (track + button + header) and central UI (number)",
+                                    "commands": [
+                                        {
+                                            "type": "AnimateItem",
+                                            "easing": "@motionCurveFade",
+                                            "componentId": "curvedHeaderText",
+                                            "duration": 250,
+                                            "value": [
+                                                {
+                                                    "property": "opacity",
+                                                    "from": 0,
+                                                    "to": 1
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "AnimateItem",
+                                            "easing": "@motionCurveFade",
+                                            "componentId": "circularCountdownTrack",
+                                            "duration": 250,
+                                            "value": [
+                                                {
+                                                    "property": "opacity",
+                                                    "from": 0,
+                                                    "to": 1
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "when": "${isNetworkConnected}",
+                                            "type": "AnimateItem",
+                                            "easing": "@motionCurveFade",
+                                            "componentId": "cancelButton",
+                                            "duration": 250,
+                                            "value": [
+                                                {
+                                                    "property": "opacity",
+                                                    "from": 0,
+                                                    "to": 1
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "AnimateItem",
+                                            "easing": "@motionCurveFade",
+                                            "componentId": "countdownDurationText",
+                                            "duration": 100,
+                                            "value": [
+                                                {
+                                                    "property": "opacity",
+                                                    "from": 0,
+                                                    "to": 1
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "AnimateItem",
+                                            "easing": "@motionCurveEnter",
+                                            "componentId": "countdownDurationText",
+                                            "duration": 250,
+                                            "value": [
+                                                {
+                                                    "property": "transform",
+                                                    "from": [
+                                                        {
+                                                            "scale": "115%"
+                                                        }
+                                                    ],
+                                                    "to": [
+                                                        {
+                                                            "scale": "100%"
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "Sequential",
+                                    "description": "Per-second tick animations for countdown number (9 ticks)",
+                                    "repeatCount": 8,
+                                    "commands": [
+                                        {
+                                            "type": "Idle",
+                                            "delay": 550
+                                        },
+                                        {
+                                            "type": "Parallel",
+                                            "description": "Exit animation for current number",
+                                            "commands": [
+                                                {
+                                                    "type": "AnimateItem",
+                                                    "easing": "@motionCurveExit",
+                                                    "componentId": "countdownDurationText",
+                                                    "duration": 200,
+                                                    "value": [
+                                                        {
+                                                            "property": "transform",
+                                                            "from": [
+                                                                {
+                                                                    "scale": "100%"
+                                                                }
+                                                            ],
+                                                            "to": [
+                                                                {
+                                                                    "scale": "90%"
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "AnimateItem",
+                                                    "easing": "@motionCurveFade",
+                                                    "componentId": "countdownDurationText",
+                                                    "delay": 100,
+                                                    "duration": 100,
+                                                    "value": [
+                                                        {
+                                                            "property": "opacity",
+                                                            "from": 1,
+                                                            "to": 0
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "SetValue",
+                                            "componentId": "countdownDurationText",
+                                            "property": "text",
+                                            "value": "${CountdownValue - 1}"
+                                        },
+                                        {
+                                            "type": "SetValue",
+                                            "property": "CountdownValue",
+                                            "value": "${CountdownValue - 1}"
+                                        },
+                                        {
+                                            "type": "Parallel",
+                                            "description": "Enter animation for new number",
+                                            "commands": [
+                                                {
+                                                    "type": "AnimateItem",
+                                                    "easing": "@motionCurveEnter",
+                                                    "componentId": "countdownDurationText",
+                                                    "duration": 250,
+                                                    "value": [
+                                                        {
+                                                            "property": "transform",
+                                                            "from": [
+                                                                {
+                                                                    "scale": "115%"
+                                                                }
+                                                            ],
+                                                            "to": [
+                                                                {
+                                                                    "scale": "100%"
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "AnimateItem",
+                                                    "easing": "@motionCurveFade",
+                                                    "componentId": "countdownDurationText",
+                                                    "duration": 100,
+                                                    "value": [
+                                                        {
+                                                            "property": "opacity",
+                                                            "from": 0,
+                                                            "to": 1
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "Idle",
+                                    "description": "Wait until 200ms before countdown ends for final exit",
+                                    "delay": 550
+                                },
+                                {
+                                    "type": "Parallel",
+                                    "description": "Final exit animation for surrounding UIs (200ms before timer done)",
+                                    "commands": [
+                                        {
+                                            "type": "AnimateItem",
+                                            "easing": "@motionCurveFade",
+                                            "componentId": "curvedHeaderText",
+                                            "duration": 200,
+                                            "value": [
+                                                {
+                                                    "property": "opacity",
+                                                    "from": 1,
+                                                    "to": 0
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "AnimateItem",
+                                            "easing": "@motionCurveFade",
+                                            "componentId": "circularCountdownTrack",
+                                            "duration": 200,
+                                            "value": [
+                                                {
+                                                    "property": "opacity",
+                                                    "from": 1,
+                                                    "to": 0
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "when": "${isNetworkConnected}",
+                                            "type": "AnimateItem",
+                                            "easing": "@motionCurveFade",
+                                            "componentId": "cancelButton",
+                                            "duration": 200,
+                                            "value": [
+                                                {
+                                                    "property": "opacity",
+                                                    "from": 1,
+                                                    "to": 0
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "Parallel",
+                                            "description": "Final exit animation for countdown duration text",
+                                            "commands": [
+                                                {
+                                                    "type": "AnimateItem",
+                                                    "easing": "@motionCurveExit",
+                                                    "componentId": "countdownDurationText",
+                                                    "duration": 200,
+                                                    "value": [
+                                                        {
+                                                            "property": "transform",
+                                                            "from": [
+                                                                {
+                                                                    "scale": "100%"
+                                                                }
+                                                            ],
+                                                            "to": [
+                                                                {
+                                                                    "scale": "90%"
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "AnimateItem",
+                                                    "easing": "@motionCurveFade",
+                                                    "componentId": "countdownDurationText",
+                                                    "delay": 100,
+                                                    "duration": 100,
+                                                    "value": [
+                                                        {
+                                                            "property": "opacity",
+                                                            "from": 1,
+                                                            "to": 0
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "mainTemplate": {
+        "parameters": [
+            "payload"
+        ],
+        "items": [
+            {
+                "type": "CountdownTemplateRoundSmall",
+                "isNetworkConnected": "${payload.timerPreRingingData.isNetworkConnected}"
+            }
+        ]
+    },
+    "commands": {
+        "cancelTimer": {
+            "command": {
+                "type": "Sequential",
+                "commands": [
+                    {
+                        "type": "Alert:Cancel",
+                        "notificationId": "${payload.timerPreRingingData.notificationId}"
+                    },
+                    {
+                        "type": "Finish"
+                    }
+                ]
+            }
+        }
+    }
+}
